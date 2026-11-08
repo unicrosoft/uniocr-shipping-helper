@@ -1,0 +1,39 @@
+{
+  "version": "1.20 P2",
+  "tests": {
+    "tests": 497,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "existing_tests": 474,
+  "new_tests": 23,
+  "legacy_exe_checks": 399,
+  "exe_passed": true,
+  "layout_review_checks_per_scale": 90,
+  "layout_scales": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "exe_sha256": "33a6a9906af1d1e857427e2ae73f53b8f329192787dd81a2665c4d1f97d171eb",
+  "baseline_changed_files": [
+    "README.txt",
+    "app.py",
+    "layout_verification.py",
+    "session_state.py"
+  ],
+  "added_source_files": [
+    "review_verification.py",
+    "tests/test_review_navigation.py"
+  ],
+  "old_1_18_and_1_19_release_checksums_unchanged": true,
+  "limits": [
+    "Windows 11 x64 one PC; process scaling is not mixed-DPI hardware validation",
+    "Other PC, Windows 10, native Explorer drop and actual reboot login unverified",
+    "Controlled confidence scores are UI fixtures, not OCR accuracy measurements"
+  ]
+}

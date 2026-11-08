@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "product": "출고도우미",
+  "ocr_part": "UniOCR",
+  "exe_sha256": "5e83a1bc23c8b5d2a7733520227ebef598706dfc6614f9ed06ec0f57c02b763e",
+  "related_tests": 17,
+  "name_and_tray_probe_checks": 12,
+  "shipping_checks_each_scale": 59,
+  "named_exe_checks": 59,
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 8,
+  "changed_product_files": [
+    "app.py",
+    "README.txt",
+    "shipping_app.py",
+    "tray_controller.py",
+    "tray_notice.py"
+  ],
+  "signature": "NotSigned",
+  "unchanged": [
+    "storage path and schema",
+    "OCR and numeric correction",
+    "settings and startup identity",
+    "single-instance identity"
+  ]
+}

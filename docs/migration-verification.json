@@ -1,0 +1,35 @@
+{
+  "version": "1.18",
+  "kind": "workspace relocation; no application feature change",
+  "source_files": 171,
+  "source_changed": 0,
+  "protected_original_files": 2613,
+  "original_changed": 0,
+  "tests": {
+    "tests": 469,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "exe_checks": 399,
+  "exe_passed": true,
+  "executable_sha256": "c809b2613c037940b692d75ec866d285ef1a5a2f259ce93e345466e3c37592a4",
+  "environment": "verification/setup-20261025-163407-648/environment.json",
+  "pytest_xml": "verification/tests-20261025-163531-165/pytest.xml",
+  "build_log": "verification/build-20261025-163528-325/build.log",
+  "exe_report": "verification/exe-20261025-163926-565/result/verification.json",
+  "new_source_root": "src/uni_ocr",
+  "runtime_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "local_environment": ".venv",
+  "offline_wheels": {
+    "download_cache": 37,
+    "record_verified_setuptools_repack": 1
+  },
+  "limits": [
+    "Windows 11 x64 one PC only",
+    "Other PC and online setup not tested",
+    "Explorer-to-window native drag not verified",
+    "Actual reboot/login and mixed-DPI hardware workflow not verified"
+  ]
+}

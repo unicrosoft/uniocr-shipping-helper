@@ -1,0 +1,5 @@
+Bundled PP-OCRv5 models: PaddleOCR / PaddlePaddle authors, Apache-2.0.
+Converted ONNX distribution: RapidAI/RapidOCR.
+Source URLs and SHA256 checksums: models/manifest.json
+https://github.com/PaddlePaddle/PaddleOCR
+https://github.com/RapidAI/RapidOCR

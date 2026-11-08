@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "branch": "codex/uniocr-3-phase1",
+  "exe_sha256": "5ab584c9b55ae81f09069e28866ff6a94324ac0871083052757c7eef8c83bc22",
+  "tests": {
+    "tests": 583,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "post_verifier_change_ui_tests": 6,
+  "legacy_exe_checks": 443,
+  "capture_environment": {
+    "monitors": [
+      {
+        "name": "\\\\.\\DISPLAY1",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY2",
+        "bounds": [
+          1920,
+          0,
+          3840,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY3",
+        "bounds": [
+          -1920,
+          0,
+          0,
+          1080
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "VSG271DP100 (1)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (2)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (3)",
+        "ratio": 1.0
+      }
+    ],
+    "cross_monitor_tested": true,
+    "mixed_dpi_hardware_tested": false
+  },
+  "shipping": {
+    "SHA256": "5AB584C9B55AE81F09069E28866FF6A94324AC0871083052757C7EEF8C83BC22",
+    "Scales": [
+      {
+        "Checks": 59,
+        "Factor": 1.0,
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-100115-176\\scale-1"
+      },
+      {
+        "Checks": 59,
+        "Factor": 2.0,
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-100115-176\\scale-2"
+      }
+    ],
+    "Passed": true,
+    "Mode": "standalone-exe"
+  },
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_release_count": 7,
+  "changed_existing_product_files": [
+    "app.py",
+    "README.txt"
+  ],
+  "added_product_files": [
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_ui.py",
+    "shipping_verification.py",
+    "tests\\test_shipping_store.py",
+    "tests\\test_shipping_ui.py"
+  ],
+  "tests_run": "verification\\tests-20261027-095503-052",
+  "exe_run": "verification/exe-20261027-100140-374",
+  "shipping_run": "verification/shipping-20261027-100115-176",
+  "signature": "NotSigned",
+  "unverified": [
+    "Real workplace records and workflows",
+    "Other PCs and Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Power loss/disk failure",
+    "Manual Korean IME input and native Explorer OLE drop",
+    "OCR classification/attachments (Phase 2), dispatch recommendations (Phase 3) not implemented"
+  ]
+}

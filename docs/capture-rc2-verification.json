@@ -1,0 +1,70 @@
+{
+  "version": "2.0 RC2",
+  "passed": true,
+  "core_test_batch": 544,
+  "additional_native_test": 1,
+  "unique_test_cases": 545,
+  "exe_checks": 443,
+  "gui_checks_per_scale": 154,
+  "scales": [
+    {
+      "Checks": 154,
+      "Factor": 1.0,
+      "Ratio": 1.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-112059-681\\scale-1"
+    },
+    {
+      "Checks": 154,
+      "Factor": 1.25,
+      "Ratio": 1.25,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-112059-681\\scale-1-25"
+    },
+    {
+      "Checks": 154,
+      "Factor": 1.5,
+      "Ratio": 1.5,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-112059-681\\scale-1-5"
+    },
+    {
+      "Checks": 154,
+      "Factor": 1.75,
+      "Ratio": 1.75,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-112059-681\\scale-1-75"
+    },
+    {
+      "Checks": 154,
+      "Factor": 2.0,
+      "Ratio": 2.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-112059-681\\scale-2"
+    }
+  ],
+  "exe_sha256": "3bdaded7ed1b6958bf553b0549f29efbc1a617e7e8806b3004bd8610b17995d0",
+  "source_files": 184,
+  "baseline_changed_files": [
+    "README.txt",
+    "app.py",
+    "capture_verification.py",
+    "clipboard_verification.py",
+    "layout_verification.py"
+  ],
+  "added_files": [
+    "clipboard_output.py",
+    "tests/test_capture_clipboard.py"
+  ],
+  "old_releases_preserved": 6,
+  "user_settings_and_run_unchanged": true,
+  "clipboard_history_and_cloud_opt_outs_preserved": true,
+  "native_dib_header_read": true,
+  "signature_status": "NotSigned",
+  "evidence": {
+    "tests": "verification/tests-20261026-111529-070",
+    "native": "verification/capture-native-format-rc2-final",
+    "exe": "verification/exe-20261026-111912-682",
+    "layout": "verification/layout-20261026-112059-681",
+    "build": "verification/build-20261026-111539-712"
+  },
+  "limits": [
+    "No manual paste operation in a named third-party app",
+    "Other PC, Windows 10, physical mixed DPI and actual reboot/login unverified"
+  ]
+}

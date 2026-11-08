@@ -1,0 +1,373 @@
+{
+  "passed": true,
+  "version": "3.3",
+  "tests": {
+    "tests": 839,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "native_qa": {
+    "classification": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8",
+      "Scales": [
+        {
+          "Ratio": 1.0,
+          "ReopenChecks": 5,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-140418-407\\scale-1",
+          "Checks": 39,
+          "Factor": 1.0
+        },
+        {
+          "Ratio": 2.0,
+          "ReopenChecks": 5,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-140418-407\\scale-2",
+          "Checks": 39,
+          "Factor": 2.0
+        }
+      ]
+    },
+    "daily": {
+      "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8",
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 29,
+          "Ratio": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-140449-198\\scale-1",
+          "ReopenChecks": 7
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 29,
+          "Ratio": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-140449-198\\scale-2",
+          "ReopenChecks": 7
+        }
+      ],
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "request": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-140515-438\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 13,
+          "Checks": 27
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-140515-438\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 13,
+          "Checks": 27
+        }
+      ],
+      "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8"
+    },
+    "dictionary": {
+      "Passed": true,
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-140616-816\\scale-1",
+          "Factor": 1.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Ratio": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-140616-816\\scale-2",
+          "Factor": 2.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8"
+    },
+    "shipping": {
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-140645-093\\scale-1",
+          "Factor": 1.0,
+          "Checks": 78
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-140645-093\\scale-2",
+          "Factor": 2.0,
+          "Checks": 81
+        }
+      ],
+      "Passed": true,
+      "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8"
+    }
+  },
+  "private_inputs": {
+    "version": "3.3",
+    "passed": true,
+    "private_inputs": 3,
+    "raw_documents_or_ocr_persisted": false,
+    "production_db_opened": false,
+    "engine": "existing local RapidOCR / PP-OCRv5",
+    "scope": "source OCR and classification, not transcription accuracy certification",
+    "documents": [
+      {
+        "document": 1,
+        "before": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "after": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": true,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "items_before": 13,
+        "items_after": 13,
+        "ocr_seconds": 1.3413,
+        "classification_seconds": 0.0096,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "date_year_policy_respected": true
+      },
+      {
+        "document": 2,
+        "before": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "after": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "items_before": 1,
+        "items_after": 1,
+        "ocr_seconds": 0.6248,
+        "classification_seconds": 0.0021,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "date_year_policy_respected": true
+      },
+      {
+        "document": 3,
+        "before": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": true
+        },
+        "after": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": true
+        },
+        "items_before": 1,
+        "items_after": 1,
+        "ocr_seconds": 0.6231,
+        "classification_seconds": 0.0031,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "date_year_policy_respected": true
+      }
+    ]
+  },
+  "windows_version": {
+    "ProductVersion": "3.3",
+    "OriginalFilename": "출고도우미-3.3.exe",
+    "SHA256": "B25A7F6E057F9180B5DFEDD2E19313942C7290BFBCFD88471A7DBB28CDF559E8",
+    "FileVersion": "3.3.0.0"
+  },
+  "exe_sha256": "b25a7f6e057f9180b5dfedd2e19313942c7290bfbcfd88471a7dbb28cdf559e8",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_release_files": true
+  },
+  "preserved_artifacts": 57,
+  "changed_source_files": [
+    "README.txt",
+    "assets\\ShippingHelper.version",
+    "classification_verification.py",
+    "daily_verification.py",
+    "dispatch_plan.py",
+    "product_version.py",
+    "request_classification.py",
+    "request_review.py",
+    "request_tables.py",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_summary.py",
+    "shipping_ui.py",
+    "shipping_verification.py",
+    "shipping_widgets.py",
+    "tests\\test_app.py",
+    "tests\\test_classification_review.py",
+    "tests\\test_dispatch_calendar_ui.py",
+    "tests\\test_dispatch_ui.py",
+    "tests\\test_preparation_filter.py",
+    "tests\\test_request_review.py",
+    "tests\\test_request_tables.py"
+  ],
+  "added_source_files": [
+    "request_dates.py",
+    "review_status.py",
+    "shipping_input.py",
+    "shipping_trash.py",
+    "tests\\test_request_dates.py",
+    "tests\\test_shipping_trash.py",
+    "tests\\test_workflow_focus.py",
+    "trash_ui.py"
+  ],
+  "ocr_models_original_clipboard_numeric_rules_unchanged": true,
+  "base_schema_version": 1,
+  "production_database_opened": false,
+  "trash_extension": "two lazy tables; backup before first write; no existing row migration",
+  "unverified": [
+    "Measured five-second comprehension with actual user",
+    "Private documents through packaged GUI and DB registration",
+    "All OCR character accuracy and handwriting",
+    "Other PCs and physical mixed DPI",
+    "Actual reboot/IME/Explorer OLE",
+    "Large DB, disk/power failure"
+  ],
+  "prior_intermittent_native_or_clipboard_failures_resolved": false,
+  "synthetic_visual_review": {
+    "final_exe_sha256": "b25a7f6e057f9180b5dfedd2e19313942c7290bfbcfd88471a7dbb28cdf559e8",
+    "images": [
+      "workflow-daily.png",
+      "column-review.png",
+      "narrow.png"
+    ],
+    "narrow_window": [
+      640,
+      480
+    ],
+    "first_checklist_control_visible": true,
+    "actual_five_second_comprehension_measured": false
+  },
+  "input_copy_recovery": {
+    "native_copy_empty_reproduced": true,
+    "original_ocr_writer_unchanged": true,
+    "initial_full_run": {
+      "passed_tests": 834,
+      "failures": 1,
+      "report": "verification/tests-20261030-125219-429/pytest.xml"
+    },
+    "isolated_before_fix": {
+      "passed_tests": 5,
+      "failures": 1,
+      "report": "verification/dates-3.3/shipping-retry.xml"
+    },
+    "isolated_after_fix": {
+      "passed_tests": 13,
+      "failures": 0,
+      "report": "verification/dates-3.3/copy-final.xml"
+    },
+    "root_cause_of_native_write_failure_confirmed": false,
+    "shipping_copy_wait_timeout_changed": false
+  },
+  "native_source_failure": {
+    "report": "verification/request-20261030-131206-575/summary.json",
+    "windows_event": {
+      "At": "2026-10-30T13:12:13",
+      "AppName": "python.exe",
+      "ModuleName": "_yaml.cp312-win_amd64.pyd",
+      "ExceptionCode": "c0000005"
+    },
+    "isolated_retry_passed": true,
+    "retry_report": "verification/request-20261030-131754-325/summary.json",
+    "root_cause_confirmed": false
+  },
+  "legacy_ocr_copy_retry": {
+    "initial_full_run": {
+      "passed_tests": 838,
+      "failures": 1,
+      "report": "verification/tests-20261030-132641-203/pytest.xml"
+    },
+    "isolated_retry_passed_tests": 22,
+    "retry_report": "verification/dates-3.3/original-ocr-retry.xml",
+    "isolated_retry_used_original_conditions": true,
+    "original_writer_unchanged": true,
+    "final_test_sync": "observe existing asynchronous completion or failure; exact text and successful status still required",
+    "root_cause_confirmed": false
+  },
+  "paste_fixture_precondition": {
+    "clipboard_prepared_with_existing_writer": true,
+    "native_ctrl_v_and_exact_field_assertion_retained": true,
+    "product_paste_unchanged": true,
+    "report": "verification/dates-3.3/clipboard-contract.xml"
+  },
+  "tray_cancel_failure": {
+    "report": "verification/tests-20261030-135514-829/pytest.xml",
+    "passed_before_fail_fast": 823,
+    "failure": "capture empty preserves previous clipboard image",
+    "isolated_retry_report": "verification/dates-3.3/tray-retry.xml",
+    "isolated_retry_passed": true,
+    "root_cause_confirmed": false
+  },
+  "clipboard_open_failure": {
+    "report": "verification/tests-20261030-135940-401/pytest.xml",
+    "passed_before_fail_fast": 61,
+    "failure": "Windows OpenClipboard returned false",
+    "product_capture_unchanged": true
+  }
+}

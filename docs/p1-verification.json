@@ -1,0 +1,36 @@
+{
+  "version": "1.19 P1",
+  "tests": {
+    "tests": 474,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "exe_checks": 399,
+  "exe_passed": true,
+  "layout_checks_per_scale": 68,
+  "layout_scales": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "manual_width_and_wheel_passed": true,
+  "exe_sha256": "7b36f9503b987d8b8e9a164b9f6e4f5185cbf2cd97a3839cbc4e1b4fea0192c0",
+  "baseline_changed_files": [
+    "app.py",
+    "README.txt"
+  ],
+  "added_source_files": [
+    "ui_layout.py",
+    "layout_verification.py",
+    "tests/test_ui_layout.py"
+  ],
+  "old_release_checksums_unchanged": true,
+  "limits": [
+    "Qt process scale on Windows 11 x64, not mixed-DPI hardware validation",
+    "Other PC, Windows 10, reboot login and Explorer native drop not verified"
+  ]
+}

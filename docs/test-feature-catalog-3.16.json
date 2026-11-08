@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "policy": "같은 기능 ID는 1건. 매개변수·배율·창 크기·반복 실행은 세부 시나리오로 보존. 실제 검사와 실패/미검증 상태를 삭제하지 않음. 통합 검사는 관련 증거로 연결하며 기능 수에 더하지 않음.",
+  "features": [
+    {
+      "id": "local_ocr",
+      "title": "PDF·JPG·PNG 로컬 OCR",
+      "modules": [
+        "app"
+      ],
+      "native_families": [
+        "shipping",
+        "request"
+      ],
+      "counted": true
+    },
+    {
+      "id": "ocr_lifecycle",
+      "title": "OCR 취소·실패·종료 처리",
+      "modules": [
+        "recognition_lifecycle"
+      ],
+      "native_families": [
+        "ocr-liveness"
+      ],
+      "counted": true
+    },
+    {
+      "id": "original_copy",
+      "title": "OCR 단어 선택·원문 복사",
+      "modules": [],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "preview_copy",
+      "title": "미리보기 부분 선택·복사",
+      "modules": [
+        "preview_copy",
+        "shipping_preview"
+      ],
+      "native_families": [
+        "shipping-preview"
+      ],
+      "counted": true
+    },
+    {
+      "id": "numeric",
+      "title": "숫자 문맥 보정 후보 비교·별도 복사",
+      "modules": [
+        "numeric_correction",
+        "numeric_v16",
+        "numeric_v17",
+        "numeric_v18"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "confidence",
+      "title": "불확실한 단어 표시·검토 이동",
+      "modules": [
+        "confidence_rotation",
+        "review_navigation"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "rotation_zoom",
+      "title": "OCR 이미지 확대·회전",
+      "modules": [],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "region",
+      "title": "영역 재인식",
+      "modules": [
+        "region"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "region_compare",
+      "title": "영역 재인식 전후 비교·차이 표시·선택 적용",
+      "modules": [
+        "region_comparison",
+        "text_difference"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "capture",
+      "title": "화면 영역 캡처·이미지 복사",
+      "modules": [
+        "capture",
+        "capture_clipboard"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "hotkey",
+      "title": "전역 캡처 단축키 변경·설정 보존",
+      "modules": [
+        "hotkey_settings"
+      ],
+      "native_families": [],
+      "counted": true
+    },
+    {
+      "id": "tray",
+      "title": "시스템 트레이·다시 열기·완전 종료",
+      "modules": [
+        "tray"
+      ],
+      "native_families": [],
+      "counted": true
+    },
+    {
+      "id": "startup",
+      "title": "Windows 자동 실행 설정",
+      "modules": [
+        "startup"
+      ],
+      "native_families": [],
+      "counted": true
+    },
+    {
+      "id": "instance",
+      "title": "중복 실행 방지·기존 창 활성화",
+      "modules": [
+        "single_instance"
+      ],
+      "native_families": [],
+      "counted": true
+    },
+    {
+      "id": "clipboard_input",
+      "title": "클립보드 이미지 불러오기",
+      "modules": [
+        "clipboard_image"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "file_drop",
+      "title": "PDF·이미지 드래그 앤 드롭",
+      "modules": [
+        "file_drop"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "document_state",
+      "title": "문서 목록·파일별 작업 상태 복원",
+      "modules": [
+        "document_list",
+        "session_state"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "page_state",
+      "title": "PDF 페이지별 작업 상태 복원",
+      "modules": [
+        "page_state"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "ocr_layout",
+      "title": "OCR 좁은 창·배율 대응",
+      "modules": [
+        "ui_layout"
+      ],
+      "native_families": [
+        "shipping-preview"
+      ],
+      "counted": true
+    },
+    {
+      "id": "shipping_records",
+      "title": "출고 수동 등록·수정·영구 저장",
+      "modules": [
+        "shipping_store",
+        "shipping_ui"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "daily",
+      "title": "일력 날짜 이동·출고 건수·업무 요약",
+      "modules": [
+        "shipping_redesign",
+        "compact_shipping",
+        "shipping_readability",
+        "visual_refresh",
+        "workflow_focus"
+      ],
+      "native_families": [
+        "daily",
+        "classification",
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "shipping_details",
+      "title": "출고 상세·품목 규격/비고·특이사항 표시",
+      "modules": [
+        "information_ui"
+      ],
+      "native_families": [
+        "information"
+      ],
+      "counted": true
+    },
+    {
+      "id": "checklist",
+      "title": "출고 체크리스트 상태·완료 시각·즉시 저장",
+      "modules": [
+        "checklist_click"
+      ],
+      "native_families": [
+        "information",
+        "daily",
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "status_history",
+      "title": "긴급·취소·완료·일정/메모 변경 이력",
+      "modules": [],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "search",
+      "title": "출고 통합 검색·상태 필터",
+      "modules": [],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "trash",
+      "title": "출고 휴지통·복구",
+      "modules": [
+        "shipping_trash"
+      ],
+      "native_families": [
+        "classification"
+      ],
+      "counted": true
+    },
+    {
+      "id": "backup",
+      "title": "출고 DB 백업·복원·이전 형식 전환",
+      "modules": [],
+      "native_families": [
+        "information",
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "request_intake",
+      "title": "요청서 OCR 자동 접수·사후 검수·수정",
+      "modules": [
+        "daily_intake",
+        "request_review",
+        "classification_review"
+      ],
+      "native_families": [
+        "daily",
+        "request"
+      ],
+      "counted": true
+    },
+    {
+      "id": "classification",
+      "title": "요청서 날짜·품목·수량·항목 자동 분류",
+      "modules": [
+        "request_dates",
+        "request_document",
+        "request_layout",
+        "request_tables",
+        "sample_forms"
+      ],
+      "native_families": [
+        "classification",
+        "request"
+      ],
+      "counted": true
+    },
+    {
+      "id": "row_split",
+      "title": "표의 행별 출고 분리·등록",
+      "modules": [
+        "request_split"
+      ],
+      "native_families": [
+        "rows"
+      ],
+      "counted": true
+    },
+    {
+      "id": "row_focus",
+      "title": "분리된 출고의 원본 행 강조",
+      "modules": [
+        "row_focus"
+      ],
+      "native_families": [
+        "row-focus"
+      ],
+      "counted": true
+    },
+    {
+      "id": "request_archive",
+      "title": "원본 요청서·OCR·검수 증빙 보관",
+      "modules": [
+        "request_storage"
+      ],
+      "native_families": [
+        "request"
+      ],
+      "counted": true
+    },
+    {
+      "id": "dictionary",
+      "title": "승인한 항목명·거래처 분류 사전",
+      "modules": [
+        "request_dictionary",
+        "dictionary_ui"
+      ],
+      "native_families": [
+        "dictionary"
+      ],
+      "counted": true
+    },
+    {
+      "id": "destination",
+      "title": "하차지 후보 비교·승인 적용",
+      "modules": [
+        "destination_suggestions"
+      ],
+      "native_families": [
+        "destination"
+      ],
+      "counted": true
+    },
+    {
+      "id": "destination_dictionary",
+      "title": "승인한 하차지 로컬 사전",
+      "modules": [
+        "destination_dictionary"
+      ],
+      "native_families": [
+        "destination-dictionary"
+      ],
+      "counted": true
+    },
+    {
+      "id": "dispatch_plan",
+      "title": "배차 권장/직접 지정 시각·이력",
+      "modules": [
+        "dispatch_plan",
+        "dispatch_ui"
+      ],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "dispatch_calendar",
+      "title": "배차 준비일의 일력 표시·중복 집계 방지",
+      "modules": [
+        "dispatch_calendar",
+        "dispatch_calendar_ui"
+      ],
+      "native_families": [
+        "filter"
+      ],
+      "counted": true
+    },
+    {
+      "id": "preparation_filter",
+      "title": "배차 준비 건만 보기",
+      "modules": [
+        "preparation_filter"
+      ],
+      "native_families": [
+        "filter"
+      ],
+      "counted": true
+    },
+    {
+      "id": "contrast",
+      "title": "흐린 글자 대비 보정",
+      "modules": [],
+      "native_families": [
+        "shipping"
+      ],
+      "counted": true
+    },
+    {
+      "id": "offline",
+      "title": "오프라인·원문/클립보드 보호",
+      "modules": [],
+      "native_families": [
+        "shipping-preview"
+      ],
+      "counted": true
+    },
+    {
+      "id": "verification_tools",
+      "title": "검증 도구·버전 표시 검사",
+      "modules": [
+        "clipboard_qa_input"
+      ],
+      "native_families": [],
+      "counted": false
+    },
+    {
+      "id": "visit",
+      "title": "방문출고 유형·일정·배차 예외",
+      "modules": [
+        "visit_shipping"
+      ],
+      "native_families": [
+        "visit"
+      ],
+      "counted": true
+    }
+  ],
+  "overrides": [
+    {
+      "test": "test_app.test_selection_reading_order",
+      "feature": "original_copy"
+    },
+    {
+      "test": "test_app.test_clipboard_retry_and_new_copy_wins",
+      "feature": "original_copy"
+    },
+    {
+      "test": "test_app.test_clear_clipboard_cancels_pending_retry",
+      "feature": "original_copy"
+    },
+    {
+      "test": "test_app.test_close_during_recognition",
+      "feature": "ocr_lifecycle"
+    },
+    {
+      "test": "test_app.test_missing_model_fails_closed",
+      "feature": "offline"
+    },
+    {
+      "test": "test_app.test_network_denied_in_subprocess",
+      "feature": "offline"
+    },
+    {
+      "test": "test_app.test_transparency",
+      "feature": "rotation_zoom"
+    },
+    {
+      "test": "test_app.test_faint_text_improves_without_changing_image",
+      "feature": "contrast"
+    },
+    {
+      "test": "test_app.test_enhancement_keeps_clean_and_blank_text",
+      "feature": "contrast"
+    },
+    {
+      "test": "test_app.test_enhance_button_copy_and_return_to_default",
+      "feature": "contrast"
+    },
+    {
+      "test": "test_confidence_rotation.test_rotate_sideways_copy_region_and_four_turn_state",
+      "feature": "rotation_zoom"
+    },
+    {
+      "test": "test_confidence_rotation.test_pdf_page_rotation_memory_reopen_and_failed_rotation",
+      "feature": "rotation_zoom"
+    },
+    {
+      "test": "test_information_ui.test_v1_upgrade_backups_preserves_old_tasks_times_items_history_and_reopen",
+      "feature": "backup"
+    },
+    {
+      "test": "test_information_ui.test_failed_upgrade_preserves_v1_and_never_exposes_partial_schema",
+      "feature": "backup"
+    },
+    {
+      "test": "test_information_ui.test_legacy_restore_upgrades_temporary_copy_without_changing_source",
+      "feature": "backup"
+    },
+    {
+      "test": "test_information_ui.test_migration_notice_and_narrow_window_preserve_legacy_tasks",
+      "feature": "backup"
+    },
+    {
+      "test": "test_shipping_store.test_day_deduplicates_items_pages_and_all_three_dates",
+      "feature": "daily"
+    },
+    {
+      "test": "test_shipping_store.test_independent_tasks_timestamp_na_exclusion_and_restoration",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_shipping_store.test_schedule_urgent_cancel_reopen_keep_history_and_memo_times",
+      "feature": "status_history"
+    },
+    {
+      "test": "test_shipping_store.test_parameterized_search_all_requested_fields",
+      "feature": "search"
+    },
+    {
+      "test": "test_shipping_store.test_search_quotes_wildcards_unicode_and_sorting",
+      "feature": "search"
+    },
+    {
+      "test": "test_shipping_store.test_backup_restore_and_pre_restore_recovery_keep_full_history",
+      "feature": "backup"
+    },
+    {
+      "test": "test_shipping_store.test_invalid_restore_and_open_never_overwrite_or_initialize",
+      "feature": "backup"
+    },
+    {
+      "test": "test_shipping_store.test_backup_never_overwrites_existing_file",
+      "feature": "backup"
+    },
+    {
+      "test": "test_shipping_ui.test_excluded_checklist_can_be_restored_in_editor",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_shipping_ui.test_checklist_rows_never_overlap_at_compact_size",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_shipping_redesign.test_search_filters_expand_edit_task_and_restore_daily_context",
+      "feature": "search"
+    },
+    {
+      "test": "test_shipping_redesign.test_search_scope_and_empty_state_never_change_current_records",
+      "feature": "search"
+    },
+    {
+      "test": "test_shipping_redesign.test_visible_checklist_refresh_has_no_ghost_widgets_and_folded_notes_remain_readable",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_compact_shipping.test_checkbox_space_menu_na_and_completion_time_persist",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_compact_shipping.test_failed_checkbox_save_keeps_data_and_restores_visible_state",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_compact_shipping.test_current_state_menu_action_cannot_create_an_extra_history_entry",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_compact_shipping.test_list_and_detail_scroll_independently_and_view_never_writes",
+      "feature": "shipping_details"
+    },
+    {
+      "test": "test_visual_refresh.test_circle_has_three_visible_states_and_full_hit_area_with_keyboard",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_visual_refresh.test_registration_arrow_opens_manual_editor_without_starting_ocr",
+      "feature": "shipping_records"
+    },
+    {
+      "test": "test_visual_refresh.test_primary_registration_keeps_request_file_picker",
+      "feature": "request_intake"
+    },
+    {
+      "test": "test_visual_refresh.test_review_remains_reachable_from_fold_and_cancel_preserves_archive",
+      "feature": "request_intake"
+    },
+    {
+      "test": "test_visual_refresh.test_verification_waits_for_registration_menu_before_filling_actual_editor",
+      "feature": "verification_tools"
+    },
+    {
+      "test": "test_visual_refresh.test_verification_missing_editor_fails_with_bounded_timeout",
+      "feature": "verification_tools"
+    },
+    {
+      "test": "test_visual_refresh.test_filter_menu_keeps_original_day_rules_and_does_not_write",
+      "feature": "preparation_filter"
+    },
+    {
+      "test": "test_visual_refresh.test_single_extra_fold_preserves_inner_state_and_stays_closed_on_save",
+      "feature": "shipping_details"
+    },
+    {
+      "test": "test_workflow_focus.test_context_cancel_then_trash_restore_updates_all_counts_and_keeps_data",
+      "feature": "trash"
+    },
+    {
+      "test": "test_workflow_focus.test_review_missing_dates_are_visible_as_unconfirmed_without_saving_today",
+      "feature": "request_intake"
+    },
+    {
+      "test": "test_workflow_focus.test_review_initial_classification_fills_and_marks_date_without_refill",
+      "feature": "request_intake"
+    },
+    {
+      "test": "test_workflow_focus.test_input_copy_failure_uses_existing_writer_and_newer_copy_cancels_old_retry",
+      "feature": "original_copy"
+    },
+    {
+      "test": "test_workflow_focus.test_password_echo_never_uses_plaintext_copy_recovery",
+      "feature": "offline"
+    },
+    {
+      "test": "test_shipping_readability.test_summary_refresh_after_checkbox_never_creates_tasks",
+      "feature": "checklist"
+    },
+    {
+      "test": "test_classification_review.test_visible_version_and_windows_resource_are_consistent",
+      "feature": "verification_tools"
+    },
+    {
+      "test": "test_daily_intake.test_main_is_daily_today_and_request_registration_is_auxiliary",
+      "feature": "daily"
+    },
+    {
+      "test": "test_daily_intake.test_received_day_deduplicates_all_dates_and_does_not_change_dispatch_priority",
+      "feature": "daily"
+    },
+    {
+      "test": "test_daily_intake.test_unreviewed_queue_finds_earlier_undated_intake_and_review_count_updates",
+      "feature": "daily"
+    },
+    {
+      "test": "test_daily_intake.test_daily_query_batches_metadata_and_keeps_indexed_received_day",
+      "feature": "daily"
+    },
+    {
+      "test": "test_request_review.test_readonly_archive_copies_initial_and_used_ocr_separately_after_shipping_edit",
+      "feature": "request_archive"
+    },
+    {
+      "test": "test_request_review.test_async_recognition_cancel_does_not_open_review_or_write_database",
+      "feature": "ocr_lifecycle"
+    },
+    {
+      "test": "test_request_review.test_complete_exit_waits_for_request_worker_without_registering_partial_data",
+      "feature": "ocr_lifecycle"
+    }
+  ],
+  "legacy_feature_ids": [
+    "local_ocr",
+    "ocr_lifecycle",
+    "original_copy",
+    "numeric",
+    "confidence",
+    "rotation_zoom",
+    "region",
+    "region_compare",
+    "capture",
+    "hotkey",
+    "tray",
+    "startup",
+    "instance",
+    "clipboard_input",
+    "file_drop",
+    "document_state",
+    "page_state",
+    "ocr_layout",
+    "contrast",
+    "offline"
+  ]
+}

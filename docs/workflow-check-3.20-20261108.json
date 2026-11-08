@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-08",
+  "version": "3.20",
+  "overall_result": "issues_found",
+  "workflow_state_checks_passed": true,
+  "ocr_item_quantity_unit_check_passed": false,
+  "source_flows": [
+    {
+      "factor": 1,
+      "checks": 40,
+      "reopen_checks": 5,
+      "path": ".local/workflow-3.20-20261108/automated-scale-1-scroll",
+      "finding": {
+        "id": "WF-01",
+        "expected": {
+          "quantity": "12",
+          "unit": "상자"
+        },
+        "actual": {
+          "name": "시험포장재",
+          "quantity": "12단위:상자",
+          "unit": "",
+          "specification": "",
+          "note": ""
+        },
+        "scope": "one-line labelled synthetic item"
+      }
+    },
+    {
+      "factor": 2,
+      "checks": 40,
+      "reopen_checks": 5,
+      "path": ".local/workflow-3.20-20261108/automated-scale-2-scroll",
+      "finding": {
+        "id": "WF-01",
+        "expected": {
+          "quantity": "12",
+          "unit": "상자"
+        },
+        "actual": {
+          "name": "시험포장재",
+          "quantity": "12단위:상자",
+          "unit": "",
+          "specification": "",
+          "note": ""
+        },
+        "scope": "one-line labelled synthetic item"
+      }
+    }
+  ],
+  "exe_native": {
+    "daily": {
+      "path": "verification/daily-20261108-073908-323/summary.json",
+      "scales": [
+        {
+          "ReopenChecks": 7,
+          "Checks": 29,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261108-073908-323\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "ReopenChecks": 7,
+          "Checks": 29,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261108-073908-323\\scale-2",
+          "Ratio": 2.0
+        }
+      ]
+    },
+    "information": {
+      "path": "verification/information-20261108-073930-876/summary.json",
+      "scales": [
+        {
+          "ReopenChecks": 3,
+          "Checks": 115,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\information-20261108-073930-876\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "ReopenChecks": 3,
+          "Checks": 115,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\information-20261108-073930-876\\scale-2",
+          "Ratio": 2.0
+        }
+      ]
+    }
+  },
+  "production_db_opened": false,
+  "product_source_changed": false,
+  "release_changed": false,
+  "original_synthetic_pdf_unchanged": true,
+  "source_files_verified": 275,
+  "new_exe_built": false,
+  "full_1305_tests_rerun": false,
+  "real_25_samples_rerun": false,
+  "direct_external_ui_scope": "file picker, OCR registration, daily details, opening normal edit only; modal input not verified with external tool",
+  "limitations": [
+    "Synthetic workflow only; real business work not performed",
+    "Other PCs and physical mixed DPI not tested",
+    "No actual voucher/ERP operation",
+    "No fixes applied"
+  ],
+  "tooling_notes": [
+    "Initial helper used an invalid list keyword; corrected without product changes",
+    "200% test initially clicked before the task was in the viewport; final test scrolls and asserts reachability",
+    "External modal targeting was unreliable; these input failures are not classified as product defects"
+  ]
+}

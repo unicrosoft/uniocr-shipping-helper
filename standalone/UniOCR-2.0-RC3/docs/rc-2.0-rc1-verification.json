@@ -1,0 +1,137 @@
+{
+  "version": "2.0 RC1",
+  "passed": true,
+  "tests": {
+    "tests": 531,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "legacy_exe_checks": 399,
+  "gui_checks_per_scale": 150,
+  "scales": [
+    {
+      "Factor": 1.0,
+      "Checks": 150,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-065407-715\\scale-1",
+      "Ratio": 1.0
+    },
+    {
+      "Factor": 1.25,
+      "Checks": 150,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-065407-715\\scale-1-25",
+      "Ratio": 1.25
+    },
+    {
+      "Factor": 1.5,
+      "Checks": 150,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-065407-715\\scale-1-5",
+      "Ratio": 1.5
+    },
+    {
+      "Factor": 1.75,
+      "Checks": 150,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-065407-715\\scale-1-75",
+      "Ratio": 1.75
+    },
+    {
+      "Factor": 2.0,
+      "Checks": 150,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261026-065407-715\\scale-2",
+      "Ratio": 2.0
+    }
+  ],
+  "source_files": 182,
+  "functional_code_unchanged_from_1_22": true,
+  "user_settings_unchanged": true,
+  "production_run_unchanged": true,
+  "old_releases_unchanged": true,
+  "old_releases": [
+    "UniOCR-1.18-relocated",
+    "UniOCR-1.19-P1",
+    "UniOCR-1.20-P2",
+    "UniOCR-1.21-Region-Compare",
+    "UniOCR-1.22-Difference"
+  ],
+  "exe_sha256": "29510a167d6fcd121e53157d5fbdbe4ff53cfe15f561503dd947cd625479bc5b",
+  "notice_files_checked": 105,
+  "signature_status": "NotSigned",
+  "runtime_title_verified": true,
+  "notice_inventory_versions": 34,
+  "development_only_packages_not_in_exe": [
+    "iniconfig",
+    "pluggy",
+    "Pygments",
+    "pytest"
+  ],
+  "legacy_notice_cache_files_excluded_from_notice_comparison": [
+    "packaging/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+    "packaging/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+    "setuptools/setuptools/_vendor/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+    "setuptools/setuptools/_vendor/packaging/licenses/__pycache__/_spdx.cpython-312.pyc"
+  ],
+  "capture_environment": {
+    "monitors": [
+      {
+        "name": "\\\\.\\DISPLAY1",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY2",
+        "bounds": [
+          1920,
+          0,
+          3840,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY3",
+        "bounds": [
+          -1920,
+          0,
+          0,
+          1080
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "VSG271DP100 (1)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (2)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (3)",
+        "ratio": 1.0
+      }
+    ],
+    "cross_monitor_tested": true,
+    "mixed_dpi_hardware_tested": false
+  },
+  "evidence": {
+    "tests": "verification/tests-20261026-064848-698",
+    "exe": "verification/exe-20261026-065213-792",
+    "layout": "verification/layout-20261026-065407-715",
+    "build": "verification/build-20261026-064859-383",
+    "before": "verification/rc-2.0-rc1-preflight/before.json",
+    "after": "verification/rc-2.0-rc1-preflight/after.json",
+    "identity": "verification/rc-2.0-rc1-preflight/identity.json"
+  },
+  "unverified": [
+    "native Explorer OLE drag",
+    "actual reboot/login startup",
+    "physical mixed-DPI move/capture",
+    "other PC/Windows 10/company policy",
+    "actual business-document accuracy/large files/OS-wide traffic"
+  ]
+}

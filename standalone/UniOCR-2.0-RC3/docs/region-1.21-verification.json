@@ -1,0 +1,82 @@
+{
+  "version": "1.21",
+  "tests": {
+    "tests": 507,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "existing_tests": 497,
+  "new_tests": 10,
+  "legacy_exe_checks": 399,
+  "exe_passed": true,
+  "scaled_gui_checks_per_scale": 122,
+  "exe_sha256": "bbf1c93a08f23dc79add35c00b241f9ac168be2e4ea93ecd373795b5dc46068a",
+  "scales": [
+    {
+      "Ratio": 1.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-191004-165\\scale-1",
+      "Checks": 122,
+      "Factor": 1.0
+    },
+    {
+      "Ratio": 1.25,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-191004-165\\scale-1-25",
+      "Checks": 122,
+      "Factor": 1.25
+    },
+    {
+      "Ratio": 1.5,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-191004-165\\scale-1-5",
+      "Checks": 122,
+      "Factor": 1.5
+    },
+    {
+      "Ratio": 1.75,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-191004-165\\scale-1-75",
+      "Checks": 122,
+      "Factor": 1.75
+    },
+    {
+      "Ratio": 2.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-191004-165\\scale-2",
+      "Checks": 122,
+      "Factor": 2.0
+    }
+  ],
+  "baseline_changed_files": [
+    "README.txt",
+    "app.py",
+    "layout_verification.py",
+    "session_state.py"
+  ],
+  "added_source_files": [
+    "region_comparison.py",
+    "region_comparison_verification.py",
+    "tests/test_region_comparison.py"
+  ],
+  "old_release_checksums_unchanged": [
+    "UniOCR-1.18-relocated",
+    "UniOCR-1.19-P1",
+    "UniOCR-1.20-P2"
+  ],
+  "evidence": {
+    "tests": "verification/tests-20261025-185959-215",
+    "exe": "verification/exe-20261025-190833-789",
+    "layout": "verification/layout-20261025-191004-165",
+    "build": "verification/build-20261025-190308-916"
+  },
+  "first_exe_attempt": {
+    "report": "verification/exe-20261025-190515-917/result/verification.json",
+    "passed": false,
+    "checks_completed": 119,
+    "error": "TimeoutError during third-monitor capture drag; cause unconfirmed"
+  },
+  "limits": [
+    "One Windows 11 PC; Qt process scaling is not physical mixed-DPI validation",
+    "Other PC, Windows 10, actual reboot login, physical Explorer drop unverified",
+    "Controlled second candidate tests adoption, not recognition accuracy",
+    "Whole-page OCR explicitly resets the in-memory first-OCR comparison baseline"
+  ]
+}

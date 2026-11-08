@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "version": "2.0 RC3",
+  "base": "standalone UniOCR 2.0 RC2 source ZIP",
+  "tests": {
+    "tests": 552,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_tests": 7,
+  "native": {
+    "preview-copy": {
+      "path": "verification/preview-copy-20261107-144532-424/summary.json",
+      "report": {
+        "Mode": "standalone-exe",
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\preview-copy-20261107-144532-424\\scale-1",
+            "Factor": 1.0,
+            "Checks": 17,
+            "Ratio": 1.0
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\preview-copy-20261107-144532-424\\scale-2",
+            "Factor": 2.0,
+            "Checks": 17,
+            "Ratio": 2.0
+          }
+        ],
+        "Passed": true,
+        "SHA256": "57B721208E276C794FDD68F411F5EED4CEB84E6556749CA9AD333088CAAF5FE2"
+      }
+    },
+    "layout": {
+      "path": "verification/layout-20261107-144652-629/summary.json",
+      "report": {
+        "Passed": true,
+        "SHA256": "57B721208E276C794FDD68F411F5EED4CEB84E6556749CA9AD333088CAAF5FE2",
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261107-144652-629\\scale-1",
+            "Factor": 1.0,
+            "Checks": 154,
+            "Ratio": 1.0
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261107-144652-629\\scale-2",
+            "Factor": 2.0,
+            "Checks": 154,
+            "Ratio": 2.0
+          }
+        ],
+        "Executable": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\releases\\UniOCR-2.0-RC3\\UniOCR.exe",
+        "Mode": "standalone-exe"
+      }
+    }
+  },
+  "legacy_ocr": {
+    "passed": true,
+    "checks": 443,
+    "error": null,
+    "capture_environment": {
+      "monitors": [
+        {
+          "name": "\\\\.\\DISPLAY1",
+          "bounds": [
+            0,
+            0,
+            1920,
+            1080
+          ]
+        },
+        {
+          "name": "\\\\.\\DISPLAY2",
+          "bounds": [
+            1920,
+            0,
+            3840,
+            1080
+          ]
+        },
+        {
+          "name": "\\\\.\\DISPLAY3",
+          "bounds": [
+            -1920,
+            0,
+            0,
+            1080
+          ]
+        }
+      ],
+      "screens": [
+        {
+          "name": "VSG271DP100 (1)",
+          "ratio": 1.0
+        },
+        {
+          "name": "VSG271DP100 (2)",
+          "ratio": 1.0
+        },
+        {
+          "name": "VSG271DP100 (3)",
+          "ratio": 1.0
+        }
+      ],
+      "cross_monitor_tested": true,
+      "mixed_dpi_hardware_tested": false
+    }
+  },
+  "preservation": {
+    "settings": true,
+    "startup": true,
+    "shipping_source": true,
+    "old_artifacts": true
+  },
+  "old_artifacts": 91,
+  "changed_rc2_files": [
+    "README.md",
+    "scripts/build.ps1",
+    "src/uni_ocr/README.txt",
+    "src/uni_ocr/app.py"
+  ],
+  "added_source": [
+    "preview_copy_verification.py",
+    "preview_text.py",
+    "tests/test_preview_copy.py"
+  ],
+  "exe_sha256": "57b721208e276c794fdd68f411f5eed4ceb84e6556749ca9ad333088caaf5fe2",
+  "company_samples_used": false,
+  "production_database_opened": false,
+  "first_source_native_passed": false,
+  "diagnostic_test_call": "QTest.mouseMove in repeat drag",
+  "unverified": [
+    "Other PCs and Windows versions",
+    "Physical mixed DPI and IME",
+    "Human repeated same-range native text drag",
+    "Company-document OCR and classification accuracy"
+  ]
+}

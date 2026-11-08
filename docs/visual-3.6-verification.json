@@ -1,0 +1,892 @@
+{
+  "passed": true,
+  "implementation_and_six_packaged_qa_passed": true,
+  "global_hotkey_full_regression_pending": false,
+  "version": "3.6",
+  "tests": {
+    "tests": 901,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "failed_names": []
+  },
+  "focused_tests": {
+    "tests": 51,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "failed_names": []
+  },
+  "native_qa": {
+    "classification": {
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-174840-091\\scale-1",
+          "Ratio": 1.0,
+          "ReopenChecks": 5,
+          "Checks": 40,
+          "Factor": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-174840-091\\scale-2",
+          "Ratio": 2.0,
+          "ReopenChecks": 5,
+          "Checks": 40,
+          "Factor": 2.0
+        }
+      ],
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Passed": true
+    },
+    "daily": {
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Checks": 29,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-174924-620\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 7
+        },
+        {
+          "Checks": 29,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-174924-620\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 7
+        }
+      ],
+      "Passed": true
+    },
+    "request": {
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-174944-371\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 13
+        },
+        {
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-174944-371\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 13
+        }
+      ],
+      "Passed": true
+    },
+    "dictionary": {
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-175018-366\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 7
+        },
+        {
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-175018-366\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 7
+        }
+      ],
+      "Passed": true
+    },
+    "shipping": {
+      "Scales": [
+        {
+          "Checks": 85,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-175112-548\\scale-1"
+        },
+        {
+          "Checks": 85,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-175112-548\\scale-2"
+        }
+      ],
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "filter": {
+      "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40",
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Checks": 31,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261030-175031-623\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 7
+        },
+        {
+          "Checks": 31,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261030-175031-623\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 7
+        }
+      ],
+      "Passed": true
+    }
+  },
+  "density": {
+    "1": {
+      "passed": true,
+      "synthetic_only": true,
+      "cases": [
+        {
+          "count": 1,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 9,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 9,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        }
+      ],
+      "viewing_preserves_records": true
+    },
+    "2": {
+      "passed": true,
+      "synthetic_only": true,
+      "cases": [
+        {
+          "count": 1,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 5,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 5,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        }
+      ],
+      "viewing_preserves_records": true
+    }
+  },
+  "previous_test_attempts": [
+    {
+      "folder": "verification/tests-20261030-174244-924",
+      "tests": 899,
+      "errors": 0,
+      "failures": 25,
+      "skipped": 0,
+      "failed_names": [
+        "test_hotkey_conflict_is_visible_and_cleanup_allows_registration",
+        "test_actual_capture_monitors_seam_foreign_global_hotkey",
+        "test_settings_gui_cancel_save_reload_and_default",
+        "test_conflict_and_empty_input_leave_original_registered",
+        "test_save_failure_releases_candidate_and_preserves_original",
+        "test_startup_conflict_can_be_resolved_in_settings",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl+C]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl+O]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl+0]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl++]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl+-]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Esc]",
+        "test_existing_app_shortcuts_cannot_be_overridden[Ctrl+Shift+=]",
+        "test_saved_shortcut_cannot_hijack_existing_copy_at_startup",
+        "test_real_process_duplicate_restore_startup_burst_and_crash",
+        "test_gui_cancel_enable_disable_and_reopen",
+        "test_registry_write_failure_keeps_shortcut_and_preference",
+        "test_settings_file_failure_rolls_back_startup_registration[False]",
+        "test_settings_file_failure_rolls_back_startup_registration[True]",
+        "test_rollback_failure_is_reported_without_claiming_success",
+        "test_startup_hotkey_conflict_notice_explains_recovery",
+        "test_close_reopen_double_click_preserves_work",
+        "test_minimized_tray_reopen_and_hidden_capture_cancel",
+        "test_close_during_ocr_keeps_job_running_and_result_available",
+        "test_close_cancels_unsaved_settings_without_changing_shortcut"
+      ]
+    },
+    {
+      "folder": "verification/tests-20261030-175428-741",
+      "tests": 899,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "failed_names": [
+        "test_full_shipping_workflow_and_ocr_interoperation"
+      ]
+    }
+  ],
+  "exe_sha256": "ace0d98a9bb15a5bd57419f0632b893783314406b82a2c9f45e684d04aa20f40",
+  "windows_version": {
+    "ProductVersion": "3.6",
+    "FileVersion": "3.6.0.0",
+    "SHA256": "ACE0D98A9BB15A5BD57419F0632B893783314406B82A2C9F45E684D04AA20F40"
+  },
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_releases": true
+  },
+  "preserved_artifacts": 70,
+  "prior_version_compatibility": {
+    "passed": true,
+    "synthetic_only": true,
+    "prior_version": "3.5",
+    "current_version": "3.6",
+    "records": 34,
+    "copied_db_bytes_unchanged": true,
+    "prior_db_bytes_unchanged": true,
+    "production_db_used": false
+  },
+  "window_size_adjustments": [
+    {
+      "factor": 2,
+      "count": 1,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    },
+    {
+      "factor": 2,
+      "count": 10,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    },
+    {
+      "factor": 2,
+      "count": 20,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    }
+  ],
+  "changed_source_files": [
+    "README.txt",
+    "assets\\ShippingHelper.version",
+    "classification_verification.py",
+    "daily_verification.py",
+    "dictionary_verification.py",
+    "filter_verification.py",
+    "menu_verification.py",
+    "product_version.py",
+    "readability_verification.py",
+    "shipping_app.py",
+    "shipping_style.py",
+    "shipping_summary.py",
+    "shipping_ui.py",
+    "shipping_verification.py",
+    "shipping_widgets.py",
+    "tests\\test_classification_review.py",
+    "tests\\test_compact_shipping.py",
+    "tests\\test_daily_intake.py",
+    "tests\\test_dispatch_calendar_ui.py",
+    "tests\\test_preparation_filter.py"
+  ],
+  "added_source_files": [
+    "tests\\test_visual_refresh.py"
+  ],
+  "production_database_opened": false,
+  "private_documents_used": false,
+  "schema_engine_classification_copy_numeric_rules_and_date_query_unchanged": true,
+  "unverified": [
+    "Other PCs and physical mixed DPI",
+    "1120x820 logical window at factor 2 when adjusted by desktop",
+    "Reboot and IME",
+    "Explorer OLE",
+    "Large database or disk/power failure",
+    "Actual five-second comprehension and work speed",
+    "All OCR character accuracy"
+  ],
+  "source_preflight_failures": [
+    {
+      "folder": "filter-20261030-173648-377",
+      "Error": "Filter verification failed at scale 1",
+      "Mode": "source",
+      "Passed": false,
+      "Scales": []
+    },
+    {
+      "folder": "filter-20261030-173857-958",
+      "Mode": "source",
+      "Passed": false,
+      "Error": "Filter verification failed at scale 1",
+      "Scales": []
+    }
+  ],
+  "full_regression_recheck_folder": "verification/tests-20261030-180226-501",
+  "native_shortcut_and_tray_recheck": {
+    "exe_sha256": "ace0d98a9bb15a5bd57419f0632b893783314406b82a2c9f45e684d04aa20f40",
+    "passed": true,
+    "production_data_used": false,
+    "environment": "Windows-only PATH; isolated preferences and startup manager",
+    "default_shortcut": {
+      "sequence": "Ctrl+F2",
+      "registered": true,
+      "editor_sequence": "Ctrl+F2",
+      "closed": true
+    },
+    "tray": {
+      "passed": true,
+      "checks": [
+        "Windows system tray is available and icon is registered",
+        "real Qt event loop stays active after the last window is hidden",
+        "application and tray use bundled UniOCR icon",
+        "close hides to tray without stopping OCR worker or configured hotkey",
+        "tray-only application continues processing native and Qt events",
+        "tray reopen restores existing document selection zoom and engine",
+        "tray tooltip follows saved shortcut changes",
+        "capture escape hides UniOCR before overlay",
+        "capture escape preserves document words selection zoom and worker",
+        "capture escape preserves previous clipboard image",
+        "capture right hides UniOCR before overlay",
+        "capture right preserves document words selection zoom and worker",
+        "capture right preserves previous clipboard image",
+        "capture empty hides UniOCR before overlay",
+        "capture empty preserves document words selection zoom and worker",
+        "capture empty preserves previous clipboard image",
+        "capture display-change hides UniOCR before overlay",
+        "capture display-change preserves document words selection zoom and worker",
+        "capture display-change preserves previous clipboard image",
+        "monitor 0 native pixel size and marker",
+        "monitor 0 captured pixels unchanged through worker",
+        "monitor 0 capture copies native pixels to clipboard",
+        "monitor 0 capture clipboard retains cloud and history opt-outs",
+        "monitor 0 capture runs existing Korean English OCR",
+        "monitor 0 single-page capture restores main window and original copy",
+        "monitor 0 OCR polygons use captured image coordinates",
+        "monitor 0 captured words support drag selection and Ctrl+C",
+        "monitor 0 numeric comparison remains available",
+        "monitor 1 native pixel size and marker",
+        "monitor 1 captured pixels unchanged through worker",
+        "monitor 1 capture copies native pixels to clipboard",
+        "monitor 1 capture clipboard retains cloud and history opt-outs",
+        "monitor 1 capture runs existing Korean English OCR",
+        "monitor 1 single-page capture restores main window and original copy",
+        "monitor 1 OCR polygons use captured image coordinates",
+        "monitor 1 captured words support drag selection and Ctrl+C",
+        "monitor 1 numeric comparison remains available",
+        "monitor 2 native pixel size and marker",
+        "monitor 2 captured pixels unchanged through worker",
+        "monitor 2 capture copies native pixels to clipboard",
+        "monitor 2 capture clipboard retains cloud and history opt-outs",
+        "monitor 2 capture runs existing Korean English OCR",
+        "monitor 2 single-page capture restores main window and original copy",
+        "monitor 2 OCR polygons use captured image coordinates",
+        "monitor 2 captured words support drag selection and Ctrl+C",
+        "monitor 2 numeric comparison remains available",
+        "cross-monitor physical drag retains both sides of seam",
+        "cross-monitor clipboard retains both sides of captured seam",
+        "Ctrl+Shift+F4 global registration succeeds",
+        "window close keeps tray process worker and configured hotkey alive",
+        "global hotkey test foreground is independent synthetic program",
+        "native global Ctrl+Shift+F4 opens capture while UniOCR is hidden",
+        "global capture cancellation restores main window",
+        "memory capture can be re-recognized without files",
+        "tray double-click opens the existing window",
+        "full exit unregisters hotkey stops worker and removes tray icon"
+      ],
+      "capture_environment": {
+        "monitors": [
+          {
+            "name": "\\\\.\\DISPLAY1",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY2",
+            "bounds": [
+              1920,
+              0,
+              3840,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY3",
+            "bounds": [
+              -1920,
+              0,
+              0,
+              1080
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "name": "VSG271DP100 (1)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (2)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (3)",
+            "ratio": 1.0
+          }
+        ],
+        "cross_monitor_tested": true,
+        "mixed_dpi_hardware_tested": false
+      }
+    }
+  },
+  "recheck_preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_releases": true,
+    "first_3_6_artifacts": true
+  },
+  "initial_verification_preserved": "verification\\visual-refresh\\recheck-20261030-180226-501",
+  "product_runtime_unchanged": true,
+  "verification_only_source_changes": [
+    "menu_verification.py",
+    "shipping_verification.py",
+    "tests\\test_visual_refresh.py"
+  ],
+  "recheck_focused_tests": {
+    "tests": 26,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "failed_names": []
+  }
+}

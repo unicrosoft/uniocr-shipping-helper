@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "tests": {
+    "tests": 669,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "reports": {
+    "dictionary": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "41148C15195FE227DF7F2B9E0684784C99C2D800D78E33E1662298168920F3D9",
+      "Scales": [
+        {
+          "Checks": 25,
+          "Ratio": 1.0,
+          "ReopenChecks": 7,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-064108-199\\scale-1"
+        },
+        {
+          "Checks": 25,
+          "Ratio": 2.0,
+          "ReopenChecks": 7,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-064108-199\\scale-2"
+        }
+      ]
+    },
+    "request": {
+      "Passed": true,
+      "Scales": [
+        {
+          "ReopenChecks": 13,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-064138-711\\scale-1",
+          "Ratio": 1.0,
+          "Factor": 1.0
+        },
+        {
+          "ReopenChecks": 13,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-064138-711\\scale-2",
+          "Ratio": 2.0,
+          "Factor": 2.0
+        }
+      ],
+      "Mode": "standalone-exe",
+      "SHA256": "41148C15195FE227DF7F2B9E0684784C99C2D800D78E33E1662298168920F3D9"
+    },
+    "shipping": {
+      "Scales": [
+        {
+          "Checks": 74,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-064215-032\\scale-1",
+          "Factor": 1.0
+        },
+        {
+          "Checks": 74,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-064215-032\\scale-2",
+          "Factor": 2.0
+        }
+      ],
+      "SHA256": "41148C15195FE227DF7F2B9E0684784C99C2D800D78E33E1662298168920F3D9",
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "exe": {
+      "passed": true,
+      "checks": 443,
+      "error": null,
+      "capture_environment": {
+        "monitors": [
+          {
+            "name": "\\\\.\\DISPLAY1",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY2",
+            "bounds": [
+              1920,
+              0,
+              3840,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY3",
+            "bounds": [
+              -1920,
+              0,
+              0,
+              1080
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "name": "VSG271DP100 (1)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (2)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (3)",
+            "ratio": 1.0
+          }
+        ],
+        "cross_monitor_tested": true,
+        "mixed_dpi_hardware_tested": false
+      }
+    }
+  },
+  "exe_sha256": "41148c15195fe227df7f2b9e0684784c99c2d800d78e33e1662298168920f3d9",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 11,
+  "previous_reader_compatibility": {
+    "passed": true,
+    "previous_reader": "3.0 Requests shipping module",
+    "shipments": 2,
+    "dictionary_entries_retained": 2,
+    "archived_sources_retained": 1,
+    "read_without_file_change": true,
+    "core_schema_version": 1
+  },
+  "base_shipping_and_request_schema_unchanged_ast": true,
+  "dictionary_extension_version": 1,
+  "backup_restore_editor_history_unchanged_ast": true,
+  "changed_product_files": [
+    "README.txt",
+    "app.py",
+    "request_classification.py",
+    "request_review.py",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_ui.py"
+  ],
+  "added_product_files": [
+    "dictionary_ui.py",
+    "dictionary_verification.py",
+    "request_dictionary.py",
+    "tests\\test_dictionary_ui.py",
+    "tests\\test_request_dictionary.py"
+  ],
+  "synthetic_only": true,
+  "unverified": [
+    "Actual business documents and accuracy",
+    "Other PCs and Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Manual Korean IME and native Explorer OLE drop",
+    "Large documents and large dictionaries",
+    "Power loss and disk failure"
+  ]
+}

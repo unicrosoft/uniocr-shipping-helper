@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "tests": {
+    "tests": 593,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "shipping": {
+    "Mode": "standalone-exe",
+    "SHA256": "F4919723CD02274B1824CA970A3FE6737F1DCEE4C474ADC252A24E60FD4F34F7",
+    "Scales": [
+      {
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-195406-525\\scale-1",
+        "Checks": 74,
+        "Factor": 1.0
+      },
+      {
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-195406-525\\scale-2",
+        "Checks": 74,
+        "Factor": 2.0
+      }
+    ],
+    "Passed": true
+  },
+  "legacy_exe_checks": 443,
+  "exe_sha256": "f4919723cd02274b1824ca970a3fe6737f1dcee4c474adc252a24e60fd4f34f7",
+  "compatibility": {
+    "passed": true,
+    "rows": 2,
+    "history_entries": 7,
+    "schema_version": 1,
+    "read_without_file_change": true,
+    "fixture_source": "verification\\shipping-20261027-185252-078\\scale-1\\synthetic.sqlite3"
+  },
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 9,
+  "storage_schema_and_writes_unchanged_ast": true,
+  "editor_and_history_format_unchanged_ast": true,
+  "changed_product_files": [
+    "README.txt",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_ui.py",
+    "shipping_verification.py",
+    "tests\\test_shipping_ui.py"
+  ],
+  "added_product_files": [
+    "shipping_style.py",
+    "shipping_summary.py",
+    "shipping_widgets.py",
+    "tests\\test_shipping_redesign.py"
+  ],
+  "signature": "NotSigned",
+  "capture_environment": {
+    "monitors": [
+      {
+        "name": "\\\\.\\DISPLAY1",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY2",
+        "bounds": [
+          1920,
+          0,
+          3840,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY3",
+        "bounds": [
+          -1920,
+          0,
+          0,
+          1080
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "VSG271DP100 (1)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (2)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (3)",
+        "ratio": 1.0
+      }
+    ],
+    "cross_monitor_tested": true,
+    "mixed_dpi_hardware_tested": false
+  },
+  "unverified": [
+    "Actual workplace data and workflows",
+    "Other PCs/Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Power loss/disk failure",
+    "Manual Korean IME and native Explorer OLE drop"
+  ]
+}

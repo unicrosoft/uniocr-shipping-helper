@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "version": "3.2",
+  "tests": {
+    "tests": 804,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "native_qa": {
+    "classification": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "149F9A042A4DB28A46CC1AA89417C76183AEA8487665EEEB069034F1D01AAB85",
+      "Scales": [
+        {
+          "ReopenChecks": 4,
+          "Factor": 1.0,
+          "Ratio": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-110657-868\\scale-1",
+          "Checks": 29
+        },
+        {
+          "ReopenChecks": 4,
+          "Factor": 2.0,
+          "Ratio": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-110657-868\\scale-2",
+          "Checks": 29
+        }
+      ]
+    },
+    "daily": {
+      "Passed": true,
+      "Scales": [
+        {
+          "Checks": 28,
+          "Ratio": 1.0,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-110729-867\\scale-1",
+          "Factor": 1.0
+        },
+        {
+          "Checks": 28,
+          "Ratio": 2.0,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-110729-867\\scale-2",
+          "Factor": 2.0
+        }
+      ],
+      "Mode": "standalone-exe",
+      "SHA256": "149F9A042A4DB28A46CC1AA89417C76183AEA8487665EEEB069034F1D01AAB85"
+    },
+    "request": {
+      "Mode": "standalone-exe",
+      "SHA256": "149F9A042A4DB28A46CC1AA89417C76183AEA8487665EEEB069034F1D01AAB85",
+      "Passed": true,
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "ReopenChecks": 13,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-110753-569\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "ReopenChecks": 13,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-110753-569\\scale-2",
+          "Ratio": 2.0
+        }
+      ]
+    },
+    "dictionary": {
+      "SHA256": "149F9A042A4DB28A46CC1AA89417C76183AEA8487665EEEB069034F1D01AAB85",
+      "Passed": true,
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-110828-620\\scale-1",
+          "Ratio": 1.0,
+          "ReopenChecks": 7
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-110828-620\\scale-2",
+          "Ratio": 2.0,
+          "ReopenChecks": 7
+        }
+      ],
+      "Mode": "standalone-exe"
+    }
+  },
+  "private_inputs": {
+    "version": "3.2",
+    "passed": true,
+    "private_inputs": 3,
+    "raw_documents_or_ocr_persisted": false,
+    "production_db_opened": false,
+    "engine": "existing local RapidOCR / PP-OCRv5",
+    "scope": "source OCR and classification, not transcription accuracy certification",
+    "documents": [
+      {
+        "document": 1,
+        "before": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": false
+        },
+        "after": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "items_before": 0,
+        "items_after": 13,
+        "ocr_seconds": 1.9313,
+        "classification_seconds": 0.0146,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "yearless_dates_left_unset": true
+      },
+      {
+        "document": 2,
+        "before": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": false
+        },
+        "after": {
+          "customer": true,
+          "recipient": true,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": true,
+          "loading_place": false,
+          "unloading_place": true,
+          "special": true
+        },
+        "items_before": 0,
+        "items_after": 1,
+        "ocr_seconds": 0.777,
+        "classification_seconds": 0.0016,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "yearless_dates_left_unset": true
+      },
+      {
+        "document": 3,
+        "before": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": false
+        },
+        "after": {
+          "customer": false,
+          "recipient": false,
+          "request_date": false,
+          "loading_date": false,
+          "unloading_date": false,
+          "arrival_request": false,
+          "loading_place": false,
+          "unloading_place": false,
+          "special": true
+        },
+        "items_before": 1,
+        "items_after": 1,
+        "ocr_seconds": 0.9119,
+        "classification_seconds": 0.0032,
+        "same_ocr_packet": true,
+        "original_file_unchanged": true,
+        "original_words_unchanged": true,
+        "valid_candidate_indices": true,
+        "headers_not_registered_as_products": true,
+        "quantities_are_numeric": true,
+        "yearless_dates_left_unset": true
+      }
+    ]
+  },
+  "exe_sha256": "149f9a042a4db28a46cc1aa89417c76183aea8487665eeeb069034f1d01aab85",
+  "windows_version": {
+    "FileVersion": "3.2.0.0",
+    "ProductVersion": "3.2",
+    "OriginalFilename": "출고도우미-3.2.exe",
+    "FileDescription": "출고도우미 3.2",
+    "SHA256": "149F9A042A4DB28A46CC1AA89417C76183AEA8487665EEEB069034F1D01AAB85"
+  },
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_release_files": true
+  },
+  "preserved_release_files": 52,
+  "changed_source_files": [
+    "README.txt",
+    "assets\\ShippingHelper.version",
+    "classification_verification.py",
+    "product_version.py",
+    "request_classification.py",
+    "request_layout.py",
+    "tests\\test_classification_review.py"
+  ],
+  "added_source_files": [
+    "request_tables.py",
+    "tests\\test_request_tables.py"
+  ],
+  "db_schema_and_models_unchanged": true,
+  "production_database_opened": false,
+  "unverified": [
+    "Complete character-level accuracy",
+    "Private documents through packaged GUI and persistence",
+    "Yearless dates and ambiguous business roles",
+    "Handwriting accuracy",
+    "Other PCs and physical mixed DPI",
+    "Actual reboot, IME, Explorer OLE drag/drop",
+    "Large database and power-loss recovery"
+  ],
+  "historical_native_failures_resolved": false,
+  "first_full_run": {
+    "passed": false,
+    "passed_tests": 801,
+    "failed_tests": 1,
+    "test": "test_capture_image_exposes_standard_windows_bitmap_format",
+    "observation": "OpenClipboard(None) returned 0",
+    "report": "verification/tests-20261030-105208-557/pytest.xml"
+  },
+  "clipboard_isolated_retry": {
+    "passed": true,
+    "tests": 14,
+    "report": "verification/forms-3.2/clipboard-retry.xml",
+    "product_and_test_conditions_changed": false
+  }
+}

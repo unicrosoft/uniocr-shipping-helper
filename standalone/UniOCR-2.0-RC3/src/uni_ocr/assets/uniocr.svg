@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>UniOCR — U inside a scan frame</title>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="#172554"/>
+  <g fill="none" stroke="#38D9EA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 48H49V77M179 48H207V77M49 179V207H77M207 179V207H179"/>
+  </g>
+  <path d="M94 88V145C94 166 105 178 128 178C151 178 162 166 162 145V88" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
+</svg>

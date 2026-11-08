@@ -1,0 +1,807 @@
+{
+  "passed": true,
+  "version": "3.7",
+  "tests": {
+    "tests": 927,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "native_qa": {
+    "rows": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 21,
+          "ReopenChecks": 4,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\rows-20261031-154358-881\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 21,
+          "ReopenChecks": 4,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\rows-20261031-154358-881\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "classification": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 40,
+          "ReopenChecks": 5,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261031-154415-565\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 40,
+          "ReopenChecks": 5,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261031-154415-565\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "daily": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 29,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261031-154437-605\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 29,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261031-154437-605\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "request": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 27,
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261031-154457-732\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 27,
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261031-154457-732\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "dictionary": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261031-154529-540\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261031-154529-540\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "shipping": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 85,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261031-154543-803\\scale-1"
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 85,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261031-154543-803\\scale-2"
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "filter": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 31,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261031-154601-017\\scale-1",
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 31,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261031-154601-017\\scale-2",
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092",
+      "Mode": "standalone-exe",
+      "Passed": true
+    }
+  },
+  "density": {
+    "1": {
+      "passed": true,
+      "synthetic_only": true,
+      "cases": [
+        {
+          "count": 1,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 9,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            1120,
+            820
+          ],
+          "fully_visible_cards": 9,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        }
+      ],
+      "viewing_preserves_records": true
+    },
+    "2": {
+      "passed": true,
+      "synthetic_only": true,
+      "cases": [
+        {
+          "count": 1,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 1,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 1,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 5,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 10,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            1120,
+            531
+          ],
+          "fully_visible_cards": 5,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            1120,
+            820
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            720,
+            500
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            720,
+            500
+          ]
+        },
+        {
+          "count": 20,
+          "size": [
+            640,
+            480
+          ],
+          "fully_visible_cards": 4,
+          "card_height": 68,
+          "default_task_row_heights": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "requested_size": [
+            640,
+            480
+          ]
+        }
+      ],
+      "viewing_preserves_records": true
+    }
+  },
+  "sample_comparison": [
+    {
+      "sample": 1,
+      "before_shipments": 1,
+      "after_shipments": 1,
+      "before_items": [
+        1
+      ],
+      "after_items": [
+        1
+      ],
+      "loading_dates_filled": [
+        false
+      ],
+      "unloading_dates_filled": [
+        false
+      ],
+      "hired_transport": [
+        false
+      ],
+      "ocr_seconds": 1.7809,
+      "classification_seconds": 0.0098
+    },
+    {
+      "sample": 2,
+      "before_shipments": 1,
+      "after_shipments": 4,
+      "before_items": [
+        0
+      ],
+      "after_items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "loading_dates_filled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "unloading_dates_filled": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "hired_transport": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ocr_seconds": 1.398,
+      "classification_seconds": 0.0445
+    },
+    {
+      "sample": 3,
+      "before_shipments": 1,
+      "after_shipments": 1,
+      "before_items": [
+        2
+      ],
+      "after_items": [
+        2
+      ],
+      "loading_dates_filled": [
+        true
+      ],
+      "unloading_dates_filled": [
+        true
+      ],
+      "hired_transport": [
+        true
+      ],
+      "ocr_seconds": 1.2932,
+      "classification_seconds": 0.0037
+    },
+    {
+      "sample": 4,
+      "before_shipments": 1,
+      "after_shipments": 1,
+      "before_items": [
+        0
+      ],
+      "after_items": [
+        1
+      ],
+      "loading_dates_filled": [
+        true
+      ],
+      "unloading_dates_filled": [
+        true
+      ],
+      "hired_transport": [
+        true
+      ],
+      "ocr_seconds": 0.9128,
+      "classification_seconds": 0.0036
+    }
+  ],
+  "window_size_adjustments": [
+    {
+      "factor": 2,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    },
+    {
+      "factor": 2,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    },
+    {
+      "factor": 2,
+      "requested": [
+        1120,
+        820
+      ],
+      "actual": [
+        1120,
+        531
+      ]
+    }
+  ],
+  "raw_company_inputs_or_ocr_persisted": false,
+  "production_database_opened": false,
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_releases": true
+  },
+  "preserved_artifacts": 75,
+  "compatibility": {
+    "passed": true,
+    "synthetic_only": true,
+    "prior_version": "3.6",
+    "current_version": "3.7",
+    "records": 34,
+    "copied_db_bytes_unchanged": true,
+    "prior_db_bytes_unchanged": true,
+    "production_db_used": false,
+    "calendar_checked_on_saved_fixture_day": true,
+    "initial_current_day_selection_empty": true
+  },
+  "exe_sha256": "f57e5ffb59021dedab9b53101065cc1cc9e53c5568f32cd507d3b58d6360e092",
+  "windows_version": {
+    "FileVersion": "3.7.0.0",
+    "ProductVersion": "3.7",
+    "SHA256": "F57E5FFB59021DEDAB9B53101065CC1CC9E53C5568F32CD507D3B58D6360E092"
+  },
+  "changed_source_files": [
+    "README.txt",
+    "app.py",
+    "assets\\ShippingHelper.version",
+    "product_version.py",
+    "request_classification.py",
+    "request_intake.py",
+    "request_layout.py",
+    "request_review.py",
+    "request_tables.py",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_summary.py",
+    "shipping_ui.py",
+    "shipping_widgets.py",
+    "tests\\test_classification_review.py"
+  ],
+  "added_source_files": [
+    "request_batch.py",
+    "request_schedule.py",
+    "request_split.py",
+    "row_verification.py",
+    "tests\\test_request_split.py"
+  ],
+  "schema_version": 1,
+  "engine_model_original_copy_and_numeric_rules_unchanged": true,
+  "ready_source_render": {
+    "passed": true,
+    "synthetic_only": true,
+    "source_render_with_identical_product_code": true,
+    "native_initial_capture_before_layout_preserved": true,
+    "copied_and_original_db_bytes_unchanged": true
+  },
+  "unverified": [
+    "Other PCs and physical mixed DPI",
+    "Reboot and login startup",
+    "IME and Explorer OLE",
+    "Large batch or disk/power failure",
+    "General handwriting and all transcription accuracy",
+    "Unrecognised or ambiguous forms and cross-document identity matching"
+  ]
+}

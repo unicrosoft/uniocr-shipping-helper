@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "version": "3.1",
+  "file_version": {
+    "Description": "출고도우미 3.1",
+    "ProductVersion": "3.1",
+    "FileVersion": "3.1.0.0",
+    "OriginalFilename": "출고도우미-3.1.exe"
+  },
+  "tests": {
+    "tests": 788,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "reports": {
+    "classification": {
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-104014-099\\scale-1",
+          "ReopenChecks": 4,
+          "Ratio": 1.0,
+          "Checks": 21
+        },
+        {
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-104014-099\\scale-2",
+          "ReopenChecks": 4,
+          "Ratio": 2.0,
+          "Checks": 21
+        }
+      ],
+      "Passed": true,
+      "SHA256": "677A7BBC4CA1A244B179049C585790B5183491DD3E97AC963F7088204210E004"
+    },
+    "daily": {
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-104101-534\\scale-1",
+          "Checks": 28,
+          "ReopenChecks": 7,
+          "Ratio": 1.0,
+          "Factor": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-104101-534\\scale-2",
+          "Checks": 28,
+          "ReopenChecks": 7,
+          "Ratio": 2.0,
+          "Factor": 2.0
+        }
+      ],
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "677A7BBC4CA1A244B179049C585790B5183491DD3E97AC963F7088204210E004"
+    },
+    "request": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "677A7BBC4CA1A244B179049C585790B5183491DD3E97AC963F7088204210E004",
+      "Scales": [
+        {
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-104147-266\\scale-1",
+          "Checks": 27,
+          "Factor": 1.0,
+          "Ratio": 1.0
+        },
+        {
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-104147-266\\scale-2",
+          "Checks": 27,
+          "Factor": 2.0,
+          "Ratio": 2.0
+        }
+      ]
+    },
+    "dictionary": {
+      "Mode": "standalone-exe",
+      "SHA256": "677A7BBC4CA1A244B179049C585790B5183491DD3E97AC963F7088204210E004",
+      "Passed": true,
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Checks": 25,
+          "Ratio": 1.0,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-104253-094\\scale-1"
+        },
+        {
+          "Factor": 2.0,
+          "Checks": 25,
+          "Ratio": 2.0,
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-104253-094\\scale-2"
+        }
+      ]
+    }
+  },
+  "layout_comparison": {
+    "synthetic_only": true,
+    "same_OCR_packet": true,
+    "source": "final 3.1 EXE synthetic table OCR archive",
+    "old_filled_fields": [],
+    "new_filled_fields": [
+      "customer",
+      "recipient",
+      "loading_date",
+      "unloading_date",
+      "arrival_request",
+      "transport",
+      "loading_place",
+      "unloading_place",
+      "special"
+    ],
+    "old_count": 0,
+    "new_count": 9,
+    "ocr_block_count": 19
+  },
+  "exe_sha256": "677a7bbc4ca1a244b179049c585790b5183491dd3e97ac963f7088204210e004",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 16,
+  "changed_product_files": [
+    "README.txt",
+    "UniOCR.spec",
+    "app.py",
+    "request_classification.py",
+    "request_review.py",
+    "shipping_app.py"
+  ],
+  "added_product_files": [
+    "assets\\ShippingHelper.version",
+    "classification_verification.py",
+    "product_version.py",
+    "request_layout.py",
+    "tests\\test_classification_review.py",
+    "tests\\test_request_layout.py"
+  ],
+  "synthetic_only": true,
+  "actual_reported_document_verified": false,
+  "storage_schema_ocr_models_clipboard_unchanged_hash": true,
+  "prior_yaml_native_failure_resolved": false,
+  "unverified": [
+    "Reported real document not provided",
+    "Company forms/accuracy",
+    "Other PCs and physical mixed DPI",
+    "Actual reboot/IME/OLE",
+    "Large data and crash recovery"
+  ]
+}

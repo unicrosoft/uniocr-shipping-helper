@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "tests": {
+    "tests": 757,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "reports": {
+    "filter": {
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1",
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261028-193213-155\\scale-1",
+          "Checks": 31,
+          "Factor": 1.0,
+          "Ratio": 1.0
+        },
+        {
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261028-193213-155\\scale-2",
+          "Checks": 31,
+          "Factor": 2.0,
+          "Ratio": 2.0
+        }
+      ],
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "calendar": {
+      "Passed": true,
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1",
+      "Scales": [
+        {
+          "Checks": 31,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261028-193238-068\\scale-1",
+          "ReopenChecks": 10,
+          "Factor": 1.0,
+          "Ratio": 1.0
+        },
+        {
+          "Checks": 31,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261028-193238-068\\scale-2",
+          "ReopenChecks": 10,
+          "Factor": 2.0,
+          "Ratio": 2.0
+        }
+      ],
+      "Mode": "standalone-exe"
+    },
+    "dispatch": {
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1",
+      "Passed": true,
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "ReopenChecks": 9,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dispatch-20261028-193303-637\\scale-1",
+          "Ratio": 1.0,
+          "Checks": 29
+        },
+        {
+          "Factor": 2.0,
+          "ReopenChecks": 9,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dispatch-20261028-193303-637\\scale-2",
+          "Ratio": 2.0,
+          "Checks": 29
+        }
+      ],
+      "Mode": "standalone-exe"
+    },
+    "dictionary": {
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Ratio": 1.0,
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-193328-235\\scale-1",
+          "Factor": 1.0
+        },
+        {
+          "ReopenChecks": 7,
+          "Ratio": 2.0,
+          "Checks": 25,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-193328-235\\scale-2",
+          "Factor": 2.0
+        }
+      ],
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1",
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "request": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-193400-962\\scale-1",
+          "Checks": 27,
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 13
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-193400-962\\scale-2",
+          "Checks": 27,
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 13
+        }
+      ],
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1"
+    },
+    "shipping": {
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-193441-181\\scale-1",
+          "Factor": 1.0,
+          "Checks": 74
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-193441-181\\scale-2",
+          "Factor": 2.0,
+          "Checks": 74
+        }
+      ],
+      "Mode": "standalone-exe",
+      "SHA256": "80DC8227DD4B86CB41178AD6997E896BF1860282E0F44398B9EE1100419DD9B1",
+      "Passed": true
+    },
+    "exe": {
+      "passed": true,
+      "checks": 443,
+      "error": null,
+      "capture_environment": {
+        "monitors": [
+          {
+            "name": "\\\\.\\DISPLAY1",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY2",
+            "bounds": [
+              1920,
+              0,
+              3840,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY3",
+            "bounds": [
+              -1920,
+              0,
+              0,
+              1080
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "name": "VSG271DP100 (1)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (2)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (3)",
+            "ratio": 1.0
+          }
+        ],
+        "cross_monitor_tested": true,
+        "mixed_dpi_hardware_tested": false
+      }
+    }
+  },
+  "exe_sha256": "80dc8227dd4b86cb41178ad6997e896bf1860282e0f44398b9ee1100419dd9b1",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "earlier_test_runs": [
+    {
+      "name": "initial_whole",
+      "evidence": "verification/tests-20261028-191222-704/pytest.xml",
+      "tests": 757,
+      "failures": [
+        "test_file_round_trip_restores_ocr_page_zoom_scroll_selection_without_ocr[sample.png-0-True]"
+      ]
+    },
+    {
+      "name": "copy_isolated",
+      "evidence": "verification/preparation-filter/session-recheck.xml",
+      "tests": 20,
+      "failures": []
+    },
+    {
+      "name": "second_whole",
+      "evidence": "verification/tests-20261028-192039-130/pytest.xml",
+      "tests": 757,
+      "failures": [
+        "test_native_registry_startup_processes_and_disable"
+      ]
+    },
+    {
+      "name": "startup_isolated",
+      "evidence": "verification/preparation-filter/startup-recheck.xml",
+      "tests": 1,
+      "failures": []
+    }
+  ],
+  "native_timeout_root_cause": "Not established; unchanged tests passed in isolation and final whole run",
+  "earlier_frozen_run": {
+    "evidence": "verification/exe-20261028-193538-260/result/verification.json",
+    "passed": false,
+    "checks_completed": 103,
+    "error": "TimeoutError: UI operation timed out",
+    "stage": "capture empty physical drag cancellation; no product or test condition change"
+  },
+  "preserved_releases": 14,
+  "previous_reader_compatibility": {
+    "passed": true,
+    "previous_reader": "3.0 Calendar shipping module",
+    "shipments": 4,
+    "dispatch_plans_retained": 3,
+    "dispatch_history_retained": 4,
+    "original_sources_retained": 1,
+    "dictionary_entries_retained": 2,
+    "read_without_file_change": true,
+    "schema_identical": true
+  },
+  "all_storage_rules_models_and_schema_unchanged_hash": true,
+  "manual_editor_and_main_ocr_window_unchanged_ast": true,
+  "changed_product_files": [
+    "README.txt",
+    "app.py",
+    "shipping_app.py",
+    "shipping_ui.py"
+  ],
+  "added_product_files": [
+    "filter_verification.py",
+    "tests\\test_preparation_filter.py"
+  ],
+  "source_baseline_note": "shipping_ui.py fingerprint reconciled to preserved Calendar source ZIP because local edit finished during baseline hashing; other source fingerprints match previous manifest",
+  "synthetic_only": true,
+  "unverified": [
+    "Actual workplace workflows and forms",
+    "Other PCs and Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Manual Korean IME/native Explorer OLE drop",
+    "Large databases and comparative performance",
+    "Power loss/disk failure"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "tests": {
+    "tests": 636,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "request": {
+    "Mode": "standalone-exe",
+    "Passed": true,
+    "Scales": [
+      {
+        "Checks": 27,
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261027-205424-612\\scale-1",
+        "ReopenChecks": 13,
+        "Factor": 1.0,
+        "Ratio": 1.0
+      },
+      {
+        "Checks": 27,
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261027-205424-612\\scale-2",
+        "ReopenChecks": 13,
+        "Factor": 2.0,
+        "Ratio": 2.0
+      }
+    ],
+    "SHA256": "9A490D4E5CC73C43CEC4996050BA89E2E97CF786A4E1B6A6C587DAD797BDCB6D"
+  },
+  "shipping": {
+    "Passed": true,
+    "Mode": "standalone-exe",
+    "Scales": [
+      {
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-210022-681\\scale-1",
+        "Checks": 74,
+        "Factor": 1.0
+      },
+      {
+        "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261027-210022-681\\scale-2",
+        "Checks": 74,
+        "Factor": 2.0
+      }
+    ],
+    "SHA256": "9A490D4E5CC73C43CEC4996050BA89E2E97CF786A4E1B6A6C587DAD797BDCB6D"
+  },
+  "legacy_exe_checks": 443,
+  "exe_sha256": "9a490d4e5cc73c43cec4996050ba89e2e97cf786a4e1b6a6c587dad797bdcb6d",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 10,
+  "core_shipping_schema_version": 1,
+  "document_archive_extension_version": 1,
+  "base_tables_and_dataclasses_unchanged_ast": true,
+  "previous_reader_compatibility": {
+    "passed": true,
+    "previous_version": "3.0 UI",
+    "synthetic_records_read": 3,
+    "archived_sources_retained": 4,
+    "read_without_file_change": true,
+    "core_schema_version": 1
+  },
+  "backup_restore_editor_history_unchanged_ast": true,
+  "changed_product_files": [
+    "README.txt",
+    "app.py",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_ui.py"
+  ],
+  "added_product_files": [
+    "request_classification.py",
+    "request_document.py",
+    "request_review.py",
+    "request_storage.py",
+    "request_verification.py",
+    "tests\\test_request_document.py",
+    "tests\\test_request_review.py",
+    "tests\\test_request_storage.py"
+  ],
+  "synthetic_only": true,
+  "capture_environment": {
+    "monitors": [
+      {
+        "name": "\\\\.\\DISPLAY1",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY2",
+        "bounds": [
+          1920,
+          0,
+          3840,
+          1080
+        ]
+      },
+      {
+        "name": "\\\\.\\DISPLAY3",
+        "bounds": [
+          -1920,
+          0,
+          0,
+          1080
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "VSG271DP100 (1)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (2)",
+        "ratio": 1.0
+      },
+      {
+        "name": "VSG271DP100 (3)",
+        "ratio": 1.0
+      }
+    ],
+    "cross_monitor_tested": true,
+    "mixed_dpi_hardware_tested": false
+  },
+  "unverified": [
+    "Actual business documents and extraction accuracy",
+    "Other PCs and Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Manual Korean IME and native Explorer OLE drop",
+    "Large documents and memory/time limits",
+    "Power loss and disk failure"
+  ],
+  "deferred": [
+    "User-approved local classification dictionary",
+    "Unlabelled complex table interpretation",
+    "Adding more request attachments to an existing shipment",
+    "Phase 3 dispatch recommendations"
+  ]
+}

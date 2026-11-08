@@ -1,0 +1,188 @@
+{
+  "version": "3.4",
+  "passed": true,
+  "tests": {
+    "tests": 849,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "failed_names": []
+  },
+  "native_qa": {
+    "classification": {
+      "Scales": [
+        {
+          "ReopenChecks": 5,
+          "Factor": 1.0,
+          "Ratio": 1.0,
+          "Checks": 39,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-145825-270\\scale-1"
+        },
+        {
+          "ReopenChecks": 5,
+          "Factor": 2.0,
+          "Ratio": 2.0,
+          "Checks": 39,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261030-145825-270\\scale-2"
+        }
+      ],
+      "Mode": "standalone-exe",
+      "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73",
+      "Passed": true
+    },
+    "daily": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Checks": 29,
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-145927-269\\scale-1"
+        },
+        {
+          "ReopenChecks": 7,
+          "Checks": 29,
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-145927-269\\scale-2"
+        }
+      ],
+      "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73"
+    },
+    "request": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-145955-723\\scale-1",
+          "Checks": 27,
+          "Ratio": 1.0
+        },
+        {
+          "Factor": 2.0,
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-145955-723\\scale-2",
+          "Checks": 27,
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73",
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "dictionary": {
+      "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73",
+      "Scales": [
+        {
+          "Ratio": 1.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-150115-924\\scale-1"
+        },
+        {
+          "Ratio": 2.0,
+          "Checks": 25,
+          "ReopenChecks": 7,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-150115-924\\scale-2"
+        }
+      ],
+      "Mode": "standalone-exe",
+      "Passed": true
+    },
+    "shipping": {
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-150138-644\\scale-1",
+          "Checks": 83
+        },
+        {
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-150138-644\\scale-2",
+          "Checks": 83
+        }
+      ],
+      "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73",
+      "Mode": "standalone-exe",
+      "Passed": true
+    }
+  },
+  "exe_sha256": "9747bded1f6422c37b06d6a2335fb886ffd5bf5ebcc8e96cbd70a5ef092e3f73",
+  "windows_version": {
+    "OriginalFilename": "출고도우미-3.4.exe",
+    "ProductVersion": "3.4",
+    "SHA256": "9747BDED1F6422C37B06D6A2335FB886FFD5BF5EBCC8E96CBD70A5EF092E3F73",
+    "FileVersion": "3.4.0.0"
+  },
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "previous_releases": true
+  },
+  "preserved_artifacts": 64,
+  "changed_source_files": [
+    "README.txt",
+    "assets\\ShippingHelper.version",
+    "classification_verification.py",
+    "dictionary_verification.py",
+    "product_version.py",
+    "shipping_app.py",
+    "shipping_style.py",
+    "shipping_summary.py",
+    "shipping_ui.py",
+    "shipping_verification.py",
+    "shipping_widgets.py",
+    "tests\\test_classification_review.py",
+    "tests\\test_daily_intake.py",
+    "tests\\test_dictionary_ui.py",
+    "tests\\test_dispatch_calendar_ui.py",
+    "tests\\test_shipping_redesign.py",
+    "tests\\test_shipping_ui.py",
+    "tests\\test_workflow_focus.py"
+  ],
+  "added_source_files": [
+    "menu_verification.py",
+    "tests\\test_compact_shipping.py"
+  ],
+  "previous_full_attempts": [
+    {
+      "folder": "verification/tests-20261030-144755-302",
+      "tests": 849,
+      "errors": 0,
+      "failures": 3,
+      "skipped": 0,
+      "failed_names": [
+        "test_capture_image_exposes_standard_windows_bitmap_format",
+        "test_visible_version_and_windows_resource_are_consistent",
+        "test_narrow_card_keeps_preparation_line_and_viewing_dates_never_changes_record"
+      ]
+    }
+  ],
+  "real_business_database_opened": false,
+  "private_documents_used": false,
+  "final_error_path_and_ui_tests": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "report": "verification/ui-3.4/post-layout.xml"
+  },
+  "schema_and_business_rules_unchanged": true,
+  "original_ocr_and_copy_unchanged": true,
+  "synthetic_visual_review": [
+    "workflow-daily.png",
+    "narrow.png",
+    "column-review.png"
+  ],
+  "unverified": [
+    "Actual five-second comprehension",
+    "Other PCs and physical mixed DPI",
+    "Actual reboot and IME",
+    "Explorer OLE drag",
+    "Large DB and disk/power failure",
+    "All OCR character accuracy"
+  ]
+}

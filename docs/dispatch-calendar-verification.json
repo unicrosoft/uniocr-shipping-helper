@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "tests": {
+    "tests": 744,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "reports": {
+    "calendar": {
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261028-073734-702\\scale-1",
+          "Checks": 31,
+          "ReopenChecks": 10,
+          "Factor": 1.0,
+          "Ratio": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261028-073734-702\\scale-2",
+          "Checks": 31,
+          "ReopenChecks": 10,
+          "Factor": 2.0,
+          "Ratio": 2.0
+        }
+      ],
+      "SHA256": "4E7563B5ADFDABFD80E61EFF85E79D7AD8594A4F547D45F542C261D519711C56"
+    },
+    "dispatch": {
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dispatch-20261028-073828-595\\scale-1",
+          "Factor": 1.0,
+          "Checks": 29,
+          "ReopenChecks": 9,
+          "Ratio": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dispatch-20261028-073828-595\\scale-2",
+          "Factor": 2.0,
+          "Checks": 29,
+          "ReopenChecks": 9,
+          "Ratio": 2.0
+        }
+      ],
+      "Mode": "standalone-exe",
+      "Passed": true,
+      "SHA256": "4E7563B5ADFDABFD80E61EFF85E79D7AD8594A4F547D45F542C261D519711C56"
+    },
+    "dictionary": {
+      "Passed": true,
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-073922-660\\scale-1",
+          "Checks": 25,
+          "Ratio": 1.0,
+          "Factor": 1.0
+        },
+        {
+          "ReopenChecks": 7,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261028-073922-660\\scale-2",
+          "Checks": 25,
+          "Ratio": 2.0,
+          "Factor": 2.0
+        }
+      ],
+      "SHA256": "4E7563B5ADFDABFD80E61EFF85E79D7AD8594A4F547D45F542C261D519711C56",
+      "Mode": "standalone-exe"
+    },
+    "request": {
+      "Mode": "standalone-exe",
+      "SHA256": "4E7563B5ADFDABFD80E61EFF85E79D7AD8594A4F547D45F542C261D519711C56",
+      "Scales": [
+        {
+          "Factor": 1.0,
+          "Ratio": 1.0,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-074010-071\\scale-1",
+          "ReopenChecks": 13
+        },
+        {
+          "Factor": 2.0,
+          "Ratio": 2.0,
+          "Checks": 27,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261028-074010-071\\scale-2",
+          "ReopenChecks": 13
+        }
+      ],
+      "Passed": true
+    },
+    "shipping": {
+      "Passed": true,
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "Checks": 74,
+          "Factor": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-074123-781\\scale-1"
+        },
+        {
+          "Checks": 74,
+          "Factor": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261028-074123-781\\scale-2"
+        }
+      ],
+      "SHA256": "4E7563B5ADFDABFD80E61EFF85E79D7AD8594A4F547D45F542C261D519711C56"
+    },
+    "exe": {
+      "passed": true,
+      "checks": 443,
+      "error": null,
+      "capture_environment": {
+        "monitors": [
+          {
+            "name": "\\\\.\\DISPLAY1",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY2",
+            "bounds": [
+              1920,
+              0,
+              3840,
+              1080
+            ]
+          },
+          {
+            "name": "\\\\.\\DISPLAY3",
+            "bounds": [
+              -1920,
+              0,
+              0,
+              1080
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "name": "VSG271DP100 (1)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (2)",
+            "ratio": 1.0
+          },
+          {
+            "name": "VSG271DP100 (3)",
+            "ratio": 1.0
+          }
+        ],
+        "cross_monitor_tested": true,
+        "mixed_dpi_hardware_tested": false
+      }
+    }
+  },
+  "exe_sha256": "4e7563b5adfdabfd80e61eff85e79d7ad8594a4f547d45f542c261d519711c56",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 13,
+  "previous_reader_compatibility": {
+    "passed": true,
+    "previous_reader": "3.0 Dispatch shipping module",
+    "shipments": 3,
+    "dispatch_plans_retained": 2,
+    "dispatch_history_retained": 4,
+    "original_sources_retained": 2,
+    "dictionary_entries_retained": 2,
+    "read_without_file_change": true,
+    "database_schema_identical_to_previous_fixture": true
+  },
+  "all_storage_writes_and_schema_unchanged_ast": true,
+  "dispatch_rule_and_writes_unchanged_ast": true,
+  "changed_product_files": [
+    "README.txt",
+    "app.py",
+    "dispatch_plan.py",
+    "shipping_store.py",
+    "shipping_ui.py",
+    "shipping_widgets.py"
+  ],
+  "added_product_files": [
+    "calendar_verification.py",
+    "dispatch_calendar.py",
+    "tests\\test_dispatch_calendar.py",
+    "tests\\test_dispatch_calendar_ui.py"
+  ],
+  "synthetic_only": true,
+  "unverified": [
+    "Actual workplace workflow suitability",
+    "Other PCs and Windows versions",
+    "Physical mixed-DPI monitors",
+    "Actual reboot/login",
+    "Manual Korean IME and native Explorer OLE drop",
+    "Large documents/databases and comparative performance",
+    "Power loss/disk failure"
+  ]
+}

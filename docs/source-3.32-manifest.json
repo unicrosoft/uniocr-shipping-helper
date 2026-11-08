@@ -1,0 +1,962 @@
+{
+  "version": "3.32",
+  "files": {
+    "app.py": {
+      "sha256": "fd3ea91be3ac7a48099e1e8c5e33bb4845c191c937e5383585a411902f4e6643"
+    },
+    "blur_benchmark.py": {
+      "sha256": "8185465259a7bdc8dce90864f760a9957a2f3a72a733c45a51ac17fe4aa35eee"
+    },
+    "blur_holdout.py": {
+      "sha256": "37a7744e59eaa37d4119187d9adf132db377abc1a2ae23e936e798d4be5a58e5"
+    },
+    "build.ps1": {
+      "sha256": "47f2ab29758ce2c217f0f19071a3e938a1f01b89f0d44de349ee4d3b2f011ef0"
+    },
+    "calendar_verification.py": {
+      "sha256": "9d0980dcb5e879ecca72af3f66e90ee508c03126adaaf2b213da612f5e242f92"
+    },
+    "capture_verification.py": {
+      "sha256": "006100ace71b5c8cbbaa036e99eef3c7986469ebdef2e84e9fb7d0bc21169108"
+    },
+    "checklist_verification.py": {
+      "sha256": "26fc3b4f1d592cc96644f36be5ab085e2e949d25851876615cb92565d0ecdf95"
+    },
+    "classification_verification.py": {
+      "sha256": "cfec6a2319e77412c125a043a68686ffc772fd419c8cb36f871c505dc7d5b1fa"
+    },
+    "clipboard_image.py": {
+      "sha256": "1617772b45d3afe05533da39f35dfd1bdfd656c445155a44c44c441683447ad7"
+    },
+    "clipboard_output.py": {
+      "sha256": "a76538d420e8e4aace8f44757ad4f1f44d8e7b49553eea6ae9674a620ed9147f"
+    },
+    "clipboard_verification.py": {
+      "sha256": "524d7665b23daae9a689daff1a298dddce7edb4e54ac5c8463d2a29b5bd35eb0"
+    },
+    "collect_licenses.py": {
+      "sha256": "32860cb2b7ca99be2e1c3f87bb1756d5c07f482ed25f562e195434b1f53aeebf"
+    },
+    "core.py": {
+      "sha256": "14dc4783891e7c408415e0f2115e60d1f028676bfd574410c8266035d0b7eced"
+    },
+    "daily_verification.py": {
+      "sha256": "24a057773a94ef77c2f331c477f576db726c0d594dafb3f3c517616ba012870c"
+    },
+    "date_basis_verification.py": {
+      "sha256": "5cb8d0001e3b8dc16171007fcfb0925afcae00f65b1b3bc9cc5736fa731bcab1"
+    },
+    "date_reread.py": {
+      "sha256": "b55468dadaab4f45ae14d67ebd0a23d73d1f5f113c4f40a9486953dfa0dd3ebb"
+    },
+    "date_verification.py": {
+      "sha256": "a3348714e4fd55b148a105a0681d555e5536f46c6a071f0540f4132204026ac3"
+    },
+    "destination_dictionary_verification.py": {
+      "sha256": "e2886340068d840980c24dbb459e23b06dbd6e250acbf0e43188e5a4a6561f7c"
+    },
+    "destination_review.py": {
+      "sha256": "5ad2bf626cf6ff37f2063404c11c96c410e5487db4737aa631168ccc285b931b"
+    },
+    "destination_verification.py": {
+      "sha256": "37b24421a7f630b215fa4b7cc0a5e51732ccfa06d28695d69aae8f2e493806f8"
+    },
+    "dictionary_ui.py": {
+      "sha256": "4ccfca87b5d5d64823bb7ac73f324a507ed4219211b0a02c6b5b5a82509dd90a"
+    },
+    "dictionary_verification.py": {
+      "sha256": "04b5854445b50d828d2339e6b606898a77f7dc06bc3ed0f1e3b86c8120bc1d26"
+    },
+    "difference_verification.py": {
+      "sha256": "7e07eeffe57b96142a158ccc4f391e0222d3658d8144680d7720f5ca050b0f75"
+    },
+    "dispatch_calendar.py": {
+      "sha256": "495c2d1977379fa0c17a7ace9715d89201b89bc8ef9d3d98b2d9d50c4f5ecdf3"
+    },
+    "dispatch_plan.py": {
+      "sha256": "54c2db136fbb2dc5f41ba70b4be9a551d9e9df242e8099498707b9610d90dbd5"
+    },
+    "dispatch_regions.py": {
+      "sha256": "df04ef96ff7a869ad695f87b6775c2ac0c6044648d4fea4df74778a54aed166f"
+    },
+    "dispatch_request.py": {
+      "sha256": "b596afee7d1b0e197947bf00989cef2811dde57001137675fd2083d58b842342"
+    },
+    "dispatch_rules.py": {
+      "sha256": "04be61fb163278bd462eee25d5c4b36add73ddca478949a330ba88bdac6a16bd"
+    },
+    "dispatch_rules_ui.py": {
+      "sha256": "a9e0435948cc85a608d7c47df155e1df6c74a6d1b5dc437657ad780f5c5c75ac"
+    },
+    "dispatch_rule_settings.py": {
+      "sha256": "1f7b1c30221c948b4037187ff81c049792a4f402e835c0cfe359fcb70e1f09ba"
+    },
+    "dispatch_ui.py": {
+      "sha256": "5b22d1d65e7d3d08a557260456c971ab4d618e2c6c7b394a5bccb2fc066a546f"
+    },
+    "dispatch_verification.py": {
+      "sha256": "8c5e2946ffd0f1bfb02f2afd5acefe5ac016bcda21801f49d09f1c3cd72ffe87"
+    },
+    "document_list.py": {
+      "sha256": "6b888dad3a871faccc5c7e15c7482ace8d5e0c943106858e6203919cf1e685d2"
+    },
+    "document_list_verification.py": {
+      "sha256": "ac17231cfd623727729b602265d56f49aa4146f88a20f0f21e7b94cda93f5cd9"
+    },
+    "editor_focus_verification.py": {
+      "sha256": "8b4ad7dae0ac202789d093b3a26c0392f2290ef84a95644c5909993169b5d572"
+    },
+    "editor_keyboard_verification.py": {
+      "sha256": "0020d0e768d362f3a4789c4aae6eec16fd8714e3705194c0f0113b4b3d32e3dd"
+    },
+    "editor_verification.py": {
+      "sha256": "f057aa0aaa1695a03aaed725092a6f32053f90c6f1f86498892073494f513f87"
+    },
+    "fetch_models.py": {
+      "sha256": "f5c910fc8663eada75fd81c7532420729847099fff7a33664076f60c0815f1b7"
+    },
+    "file_drop.py": {
+      "sha256": "2eb6b82a648d7a6bcdf74130189073d4cf83087ba4b96e02d8ad0ea7cc255bab"
+    },
+    "file_drop_verification.py": {
+      "sha256": "755db48c281439cbd06b3b78fc66878e864f008b70ec0e8cc757394c0eaf4254"
+    },
+    "filter_verification.py": {
+      "sha256": "4f9ae5e7880ee2e3d107c9fabcae2543a76ac50c7ddc80425e8eb3d46d014de7"
+    },
+    "focus_verification.py": {
+      "sha256": "5490a885abe6a21bee1e4d35487db5d530d7b265ee3db677d73faf9bfa208f77"
+    },
+    "footer_verification.py": {
+      "sha256": "ac3af8dfee6d15bc602d8f7405ad814d57adcebd7d02bc6512c35c1c38fc932e"
+    },
+    "hotkey_settings.py": {
+      "sha256": "9df9174c1e805c8c3752e6aa4ee137b84edbe6ef9b84080435860c5b1f29b79c"
+    },
+    "information_verification.py": {
+      "sha256": "7a403ed526898088c6f492f4f4b05533431ea24a6b645ce7ffffec4c15e127fc"
+    },
+    "instance_settings_verification.py": {
+      "sha256": "7ba71b58cfe2b72d9e50b29f20ed7ebeb3d98159c8c9f652576cdd45791e0034"
+    },
+    "instance_verification.py": {
+      "sha256": "fc15f1d7a57cb3eda9b85b2b3ec78923d071196687e49d6ad0357f18faeff53c"
+    },
+    "jl_dispatch.py": {
+      "sha256": "51b5bb13fce459af975b315e31932f5d5bbdd4c3308f7af72fb8d70fd889b687"
+    },
+    "jl_storage.py": {
+      "sha256": "c8e0f5743efd4df1ac3ea2d25421e2700c2c277180f1ccc5ac403a60937eb78b"
+    },
+    "jl_ui.py": {
+      "sha256": "8250752eb713ce75f361ac62bbdc7422598ec10dc136bae72cb392b2864df699"
+    },
+    "jl_verification.py": {
+      "sha256": "9f1df885193ba5e5f2831f12150c2534aca1caa3259200a3f0cc74e417ed1a3b"
+    },
+    "layout_verification.py": {
+      "sha256": "330361646396d0e92c5427e6d1c84f1c12d7ec9db5f1cea1a6fa9acafb3412fe"
+    },
+    "LICENSE.txt": {
+      "sha256": "875b705074a2aba06d2d001520b600d61d72ae6810ae71880d218bb2f295754b"
+    },
+    "menu_verification.py": {
+      "sha256": "375cf70068881b379da4e7544963eefbb4fc7c7b61c2fed447ce16f2b73bd074"
+    },
+    "numeric_correction.py": {
+      "sha256": "5758a745adde5a7eb5b0359894caa53ce539e28576dc6b016c807f4b7bda8e61"
+    },
+    "ocr_adapter.py": {
+      "sha256": "9b5b8820af58e61802247aa598d18260f281bd34d556bc60f124858611f8da3f"
+    },
+    "ocr_liveness_verification.py": {
+      "sha256": "c9a51c20da936b0dc44b41f12c0d719cb4bfe03c4024f5cda2beacceb0152a46"
+    },
+    "page_state_verification.py": {
+      "sha256": "ce6ab765301f72c961fbc9265d2203c214632ed13aa45b852fc0c40156ae980b"
+    },
+    "preview_text.py": {
+      "sha256": "5c3f48e488a5729082d0fc5242a69b910292b7ee7ce87bc620872b24afad94cf"
+    },
+    "product_version.py": {
+      "sha256": "57572aa9a2218a791c1848619be1df5a5a3c73ac817ad2c31591ef6afc4081d6"
+    },
+    "proof_files.py": {
+      "sha256": "e37b5efbae3a89cd5accfba38d122fe8b48a80b5421c2a3ef0be2399a17963b3"
+    },
+    "proof_storage.py": {
+      "sha256": "8eb37e37101f2476f9ccab35546e395c9ab6d9c8457b84a49be39ed02bad668a"
+    },
+    "proof_ui.py": {
+      "sha256": "59288c088cb0be5f384f34eb0aa98a56df32ad5eb703f2a23d14fdda20501712"
+    },
+    "proof_verification.py": {
+      "sha256": "d5ca5d47a8d8d157e1b8b2aac3488027d3652e2ac41d34452520be12750a6f3e"
+    },
+    "qa_company.py": {
+      "sha256": "4789b2ecf4ac685585f5f02e861fc45cfd0e01d4b2b572abe2138fa44b766fe1"
+    },
+    "qa_crash_diagnostics.py": {
+      "sha256": "d46b5da2a6a7535825e579790ffddfd97fae712656c7a9d41d8ac56b2f31d04b"
+    },
+    "readability_verification.py": {
+      "sha256": "cdb442fc159e8f8cf1f1024d9d556273fe7f881c2914c8781ce5aefdc1e6d2e3"
+    },
+    "README.txt": {
+      "sha256": "1d54ab6b23e5b03af6dff51aedab482a136e6dbf250ec0a713ac893f18202911"
+    },
+    "region.py": {
+      "sha256": "0e6d5e99b3a02bb48182fc102e08b11c47689093d60d49f6e32794659bc57a26"
+    },
+    "regional_calendar.py": {
+      "sha256": "7941400599c8a61d13f8d11c8d152f866f78eb86b6640984133e895d09ee9dac"
+    },
+    "regional_dispatch.py": {
+      "sha256": "3aee800cb78ce7da980236e789ffaf09e8c856f74df73068d2d19aafc396dac2"
+    },
+    "regional_verification.py": {
+      "sha256": "4cd81c20bf85fbc4a2f045775a9db5471815e87af1d76b2b58891a07c0a29221"
+    },
+    "region_comparison.py": {
+      "sha256": "d75968c80f6b21f611ba8096f81110c1b953cb5bc7d4eec06279b849a507a7e3"
+    },
+    "region_comparison_verification.py": {
+      "sha256": "496098d7925246e7a048ea4e4e22f1ccc8a9bd8617be0e3eb10315a45907a934"
+    },
+    "render_icon.py": {
+      "sha256": "975f2f25ec6014e2083b3638eee9b60fd09d3bd2601d82eecdc64d74ee8407ce"
+    },
+    "request_batch.py": {
+      "sha256": "22e099fa443cbb4294f1093dd8d0daca988944d60f80592b857f74100c3a3f1b"
+    },
+    "request_classification.py": {
+      "sha256": "5662a254e57f13f9be17351dc0ff8908285ed0aa2048cfd4064723211c77f30d"
+    },
+    "request_dates.py": {
+      "sha256": "a05fa298f2e1b840f62a34f90ea15e023bc1329118ffdded5b759fb090e98836"
+    },
+    "request_destination.py": {
+      "sha256": "313f1160ac42263974ca259c00301ae13e5c117cd24b2d8567ced741008af56c"
+    },
+    "request_dictionary.py": {
+      "sha256": "898332eb0a12b1c94de5257a267f2f22d0eb024b5e5fc90598892bf67aa77053"
+    },
+    "request_document.py": {
+      "sha256": "2a57873c2119a614b0746013ec46402cbd93b567811c6039920648d995ec20f5"
+    },
+    "request_intake.py": {
+      "sha256": "41b062b8cd7636b8b18265c693f82174dca7febb20a2c1c90af7745b2d9e7f3f"
+    },
+    "request_kind.py": {
+      "sha256": "d91c03dba5c00cce47807543ccf05f42d35cba30fb0951c25b8ccf754dd00f18"
+    },
+    "request_layout.py": {
+      "sha256": "aeb86f42898e13b024fbee96151ea089803d2d26f903bfb4b3023d09c66b8cbc"
+    },
+    "request_review.py": {
+      "sha256": "f6acc5d04dd1df2f6522d11a43aef0a10ffd6818debb6a6deed4d4811a99ef48"
+    },
+    "request_row_focus.py": {
+      "sha256": "aed3ea6a91bb3da399264b530d50db7aaecbdf852d3a17fb96a12e7068615bb2"
+    },
+    "request_schedule.py": {
+      "sha256": "5f4342beaa58976eb2dc23c9d2c0a2b413251272b485ae5f298e48c85853233c"
+    },
+    "request_split.py": {
+      "sha256": "f6b346b65a6ab7346fd0af882b9e1485bfc2ef53826ecaee6a619d2dce3a4358"
+    },
+    "request_storage.py": {
+      "sha256": "65d852e99a807fadab96063888c09b46fb8a00d4a72d87d9fbd05dd481194523"
+    },
+    "request_tables.py": {
+      "sha256": "f14be7d067fc0535a9ad27097f4a91e07d78e6ac012fecd1923aaf00b97a3fa1"
+    },
+    "request_verification.py": {
+      "sha256": "c6ae9125d8f54a9d21199e52b1534c864c655424e594cb653b3efde600c24b18"
+    },
+    "requirements-lock.txt": {
+      "sha256": "768cc447ff9e7791a892b81dab6ea157913eb14f2f656ba4512eec6d6c85aa33"
+    },
+    "requirements-min.txt": {
+      "sha256": "01287a20b60a1d665025f81aad22357ff57ffd075e39dd9cbb899b12e6d14f46"
+    },
+    "review_layout_verification.py": {
+      "sha256": "8cc1ea711bb6cb97e7ea6739206ce375db9e8dbe292d73fb8742fd5a2bd51f2b"
+    },
+    "review_status.py": {
+      "sha256": "8cc4eedc4ad77c6c5aa5ae62f41ae6e093cd6e54a29850396873702fa0154915"
+    },
+    "review_verification.py": {
+      "sha256": "cdac814efda47800e340defac40bf78f8dc44b3a5c6848f6c43dfaafb91cd027"
+    },
+    "row_location.py": {
+      "sha256": "3518d2d1937a0d45308d0da83bd71b3e3fdb0fc7a1bed4126a501d9f949a470d"
+    },
+    "row_verification.py": {
+      "sha256": "80bed5bf865580426b4693d3a6bdac89bd8b2325bc541e3e2958a9673a6c8ae4"
+    },
+    "sample_verification.py": {
+      "sha256": "3c8726e08585aecb84bb3a4640d7dfdda7f2190a52bc1464cc10d534d1918afe"
+    },
+    "screen_capture.py": {
+      "sha256": "d51a409e94b8800830635a91b4882c905e00b46a123bcbb0a4e307459a9755ae"
+    },
+    "session_state.py": {
+      "sha256": "ff835a69109739917c4e89561dad5106592416fa4f3e459ca6c9f057ca709371"
+    },
+    "session_state_verification.py": {
+      "sha256": "3e63b87c07448de3194f5ec7a03ddf6fd178fdf3fdd3d1c8c2040ad3a88c9078"
+    },
+    "shipment_editor_layout.py": {
+      "sha256": "3101467800e9051147797401aca7027f7ea9a12da6160ca438bbf8e9d93629db"
+    },
+    "shipping_app.py": {
+      "sha256": "5ad819f71f002f59703a8acd5d74203faa5b8a2371a407060b6fa1600e18149b"
+    },
+    "shipping_arrival.py": {
+      "sha256": "ecea41f9966e349bd72ab52b8af511d1deda2fd2f326b1ff92a4182cb72b3652"
+    },
+    "shipping_input.py": {
+      "sha256": "367933335a4773694b080d1dfbd5ede32337dcf948fb453dfc2cb28388f6ce5a"
+    },
+    "shipping_loading_sort.py": {
+      "sha256": "5b277c49c5c45dc353e4d594664967f415e7b79bde25687fed3f804e537216c7"
+    },
+    "shipping_preview_verification.py": {
+      "sha256": "be6b3273ecfabb960f1ae867683e129ba9659302085c00d05f04e3eb9610c7ec"
+    },
+    "shipping_priority.py": {
+      "sha256": "c9da98d79f61524aa5b6bc9fcff9fb0b247cce8f4196c343d8d99f07db3698ec"
+    },
+    "shipping_sort_settings.py": {
+      "sha256": "c7683df17b8eac7acf4f0381b4fb67696af81dd93b4eabb2a54017ba03b65dc4"
+    },
+    "shipping_store.py": {
+      "sha256": "91cf583893c93a3c6fa00f9756dac87693d563f67485cedaf51cdd2455bd67fd"
+    },
+    "shipping_style.py": {
+      "sha256": "116339b7ce5749d739e6c0c1e0966709a5f8ade933b934b9883dba5af270c6e6"
+    },
+    "shipping_summary.py": {
+      "sha256": "6ee89ec7363280b99f3575f0b8abc4b5c40e57b8b01c6c9cd28275e77d6bfc63"
+    },
+    "shipping_trash.py": {
+      "sha256": "c158b393d44c8da3d1f698a3582cb33b10e633ea94d5d5ea0dcad673b2fbc075"
+    },
+    "shipping_ui.py": {
+      "sha256": "8678bde5274bbb7246335c6bbf392e1a2135b02683a4c8ba2835e0a7941b0dfa"
+    },
+    "shipping_verification.py": {
+      "sha256": "2639f97df7b7b2a6355124d8aa4fd851cc7058ec361fde80535ee7ea306ffe2e"
+    },
+    "shipping_widgets.py": {
+      "sha256": "cc2c7b37d3cd689c19cdd0e2461a37e7b9b2fffc267c935d899ea3f3760f3477"
+    },
+    "shortcut_verification.py": {
+      "sha256": "010ccfb5c5784370014b22d4c3aaeb9eec26a90fc0f762abea51884b80355c9a"
+    },
+    "single_instance.py": {
+      "sha256": "0315f7bf99344c24e78c2e05a88f52b2631191a4cee508a604003fb9b3345521"
+    },
+    "smoke.py": {
+      "sha256": "c938e92919b1ec84ee7b1cdfab56d8f5d30314aefc85da3f0a62aa9ba9e4d02a"
+    },
+    "sorting_verification.py": {
+      "sha256": "e837487726c6455aa9aaec98d58067d1fded30366b90d679eacabd6a68f8b2a3"
+    },
+    "startup_verification.py": {
+      "sha256": "1e4c76f3a3c6ffb4eaeb09618b332e5e5972ac1e7333bb2541588a84b97e502b"
+    },
+    "text_difference.py": {
+      "sha256": "0b5971067c1261380101c363aba92ac503b0d91c601c4efd637f4d60024ef647"
+    },
+    "trash_ui.py": {
+      "sha256": "effee0191ea321cefe3b23ccb4f1a403f05fcb242fc555421a2764f0cb734832"
+    },
+    "tray_controller.py": {
+      "sha256": "eeb50da90ac7b2b6366347a2699e6e73da9dd958fb5af81aba88ab9178d87557"
+    },
+    "tray_notice.py": {
+      "sha256": "3295a0bf49f6e36a83792cc78386dd35ffb4447c24c3e8572765abfb36532246"
+    },
+    "tray_verification.py": {
+      "sha256": "fde1fba52d1a240ed6610ba1406dba4493c2fd27cbd802b2ff3b80c8f5137ef5"
+    },
+    "ui_layout.py": {
+      "sha256": "6b15803c8ff93c3aef0f42690c0cfc7e81114f54db2cab14348b8efbd36e23b1"
+    },
+    "UniOCR.spec": {
+      "sha256": "c078dcc77763b80eecbf687d26940be8d000cde14b45c4bb047a071b1f2bc836"
+    },
+    "verification.py": {
+      "sha256": "3b7629ef8f9453669d6279b4138f6b8c24fb23d56af6e33f9e84d4192dfb06c0"
+    },
+    "visit_classification.py": {
+      "sha256": "27425e1db1cec686d2974ffe997f402ed76d6c34f2c6a16d6258aacbc7737bdf"
+    },
+    "visit_shipping.py": {
+      "sha256": "4ac562509cc5da00555e4b8964508963466166fb6374feb5cea8cd4589543639"
+    },
+    "visit_verification.py": {
+      "sha256": "75495890de7d645d3e046a8c5da12425a73d6580283626f9b9fe9fe652e234a1"
+    },
+    "windows_startup.py": {
+      "sha256": "c3b23474d6fc20e616e25c5526d6e9805a2dd3ba5346fc49d01d7947741db196"
+    },
+    "assets\\ShippingHelper.version": {
+      "sha256": "de14d86f09fffd5806d1888fce55c6676085081e19513c7a1637581896d355b9"
+    },
+    "assets\\uniocr.ico": {
+      "sha256": "668f3a9b5d75236725e28236a463910c541ff6dd5a7afa27948a5406423cce9c"
+    },
+    "assets\\uniocr.png": {
+      "sha256": "926139f8a84718cac0fc8dbe079944c939fc00e7fbd66df22a06d4cdb796b7b4"
+    },
+    "assets\\uniocr.svg": {
+      "sha256": "c76a15d6b4a2e3101a28cd10972407f1d079b458b79481267e363b4fc4f3ff9f"
+    },
+    "models\\ch_PP-OCRv5_det_mobile.onnx": {
+      "sha256": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae"
+    },
+    "models\\korean_PP-OCRv5_rec_mobile.onnx": {
+      "sha256": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b"
+    },
+    "models\\manifest.json": {
+      "sha256": "29f2a48d0348bb6bc95766e7f139982abd2f2c8a3aaa15add470d9fa581dd9be"
+    },
+    "tests\\conftest.py": {
+      "sha256": "de4932fc0f6e4cc63a0f235862005fea31d942b0041a5bfe310550c33bf6cee9"
+    },
+    "tests\\test_app.py": {
+      "sha256": "27bc2bae7e4479426894694fa5f5fc9d9e80632150ca666e65b3422e6a078d0d"
+    },
+    "tests\\test_capture.py": {
+      "sha256": "d634bc6f3f4a83eaebbeebcb678732354f27f84dfad73980949b162212fe229a"
+    },
+    "tests\\test_capture_clipboard.py": {
+      "sha256": "adfb55c07507221929bd472ade2ca714bb700ac4c101b7ff4f76fb031364aac5"
+    },
+    "tests\\test_checklist_click.py": {
+      "sha256": "bee7419c21eb1b8f7a62d0f81915b47d47c1bdc74f60e152c5efa6f8c3ed8ef7"
+    },
+    "tests\\test_classification_review.py": {
+      "sha256": "fa13c3205cd580d30bead2e98171ea24894b98226b655702ad029bf7ef6af4be"
+    },
+    "tests\\test_clipboard_image.py": {
+      "sha256": "ca57ac2afacf8dd090491d24703769987eaffebd72d14302d621883cc28a9e68"
+    },
+    "tests\\test_clipboard_qa_input.py": {
+      "sha256": "98a4c0ac4c12c4b03e7308d455bdf00d43dc79afa9ebd43cce0b598f8796ccf2"
+    },
+    "tests\\test_compact_shipping.py": {
+      "sha256": "72ab653c27c188d81cd9718f42993961e8a473f7474502f1af1779514f65749e"
+    },
+    "tests\\test_confidence_rotation.py": {
+      "sha256": "b7195342e4d894b84c42cf5249ba982926eeb2749228429473eb8a3e54eb5b72"
+    },
+    "tests\\test_daily_intake.py": {
+      "sha256": "2aea9d4b61e45c799d308d548610cfb798076ee5e107d7aada788dd5a80c2f44"
+    },
+    "tests\\test_date_reread.py": {
+      "sha256": "5c873e2b85ac48fad3f60c7034ee14a85df26adff670c4d60f7cd5298ba3bf29"
+    },
+    "tests\\test_destination_dictionary.py": {
+      "sha256": "8dd840d86e25e188497c6d572d997900f6fa5474e137f1f11bbdfa0e8246bcaf"
+    },
+    "tests\\test_destination_suggestions.py": {
+      "sha256": "8ecf0d05f39a99a51d5f564b37ffb84517af30f474222517d00afb282c983934"
+    },
+    "tests\\test_dictionary_ui.py": {
+      "sha256": "6896bd26b6543ebd36827fb6cf39e6551571f01e34ec2e35b4cf1b5c363a7544"
+    },
+    "tests\\test_dispatch_calendar.py": {
+      "sha256": "8551b90fb903dd23a87764658836a383be11c4a0500079c62cf094d494bbe849"
+    },
+    "tests\\test_dispatch_calendar_ui.py": {
+      "sha256": "7162633cda816fe62e22ea4d7926b7aa7856c0ed8275995d25e7e27d74b7e57b"
+    },
+    "tests\\test_dispatch_origin.py": {
+      "sha256": "26ff4e1f0aeb164852c6dabc6713c80fae1a4b232f4fe6156ac0057afccb20a7"
+    },
+    "tests\\test_dispatch_plan.py": {
+      "sha256": "4ff9caee81812273d374e0b173fc0efb957bf6140fa38c956d0814ad65b98fb1"
+    },
+    "tests\\test_dispatch_ui.py": {
+      "sha256": "4b0f6a624677863eb123b92a9132dc8279fbe9ab06d9156fc5fedcb33facb5db"
+    },
+    "tests\\test_document_list.py": {
+      "sha256": "ad98c79972c550ae9c063590758716717af9057d3938fe732dc0c037b7cf1b56"
+    },
+    "tests\\test_editor_focus.py": {
+      "sha256": "9a2528d84d35ebe35eb82288323531c2d29f6019b90d9b05ddce89c514e3f9ff"
+    },
+    "tests\\test_file_drop.py": {
+      "sha256": "bc75707e0d1bea12dd01cbc83fda0f4d99ee0139bfd806832032b037311f404c"
+    },
+    "tests\\test_hotkey_settings.py": {
+      "sha256": "d52af8cfcc980a72458269d63c0fb885fa0b1c92726a590597d080268ce51b46"
+    },
+    "tests\\test_information_ui.py": {
+      "sha256": "61fc6236d55bc3a6ae75ade048c3f48aee492edd35b9379a66d3f8415b1f77e0"
+    },
+    "tests\\test_instance_observation.py": {
+      "sha256": "255537ce2b6cce8c574c83dddd0c1b50b635c19e1a1a81966a9fb30687d6a55e"
+    },
+    "tests\\test_jl_dispatch.py": {
+      "sha256": "947d8ab13246619633698542606b06074f7da119cc480ef829825ea9bf508aa3"
+    },
+    "tests\\test_jl_ui.py": {
+      "sha256": "3205984da47dfadbe0d47630e90f85a96331755dbad4415b89af65861723bfb4"
+    },
+    "tests\\test_loading_sort.py": {
+      "sha256": "6f9431e1e2d7d5b3b43771a728e2ce902093712782aad793b186c8b6209f2380"
+    },
+    "tests\\test_numeric_correction.py": {
+      "sha256": "b8d696da81c5c8e2335dd2a48baa232c829ded5f7eb248b9bf67cc8261ae5566"
+    },
+    "tests\\test_numeric_v16.py": {
+      "sha256": "f2274dadf6e9435dc3cbe3122d160a1d78a29880b0e22a58e4b14192c80e72de"
+    },
+    "tests\\test_numeric_v17.py": {
+      "sha256": "4108ca8f01a5e67ba2a042ecf9b355e0b2bb7230ebce01a8e626ec8cb949bcfb"
+    },
+    "tests\\test_numeric_v18.py": {
+      "sha256": "f8f19a636f836238d50086a3169936b1359dc32aa03254bb4ff0299a0d80a881"
+    },
+    "tests\\test_page_state.py": {
+      "sha256": "79c394a9bf0e45faf993eecfc2cffa39c9ac50ed5b9b895c74485afa5a180dce"
+    },
+    "tests\\test_preparation_filter.py": {
+      "sha256": "df679a2937815c02b3e708df0be8ac57ad7e338c62e28ff60ed5061ffc94b23e"
+    },
+    "tests\\test_preview_copy.py": {
+      "sha256": "f2771c82b91c94efb9eed61494fd0b16e7f2a67495ac3203009217112bdc6b9c"
+    },
+    "tests\\test_proof_storage.py": {
+      "sha256": "50ea198242bea97ea1f6fe001f6c6c38f7eeaea86f86834dedc231f0d64b3293"
+    },
+    "tests\\test_proof_ui.py": {
+      "sha256": "039aa12395d1542f2156c9f599d7705d2e25ec9fda1830fb5dff18094400568e"
+    },
+    "tests\\test_recognition_lifecycle.py": {
+      "sha256": "853fc3e3e3f9974cd02e67fc041be88d6a09def1cbd3e00b4ace26f99eee259e"
+    },
+    "tests\\test_region.py": {
+      "sha256": "ed143c8512cb1ca6cce2dce8f7981ec12fcac9f60a5372f1c68649370b763d5a"
+    },
+    "tests\\test_regional_dispatch.py": {
+      "sha256": "7ee1c3e6878ec64bda1b7149db318b324bea00a5799771703b7dd931e696ccd1"
+    },
+    "tests\\test_regional_workflow.py": {
+      "sha256": "8fe696b4fc0b0e56cb8d9ac793e66604553a09f6e710eb0d842ff51d197b13de"
+    },
+    "tests\\test_region_comparison.py": {
+      "sha256": "261677d885f52e6381002daa1c14beb3c5196ffeac707fc7a58ae5e9d346c1e9"
+    },
+    "tests\\test_request_dates.py": {
+      "sha256": "eca757f70e8a93f3ad00c74d59a7e5b81ed410cc13140fcf5260be60aa31e474"
+    },
+    "tests\\test_request_dictionary.py": {
+      "sha256": "a55308da0d5c219b3c9f4c3170e0813787d879576a4e30fd88c3d4aa9740936f"
+    },
+    "tests\\test_request_document.py": {
+      "sha256": "958efac7cd343916faf489a8290546e452ab3b70821d3e94cf3d6a4a40cf3c66"
+    },
+    "tests\\test_request_layout.py": {
+      "sha256": "63079d7dc88f90c4c4a533424dabec35a435f3e4070cc26f71e7dd0286b1c7bf"
+    },
+    "tests\\test_request_review.py": {
+      "sha256": "7ec9f1e67e8fd9831fe428607522fa5b7a790906ef49bb8f411f71a327b25f09"
+    },
+    "tests\\test_request_split.py": {
+      "sha256": "98ff6794910418163ee3b7a807b8623b6ee9841ea31503f2589688e40f2e03e8"
+    },
+    "tests\\test_request_storage.py": {
+      "sha256": "5bcecb9b1edde12dded46b38c52dc0af4d87172cc8c8baee2ffd7be64c05d33e"
+    },
+    "tests\\test_request_tables.py": {
+      "sha256": "2d2ff89362961b4be7c8efe3716a22faa1f29a946c1b08e78cf23461df5f3e1a"
+    },
+    "tests\\test_review_navigation.py": {
+      "sha256": "36d3d1d78d3397c93693683a97e854d642a282a3172f3e916cce6e9d151ed934"
+    },
+    "tests\\test_row_focus.py": {
+      "sha256": "4d4dd95488e5ca3d7dc9c9f0120fe653e0b75d829b1749cf6c9f250d3ed2d2ed"
+    },
+    "tests\\test_sample_diagnostics.py": {
+      "sha256": "138cfd7d879e80d3f5f58bd5a6b1dcbf0a684473e962cb9e6792afa484217659"
+    },
+    "tests\\test_sample_forms.py": {
+      "sha256": "0e0e3662b6f32e2ca088cce69455152683f8236d206cbce3aab20dceb062d109"
+    },
+    "tests\\test_session_state.py": {
+      "sha256": "dcf4b861c3d028ff78d35ff1a1567eed9b17483131081f66d230d5d6ffdbfff1"
+    },
+    "tests\\test_shipping_preview.py": {
+      "sha256": "5abdb0aae3d1e3d10bd2f71268386cdcf7150cd084871e844c60e08d1908222b"
+    },
+    "tests\\test_shipping_priority.py": {
+      "sha256": "f650ad188d49c1eb53881a967cf3ed399278639bb6df815e091147bb7511acae"
+    },
+    "tests\\test_shipping_readability.py": {
+      "sha256": "634798554ec74fb3aef49d5cf7980d3e8885ab5c4d577b9499d3c1c009d5c48e"
+    },
+    "tests\\test_shipping_redesign.py": {
+      "sha256": "3864ddd94190f519bfa2ce1bfb7138f5af4ada657d4762b1a0ed21fcdd0f337d"
+    },
+    "tests\\test_shipping_sort_settings.py": {
+      "sha256": "e1536ae5d0b2bf4e48bc16f88000982172eba72821b68fd506e68893061c4b96"
+    },
+    "tests\\test_shipping_sort_ui.py": {
+      "sha256": "44a35c886af680c57882fa50445786cb807755d3c0dafe496de56e26f5cdf290"
+    },
+    "tests\\test_shipping_store.py": {
+      "sha256": "c4b1f96a55ceb3893c7f209ab2151dbcc52b247f69c2025a291026100b17ed63"
+    },
+    "tests\\test_shipping_trash.py": {
+      "sha256": "0901dcac7083be107b4246c2b828e012e82a6612f51bff71fb1819e85e8d3187"
+    },
+    "tests\\test_shipping_ui.py": {
+      "sha256": "8bbf3c95b37dadddce3da84b44d016bc730715b9c108dcc508efd4a9ffe89369"
+    },
+    "tests\\test_single_instance.py": {
+      "sha256": "7474f650df0a8ef78af9d1361873806ac74a172702beda112d02b7ba7a049f08"
+    },
+    "tests\\test_startup.py": {
+      "sha256": "ddaf1049118a4bfee21871899d938e4f3c969716f3ff7cfba7b8914202b27a54"
+    },
+    "tests\\test_text_difference.py": {
+      "sha256": "2ac3f5c8ea910fdd01759e24c7e8000be2c53bb01e308d750e7de97955e90069"
+    },
+    "tests\\test_tray.py": {
+      "sha256": "4e81324457a89ed305f24e3eb8787669b521b35e3ce9b336fc3032f0821de9ef"
+    },
+    "tests\\test_ui_layout.py": {
+      "sha256": "8e4c4d183a2c7bcf6d8f9da37c8edd52f53e7ce3dd7848a52839e8df0cab7116"
+    },
+    "tests\\test_visit_shipping.py": {
+      "sha256": "2c88a1e812a05aa985ef5a05dc580fbc9a1f8ac01c3bf1ecbc1391374d5d999f"
+    },
+    "tests\\test_visual_refresh.py": {
+      "sha256": "577b8141f5ba502634e316d8f3c14bdd5716c7d85873ae55a129dc1dc9e7c2ab"
+    },
+    "tests\\test_workflow_focus.py": {
+      "sha256": "fd1ca30564782c8e3c58a2f130ff6f26d3d8389e380959dc39746c4946d2faa1"
+    },
+    "THIRD_PARTY\\INVENTORY.txt": {
+      "sha256": "78bf0e062a00731db8a4ebc22cf08bf4e90c710dd7993e5d3e7ba48c5cca529b"
+    },
+    "THIRD_PARTY\\MODEL-NOTICE.txt": {
+      "sha256": "8725bfa541f83591a09e122cd5ffdff255fbf11ba0fd660b9ea9ef2c228b86a8"
+    },
+    "THIRD_PARTY\\Python\\LICENSE.txt": {
+      "sha256": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a"
+    },
+    "THIRD_PARTY\\Qt\\GPL-2.0-only.txt": {
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "THIRD_PARTY\\Qt\\GPL-3.0-only.txt": {
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "THIRD_PARTY\\Qt\\LGPL-3.0-only.txt": {
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "THIRD_PARTY\\altgraph\\altgraph-0.17.5.dist-info\\LICENSE": {
+      "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46"
+    },
+    "THIRD_PARTY\\certifi\\certifi-2026.10.19.dist-info\\licenses\\LICENSE": {
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    "THIRD_PARTY\\charset-normalizer\\charset_normalizer-3.5.2.dist-info\\licenses\\LICENSE": {
+      "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
+    },
+    "THIRD_PARTY\\colorama\\colorama-0.4.6.dist-info\\licenses\\LICENSE.txt": {
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+    },
+    "THIRD_PARTY\\colorlog\\colorlog-6.12.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "b1d9082bc483623fd59fc7279b457f0e40d942a76426cde257239e04dfe4125a"
+    },
+    "THIRD_PARTY\\idna\\idna-3.20.dist-info\\licenses\\LICENSE.md": {
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    "THIRD_PARTY\\numpy\\numpy\\ma\\LICENSE": {
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+    },
+    "THIRD_PARTY\\numpy\\numpy\\random\\LICENSE.md": {
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+    },
+    "THIRD_PARTY\\numpy\\numpy\\_core\\include\\numpy\\random\\LICENSE.txt": {
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\LICENSE.txt": {
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\ma\\LICENSE": {
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\LICENSE.md": {
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\fft\\pocketfft\\LICENSE.md": {
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\linalg\\lapack_lite\\LICENSE.txt": {
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\distributions\\LICENSE.md": {
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\mt19937\\LICENSE.md": {
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\pcg64\\LICENSE.md": {
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\philox\\LICENSE.md": {
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\sfc64\\LICENSE.md": {
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\random\\src\\splitmix64\\LICENSE.md": {
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\include\\numpy\\libdivide\\LICENSE.txt": {
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\src\\highway\\LICENSE": {
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\src\\multiarray\\dragon4_LICENSE.txt": {
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\src\\common\\pythoncapi-compat\\COPYING": {
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\src\\npysort\\x86-simd-sort\\LICENSE.md": {
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+    },
+    "THIRD_PARTY\\numpy\\numpy-2.5.4.dist-info\\licenses\\numpy\\_core\\src\\umath\\svml\\LICENSE": {
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+    },
+    "THIRD_PARTY\\omegaconf\\omegaconf-2.4.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "b31375ed5d5cbe7ec2d0c4c14df8afa7a8e5501bbe25f70b6cbc461685f4b91a"
+    },
+    "THIRD_PARTY\\omegaconf\\omegaconf-2.4.0.dist-info\\licenses\\ATTRIBUTION\\LICENSE-antlr4": {
+      "sha256": "3db1fb3ee79a4b4f9918fc4d0f6133bf18a3cf787f126cd22f8aa9b862281c0c"
+    },
+    "THIRD_PARTY\\onnxruntime\\onnxruntime\\LICENSE": {
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    },
+    "THIRD_PARTY\\opencv-python-headless\\cv2\\LICENSE-3RD-PARTY.txt": {
+      "sha256": "c1d60169b55cee56452b227c2fd2a7b9ddda3dd3741065f1c6201072be73fadb"
+    },
+    "THIRD_PARTY\\opencv-python-headless\\cv2\\LICENSE.txt": {
+      "sha256": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107"
+    },
+    "THIRD_PARTY\\opencv-python-headless\\opencv_python_headless-5.0.0.93.dist-info\\LICENSE-3RD-PARTY.txt": {
+      "sha256": "c1d60169b55cee56452b227c2fd2a7b9ddda3dd3741065f1c6201072be73fadb"
+    },
+    "THIRD_PARTY\\opencv-python-headless\\opencv_python_headless-5.0.0.93.dist-info\\LICENSE.txt": {
+      "sha256": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107"
+    },
+    "THIRD_PARTY\\packaging\\packaging\\licenses\\_spdx.py": {
+      "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+    },
+    "THIRD_PARTY\\packaging\\packaging\\licenses\\__init__.py": {
+      "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+    },
+    "THIRD_PARTY\\packaging\\packaging-26.3.dist-info\\licenses\\LICENSE": {
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "THIRD_PARTY\\packaging\\packaging-26.3.dist-info\\licenses\\LICENSE.APACHE": {
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "THIRD_PARTY\\packaging\\packaging-26.3.dist-info\\licenses\\LICENSE.BSD": {
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "THIRD_PARTY\\pefile\\pefile-2024.8.26.dist-info\\LICENSE": {
+      "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3"
+    },
+    "THIRD_PARTY\\pillow\\pillow-13.0.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+    },
+    "THIRD_PARTY\\protobuf\\protobuf-7.36.2.dist-info\\LICENSE": {
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    "THIRD_PARTY\\pyclipper\\pyclipper-1.4.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "73c25539e7fb486b834c33747d579e0bc56c0f984294c88f3cb2329420ba300f"
+    },
+    "THIRD_PARTY\\pyinstaller\\pyinstaller-6.22.3.dist-info\\licenses\\COPYING.txt": {
+      "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+    },
+    "THIRD_PARTY\\pyinstaller-hooks-contrib\\pyinstaller_hooks_contrib-2026.9.dist-info\\licenses\\LICENSE": {
+      "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\LICENSES\\Apache-2.0.txt": {
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\LICENSES\\BSD-3-Clause.txt": {
+      "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\LICENSES\\CC-BY-4.0.txt": {
+      "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\abseil.txt": {
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\agg23.txt": {
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\fast_float.txt": {
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\freetype.txt": {
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\icu.txt": {
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\lcms.txt": {
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\libjpeg_turbo.ijg": {
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\libjpeg_turbo.md": {
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\libopenjpeg.txt": {
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\libpng.txt": {
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\llvm-libc.txt": {
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\pdfium-binaries.txt": {
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\pdfium.txt": {
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\simdutf.txt": {
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+    },
+    "THIRD_PARTY\\pypdfium2\\pypdfium2-5.14.0.dist-info\\licenses\\data\\windows_x64\\BUILD_LICENSES\\zlib.txt": {
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+    },
+    "THIRD_PARTY\\PySide6\\pyside6-6.12.0.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\PySide6_Addons\\pyside6_addons-6.12.0.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\PySide6_Essentials\\pyside6_essentials-6.12.0.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\PySide6_Pdf\\pyside6_pdf-6.12.0.140.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\PySide6_WebEngine\\pyside6_webengine-6.12.0.140.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\pywin32-ctypes\\pywin32_ctypes-0.2.3.dist-info\\LICENSE.txt": {
+      "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9"
+    },
+    "THIRD_PARTY\\PyYAML\\pyyaml-6.0.3.dist-info\\licenses\\LICENSE": {
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+    },
+    "THIRD_PARTY\\rapidocr\\rapidocr-3.10.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333"
+    },
+    "THIRD_PARTY\\rapidocr\\rapidocr-3.10.0.dist-info\\licenses\\MODEL_LICENSES.md": {
+      "sha256": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153"
+    },
+    "THIRD_PARTY\\requests\\requests-2.34.2.dist-info\\licenses\\LICENSE": {
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "THIRD_PARTY\\requests\\requests-2.34.2.dist-info\\licenses\\NOTICE": {
+      "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\config\\NOTICE": {
+      "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\config\\_validate_pyproject\\NOTICE": {
+      "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\autocommand-2.2.2.dist-info\\LICENSE": {
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\backports.tarfile-1.2.0.dist-info\\LICENSE": {
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\jaraco.text-4.0.0.dist-info\\LICENSE": {
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\licenses\\LICENSE": {
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\jaraco_context-6.1.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\jaraco_functools-4.4.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\more_itertools-10.8.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\packaging\\licenses\\_spdx.py": {
+      "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\packaging\\licenses\\__init__.py": {
+      "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\packaging-26.3.dist-info\\licenses\\LICENSE": {
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\packaging-26.3.dist-info\\licenses\\LICENSE.APACHE": {
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\packaging-26.3.dist-info\\licenses\\LICENSE.BSD": {
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\platformdirs-4.4.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\tomli-2.4.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\wheel-0.46.3.dist-info\\licenses\\LICENSE.txt": {
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools\\_vendor\\zipp-3.23.0.dist-info\\licenses\\LICENSE": {
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+    },
+    "THIRD_PARTY\\setuptools\\setuptools-84.2.1.dist-info\\licenses\\LICENSE": {
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+    },
+    "THIRD_PARTY\\shapely\\shapely-2.2.0.dist-info\\licenses\\LICENSE.txt": {
+      "sha256": "e8cd7d34604d2758ff589f0f34d6ed79c3f7fb14aaf5e12fb09221421391a3bf"
+    },
+    "THIRD_PARTY\\shapely\\shapely-2.2.0.dist-info\\licenses\\LICENSE_GEOS": {
+      "sha256": "7233baa9a7d4a17257b357706b7dbdc4b675e5ca45425b3418673b16990cf239"
+    },
+    "THIRD_PARTY\\shapely\\shapely-2.2.0.dist-info\\licenses\\LICENSE_win32": {
+      "sha256": "fdbb2abb8c598c8888755b52340bddcee38668a2def23e51e7d9e3f187bb8d51"
+    },
+    "THIRD_PARTY\\shiboken6\\shiboken6-6.12.0.dist-info\\licenses\\LicenseRef-Qt-Commercial.txt": {
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    "THIRD_PARTY\\six\\six-1.17.0.dist-info\\LICENSE": {
+      "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0"
+    },
+    "THIRD_PARTY\\tqdm\\tqdm-4.70.1.dist-info\\licenses\\LICENCE": {
+      "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+    },
+    "THIRD_PARTY\\urllib3\\urllib3-2.8.0.dist-info\\licenses\\LICENSE.txt": {
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    }
+  }
+}

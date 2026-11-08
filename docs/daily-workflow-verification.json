@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "release_status": "prototype_with_known_native_failure",
+  "tests": {
+    "tests": 773,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "reports": {
+    "daily": {
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Checks": 28,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-095517-707\\scale-1",
+          "Factor": 1.0,
+          "Ratio": 1.0
+        },
+        {
+          "ReopenChecks": 7,
+          "Checks": 28,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261030-095517-707\\scale-2",
+          "Factor": 2.0,
+          "Ratio": 2.0
+        }
+      ],
+      "Passed": true,
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B",
+      "Mode": "standalone-exe"
+    },
+    "request": {
+      "Passed": true,
+      "Mode": "standalone-exe",
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B",
+      "Scales": [
+        {
+          "Ratio": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-095755-801\\scale-1",
+          "Checks": 27,
+          "Factor": 1.0,
+          "ReopenChecks": 13
+        },
+        {
+          "ReopenChecks": 13,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261030-095946-591\\scale-2",
+          "Ratio": 2.0,
+          "Checks": 27,
+          "Factor": 2.0
+        }
+      ],
+      "SelectionNote": "Independent scale 1 and scale 2 passes from separate runs; first two-scale isolated run crashed at scale 2 before report. Not a claim that the failed run passed."
+    },
+    "shipping": {
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B",
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-100037-896\\scale-1",
+          "Factor": 1.0,
+          "Checks": 74
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261030-100037-896\\scale-2",
+          "Factor": 2.0,
+          "Checks": 74
+        }
+      ],
+      "Passed": true,
+      "Mode": "standalone-exe"
+    },
+    "calendar": {
+      "Scales": [
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261030-100127-536\\scale-1",
+          "Checks": 31,
+          "Ratio": 1.0,
+          "ReopenChecks": 10,
+          "Factor": 1.0
+        },
+        {
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\calendar-20261030-100127-536\\scale-2",
+          "Checks": 31,
+          "Ratio": 2.0,
+          "ReopenChecks": 10,
+          "Factor": 2.0
+        }
+      ],
+      "Passed": true,
+      "Mode": "standalone-exe",
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B"
+    },
+    "filter": {
+      "Passed": true,
+      "Mode": "standalone-exe",
+      "Scales": [
+        {
+          "ReopenChecks": 7,
+          "Ratio": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261030-100207-431\\scale-1",
+          "Factor": 1.0,
+          "Checks": 31
+        },
+        {
+          "ReopenChecks": 7,
+          "Ratio": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261030-100207-431\\scale-2",
+          "Factor": 2.0,
+          "Checks": 31
+        }
+      ],
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B"
+    },
+    "dictionary": {
+      "Scales": [
+        {
+          "Checks": 25,
+          "Factor": 1.0,
+          "ReopenChecks": 7,
+          "Ratio": 1.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-100239-031\\scale-1"
+        },
+        {
+          "Checks": 25,
+          "Factor": 2.0,
+          "ReopenChecks": 7,
+          "Ratio": 2.0,
+          "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261030-100239-031\\scale-2"
+        }
+      ],
+      "Mode": "standalone-exe",
+      "SHA256": "FA42E081188EC24671E65FC50CECA971C701BEA3C0633C974FA560081A813C8B",
+      "Passed": true
+    }
+  },
+  "exe_sha256": "fa42e081188ec24671e65fc50ceca971c701bea3c0633c974fa560081a813c8b",
+  "signature": "NotSigned",
+  "preservation": {
+    "settings": true,
+    "production_run": true,
+    "old_releases": true
+  },
+  "preserved_releases": 15,
+  "old_reader": {
+    "passed": true,
+    "previous_reader": "3.0 PrepFilter",
+    "cases": 3,
+    "reads_unknown_customer": true,
+    "read_without_file_change": true,
+    "limitation": "Previous EXE has no intake/review views or receipt-day membership; it may reject editing new unknown-customer cases."
+  },
+  "base_schema_and_dataclasses_unchanged_ast": true,
+  "ocr_window_and_dispatch_rules_unchanged_ast": true,
+  "classification_engine_models_clipboard_unchanged_hash": true,
+  "changed_product_files": [
+    "README.txt",
+    "app.py",
+    "dispatch_calendar.py",
+    "dispatch_plan.py",
+    "request_review.py",
+    "request_verification.py",
+    "shipping_app.py",
+    "shipping_store.py",
+    "shipping_ui.py",
+    "shipping_widgets.py",
+    "tests\\test_preparation_filter.py"
+  ],
+  "added_product_files": [
+    "daily_verification.py",
+    "request_intake.py",
+    "tests\\test_daily_intake.py"
+  ],
+  "new_intake_extension_version": 1,
+  "synthetic_only": true,
+  "known_native_failure": {
+    "run": "verification/request-20261030-095755-801",
+    "scale": 2,
+    "report_written": false,
+    "windows_error_time": "2026-10-30 09:58:19 +09:00",
+    "faulting_module": "_yaml.cp312-win_amd64.pyd",
+    "exception_code": "0xc0000005",
+    "root_cause": "Not established",
+    "resolved": false,
+    "rerun": "verification/request-20261030-095946-591",
+    "rerun_passed": true
+  },
+  "legacy_443_frozen_suite_rerun": false,
+  "unverified": [
+    "Actual company workflow/form accuracy",
+    "Other PCs/Windows",
+    "Physical mixed DPI",
+    "Manual Korean IME/Explorer OLE drop",
+    "Actual reboot/login",
+    "Large data/performance comparisons",
+    "Power loss/disk failure"
+  ]
+}

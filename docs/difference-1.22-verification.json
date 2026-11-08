@@ -1,0 +1,77 @@
+{
+  "version": "1.22",
+  "tests": {
+    "tests": 531,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "existing_tests": 507,
+  "new_tests": 24,
+  "legacy_exe_checks": 399,
+  "exe_passed": true,
+  "scaled_gui_checks_per_scale": 150,
+  "exe_sha256": "57654ab9927ad9ea13faa6fd6accd85d5115d74a7072e7d4ec6083ca22c189a5",
+  "scales": [
+    {
+      "Factor": 1.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-193108-232\\scale-1",
+      "Checks": 150,
+      "Ratio": 1.0
+    },
+    {
+      "Factor": 1.25,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-193108-232\\scale-1-25",
+      "Checks": 150,
+      "Ratio": 1.25
+    },
+    {
+      "Factor": 1.5,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-193108-232\\scale-1-5",
+      "Checks": 150,
+      "Ratio": 1.5
+    },
+    {
+      "Factor": 1.75,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-193108-232\\scale-1-75",
+      "Checks": 150,
+      "Ratio": 1.75
+    },
+    {
+      "Factor": 2.0,
+      "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\layout-20261025-193108-232\\scale-2",
+      "Checks": 150,
+      "Ratio": 2.0
+    }
+  ],
+  "baseline_changed_files": [
+    "README.txt",
+    "app.py",
+    "layout_verification.py",
+    "region_comparison.py"
+  ],
+  "added_source_files": [
+    "text_difference.py",
+    "difference_verification.py",
+    "tests/test_text_difference.py"
+  ],
+  "old_release_checksums_unchanged": [
+    "UniOCR-1.18-relocated",
+    "UniOCR-1.19-P1",
+    "UniOCR-1.20-P2",
+    "UniOCR-1.21-Region-Compare"
+  ],
+  "evidence": {
+    "tests": "verification/tests-20261025-192628-653",
+    "exe": "verification/exe-20261025-192954-556",
+    "layout": "verification/layout-20261025-193108-232",
+    "build": "verification/build-20261025-192639-337"
+  },
+  "limits": [
+    "One Windows 11 PC; process scaling is not mixed-DPI hardware validation",
+    "Other PC, Windows 10, actual reboot/login and native Explorer drag unverified",
+    "Color fixture is a controlled UI test, not recognition accuracy measurement",
+    "Repeated or ambiguous text can have alternative alignments; displayed counts are not minimal edit distance"
+  ]
+}
