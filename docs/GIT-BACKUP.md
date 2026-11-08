@@ -13,3 +13,10 @@ Git 보관 준비에서는 실행 소스·저장 형식·업무 규칙을 바꾸
 기존 검증 지문과 소스 바이트를 보존하기 위해 `.gitattributes`에서 줄바꿈 자동 변환을 끕니다. `data/` 제외 규칙에 걸리는 일부 제3자 `BUILD_LICENSES` 파일은 내용을 확인한 정확한 경로만 최초 커밋에 포함합니다. 실제 업무 자료를 이 예외에 포함하지 않습니다.
 
 로컬 커밋은 PC 안의 변경 기록입니다. 비공개 GitHub 저장소로 올린 경우에도 원본 업무 DB·요청서·증빙은 위 제외 원칙을 유지합니다. 앱 데이터는 기존 DB 백업·복원 기능으로 별도 관리합니다.
+
+## 저장소와 최초 기준점
+
+- 비공개 저장소: [unicrosoft/uniocr-shipping-helper](https://github.com/unicrosoft/uniocr-shipping-helper)
+- 기존 작업 브랜치: `codex/uniocr-3-phase1` (보관한 실제 소스 버전은 출고도우미 3.32)
+- 최초 기준 커밋: [91435eb](https://github.com/unicrosoft/uniocr-shipping-helper/commit/91435ebec7d0a4ecf349982e63c3e1bda40e55da)
+- 첫 업로드 후 원격 커밋과 로컬 커밋 일치를 확인했습니다. 이후 변경은 새 커밋으로 추가합니다.
