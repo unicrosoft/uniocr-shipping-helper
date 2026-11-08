@@ -62,7 +62,7 @@ def run(config_path):
                 try:
                     check(store.request_evidence(saved.id)==archive,'archive originals and date evidence survive closing and reopening DB')
                     check(store.get(saved.id)==saved and classify(store.request_evidence(saved.id)['packet']).record.visit_date==saved.visit_date,'saved date and archived evidence reproduce same classification')
-                    check(store.connection.execute('PRAGMA user_version').fetchone()[0]==5,'current database format preserved')
+                    check(store.connection.execute('PRAGMA user_version').fetchone()[0]==6,'current database format preserved')
                 finally:store.close()
             finally:
                 if win is not None:close(app,win);win=None

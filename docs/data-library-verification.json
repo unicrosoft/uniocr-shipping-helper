@@ -1,0 +1,365 @@
+{
+  "version": "0.1.0",
+  "app_version": "3.35",
+  "database_schema_changed": false,
+  "library_source": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installed_core": {
+    "tests": 5,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "installed_shipping": {
+    "tests": 24,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "app_regression": {
+    "tests": 1656,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tools": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_feature_count": 47,
+  "exe_suites": {
+    "shipping": {
+      "passed": true,
+      "scales": [
+        {
+          "Checks": 85,
+          "Factor": 1.0
+        },
+        {
+          "Checks": 85,
+          "Factor": 2.0
+        }
+      ],
+      "evidence": "shipping-20261108-214143-009"
+    },
+    "request": {
+      "passed": true,
+      "scales": [
+        {
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 13,
+          "Checks": 27
+        },
+        {
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 13,
+          "Checks": 27
+        }
+      ],
+      "evidence": "request-20261108-214159-974"
+    },
+    "dictionary": {
+      "passed": true,
+      "scales": [
+        {
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 7,
+          "Checks": 25
+        },
+        {
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 7,
+          "Checks": 25
+        }
+      ],
+      "evidence": "dictionary-20261108-214228-793"
+    },
+    "proofs": {
+      "passed": true,
+      "scales": [
+        {
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 8,
+          "Checks": 42
+        },
+        {
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 8,
+          "Checks": 42
+        }
+      ],
+      "evidence": "proofs-20261108-214241-032"
+    },
+    "jl": {
+      "passed": true,
+      "scales": [
+        {
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "ReopenChecks": 8,
+          "Checks": 43
+        },
+        {
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "ReopenChecks": 8,
+          "Checks": 43
+        }
+      ],
+      "evidence": "jl-20261108-214257-588"
+    },
+    "inquiry": {
+      "passed": true,
+      "scales": [
+        {
+          "Ratio": 1.0,
+          "Factor": 1.0,
+          "Checks": 52
+        },
+        {
+          "Ratio": 2.0,
+          "Factor": 2.0,
+          "Checks": 52
+        }
+      ],
+      "evidence": "inquiry-20261108-214310-772"
+    },
+    "samples25": {
+      "passed": true,
+      "scales": [
+        {
+          "Checks": 944,
+          "Factor": 1,
+          "Inputs": 25,
+          "EstimatedShipments": 8.0,
+          "Shipments": 25,
+          "Ratio": 1.0,
+          "PrivateDatabaseRemoved": true,
+          "DatedShipments": 24.0
+        },
+        {
+          "Checks": 944,
+          "Factor": 2,
+          "Inputs": 25,
+          "EstimatedShipments": 8.0,
+          "Shipments": 25,
+          "Ratio": 2.0,
+          "PrivateDatabaseRemoved": true,
+          "DatedShipments": 24.0
+        }
+      ],
+      "evidence": "samples25-20261108-214321-902"
+    }
+  },
+  "exe_ocr_checks": 444,
+  "exe_sha256": "bcbe7a56938644ff72e36fde5f642577d88f4b9bd8a39e4ea36703557e5247d8",
+  "format4_copy": {
+    "passed": true,
+    "input_version": 4,
+    "output_version": 6,
+    "input_copy_unchanged": true,
+    "implicit_upgrade_blocked": true,
+    "old_tables_identical_including_rowid_and_blobs": true,
+    "migration_backup_version": 4,
+    "migration_backup_logically_identical": true,
+    "reopen_records_and_originals_identical": true,
+    "new_tables": [
+      "delivery_events",
+      "delivery_meta",
+      "delivery_state",
+      "proof_events",
+      "proof_files",
+      "proof_meta",
+      "proof_pallets",
+      "proof_tasks"
+    ],
+    "production_database_opened": false,
+    "source_values_logged": false,
+    "preserved_table_count": 16
+  },
+  "preservation": {
+    "uniocr": {
+      "files": 13,
+      "unchanged": true
+    },
+    "release335": {
+      "files": 156,
+      "unchanged": true
+    },
+    "production": {
+      "binary_sha256_unchanged": true,
+      "size_and_mtime_unchanged": true,
+      "sqlite_opened": false,
+      "format_remains": 4
+    },
+    "baseline_copy_unchanged": true,
+    "app_changed_files": [
+      "delivery_storage.py",
+      "dispatch_calendar.py",
+      "dispatch_plan.py",
+      "dispatch_regions.py",
+      "dispatch_rules.py",
+      "jl_dispatch.py",
+      "jl_storage.py",
+      "proof_files.py",
+      "proof_storage.py",
+      "regional_calendar.py",
+      "regional_dispatch.py",
+      "request_classification.py",
+      "request_dates.py",
+      "request_dictionary.py",
+      "request_document.py",
+      "request_intake.py",
+      "request_schedule.py",
+      "request_storage.py",
+      "shipping_arrival.py",
+      "shipping_loading_sort.py",
+      "shipping_priority.py",
+      "shipping_query.py",
+      "shipping_store.py",
+      "shipping_trash.py",
+      "UniOCR.spec",
+      "visit_shipping.py"
+    ],
+    "app_added_files": [
+      "_uni_data_library.py"
+    ],
+    "standalone_ocr": {
+      "files": 348,
+      "unchanged": true
+    }
+  },
+  "code_parity": {
+    "passed": true,
+    "unchanged_definitions_after_import_relocation": 192,
+    "intentional_sqlite_infrastructure_changes": [
+      "_connect moved to uni_data.sqlite",
+      "_transaction delegates to shared transaction",
+      "backup delegates to shared verified non-overwrite backup; uncommitted connection rejected"
+    ],
+    "modules": [
+      "shipping_store",
+      "request_storage",
+      "request_intake",
+      "request_dictionary",
+      "dispatch_plan",
+      "shipping_trash",
+      "jl_storage",
+      "proof_storage",
+      "delivery_storage",
+      "shipping_query",
+      "visit_shipping",
+      "jl_dispatch",
+      "proof_files",
+      "shipping_arrival",
+      "shipping_priority",
+      "shipping_loading_sort",
+      "dispatch_rules",
+      "dispatch_regions",
+      "regional_dispatch",
+      "regional_calendar",
+      "dispatch_calendar"
+    ],
+    "extracted_contract_definitions_and_constants_identical": 21
+  },
+  "artifact": {
+    "passed": true,
+    "modules_identical_to_installed_wheel": 29,
+    "private_files_in_wheel": false,
+    "ast_syntax_checked": true,
+    "wheel_sha256": "f7aa00850cef9d3061363ca90d652b125e921b531018459f9fa76a10d71c4380",
+    "uniocr_model_files_absent_in_isolated_install": true
+  },
+  "initial_failure": {
+    "passed": 1655,
+    "failed": 1,
+    "case": "test_native_registry_startup_processes_and_disable",
+    "observed": "CaptureInputFailure: drag_start / cursor_position_mismatch (Windows error 0)",
+    "isolated_recheck": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final_full_recheck_passed": true,
+    "product_code_changed_for_failure": false
+  },
+  "line_ending_preservation": {
+    "passed": true,
+    "files_formatted": [
+      "src/uni_ocr/delivery_storage.py",
+      "src/uni_ocr/dispatch_calendar.py",
+      "src/uni_ocr/dispatch_plan.py",
+      "src/uni_ocr/dispatch_regions.py",
+      "src/uni_ocr/dispatch_rules.py",
+      "src/uni_ocr/jl_dispatch.py",
+      "src/uni_ocr/jl_storage.py",
+      "src/uni_ocr/proof_files.py",
+      "src/uni_ocr/proof_storage.py",
+      "src/uni_ocr/regional_calendar.py",
+      "src/uni_ocr/regional_dispatch.py",
+      "src/uni_ocr/request_classification.py",
+      "src/uni_ocr/request_dates.py",
+      "src/uni_ocr/request_dictionary.py",
+      "src/uni_ocr/request_document.py",
+      "src/uni_ocr/request_intake.py",
+      "src/uni_ocr/request_schedule.py",
+      "src/uni_ocr/request_storage.py",
+      "src/uni_ocr/shipping_arrival.py",
+      "src/uni_ocr/shipping_loading_sort.py",
+      "src/uni_ocr/shipping_priority.py",
+      "src/uni_ocr/shipping_query.py",
+      "src/uni_ocr/shipping_store.py",
+      "src/uni_ocr/shipping_trash.py",
+      "src/uni_ocr/visit_shipping.py",
+      "libraries/uni-data/tests/test_repository.py",
+      "libraries/uni-data/src/uni_data/classification_contracts.py",
+      "libraries/uni-data/src/uni_data/clock_contracts.py",
+      "libraries/uni-data/src/uni_data/date_contracts.py",
+      "libraries/uni-data/src/uni_data/delivery_storage.py",
+      "libraries/uni-data/src/uni_data/dispatch_calendar.py",
+      "libraries/uni-data/src/uni_data/dispatch_plan.py",
+      "libraries/uni-data/src/uni_data/dispatch_regions.py",
+      "libraries/uni-data/src/uni_data/dispatch_rules.py",
+      "libraries/uni-data/src/uni_data/document_io.py",
+      "libraries/uni-data/src/uni_data/evidence.py",
+      "libraries/uni-data/src/uni_data/jl_dispatch.py",
+      "libraries/uni-data/src/uni_data/jl_storage.py",
+      "libraries/uni-data/src/uni_data/proof_files.py",
+      "libraries/uni-data/src/uni_data/proof_storage.py",
+      "libraries/uni-data/src/uni_data/regional_calendar.py",
+      "libraries/uni-data/src/uni_data/regional_dispatch.py",
+      "libraries/uni-data/src/uni_data/request_dictionary.py",
+      "libraries/uni-data/src/uni_data/request_intake.py",
+      "libraries/uni-data/src/uni_data/request_storage.py",
+      "libraries/uni-data/src/uni_data/shipping_arrival.py",
+      "libraries/uni-data/src/uni_data/shipping_loading_sort.py",
+      "libraries/uni-data/src/uni_data/shipping_priority.py",
+      "libraries/uni-data/src/uni_data/shipping_query.py",
+      "libraries/uni-data/src/uni_data/shipping_store.py",
+      "libraries/uni-data/src/uni_data/shipping_trash.py",
+      "libraries/uni-data/src/uni_data/visit_shipping.py"
+    ],
+    "compiled_code_identical": true
+  },
+  "installed_wheel_evidence": "data-library-package-20261108-214921-055",
+  "offline_installation": {
+    "GuiInstalled": false,
+    "OfflineInstall": true,
+    "WheelSHA256": "F7AA00850CEF9D3061363CA90D652B125E921B531018459F9FA76A10D71C4380",
+    "Passed": true,
+    "ModelsPresent": false
+  }
+}

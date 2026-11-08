@@ -35,8 +35,10 @@ def region_text(words, bounds):
 
 
 class RegionComparison(QDialog):
-    def __init__(self, parent, existing, original, result):
+    def __init__(self, parent, existing, original, result, *, copy_owner=None):
         super().__init__(parent)
+        copy_owner = parent if copy_owner is None else copy_owner
+        self.copy_text = copy_owner.copy_text
         self.setWindowTitle('영역 재인식 전후 비교')
         self.before_text = selection_text([word for i, word in enumerate(existing) if i in result.removed])
         self.original_text = region_text(original, result.bounds)
@@ -74,7 +76,7 @@ class RegionComparison(QDialog):
         self.notice = QLabel('Ctrl+C: 적용 전 결과 복사 · 후보 복사는 별도 버튼을 누르세요.')
         self.notice.setWordWrap(True)
         layout.addWidget(self.notice)
-        parent.copy_status.connect(self.notice.setText)
+        copy_owner.copy_status.connect(self.notice.setText)
         self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         self.apply_button = self.buttons.button(QDialogButtonBox.StandardButton.Ok)
         self.apply_button.setText('이 영역 후보 적용')
@@ -87,7 +89,7 @@ class RegionComparison(QDialog):
         self.buttons.rejected.connect(self.reject)
         layout.addWidget(self.buttons)
         self.original_copy_shortcut = QShortcut(QKeySequence('Ctrl+C'), self)
-        self.original_copy_shortcut.activated.connect(lambda: parent.copy_text(self.before_text))
+        self.original_copy_shortcut.activated.connect(lambda: self.copy_text(self.before_text))
         available = parent.screen().availableGeometry()
         self.resize(min(760, available.width()-24), min(600, available.height()-40))
 
@@ -118,7 +120,7 @@ class RegionComparison(QDialog):
         button = QPushButton(button_title)
         button.setEnabled(bool(value))
         button.setAutoDefault(False)
-        button.clicked.connect(lambda: self.parent().copy_text(value))
+        button.clicked.connect(lambda: self.copy_text(value))
         layout.addWidget(button)
         return pane, editor, button
 

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uni-desktop-local"
+version = "0.1.0"
+description = "Offline Windows desktop adapters, independent of modules and menus"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["PySide6==6.12.0", "Pillow==13.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uni_desktop = ["assets/*.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+cache_dir = "../../.local/uni-desktop-pytest-cache"

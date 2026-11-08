@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uni-ui-local"
+version = "0.1.0"
+description = "Shared desktop UI components; independent of Workdori, OCR and storage"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["PySide6==6.12.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+cache_dir = "../../.local/uni-ui-pytest-cache"

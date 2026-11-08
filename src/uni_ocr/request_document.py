@@ -1,3 +1,6 @@
+import _uni_data_library
+from uni_data.evidence import PageEvidence,SourceEvidence,RequestPacket,word_data,read_words
+from uni_data.document_io import BytesDocument,RequestError
 """Immutable request evidence, in-memory decoding, and the existing local OCR engine."""
 from dataclasses import dataclass, field
 from io import BytesIO
@@ -13,36 +16,12 @@ import pypdfium2 as pdfium
 from core import Document, DocumentError, LocalOCR, Word, rotate_page, selection_text
 
 
-class RequestError(Exception):
-    pass
 
 
-@dataclass(frozen=True)
-class PageEvidence:
-    index: int
-    width: int
-    height: int
-    rotation: int
-    image: bytes
-    words: tuple
-    original_words: tuple
-    enhanced: bool = False
 
 
-@dataclass(frozen=True)
-class SourceEvidence:
-    id: str
-    name: str
-    media_type: str
-    data: bytes
-    sha256: str
-    pages: tuple
 
 
-@dataclass(frozen=True)
-class RequestPacket:
-    sources: tuple
-    engine: dict
 
 
 @dataclass(frozen=True)
@@ -69,43 +48,6 @@ def png_bytes(image):
     return target.getvalue()
 
 
-class BytesDocument(Document):
-    """PDF uses the unchanged Document renderer; image decoding matches its pipeline."""
-    def __init__(self, data, name, *, memory=False):
-        self.path, self.pdf = Path(name), None
-        self.data, self.memory = data, memory
-        suffix = self.path.suffix.lower()
-        if suffix not in ('.pdf', '.png', '.jpg', '.jpeg'):
-            raise RequestError('PDF, JPG, PNG 요청서를 선택해 주세요.')
-        try:
-            if suffix == '.pdf':
-                self.pdf = pdfium.PdfDocument(data)
-                self.count = len(self.pdf)
-                self.media_type = 'application/pdf'
-                if not self.count: raise ValueError('empty PDF')
-            else:
-                with Image.open(BytesIO(data)) as image:
-                    expected = 'PNG' if suffix == '.png' else 'JPEG'
-                    if image.format != expected: raise ValueError('image format mismatch')
-                    if image.width * image.height > 60_000_000: raise ValueError('image size')
-                    image.verify()
-                self.count = 1
-                self.media_type = 'image/png' if suffix == '.png' else 'image/jpeg'
-        except Exception as exc:
-            self.close()
-            raise RequestError('요청서를 읽지 못했습니다. PDF/JPG/PNG 형식·손상·암호·이미지 크기를 확인해 주세요. 기존 작업은 유지됩니다.') from exc
-
-    def render(self, index):
-        if self.pdf is not None: return super().render(index)
-        if index != 0: raise RequestError('요청서 페이지를 찾지 못했습니다.')
-        with Image.open(BytesIO(self.data)) as source:
-            image = ImageOps.exif_transpose(source)
-            if not self.memory: image.thumbnail((4000,4000),Image.Resampling.LANCZOS)
-            if image.mode in ('RGBA','LA') or 'transparency' in image.info:
-                rgba = image.convert('RGBA')
-                background = Image.new('RGBA',rgba.size,'white')
-                image = Image.alpha_composite(background,rgba)
-            return image.convert('RGB')
 
 
 def build_packet(inputs, *, cancelled=lambda:False, progress=lambda message:None, engine=None):
@@ -182,23 +124,3 @@ def current_inputs(window):
     if isinstance(window.worker.document,MemoryDocument):
         return (SourceInput(name='메모리 요청서.png',image=window.worker.source_image.copy(),overrides=overrides),)
     return (SourceInput(path=str(window.worker.document.path),overrides=overrides,expected_count=window.page_count),)
-
-
-def word_data(words):
-    return [{'text':w.text,'polygon':[[float(x),float(y)] for x,y in w.polygon],
-             'line':w.line,'order':w.order,'confidence':w.confidence} for w in words]
-
-
-def read_words(values):
-    result = []
-    for value in values:
-        poly = tuple(tuple(float(n) for n in point) for point in value['polygon'])
-        if len(poly)!=4 or any(len(point)!=2 or not all(math.isfinite(n) for n in point) for point in poly):
-            raise ValueError('invalid word geometry')
-        if not isinstance(value['text'],str) or type(value['line']) is not int or type(value['order']) is not int:
-            raise ValueError('invalid word')
-        confidence=None if value['confidence'] is None else float(value['confidence'])
-        if confidence is not None and (not math.isfinite(confidence) or not 0<=confidence<=1):
-            raise ValueError('invalid confidence')
-        result.append(Word(value['text'],poly,value['line'],value['order'],confidence))
-    return tuple(result)

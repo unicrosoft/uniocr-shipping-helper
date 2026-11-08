@@ -65,6 +65,15 @@ def fixture_main(destination):
     return application.exec()
 
 
+def capture_overlay(window,wait):
+    if window.capture_session is None:
+        raise AssertionError('Capture QA request did not start.')
+    wait(lambda:window.capture_session is None or bool(window.capture_session.overlays))
+    if window.capture_session is None:
+        raise AssertionError('Capture preparation ended before overlays: '+window.status.text())
+    return window.capture_session
+
+
 def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False):
     """Actual GDI, per-screen overlays, physical drags and a foreign-process hotkey."""
     from screen_capture import crop_selection
@@ -87,6 +96,8 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
     user.SetForegroundWindow.restype=ctypes.c_int
     user.GetForegroundWindow.restype=ctypes.c_void_p
     user.GetWindowThreadProcessId.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_ulong)]
+    from qa_capture_input import CaptureTestInput
+    driver=CaptureTestInput(user,backend.cursor,application.processEvents,wait)
     metadata={}
     try:
         wait(lambda:(destination/'ready.json').exists() or process.poll() is not None)
@@ -100,15 +111,7 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
                     window.rotation,dict(window.page_rotations),dict(window.orientation_states),
                     window.worker.document,window.worker.source_image,window.worker.page_image)
         def drag(session,monitor,start,end):
-            user.SetPhysicalCursorPos(*start)
-            application.processEvents()
-            user.mouse_event(0x0002,0,0,0,0)
-            wait(lambda:session.start==start)
-            user.SetPhysicalCursorPos(*end)
-            if start!=end:
-                wait(lambda:session.end==end)
-            user.mouse_event(0x0004,0,0,0,0)
-            wait(lambda:session.finished)
+            driver.drag(session,start,end)
         window.view.select([0] if window.view.words else [])
         window.view.zoom(1.2)
         original=state()
@@ -117,8 +120,7 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
             sentinel.fill(Qt.GlobalColor.red)
             application.clipboard().setImage(sentinel)
             window.begin_capture()
-            wait(lambda:window.capture_session is not None and bool(window.capture_session.overlays))
-            session=window.capture_session
+            session=capture_overlay(window,wait)
             check(not window.isVisible(),'capture '+kind+' hides UniOCR before overlay')
             if kind=='escape':
                 QTest.keyClick(session.overlays[0],Qt.Key.Key_Escape)
@@ -137,8 +139,7 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
         for index,monitor in enumerate(monitors):
             # Exercise the actual button and its hide delay, once on every attached screen.
             QTest.mouseClick(window.capture_button,Qt.MouseButton.LeftButton)
-            wait(lambda:window.capture_session is not None and bool(window.capture_session.overlays))
-            session=window.capture_session
+            session=capture_overlay(window,wait)
             l,t,r,b=monitor.bounds
             box=(l+80,t+80,l+800,t+300)
             expected=crop_selection(session.image,session.bounds,box)
@@ -188,8 +189,7 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
             y=max(a.bounds[1],b.bounds[1])+30
             box=(a.bounds[2]-30,y,b.bounds[0]+30,y+50)
             window.begin_capture()
-            wait(lambda:window.capture_session is not None and bool(window.capture_session.overlays))
-            session=window.capture_session
+            session=capture_overlay(window,wait)
             expected=crop_selection(session.image,session.bounds,box)
             drag(session,a,box[:2],box[2:])
             wait(lambda:not window.busy and window.capture_session is None)
@@ -208,9 +208,7 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
         # Windows can reject programmatic foreground activation. A real click on
         # our synthetic panel establishes foreground without changing OS policy.
         l,t,_,_=monitors[0].bounds
-        user.SetPhysicalCursorPos(l+50,t+500)
-        user.mouse_event(0x0002,0,0,0,0)
-        user.mouse_event(0x0004,0,0,0,0)
+        driver.click((l+50,t+500))
         foreground_pid=ctypes.c_ulong()
         def fixture_is_foreground():
             user.GetWindowThreadProcessId(user.GetForegroundWindow(),ctypes.byref(foreground_pid))
@@ -238,15 +236,20 @@ def capture_checks(window,application,wait,check,root, *, close_for_hotkey=False
         return {'monitors':metadata['monitors'],'screens':metadata['screens'],
                 'cross_monitor_tested':bool(adjacent),'mixed_dpi_hardware_tested':len(set(s['ratio'] for s in metadata['screens']))>1}
     finally:
+        primary_error=sys.exception()
         if window.capture_session is not None:
             window.capture_session.finish(None,'검증 종료')
-        user.SetPhysicalCursorPos(*old_cursor)
+        restore_error=None
+        try:driver.move(old_cursor,'restore_cursor')
+        except Exception as exc:restore_error=exc
         (destination/'stop').touch()
         try:
             process.wait(timeout=5)
         except subprocess.TimeoutExpired:
             process.terminate()
             process.wait(timeout=5)
+        (root/'capture-input.json').write_text(json.dumps({'events':driver.events},ensure_ascii=False,indent=2),encoding='utf-8')
+        if restore_error is not None and primary_error is None:raise restore_error
 
 
 if __name__=='__main__' and len(sys.argv)==3 and sys.argv[1]=='--fixture':

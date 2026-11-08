@@ -63,6 +63,9 @@ try {
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\FOOTER-3.30-GUIDE.txt') -Destination (Join-Path $destination '하단상차정보3.30안내.txt')
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\PROOFS-3.31-GUIDE.txt') -Destination (Join-Path $destination '증빙첨부3.31안내.txt')
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\CRASH-3.32-GUIDE.txt') -Destination (Join-Path $destination '종료조사3.32안내.txt')
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\INQUIRY-3.33-GUIDE.txt') -Destination (Join-Path $destination '통합조회3.33안내.txt')
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\TRAY-3.34-GUIDE.txt') -Destination (Join-Path $destination '트레이검사3.34안내.txt')
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\LIFETIME-3.35-GUIDE.txt') -Destination (Join-Path $destination '검수창정리3.35안내.txt')
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'licenses\third-party') -Destination (Join-Path $destination 'licenses') -Recurse
     $record = @{ Executable = $productExe; SHA256 = (Get-FileHash -LiteralPath $productExe -Algorithm SHA256).Hash; Verified = $false }
     $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run.Directory 'build.json') -Encoding utf8

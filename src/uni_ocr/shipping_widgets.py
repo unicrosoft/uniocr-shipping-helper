@@ -4,18 +4,16 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QToolButton,
     QCheckBox, QMenu, QPlainTextEdit, QScrollArea, QStyledItemDelegate, QStyle, QLayout, QSizePolicy,
     QGridLayout, QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView, QApplication)
+import _uni_ui_library
+from uni_ui.widgets import plain_label
+from uni_ui.theme import DEFAULT_THEME
 from shipping_store import STATUSES, TASK_STATES
 from visit_shipping import is_visit,caption as visit_caption,locked_task
 from shipping_summary import priority_work,calendar_caption,card_arrival,card_hints,card_status,shipment_title
 
 
 def label(text='', name=''):
-    result = QLabel(text)
-    result.setFont(QFont('Malgun Gothic',10))
-    result.setTextFormat(Qt.TextFormat.PlainText)
-    result.setWordWrap(True)
-    if name: result.setObjectName(name)
-    return result
+    return plain_label(text, name, font=QFont(DEFAULT_THEME.font_family, 10))
 
 
 class CountBadge(QFrame):
@@ -67,6 +65,7 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         painter.setFont(font)
         painter.setPen(QColor('#8b9097' if closed else '#25282c'))
         title = ('★ ' if row['urgent'] else '') + shipment_title(row)
+        if row.get('inquiry'):title+=' · '+row['inquiry_company']
         state,kind=(STATUSES[row['status']],row['status']) if self.search else card_status(row)
         badge_width=painter.fontMetrics().horizontalAdvance(state)+16
         painter.drawText(x, y+16, painter.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, max(30,width-badge_width-8)))
@@ -86,6 +85,11 @@ class ShipmentCardDelegate(QStyledItemDelegate):
                      ((row['unloading_date'] or row['loading_date'] or row['request_date'] or '일정 미정')
                       + ' · ' + (row['driver'] or '기사 미정'), '#777b82'),
                      (('▲ 상세 닫기' if self.expanded_id == row['id'] else '⌄ 상세 보기'), '#777b82')]
+            if row.get('inquiry'):
+                schedule=('방문 '+(row['visit_day'] or '날짜 확인 필요')+' '+row['visit_start'] if is_visit(row) else
+                    '상차 '+(row['loading_day'] or '날짜 확인 필요')+' '+row['loading_time']+' / 하차 '+(row['unloading_day'] or '미정')+' '+(row['arrival_request'] or row['unloading_time']))
+                lines=[(schedule,'#777b82'),(row.get('item_names') or '품목 미입력','#454950'),
+                       (row['confirmation_warning'] or row['inquiry_status'],'#777b82')]
         else:
             caption=card_hints(row)
             preferred_date=min(painter.fontMetrics().horizontalAdvance(card_arrival(row)),int(width*.6))
@@ -211,6 +215,23 @@ class ItemSummary(QTableWidget):
         if hasattr(self,'height_timer'):self.height_timer.start(0)
 
 
+class DetailHeading(QWidget):
+    def __init__(self,title,actions):
+        super().__init__();self.title=title;self.actions=actions;self.stacked=None
+        self.grid=QGridLayout(self);self.grid.setContentsMargins(0,0,0,0);self.grid.setSpacing(3)
+        self.reflow()
+    def reflow(self):
+        stacked=self.width()<460
+        if stacked==self.stacked:return
+        self.stacked=stacked
+        for widget in (self.title,self.actions):self.grid.removeWidget(widget)
+        self.grid.addWidget(self.title,0,0,1,2 if stacked else 1)
+        self.grid.addWidget(self.actions,1 if stacked else 0,0 if stacked else 1)
+        self.grid.setColumnStretch(0,1)
+    def resizeEvent(self,event):
+        super().resizeEvent(event);self.reflow()
+
+
 class ShipmentDetails(QScrollArea):
     task_changed = Signal(str, str, str)  # shipment identity, task identity, desired state
     dispatch_requested = Signal(str)
@@ -218,6 +239,7 @@ class ShipmentDetails(QScrollArea):
     jl_requested = Signal(str)
     confirmation_requested = Signal(str)
     proof_requested = Signal(str,str)
+    delivery_requested = Signal(str)
 
     def __init__(self, *, edit_control=None,document_controls=None):
         super().__init__()
@@ -270,6 +292,7 @@ class ShipmentDetails(QScrollArea):
         self.record = record
         self.intake_label=None
         self.dispatch_summary,self.dispatch_edit=None,None
+        self.delivery_button=None
         self.priority_label,self.calendar_reason=None,None
         self.basic_info,self.item_table,self.special_text=None,None,None
         self.extra_section=None
@@ -286,9 +309,17 @@ class ShipmentDetails(QScrollArea):
             return
         title = label(('★ ' if record.urgent else '') + shipment_title({**(summary_context or {}),**vars(record)}), 'detailCustomer')
         title.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
-        title_bar=QWidget();title_row=QHBoxLayout(title_bar);title_row.setContentsMargins(0,0,0,0);title_row.addWidget(title,1)
+        actions=QWidget();title_row=QHBoxLayout(actions);title_row.setContentsMargins(0,0,0,0)
+        title_bar=DetailHeading(title,actions)
         status=label(STATUSES[record.status], 'muted')
-        title_row.addWidget(status);self.layout.addWidget(title_bar)
+        title_row.addWidget(status);title_row.addStretch();self.layout.addWidget(title_bar)
+        delivery=(summary_context or {}).get('delivery',{})
+        caption='수령' if is_visit(record) else '배송';at=delivery.get('completed_at','')
+        self.delivery_button=QToolButton();self.delivery_button.setText(caption+' 완료 ✓' if at else caption+' 완료 확인')
+        self.delivery_button.setToolTip((caption+' 완료 확인 처리: '+at+'\n다시 누르면 완료 해제를 확인합니다.' if at else '실제로 완료된 것을 확인한 뒤 눌러 주세요.')+
+            '\n출고 진행 상태·배차 완료·증빙·체크리스트와 별도로 보관합니다.')
+        self.delivery_button.clicked.connect(lambda _,sid=record.id:self.delivery_requested.emit(sid))
+        title_row.addWidget(self.delivery_button)
         if self.edit_control is not None:title_row.addWidget(self.edit_control);self.edit_control.show()
         if intake:
             self.intake_label=label(('요청서 미검토 · 필요한 항목은 나중에 수정할 수 있습니다.' if intake['state']=='unreviewed' else

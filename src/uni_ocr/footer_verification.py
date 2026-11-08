@@ -97,7 +97,7 @@ def run(destination,*,reopening=False):
             from shipping_store import Shipment
             from dispatch_rules import defaults
             from product_version import VERSION
-            check(VERSION=='3.32','native workflow runs version 3.32')
+            check(VERSION=='3.35','native workflow runs version 3.35')
             old=store.save(Shipment(customer='보존 대상 합성 출고',shipping_company='jiwoo',memo='기존 합성 메모'))
             old_state=asdict(old)
             path=make_column_form(root)

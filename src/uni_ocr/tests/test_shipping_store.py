@@ -9,7 +9,7 @@ import sqlite3
 import pytest
 
 from shipping_store import (ShippingStore, Shipment, Task, Item, ShippingError,
-                            DEFAULT_TASKS, APPLICATION_ID, default_database_path)
+                            DEFAULT_TASKS, APPLICATION_ID, SCHEMA_VERSION, default_database_path)
 
 
 @pytest.fixture
@@ -191,7 +191,7 @@ def test_invalid_restore_and_open_never_overwrite_or_initialize(store, tmp_path,
         connection.execute('CREATE TABLE unrelated (value TEXT)')
         if kind in ('future','incomplete'):
             connection.execute(f'PRAGMA application_id={APPLICATION_ID}')
-            connection.execute('PRAGMA user_version=' + ('6' if kind == 'future' else '1'))
+            connection.execute('PRAGMA user_version=' + (str(SCHEMA_VERSION+1) if kind == 'future' else '1'))
         connection.close()
     before = incoming.read_bytes()
     with pytest.raises(ShippingError): store.restore(incoming)

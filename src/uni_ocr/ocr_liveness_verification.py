@@ -1,10 +1,10 @@
 """Opt-in synthetic native QA; watchdog stacks never contain customer documents."""
-import faulthandler,json
+import faulthandler,json,gc
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication,QDialog
-from request_review import RecognitionDialog
+from PySide6.QtWidgets import QApplication,QDialog,QWidget
+from request_review import RecognitionDialog,EvidencePane
 from request_document import SourceInput,PageOverride
 from request_verification import window_for,close,wait
 from core import selection_text
@@ -45,6 +45,18 @@ def run(destination):
         for index in range(3):
             window.import_requests((SourceInput(image=image,name='synthetic.png'),))
             check(len(window.store.list())==index+1,f'real local OCR intake {index+1} returns and persists one case')
+            evidence=window.store.request_evidence(window.workspace.current.id)['packet']
+            pane=EvidencePane(evidence,window)
+            row=next(pane.layout().itemAt(i).layout() for i in range(pane.layout().count())
+                     if pane.layout().itemAt(i).layout() is not None
+                     and pane.layout().itemAt(i).layout().indexOf(pane.mode)>=0)
+            check(not any(isinstance(ref,QWidget) for ref in gc.get_referents(row)),
+                  f'review toolbar {index+1} has no temporary widget reference map')
+            check(row.parentWidget() is pane and row.count()==4,
+                  f'review toolbar {index+1} retains its existing owner and four controls')
+            # Leave deletion queued when the next real OCR worker starts, as in
+            # the 3.34 failure. No delay, GC-policy change or eager cleanup.
+            pane.deleteLater()
         current=window.workspace.current
         archive=window.store.request_evidence(current.id)
         text=selection_text(archive['packet'].sources[0].pages[0].words)

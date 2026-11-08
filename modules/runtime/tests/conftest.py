@@ -1,0 +1,92 @@
+"""Actual module/runtime assembly. No import of either legacy application window."""
+import importlib.abc
+import sys
+import time
+import pytest
+
+
+class NoLegacyWindow(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in {'app', 'shipping_app'}:
+            raise AssertionError('Runtime assembly imported a legacy application window: ' + fullname)
+
+
+def pytest_configure(config):
+    sys.meta_path.insert(0, NoLegacyWindow())
+    if config.getoption('markexpr') in ('ocr_module', 'shipping_module'):
+        class NoMenu(importlib.abc.MetaPathFinder):
+            def find_spec(self, fullname, path=None, target=None):
+                if fullname.split('.')[0] == 'workdori_app':
+                    raise AssertionError('Standalone module imported the menu application')
+                if config.getoption('markexpr') == 'ocr_module' and fullname.split('.')[0] in {
+                        'shipping_page', 'shipping_ui', 'shipping_store', 'uni_data'}:
+                    raise AssertionError('Independent OCR imported shipping/storage: ' + fullname)
+        sys.meta_path.insert(0, NoMenu())
+
+
+@pytest.fixture(scope='session')
+def qapp():
+    from PySide6.QtWidgets import QApplication
+    application = QApplication.instance() or QApplication([])
+    application.setQuitOnLastWindowClosed(False)
+    return application
+
+
+def wait(application, predicate, timeout=40):
+    until = time.monotonic() + timeout
+    while time.monotonic() < until:
+        application.processEvents()
+        if predicate():
+            return
+        time.sleep(.01)
+    raise AssertionError('Module operation did not complete')
+
+
+@pytest.fixture(scope='session')
+def samples(tmp_path_factory):
+    from smoke import create_fixtures
+    root = tmp_path_factory.mktemp('synthetic-documents')
+    create_fixtures(root)
+    return root
+
+
+@pytest.fixture
+def assembled(qapp, tmp_path):
+    from desktop_composition import DesktopComposition
+    from hotkey_settings import HotkeySettings
+    from windows_startup import WindowsStartup
+    compositions = []
+    stores = []
+
+    def create(mode='menu'):
+        folder = tmp_path / str(len(compositions))
+        folder.mkdir()
+        store = None
+        if mode != 'ocr':
+            import _uni_data_library
+            from uni_data.shipping_store import ShippingStore
+            store = ShippingStore(folder / 'synthetic.db')
+        if store is not None:
+            stores.append(store)
+        # No startup access until the user opens settings. Tests supply a fake backend below.
+        class RunBackend:
+            def __init__(self): self.value = None
+            def read(self): return self.value
+            def write(self, value): self.value = value
+        composition = DesktopComposition(store=store, settings_store=HotkeySettings(folder / 'settings.ini'),
+            startup_manager=WindowsStartup(backend=RunBackend()), mode=mode, enable_tray=False)
+        compositions.append(composition)
+        composition.start()
+        return composition
+
+    yield create
+    for composition in compositions:
+        for dialog in (composition.ocr.settings_dialog, composition.ocr.numeric_dialog, composition.ocr.region_dialog):
+            if dialog is not None:
+                dialog.reject()
+        composition.request_exit()
+        wait(qapp, lambda: not composition.ocr.thread.isRunning())
+        composition.host.deleteLater()
+        qapp.processEvents()
+    for store in stores:
+        store.close()

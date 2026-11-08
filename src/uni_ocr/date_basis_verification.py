@@ -82,7 +82,7 @@ def run(destination):
                 try:
                     check(all(asdict(store.get(identifier))==value for identifier,value in expected.items()),'database reopen retains saved dates')
                     check(all(store.request_evidence(identifier)==value for identifier,value in archives.items()),'database reopen retains original OCR and date decisions')
-                    check(store.connection.execute('PRAGMA user_version').fetchone()[0]==5,'current database format preserved')
+                    check(store.connection.execute('PRAGMA user_version').fetchone()[0]==6,'current database format preserved')
                     report['reopen']={'passed':True,'checks':report['checks'][-3:]}
                 finally:store.close()
             finally:

@@ -144,6 +144,10 @@ def test_invalid_database_kept_and_ocr_still_accessible(qapp, tmp_path,monkeypat
         window.ocr_button.click()
         assert window.pages.currentWidget() is window.ocr_page
         assert window.capture_button.isEnabled()
+        window.shipping_button.click()
+        assert window.pages.currentWidget() is window.shipping_page
+        assert window.storage_error_button.isVisibleTo(window.shipping_page)
+        assert path.read_bytes() == b'preserve invalid database'
     finally: close(window, qapp)
 
 

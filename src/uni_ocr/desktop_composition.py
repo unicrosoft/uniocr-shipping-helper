@@ -1,0 +1,146 @@
+"""Explicit assembly, outside the menu and shared libraries.
+
+All repositories and preference locations are supplied by the caller. This layer
+neither discovers a user's DB nor changes its format. Pages borrow the repository.
+"""
+from PySide6.QtCore import QThread
+from PySide6.QtWidgets import QApplication, QPushButton, QStackedWidget, QToolBar
+import _uni_ui_library
+from uni_ui.pages import Page, PageSpec
+from uni_ui.window import ModuleWindow, WindowEvents
+from ocr_runtime import OCRController
+
+
+class DesktopComposition:
+    def __init__(self, *, store=None, settings_store, startup_manager=None,
+                 mode='menu', enable_tray=True):
+        if mode not in ('menu', 'ocr', 'shipping'):
+            raise ValueError('Unknown module mode')
+        if mode != 'ocr' and store is None:
+            raise ValueError('Shipping repository must be explicitly supplied')
+        self.mode = mode
+        self.store = store  # Borrowed; the entry point closes its owned DB after shutdown.
+        self.shipping = None
+        self._exit_prepared = False
+        if mode == 'menu':
+            from workdori_app import WorkdoriWindow
+            self.host = WorkdoriWindow((
+                PageSpec('shipping', '출고도우미', self.shipping_page),
+                PageSpec('ocr', 'UniOCR', self.ocr_page),
+            ))
+        else:
+            self.host = ModuleWindow()
+            self.host.product_name = '유니 OCR' if mode == 'ocr' else '출고도우미'
+        self.previous_quit_mode = QApplication.instance().quitOnLastWindowClosed()
+        self.ocr = OCRController(self.host, settings_store, enable_tray=enable_tray,
+                                 startup_manager=startup_manager)
+        try:
+            self.install_pages()
+        except Exception:
+            self.abort_initialization()
+            raise
+
+    def install_pages(self):
+        mode = self.mode
+        self.host.setWindowTitle(self.host.product_name + ' · 로컬 업무')
+        self.host.events = WindowEvents(self.ocr.update_chrome_size, self.handle_close,
+            self.ocr.dragEnterEvent, self.ocr.dragMoveEvent, self.ocr.dropEvent)
+        self.host.reopen_window = self.ocr.reopen_window
+        self.host.request_exit = self.request_exit
+        self.ocr.exit_gate = self.prepare_exit
+        self.ocr.page_requested.connect(self.reveal_ocr)
+        if mode == 'menu':
+            self.host.menu.select('shipping')
+        elif mode == 'ocr':
+            self.host.setCentralWidget(self.ocr.ocr_page)
+        else:
+            self.stack = QStackedWidget()
+            self.stack.addWidget(self.shipping_page().widget)
+            self.stack.addWidget(self.ocr.ocr_page)
+            self.host.setCentralWidget(self.stack)
+            navigation = QToolBar('업무 이동', self.host)
+            navigation.setMovable(False)
+            navigation.addAction('출고도우미', self.reveal_shipping)
+            navigation.addAction('UniOCR', self.reveal_ocr)
+            self.host.addToolBar(navigation)
+        if mode != 'ocr':
+            # An explicit module-to-module link; no business commands in PageMenu.
+            self.register_current = QPushButton('이 요청서를 출고로 등록')
+            self.register_current.clicked.connect(self.register_current_request)
+            self.ocr.tool_panel.add_group('요청서 연결', self.register_current)
+
+    def abort_initialization(self):
+        """A failed page factory cannot leave a hidden worker or global hotkey."""
+        self.host.events = WindowEvents(close=lambda event: event.accept())
+        self.ocr.closing = True
+        self.ocr.capture_hotkey.close()
+        self.ocr.tray.close()
+        self.ocr.worker.cancelled.set()
+        self.ocr.stop_worker.emit()
+        # No user jobs can have started during page assembly. Use the ordinary
+        # worker shutdown, never terminate a thread or close the borrowed DB.
+        while self.ocr.thread.isRunning():
+            QApplication.processEvents()
+            QThread.msleep(5)
+        self.host.hide()
+        self.host.deleteLater()
+        QApplication.instance().setQuitOnLastWindowClosed(self.previous_quit_mode)
+
+    def ocr_page(self):
+        return Page(self.ocr.ocr_page, self.ocr.may_leave)
+
+    def shipping_page(self):
+        if self.shipping is None:
+            from shipping_page import ShippingPage
+            from shipping_ports import ShippingPorts
+            from request_document import current_inputs
+            self.shipping = ShippingPage(self.store, settings_path=self.ocr.settings_store.path,
+                ports=ShippingPorts(clipboard=self.ocr,
+                    current_request=lambda: current_inputs(self.ocr),
+                    ocr_busy=lambda: self.ocr.busy, is_closing=lambda: self.ocr.closing,
+                    reveal=self.reveal_shipping, request_exit=self.request_exit))
+        return Page(self.shipping, self.shipping.may_leave)
+
+    def reveal_ocr(self):
+        if self.mode == 'menu':
+            self.host.menu.select('ocr')
+        elif self.mode == 'shipping':
+            if self.shipping.may_leave():
+                self.stack.setCurrentWidget(self.ocr.ocr_page)
+
+    def reveal_shipping(self):
+        if self.mode == 'menu':
+            self.host.menu.select('shipping')
+        elif self.mode == 'shipping' and self.ocr.may_leave():
+            self.stack.setCurrentWidget(self.shipping)
+
+    def register_current_request(self):
+        self.shipping_page().widget.register_current_request()
+
+    def attach_instance(self, guard):
+        guard.attach(self.host)
+        self.ocr.instance_guard = guard
+
+    def start(self, *, startup=False):
+        self.ocr.start_application(startup=startup)
+
+    def request_exit(self):
+        self.ocr.request_exit()
+
+    def prepare_exit(self):
+        if self._exit_prepared:
+            return True
+        if self.shipping is not None and not self.shipping.prepare_close():
+            return False
+        self._exit_prepared = True
+        return True
+
+    def handle_close(self, event):
+        final = (self.ocr.exit_requested or not self.ocr.tray.available
+                 or QApplication.instance().isSavingSession())
+        if final and not self.prepare_exit():
+            event.ignore()
+            return
+        self.ocr.handle_close(event)
+        if event.isAccepted() and self.shipping is not None:
+            self.shipping._closing = True

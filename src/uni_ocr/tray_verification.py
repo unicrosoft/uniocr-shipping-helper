@@ -21,7 +21,7 @@ def tray_probe(destination):
     from startup_verification import isolated_startup
     window=MainWindow(store,enable_tray=True,startup_manager=isolated_startup())
     checks=[]
-    result={'passed':False,'checks':checks}
+    result={'passed':False,'checks':checks,'screen_ratio':window.devicePixelRatioF()}
     def check(value,name):
         if not value:
             raise AssertionError(name)
@@ -74,6 +74,8 @@ def tray_probe(destination):
             result['passed']=True
         except Exception as exc:
             result['error']=type(exc).__name__+': '+str(exc)
+            from qa_capture_input import CaptureInputFailure
+            if isinstance(exc,CaptureInputFailure):result['input_failure']=exc.details
             window.request_exit()
         finally:
             (root/'tray-probe.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -92,7 +94,10 @@ def tray_checks(window,application,wait,check,root):
     try:
         wait(lambda:process.poll() is not None)
         result=json.loads((destination/'tray-probe.json').read_text(encoding='utf-8'))
-        check(process.returncode==0 and result['passed'],'standalone tray process completes background capture reopen and full exit')
+        passed=process.returncode==0 and result['passed']
+        message='standalone tray process completes background capture reopen and full exit'
+        if not passed:message+=': '+str(result.get('error') or 'child process failed without an error report')
+        check(passed,message)
         for name in result['checks']:
             check(True,'tray process: '+name)
         return result

@@ -79,9 +79,9 @@ class SavedDialog(QDialog):
 
 
 class RequestDialog(SavedDialog):
-    def __init__(self,store,record,parent=None,*,copy_factory=CopyReceipt,rules=None,on_saved=None):
+    def __init__(self,store,record,parent=None,*,copy_factory=CopyReceipt,rules=None,on_saved=None,copy_owner=None):
         super().__init__(parent);self.setup('제이엘 배차 요청서 작성',parent)
-        self.store=store;self.record=deepcopy(record);self.copy_factory=copy_factory;self.on_saved=on_saved
+        self.store=store;self.record=deepcopy(record);self.copy_factory=copy_factory;self.on_saved=on_saved;self.copy_owner=copy_owner
         stored,self.revision=storage.read(store,record.id)
         self.draft=stored or seed(record)
         self.basis=storage.date_basis(store,record);self.held=storage.holds(store,record)
@@ -188,7 +188,7 @@ class RequestDialog(SavedDialog):
             except ShippingError as exc:self.error.setText('요청문은 복사됐지만 배차 접수 저장에 실패했습니다. 완료로 처리하지 않았습니다.\n'+str(exc));return
             self.draft=deepcopy(draft);self.changed();self.error.setText('배차 요청문이 복사되었습니다. 배차 접수 완료 · 전송·기사 배정은 별도로 확인하세요.')
         if isinstance(self.receipt,CopyReceipt):self.receipt.configure(draft.body,result)
-        else:self.receipt=self.copy_factory(self.window().parentWidget().window() if self.parentWidget() else None,draft.body,result,self)
+        else:self.receipt=self.copy_factory(self.copy_owner if self.copy_owner is not None else (self.window().parentWidget().window() if self.parentWidget() else None),draft.body,result,self)
         self.receipt.start()
 
 

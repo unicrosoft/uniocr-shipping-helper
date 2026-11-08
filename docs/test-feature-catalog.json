@@ -19,7 +19,8 @@
       "title": "OCR 취소·실패·종료 처리",
       "modules": [
         "recognition_lifecycle",
-        "sample_diagnostics"
+        "sample_diagnostics",
+        "review_toolbar_lifetime"
       ],
       "native_families": [
         "ocr-liveness"
@@ -132,7 +133,9 @@
       "modules": [
         "tray"
       ],
-      "native_families": [],
+      "native_families": [
+        "tray"
+      ],
       "counted": true
     },
     {
@@ -280,9 +283,13 @@
     {
       "id": "search",
       "title": "출고 통합 검색·상태 필터",
-      "modules": [],
+      "modules": [
+        "shipping_query",
+        "inquiry_ui"
+      ],
       "native_families": [
-        "shipping"
+        "shipping",
+        "inquiry"
       ],
       "counted": true
     },
@@ -464,7 +471,8 @@
       "id": "verification_tools",
       "title": "검증 도구·버전 표시 검사",
       "modules": [
-        "clipboard_qa_input"
+        "clipboard_qa_input",
+        "capture_qa_input"
       ],
       "native_families": [],
       "counted": false
@@ -541,6 +549,15 @@
       ],
       "native_families": [
         "proofs"
+      ],
+      "counted": true
+    },
+    {
+      "id": "delivery_confirmation",
+      "title": "배송·방문 수령 완료 확인 및 이력",
+      "modules": [],
+      "native_families": [
+        "inquiry"
       ],
       "counted": true
     }
@@ -765,6 +782,14 @@
     {
       "test": "test_request_review.test_complete_exit_waits_for_request_worker_without_registering_partial_data",
       "feature": "ocr_lifecycle"
+    },
+    {
+      "test": "test_shipping_query.test_delivery_manual_reversal_history_conflict_and_reopen_preserve_shipment",
+      "feature": "delivery_confirmation"
+    },
+    {
+      "test": "test_shipping_query.test_delivery_failure_rolls_back_and_trash_is_protected",
+      "feature": "delivery_confirmation"
     }
   ],
   "legacy_feature_ids": [

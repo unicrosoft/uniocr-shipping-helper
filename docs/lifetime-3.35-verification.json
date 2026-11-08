@@ -1,0 +1,1054 @@
+{
+  "version": "3.35",
+  "passed": true,
+  "distribution_status": "verified-maintenance-build",
+  "tests": {
+    "tests": 1656,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "native": {
+    "ocr-liveness": {
+      "path": "verification/ocr-liveness-20261108-202757-363/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Checks": 26,
+            "Factor": 1.0,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\ocr-liveness-20261108-202757-363\\scale-1"
+          },
+          {
+            "Checks": 26,
+            "Factor": 2.0,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\ocr-liveness-20261108-202757-363\\scale-2"
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "samples25": {
+      "path": "verification/samples25-20261108-202809-795/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Checks": 944,
+            "Factor": 1,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\.local\\date-sample-20261108-202809-795\\scale-1",
+            "EstimatedShipments": 8.0,
+            "DatedShipments": 24.0,
+            "Inputs": 25,
+            "PrivateDatabaseRemoved": true,
+            "Shipments": 25,
+            "Ratio": 1.0
+          },
+          {
+            "Checks": 944,
+            "Factor": 2,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\.local\\date-sample-20261108-202809-795\\scale-2",
+            "EstimatedShipments": 8.0,
+            "DatedShipments": 24.0,
+            "Inputs": 25,
+            "PrivateDatabaseRemoved": true,
+            "Shipments": 25,
+            "Ratio": 2.0
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "date-sample": {
+      "path": "verification/date-sample-20261108-202940-670/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Seconds": 6.254,
+            "Checks": 25,
+            "PrivateDatabaseRemoved": true,
+            "Factor": 1,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\.local\\date-sample-20261108-202940-670\\scale-1",
+            "Ratio": 1.0
+          },
+          {
+            "Seconds": 1.665,
+            "Checks": 25,
+            "PrivateDatabaseRemoved": true,
+            "Factor": 2,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\.local\\date-sample-20261108-202940-670\\scale-2",
+            "Ratio": 2.0
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "tray": {
+      "path": "verification/tray-20261108-202957-244/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\tray-20261108-202957-244\\scale-1",
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 56
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\tray-20261108-202957-244\\scale-2",
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 56
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "inquiry": {
+      "path": "verification/inquiry-20261108-203017-575/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\inquiry-20261108-203017-575\\scale-1",
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 52
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\inquiry-20261108-203017-575\\scale-2",
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 52
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "proofs": {
+      "path": "verification/proofs-20261108-203029-017/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\proofs-20261108-203029-017\\scale-1",
+            "ReopenChecks": 8,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 42
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\proofs-20261108-203029-017\\scale-2",
+            "ReopenChecks": 8,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 42
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "footer": {
+      "path": "verification/footer-20261108-203042-594/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\footer-20261108-203042-594\\scale-1",
+            "ReopenChecks": 8,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 42
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\footer-20261108-203042-594\\scale-2",
+            "ReopenChecks": 8,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 42
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "jl": {
+      "path": "verification/jl-20261108-203110-753/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\jl-20261108-203110-753\\scale-1",
+            "ReopenChecks": 8,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 43
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\jl-20261108-203110-753\\scale-2",
+            "ReopenChecks": 8,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 43
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "editor-focus": {
+      "path": "verification/editor-focus-20261108-203123-990/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\editor-focus-20261108-203123-990\\scale-1",
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 21
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\editor-focus-20261108-203123-990\\scale-2",
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 21
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "regional": {
+      "path": "verification/regional-20261108-203132-672/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\regional-20261108-203132-672\\scale-1",
+            "ReopenChecks": 3,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 24
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\regional-20261108-203132-672\\scale-2",
+            "ReopenChecks": 3,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 24
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "instance-settings": {
+      "path": "verification/instance-settings-20261108-203147-094/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\instance-settings-20261108-203147-094\\scale-1",
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 95,
+            "Shells": 2
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\instance-settings-20261108-203147-094\\scale-2",
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 95,
+            "Shells": 2
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "sorting": {
+      "path": "verification/sorting-20261108-203227-800/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\sorting-20261108-203227-800\\scale-1",
+            "ReopenChecks": 4,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 62
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\sorting-20261108-203227-800\\scale-2",
+            "ReopenChecks": 4,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 62
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "review-layout": {
+      "path": "verification/review-layout-20261108-203248-792/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\review-layout-20261108-203248-792\\scale-1",
+            "ReopenChecks": 3,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 145
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\review-layout-20261108-203248-792\\scale-2",
+            "ReopenChecks": 3,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 145
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "editor": {
+      "path": "verification/editor-20261108-203311-205/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\editor-20261108-203311-205\\scale-1",
+            "ReopenChecks": 3,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 99
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\editor-20261108-203311-205\\scale-2",
+            "ReopenChecks": 3,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 99
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "date-basis": {
+      "path": "verification/date-basis-20261108-203325-307/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\date-basis-20261108-203325-307\\scale-1",
+            "ReopenChecks": 3,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 42
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\date-basis-20261108-203325-307\\scale-2",
+            "ReopenChecks": 3,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 42
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "visit": {
+      "path": "verification/visit-20261108-203341-811/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\visit-20261108-203341-811\\scale-1",
+            "ReopenChecks": 2,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 27
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\visit-20261108-203341-811\\scale-2",
+            "ReopenChecks": 2,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 27
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "information": {
+      "path": "verification/information-20261108-203357-563/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\information-20261108-203357-563\\scale-1",
+            "ReopenChecks": 3,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 133
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\information-20261108-203357-563\\scale-2",
+            "ReopenChecks": 3,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 133
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "shipping-preview": {
+      "path": "verification/shipping-preview-20261108-203417-078/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-preview-20261108-203417-078\\scale-1",
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 23
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-preview-20261108-203417-078\\scale-2",
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 23
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "destination-dictionary": {
+      "path": "verification/destination-dictionary-20261108-203429-293/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\destination-dictionary-20261108-203429-293\\scale-1",
+            "ReopenChecks": 6,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 26
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\destination-dictionary-20261108-203429-293\\scale-2",
+            "ReopenChecks": 6,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 26
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "destination": {
+      "path": "verification/destination-20261108-203445-707/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\destination-20261108-203445-707\\scale-1",
+            "ReopenChecks": 5,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 20
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\destination-20261108-203445-707\\scale-2",
+            "ReopenChecks": 5,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 20
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "row-focus": {
+      "path": "verification/row-focus-20261108-203500-910/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\row-focus-20261108-203500-910\\scale-1",
+            "ReopenChecks": 7,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 20
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\row-focus-20261108-203500-910\\scale-2",
+            "ReopenChecks": 7,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 20
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "rows": {
+      "path": "verification/rows-20261108-203524-608/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\rows-20261108-203524-608\\scale-1",
+            "ReopenChecks": 4,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 21
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\rows-20261108-203524-608\\scale-2",
+            "ReopenChecks": 4,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 21
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "classification": {
+      "path": "verification/classification-20261108-203539-698/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261108-203539-698\\scale-1",
+            "ReopenChecks": 5,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 41
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\classification-20261108-203539-698\\scale-2",
+            "ReopenChecks": 5,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 41
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "daily": {
+      "path": "verification/daily-20261108-203600-595/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261108-203600-595\\scale-1",
+            "ReopenChecks": 7,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 30
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\daily-20261108-203600-595\\scale-2",
+            "ReopenChecks": 7,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 30
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "request": {
+      "path": "verification/request-20261108-203618-199/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261108-203618-199\\scale-1",
+            "ReopenChecks": 13,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 27
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\request-20261108-203618-199\\scale-2",
+            "ReopenChecks": 13,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 27
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "dictionary": {
+      "path": "verification/dictionary-20261108-203647-268/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261108-203647-268\\scale-1",
+            "ReopenChecks": 7,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 25
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\dictionary-20261108-203647-268\\scale-2",
+            "ReopenChecks": 7,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 25
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "shipping": {
+      "path": "verification/shipping-20261108-203659-851/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Checks": 85,
+            "Factor": 1.0,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261108-203659-851\\scale-1"
+          },
+          {
+            "Checks": 85,
+            "Factor": 2.0,
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\shipping-20261108-203659-851\\scale-2"
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    },
+    "filter": {
+      "path": "verification/filter-20261108-203720-546/summary.json",
+      "summary": {
+        "Scales": [
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261108-203720-546\\scale-1",
+            "ReopenChecks": 7,
+            "Ratio": 1.0,
+            "Factor": 1.0,
+            "Checks": 31
+          },
+          {
+            "Report": "C:\\Users\\unicr\\OneDrive\\문서\\ChatGPT\\UNIOCR\\verification\\filter-20261108-203720-546\\scale-2",
+            "ReopenChecks": 7,
+            "Ratio": 2.0,
+            "Factor": 2.0,
+            "Checks": 31
+          }
+        ],
+        "Passed": true,
+        "SHA256": "9291548135928C770F1EA5D213BFDA11DB1B8ADC510F3F78F1CC8D192C273012",
+        "Mode": "standalone-exe"
+      }
+    }
+  },
+  "legacy_ocr": {
+    "passed": true,
+    "checks": 444,
+    "error": null,
+    "capture_environment": {
+      "monitors": [
+        {
+          "name": "\\\\.\\DISPLAY1",
+          "bounds": [
+            0,
+            0,
+            1920,
+            1080
+          ]
+        },
+        {
+          "name": "\\\\.\\DISPLAY2",
+          "bounds": [
+            1920,
+            0,
+            3840,
+            1080
+          ]
+        },
+        {
+          "name": "\\\\.\\DISPLAY3",
+          "bounds": [
+            -1920,
+            0,
+            0,
+            1080
+          ]
+        }
+      ],
+      "screens": [
+        {
+          "name": "VSG271DP100 (1)",
+          "ratio": 1.0
+        },
+        {
+          "name": "VSG271DP100 (2)",
+          "ratio": 1.0
+        },
+        {
+          "name": "VSG271DP100 (3)",
+          "ratio": 1.0
+        }
+      ],
+      "cross_monitor_tested": true,
+      "mixed_dpi_hardware_tested": false
+    }
+  },
+  "source_test_run": "verification/tests-20261108-202141-793",
+  "build_run": "verification/build-20261108-202141-196",
+  "exe_sha256": "9291548135928c770f1ea5d213bfda11db1b8adc510f3f78f1cc8d192c273012",
+  "reproduced_334_path_fixed": true,
+  "original_331_exact_widget_identified": false,
+  "whole_program_crash_free_guarantee": false,
+  "baseline_native": [
+    {
+      "path": "debug-334-samples-before.json",
+      "result": {
+        "exited": true,
+        "exit_code": 3221225477,
+        "process_exit_codes": {
+          "25140": 3221225477,
+          "28788": 3221225477
+        },
+        "seconds": 83.0,
+        "exceptions": [
+          {
+            "code": "0xc0000005",
+            "first_chance": true,
+            "thread": 34784,
+            "process": 25140,
+            "instruction": "0x7ffe8cdde38d",
+            "access_type": 0,
+            "access_address": "0xa7",
+            "r14_wrapper": "0x25380199980",
+            "r14_type": "PySide6.QtWidgets.QHBoxLayout",
+            "rcx_target": "0x253805fa940",
+            "rcx_type": null
+          },
+          {
+            "code": "0xc0000005",
+            "first_chance": false,
+            "thread": 34784,
+            "process": 25140,
+            "instruction": "0x7ffe8cdde38d",
+            "access_type": 0,
+            "access_address": "0xa7",
+            "r14_wrapper": "0x25380199980",
+            "r14_type": "PySide6.QtWidgets.QHBoxLayout",
+            "rcx_target": "0x253805fa940",
+            "rcx_type": null
+          }
+        ],
+        "document_memory_exported": false,
+        "only_owned_qa_child": true
+      }
+    },
+    {
+      "path": "debug-334-parent-trace.json",
+      "result": {
+        "exited": true,
+        "exit_code": 0,
+        "process_exit_codes": {
+          "14452": 0,
+          "27900": 0
+        },
+        "seconds": 84.641,
+        "exceptions": [],
+        "document_memory_exported": false,
+        "only_owned_qa_child": true
+      }
+    },
+    {
+      "path": "debug-334-cpp-trace.json",
+      "result": {
+        "exited": true,
+        "exit_code": 0,
+        "process_exit_codes": {
+          "23952": 0,
+          "20968": 0
+        },
+        "seconds": 93.531,
+        "exceptions": [],
+        "document_memory_exported": false,
+        "only_owned_qa_child": true
+      }
+    },
+    {
+      "path": "debug-crash335-native-repeat-1.json",
+      "result": {
+        "exited": true,
+        "exit_code": 0,
+        "process_exit_codes": {
+          "11456": 0,
+          "11304": 0
+        },
+        "seconds": 84.797,
+        "exceptions": [],
+        "document_memory_exported": false,
+        "only_owned_qa_child": true
+      }
+    },
+    {
+      "path": "debug-crash335-native-repeat-2.json",
+      "result": {
+        "exited": true,
+        "exit_code": 3221225477,
+        "process_exit_codes": {
+          "23440": 3221225477,
+          "12620": 3221225477
+        },
+        "seconds": 79.782,
+        "exceptions": [
+          {
+            "code": "0xc0000005",
+            "first_chance": true,
+            "thread": 30836,
+            "process": 23440,
+            "instruction": "0x7ffe8cdde38d",
+            "access_type": 0,
+            "access_address": "0xa7",
+            "r14_wrapper": "0x207ba5e3f00",
+            "r14_type": "PySide6.QtWidgets.QHBoxLayout",
+            "rcx_target": "0x207ba5e3580",
+            "rcx_type": null,
+            "wrapper_parents": [
+              {
+                "wrapper": "0x207ba5e3f00",
+                "type": "PySide6.QtWidgets.QHBoxLayout"
+              }
+            ],
+            "cpp_parents": [
+              {
+                "address": "0x207e01f97f0",
+                "cpp_type": ".?AVQHBoxLayoutWrapper@@"
+              },
+              {
+                "address": "0x207bf7dbea0",
+                "cpp_type": ".?AVQBoxLayout@@"
+              },
+              {
+                "address": "0x207bcd87ad0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207f9d2e3d0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207bee00030",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207c0e1ed40",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207bd00c270",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207c1d30df0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207e05ab0c0",
+                "cpp_type": ".?AVQMainWindowWrapper@@"
+              }
+            ],
+            "layout_refs": [
+              {
+                "wrapper": "0x207ba5e3840",
+                "type": "PySide6.QtWidgets.QComboBox"
+              },
+              {
+                "wrapper": "0x207ba5e3580",
+                "type": null
+              },
+              {
+                "wrapper": "0x207ba5e2c00",
+                "type": null
+              },
+              {
+                "wrapper": "0x207ba5e2140",
+                "type": null
+              }
+            ]
+          },
+          {
+            "code": "0xc0000005",
+            "first_chance": false,
+            "thread": 30836,
+            "process": 23440,
+            "instruction": "0x7ffe8cdde38d",
+            "access_type": 0,
+            "access_address": "0xa7",
+            "r14_wrapper": "0x207ba5e3f00",
+            "r14_type": "PySide6.QtWidgets.QHBoxLayout",
+            "rcx_target": "0x207ba5e3580",
+            "rcx_type": null,
+            "wrapper_parents": [
+              {
+                "wrapper": "0x207ba5e3f00",
+                "type": "PySide6.QtWidgets.QHBoxLayout"
+              }
+            ],
+            "cpp_parents": [
+              {
+                "address": "0x207e01f97f0",
+                "cpp_type": ".?AVQHBoxLayoutWrapper@@"
+              },
+              {
+                "address": "0x207bf7dbea0",
+                "cpp_type": ".?AVQBoxLayout@@"
+              },
+              {
+                "address": "0x207bcd87ad0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207f9d2e3d0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207bee00030",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207c0e1ed40",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207bd00c270",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207c1d30df0",
+                "cpp_type": ".?AVQWidget@@"
+              },
+              {
+                "address": "0x207e05ab0c0",
+                "cpp_type": ".?AVQMainWindowWrapper@@"
+              }
+            ],
+            "layout_refs": [
+              {
+                "wrapper": "0x207ba5e3840",
+                "type": "PySide6.QtWidgets.QComboBox"
+              },
+              {
+                "wrapper": "0x207ba5e3580",
+                "type": null
+              },
+              {
+                "wrapper": "0x207ba5e2c00",
+                "type": null
+              },
+              {
+                "wrapper": "0x207ba5e2140",
+                "type": null
+              }
+            ]
+          }
+        ],
+        "document_memory_exported": false,
+        "only_owned_qa_child": true
+      }
+    }
+  ],
+  "patched_native_replays": [
+    {
+      "path": "debug-crash335-native-after-1.json",
+      "checks": 944,
+      "samples": 25,
+      "no_native_exceptions": true,
+      "originals_unchanged": true,
+      "temporary_db_removed": true
+    },
+    {
+      "path": "debug-crash335-native-after-2.json",
+      "checks": 944,
+      "samples": 25,
+      "no_native_exceptions": true,
+      "originals_unchanged": true,
+      "temporary_db_removed": true
+    },
+    {
+      "path": "debug-crash335-native-after-3.json",
+      "checks": 944,
+      "samples": 25,
+      "no_native_exceptions": true,
+      "originals_unchanged": true,
+      "temporary_db_removed": true
+    }
+  ],
+  "schema_before": 6,
+  "schema_after": 6,
+  "schema_changed": false,
+  "production_db_opened": false,
+  "preservation": {
+    "settings": true,
+    "startup": true,
+    "previous_release": true,
+    "standalone": true
+  },
+  "changed_source": [
+    "README.txt",
+    "assets\\ShippingHelper.version",
+    "footer_verification.py",
+    "ocr_liveness_verification.py",
+    "product_version.py",
+    "request_review.py",
+    "tests\\test_classification_review.py"
+  ],
+  "added_source": [
+    "tests\\test_review_toolbar_lifetime.py"
+  ],
+  "source_files": 328,
+  "python_files_parsed": 226,
+  "feature_limitations": {
+    "supporting_proofs": "Actual Windows file picker interaction and physical mixed-DPI hardware remain unverified."
+  },
+  "unverified": [
+    "Exact widget involved in the historical 3.31 dump",
+    "Physical mixed-DPI hardware and different PCs",
+    "Production business DB and actual business operations",
+    "Actual Windows file picker interaction",
+    "Power loss and disk failure",
+    "Evidence OCR remains deferred"
+  ]
+}

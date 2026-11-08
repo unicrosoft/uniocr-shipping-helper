@@ -83,7 +83,9 @@ def test_search_filters_expand_edit_task_and_restore_daily_context(window,qapp):
     w.splitter.setSizes([300,600])
     sizes=w.splitter.sizes()
     window.search_button.click()
-    assert w.mode=='search' and len(w.rows)==2 and not w.detail_panel.isVisible()
+    # Integrated inquiry now presents the existing detail immediately on the right.
+    assert w.mode=='search' and len(w.rows)==2 and w.detail_panel.isVisible()
+    assert w.search_splitter.orientation()==Qt.Orientation.Horizontal
     w.search.setText('과거 품목')
     w.refresh_search()
     assert len(w.rows)==1 and w.current.id==old.id

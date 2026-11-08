@@ -18,6 +18,8 @@ from shipping_widgets import CountBadge, ShipmentCardDelegate, ShipmentDetails
 from shipping_style import SHIPPING_STYLE
 from shipping_summary import missing_information,next_work,work_signals,arrival_caption,priority_work,calendar_caption,shipment_title
 from ui_layout import FlowLayout
+from uni_ui.widgets import plain_label, button, combo, scroll
+from uni_ui.theme import DEFAULT_THEME
 from shipping_input import ShippingLineEdit
 from dispatch_calendar import preparation_caption,reason_caption
 from PySide6.QtGui import QFont,QAction,QActionGroup
@@ -33,34 +35,6 @@ FIELD_LABELS = {
     'vehicle': '차량 정보', 'dispatch_note': '배차 메모', 'special': '특이사항',
     'urgent': '긴급', 'status': '출고 상태', 'cancel_reason': '취소 사유', 'memo': '자유 메모',
     'shipment_type':'출고 유형','visit_date':'방문 예정일','visit_start':'방문 시작시간','visit_end':'방문 종료시간','visit_place':'방문 장소'}
-
-
-def plain_label(text=''):
-    label = QLabel(text)
-    label.setTextFormat(Qt.TextFormat.PlainText)
-    label.setWordWrap(True)
-    return label
-
-
-def button(text, callback):
-    result = QPushButton(text)
-    result.clicked.connect(callback)
-    return result
-
-
-def combo(mapping, selected):
-    result = QComboBox()
-    for key, label in mapping.items():
-        result.addItem(label, key)
-    result.setCurrentIndex(max(0, result.findData(selected)))
-    return result
-
-
-def scroll(widget):
-    result = QScrollArea()
-    result.setWidgetResizable(True)
-    result.setWidget(widget)
-    return result
 
 
 class OptionalDate(QWidget):
@@ -336,6 +310,9 @@ def history_text(entries):
         result.append(entry['at'] + '  ' + entry['action'])
         before = json.loads(entry['before_json']) if entry['before_json'] else {}
         after = json.loads(entry['after_json'])
+        if set(after)=={'delivery_completed_at'}:
+            result.append('  완료 확인 처리 시각: '+(after['delivery_completed_at'] or '완료 해제 · 이전 이력 보존'))
+            continue
         for name in EDITABLE:
             if before.get(name, '') != after.get(name, ''):
                 def show(value):
@@ -376,8 +353,9 @@ class ShippingWorkspace(QWidget):
     dictionary_requested = Signal()
     storage_requested = Signal()
 
-    def __init__(self, store, parent=None, *, sort_settings=None,rule_settings=None,clock=None):
+    def __init__(self, store, parent=None, *, sort_settings=None,rule_settings=None,clock=None,ports=None,navigation_external=None):
         super().__init__(parent)
+        self.ports = ports
         self.setObjectName('shippingWorkspace')
         self.setStyleSheet(SHIPPING_STYLE)
         self.store = store
@@ -406,6 +384,11 @@ class ShippingWorkspace(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(8,2,8,4)
         outer.setSpacing(4)
+        from inquiry_ui import InquiryControls,navigation
+        self.inquiry=InquiryControls(self)
+        self.inquiry_navigation=navigation(self)
+        external = hasattr(self.window(),'shipping_button') if navigation_external is None else navigation_external
+        if not external:outer.addWidget(self.inquiry_navigation)
         self.pages = QStackedWidget()
         self.day_page, self.search_page = QWidget(), QWidget()
         self.pages.addWidget(self.day_page)
@@ -540,15 +523,14 @@ class ShippingWorkspace(QWidget):
         self.splitter.setStretchFactor(1,3)
         day_layout.addWidget(self.splitter,1)
         search_layout.addWidget(self.section_label('출고 이력 검색'))
-        caption = plain_label('거래처 · 품목 · 기사 · 장소 · 날짜 · 메모 통합 조회')
-        caption.setObjectName('muted')
-        search_layout.addWidget(caption)
+        search_layout.addWidget(self.inquiry)
         search_row = QHBoxLayout()
         self.search = ShippingLineEdit()
         self.search.setPlaceholderText('검색어를 입력하세요…')
         self.search.setClearButtonEnabled(True)
         self.search.setAccessibleName('출고 통합 검색')
-        self.scope = combo({'all':'전체 기간','day':'선택 날짜','undated':'일정 미정'},'all')
+        self.scope = combo({'all':'모든 일정','day':'일력 선택일','undated':'일정 미정'},'all')
+        self.scope.setToolTip('보조 일정 필터입니다. 일력 선택일은 기존 요청일·상하차일·방문일·접수일·배차 준비일 표시 기준을 사용합니다. 위 기간·날짜 기준과 함께 적용됩니다.')
         search_row.addWidget(self.search,1)
         search_row.addWidget(self.scope)
         search_layout.addLayout(search_row)
@@ -566,11 +548,11 @@ class ShippingWorkspace(QWidget):
             filters.addWidget(control,1)
         search_layout.addLayout(filters)
         self.unreviewed_only=QCheckBox('미검토 요청서만 보기')
-        search_layout.addWidget(self.unreviewed_only)
+        filters.addWidget(self.unreviewed_only)
         self.search_count = plain_label()
         self.search_count.setObjectName('muted')
-        search_layout.addWidget(self.search_count)
-        self.search_splitter = QSplitter(Qt.Orientation.Vertical)
+        self.search_count.hide()  # The pager already shows total, range, and date basis.
+        self.search_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.search_splitter.addWidget(self.search_list)
         self.search_splitter.setCollapsible(0,False)
         search_layout.addWidget(self.search_splitter,1)
@@ -589,11 +571,13 @@ class ShippingWorkspace(QWidget):
         self.search_timer.setSingleShot(True)
         self.search_timer.setInterval(180)
         self.search_timer.timeout.connect(self.refresh_search)
+        self.inquiry.changed.connect(self.refresh_search)
+        self.inquiry.page_changed.connect(self.refresh_search)
         self.day.dateChanged.connect(self.day_changed)
         self.preparation_only.toggled.connect(self.set_preparation_filter)
         self.scope.currentIndexChanged.connect(self.refresh_search)
         self.unreviewed_only.toggled.connect(self.refresh_search)
-        self.search.textChanged.connect(lambda _:self.search_timer.start())
+        self.search.textChanged.connect(lambda _:(setattr(self.inquiry,'page',0),self.search_timer.start()))
         self.search.returnPressed.connect(self.refresh_search)
         self.refresh()
         if self.sort_warning:self.notice.setText(self.sort_warning)
@@ -606,6 +590,20 @@ class ShippingWorkspace(QWidget):
         self.detail.confirmation_requested.connect(lambda identifier:self.open_jl(identifier,confirmation=True))
         self.proof_dialog=None
         self.detail.proof_requested.connect(self.open_proofs)
+        self.detail.delivery_requested.connect(self.confirm_delivery)
+
+    def confirm_delivery(self,identifier):
+        import delivery_storage
+        try:
+            record=self.store.get(identifier);state=delivery_storage.read(self.store,identifier)
+            caption='수령' if is_visit(record) else '배송';completed=bool(state['completed_at'])
+            message=(caption+' 완료를 해제할까요? 이전 처리 이력은 보존합니다.' if completed else
+                '실제로 '+caption+'이 완료된 것을 확인했나요?\n배차·증빙·체크리스트·출고 진행 상태는 자동으로 변경하지 않습니다.')
+            if QMessageBox.question(self,caption+' 완료 확인',message,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No)!=QMessageBox.StandardButton.Yes:return
+            delivery_storage.set_completed(self.store,record,not completed,state['revision'])
+            self.selected_id=identifier;self.refresh();self.notice.setText(caption+(' 완료를 해제했습니다. 이력은 보존합니다.' if completed else ' 완료를 기록했습니다.'))
+        except ShippingError as exc:self.notice.setText(str(exc))
 
     def open_proofs(self,identifier,task_id):
         if self.proof_dialog is not None:return
@@ -634,7 +632,8 @@ class ShippingWorkspace(QWidget):
             def saved(identifier):
                 self.selected_id=identifier;self.refresh()
             self.jl_dialog=(ConfirmationDialog(self.store,record,self,on_saved=saved) if confirmation else
-                RequestDialog(self.store,record,self,rules=self.current_policy.rules,on_saved=saved))
+                RequestDialog(self.store,record,self,rules=self.current_policy.rules,on_saved=saved,
+                    copy_owner=self.ports.copy_owner if self.ports is not None else None))
             self.jl_dialog.exec()
         except ShippingError as exc:self.notice.setText(str(exc))
         finally:
@@ -651,7 +650,7 @@ class ShippingWorkspace(QWidget):
             QMessageBox.information(self,'상차지 확인',str(exc))
             if record is not None and '상차지' in str(exc):self.open_editor(record)
             return
-        copier=getattr(self.window(),'copy_text',None)
+        copier=getattr(self.ports.copy_owner if self.ports is not None else self.window(),'copy_text',None)
         if copier is None:
             self.notice.setText('요청문을 복사하지 못했습니다. 출고도우미 창에서 다시 시도해 주세요.');return
         copier(text)
@@ -660,7 +659,7 @@ class ShippingWorkspace(QWidget):
     def refresh_dispatch_clock(self):
         if (not self.isVisible() or QApplication.activeModalWidget() is not None or self.editor is not None
                 or self.dispatch_editor is not None or self.rules_editor is not None
-                or getattr(self.window(),'closing',False)):
+                or (self.ports.is_closing() if self.ports is not None else getattr(self.window(),'closing',False))):
             return
         if self.next_dispatch_update is not None and self.clock()>=self.next_dispatch_update:self.refresh()
 
@@ -702,7 +701,7 @@ class ShippingWorkspace(QWidget):
 
     def make_list(self, searching):
         listing = QListWidget()
-        listing.setFont(QFont('Malgun Gothic',10))
+        listing.setFont(QFont(DEFAULT_THEME.font_family,10))
         listing.setMinimumWidth(230)
         listing.setSpacing(0)
         listing.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
@@ -748,7 +747,7 @@ class ShippingWorkspace(QWidget):
         dialog.restored.connect(self.trash_restored)
         try:dialog.exec()
         finally:dialog.deleteLater();self.trash_dialog=None
-        if not getattr(self.window(),'closing',False):self.refresh()
+        if not (self.ports.is_closing() if self.ports is not None else getattr(self.window(),'closing',False)):self.refresh()
 
     def trash_restored(self,identifier):
         self.selected_id=identifier
@@ -772,6 +771,15 @@ class ShippingWorkspace(QWidget):
     def show_daily(self):self.set_mode('day')
     def show_search(self):self.set_mode('search')
 
+    def show_inquiry(self,view):
+        if self.ports is not None:self.ports.reveal()
+        else:
+            owner=self.window()
+            if getattr(owner,'workspace',None) is self:owner.pages.setCurrentIndex(0)
+        if view=='day':self.show_daily();return
+        if view!=self.inquiry.view:self.inquiry.view=view;self.inquiry.page=0
+        self.show_search()
+
     def set_mode(self, mode):
         changed=mode!=self.mode
         if changed:
@@ -783,10 +791,12 @@ class ShippingWorkspace(QWidget):
             target=self.splitter if mode=='day' else self.search_splitter
             target.addWidget(self.detail_panel)
         self.pages.setCurrentIndex(0 if mode=='day' else 1)
+        for key,control in self.inquiry_buttons.items():control.setChecked(key==('day' if mode=='day' else self.inquiry.view))
         self.close_detail.setVisible(mode=='search')
-        self.detail_panel.setVisible(mode=='day' or self.expanded_id is not None)
+        self.detail_panel.setVisible(True)
         self.refresh()
         if mode=='day' and changed:self.splitter.setSizes(self.daily_sizes or [400,600])
+        if mode=='search' and changed:self.search_splitter.setSizes([400,600])
         self.mode_changed.emit(mode)
 
     def showEvent(self,event):
@@ -821,14 +831,22 @@ class ShippingWorkspace(QWidget):
         return filtered
     def day_changed(self):self.set_mode('day')
     def refresh_search(self):
+        if (self.editor is not None or getattr(self,'jl_dialog',None) is not None or getattr(self,'proof_dialog',None) is not None
+                or QApplication.activeModalWidget() is not None):
+            self.search_timer.start()
+            return
         if self.mode!='search':self.set_mode('search')
         else:self.refresh()
 
     def set_status(self, value):
         self.status_value=value
+        self.inquiry.page=0
         self.refresh_search()
 
     def show_unreviewed(self):
+        for control in (self.inquiry.company,self.inquiry.method,self.inquiry.kind,self.inquiry.period):
+            control.blockSignals(True);control.setCurrentIndex(control.findData('all'));control.blockSignals(False)
+        self.inquiry.range_box.hide();self.inquiry.page=0;self.inquiry.view='all'
         for control in (self.search,self.scope,self.unreviewed_only):control.blockSignals(True)
         self.search.clear();self.scope.setCurrentIndex(self.scope.findData('all'))
         self.unreviewed_only.setChecked(True)
@@ -853,9 +871,11 @@ class ShippingWorkspace(QWidget):
         self.weekday.setText(('월요일','화요일','수요일','목요일','금요일','토요일','일요일')[self.day.date().dayOfWeek()-1])
         scope='day' if self.mode=='day' else self.scope.currentData()
         try:
-            rows=self.store.list(on_date=self.day.date().toString('yyyy-MM-dd') if scope=='day' else None,
-                query=self.search.text() if self.mode=='search' else '',
-                status=self.status_value if self.mode=='search' else None,undated=scope=='undated',dispatch_policy=policy)
+            if self.mode=='search':
+                from shipping_query import fetch
+                result=fetch(self.store,self.inquiry.specification(self),policy=policy)
+                self.inquiry.loaded(result);rows=result['rows']
+            else:rows=self.store.list(on_date=self.day.date().toString('yyyy-MM-dd'),dispatch_policy=policy)
             intake_count=self.store.pending_intake_count()
         except ShippingError as exc:
             self.notice.setText(str(exc))
@@ -890,6 +910,11 @@ class ShippingWorkspace(QWidget):
                 text+='\n상차 '+(row['loading_date'] or '미정')+' '+row['loading_time']
                 text+='\n하차 '+(row['unloading_date'] or '미정')+' '+row['unloading_time']
             text+='\n'+arrival_caption(row)+'\n남은 업무: '+next_work(row)+'\n'+' · '.join(work_signals(row))
+            if row.get('inquiry'):
+                text+='\n'+row['inquiry_company']+' · '+('방문출고' if is_visit(row) else '일반 출고')+'\n'+row['inquiry_status']
+                if row['confirmation_warning']:text+='\n'+row['confirmation_warning']
+                if row.get('delivery_at'):text+='\n완료 확인 처리: '+row['delivery_at']
+                if row.get('inquiry_reason'):text+='\n배차 권장 근거: '+row['inquiry_reason']
             hints=priority_work(row)
             if hints:text+='\n우선 확인: '+' · '.join(hints)
             calendar_reason=calendar_caption(row)
@@ -923,7 +948,9 @@ class ShippingWorkspace(QWidget):
         if any(row.get('received_day') for row in rows):
             self.counts.setText(self.counts.text()+f' · 표시 중 미검토 {unreviewed}건')
         self.summary_text=self.counts.text();self.render_counts()
-        self.search_count.setText(f'검색 결과 {len(rows)}건'+(' · 미검토 요청서' if self.unreviewed_only.isChecked() else '')+' · 카드를 선택하면 아래에 상세가 펼쳐집니다.')
+        if self.mode=='search':self.counts.setText(f'조회 {self.inquiry.count}건 · 현재 페이지 {len(rows)}건')
+        total=self.inquiry.count if self.mode=='search' else len(rows)
+        self.search_count.setText(f'검색 결과 {total}건'+(' · 미검토 요청서' if self.unreviewed_only.isChecked() else '')+' · 선택한 출고의 상세를 오른쪽에서 확인합니다.')
         self.empty_hint.setText('선택한 날짜에 배차 준비할 출고가 없습니다. 날짜를 바꾸거나 ‘배차 준비 건만 보기’를 해제해 보세요.' if not rows and preparation_only else
             '등록된 출고가 없습니다. 날짜를 바꾸거나 출고를 등록해 보세요.' if not rows and self.mode=='day' else
             '검색 결과가 없습니다. 검색어·기간·상태 필터를 확인해 주세요.' if not rows else '')
@@ -932,7 +959,7 @@ class ShippingWorkspace(QWidget):
             if not any(r['id']==self.expanded_id for r in rows):self.expanded_id=None
             elif self.selected_id!=self.expanded_id:
                 self.expanded_id=self.selected_id
-            self.detail_panel.setVisible(self.expanded_id is not None)
+            self.detail_panel.setVisible(bool(rows))
             self.search_list.itemDelegate().expanded_id=self.expanded_id
             self.search_list.viewport().update()
         return True
@@ -979,6 +1006,8 @@ class ShippingWorkspace(QWidget):
                 context=item.data(Qt.ItemDataRole.UserRole+1)
                 context=dict(context);context['jl_confirmation']=asdict(confirmation) if confirmation else None
                 context['proof']=proof_storage.context(self.store,record)
+                import delivery_storage
+                context['delivery']=delivery_storage.read(self.store,record.id)
                 if context.get('regional_result'):
                     from regional_calendar import detail_text
                     dispatch_text=detail_text(context,self.current_policy.now)
@@ -1001,7 +1030,6 @@ class ShippingWorkspace(QWidget):
         identity=item.data(Qt.ItemDataRole.UserRole)
         self.expanded_id=None if self.expanded_id==identity else identity
         self.detail_panel.setVisible(self.expanded_id is not None)
-        if self.expanded_id:self.search_splitter.setSizes([max(140,self.height()//3),max(240,self.height()*2//3)])
         self.search_list.itemDelegate().expanded_id=self.expanded_id
         self.search_list.viewport().update()
 

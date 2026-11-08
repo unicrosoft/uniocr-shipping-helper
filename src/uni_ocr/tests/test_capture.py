@@ -268,3 +268,23 @@ def test_first_capture_from_empty_window_and_minimized_restore(qapp):
     finally:
         window.close()
         pump(qapp,lambda:not window.thread.isRunning())
+
+
+@pytest.mark.parametrize('factor',[1,2])
+def test_native_screen_identity_matches_windows_at_each_qt_scale(factor):
+    import os,json,subprocess
+    source=str(Path(__file__).parents[1])
+    code="""import json,sys
+sys.path.insert(0,sys.argv[1])
+from PySide6.QtGui import QGuiApplication
+from screen_capture import WindowsCapture
+app=QGuiApplication([]);backend=WindowsCapture()
+expected=sorted(m.name for m in backend.monitors())
+actual=sorted(backend.screen_name(s) for s in app.screens())
+print(json.dumps({'expected':expected,'actual':actual}))
+raise SystemExit(0 if actual==expected else 1)
+"""
+    env=dict(os.environ,QT_SCALE_FACTOR=str(factor))
+    result=subprocess.run([sys.executable,'-c',code,source],capture_output=True,text=True,env=env,timeout=20)
+    assert result.returncode==0,result.stdout+'\n'+result.stderr
+    record=json.loads(result.stdout);assert record['expected']==record['actual']

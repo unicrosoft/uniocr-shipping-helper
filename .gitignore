@@ -37,3 +37,14 @@ private/
 *.pfx
 .ruff_cache/
 .mypy_cache/
+
+# Independent library packaging outputs and local user preferences.
+**/build/
+**/dist/
+*.egg-info/
+*.whl
+*.ini
+!pytest.ini
+*.user
+settings.json
+settings.local.json

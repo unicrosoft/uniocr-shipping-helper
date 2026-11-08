@@ -17,7 +17,8 @@ datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 a = Analysis(
     ['app.py'],
-    pathex=[],
+    pathex=[str(Path(SPECPATH).parents[1] / 'libraries' / name / 'src')
+            for name in ('uniocr', 'uni-data', 'uni-ui', 'uni-desktop')],
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,

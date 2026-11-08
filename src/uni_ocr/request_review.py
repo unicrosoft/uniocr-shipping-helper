@@ -9,7 +9,7 @@ from PySide6.QtCore import QObject, QThread, Signal, QDate, QTime, Qt, QTimer,Sl
 from PySide6.QtGui import QKeySequence,QImage,QShortcut
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QDialog,QDialogButtonBox,
     QComboBox,QPlainTextEdit,QTabWidget,QSplitter,QTreeWidget,QTreeWidgetItem,QFileDialog,QProgressBar,QMenu,QGridLayout)
-from app import PageView
+from ocr_view import PageView
 from clipboard_output import capture_qimage
 from core import selection_text
 from shipping_store import ShippingError,STATUSES
@@ -145,6 +145,9 @@ class EvidencePane(QWidget):
         self.pages.setAccessibleName('요청서 파일과 페이지')
         layout.addWidget(self.pages)
         tools=QHBoxLayout()
+        # Parent before adding controls: PySide 6.12 otherwise retains temporary
+        # widget references that can be traversed while this row is destroyed.
+        layout.addLayout(tools)
         self.mode=combo({0:'검수에 사용한 OCR',1:'처음 OCR'},0)
         tools.addWidget(self.mode,1)
         self.view=PageView()
@@ -154,7 +157,6 @@ class EvidencePane(QWidget):
         tools.addWidget(button('−',lambda:self.view.zoom(1/1.2)))
         tools.addWidget(button('+',lambda:self.view.zoom(1.2)))
         tools.addWidget(button('맞춤',self.view.fit_page))
-        layout.addLayout(tools)
         self.tabs=QTabWidget()
         self.tabs.addTab(self.view,'원본 위 글자 선택')
         self.text=OriginalText(self.copy_text)

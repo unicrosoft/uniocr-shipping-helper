@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "library_version": "0.1.0",
+  "distribution": "uniocr-local",
+  "import_name": "uniocr",
+  "wheel_sha256": "20456ec7d382c6f08a4019077bffa798f621fa3e164a0b26c8577c49db7e2099",
+  "unit_tests": 24,
+  "installed_wheel_tests": 24,
+  "tooling_tests": 41,
+  "existing_app_tests": 1656,
+  "existing_source_features": 47,
+  "parity": {
+    "passed": true,
+    "records": 42,
+    "provided_samples": 25,
+    "synthetic_files": 4,
+    "exact_text_geometry_confidence": true,
+    "originals_unchanged": true,
+    "private_copies_removed": true,
+    "raw_text_logged": false,
+    "gui_imported": false,
+    "production_db_opened": false,
+    "reference_archive_sha256": "678077ef1fb48d107bef7b1684fee7c88ec5ec44f668d99e144e7894c447a21e"
+  },
+  "native": {
+    "ocr-liveness-20261108-210111-821": {
+      "passed": true,
+      "scales": [
+        {
+          "factor": 1.0,
+          "checks": 26
+        },
+        {
+          "factor": 2.0,
+          "checks": 26
+        }
+      ]
+    },
+    "samples25-20261108-210124-502": {
+      "passed": true,
+      "scales": [
+        {
+          "factor": 1,
+          "checks": 944
+        },
+        {
+          "factor": 2,
+          "checks": 944
+        }
+      ]
+    }
+  },
+  "legacy_ocr_checks": 444,
+  "integration_exe_sha256": "2e024dd15a729e8311870cfdb8fcd9a7a5b4e2a6103d7fda1d5d20eacbfbaaf7",
+  "runtime_algorithms_unchanged": true,
+  "models_unchanged": true,
+  "db_format_unchanged": true,
+  "production_db_opened": false,
+  "previous_release_preserved": true,
+  "standalone_preserved": true,
+  "changed_app_files": [
+    "UniOCR.spec",
+    "core.py",
+    "numeric_correction.py",
+    "ocr_adapter.py",
+    "region.py"
+  ],
+  "added_app_files": [
+    "_uniocr_library.py"
+  ],
+  "library_source": {
+    "LICENSE": "6c8736a550c0229e13939ad9ce8f9e04d93061b560c99d3af3fe4be7edcc0054",
+    "pyproject.toml": "847966ebecf62cf0a04ebf1aee1ffeff9bad9dba463d9c2783ae63d5d58006a4",
+    "README.md": "d4da4afae9052b7c8247f3c6c083c40836a43d97e79cc06476cfaed082ba8ed6",
+    "requirements-runtime-lock.txt": "cf4559ad717990aa87478e36c49b5e31232a1a00e570969ab9f0d1254a0ad206",
+    "requirements-test-lock.txt": "8cbe3de5b9268d3412cf0475f117fa3d015362f9401e4e766fe9c9effb8feba4",
+    "tests/conftest.py": "a5a53882bf595bd18721947565ffd37761cd8bde1d8f56dfea1208a17a82e986",
+    "tests/test_api.py": "7ba6a11bd9a93bcb20750dc47ff13da76011e7242a785accd50cc4bbd12b85f4",
+    "src/uniocr/api.py": "eddd7be5d5f1c7c62729f971588b944a6f44dea804f9075dedbe9ca789ec28a3",
+    "src/uniocr/numeric.py": "5758a745adde5a7eb5b0359894caa53ce539e28576dc6b016c807f4b7bda8e61",
+    "src/uniocr/region.py": "be15ff25ea21523bd2e9e115088c4bcf7113d1b40ffd6ecca4f608b78d97b7e3",
+    "src/uniocr/_adapter.py": "e58a2d53fea953556884962aa6b482c16683dfb33857ad0d8dcff1e4adeb80dd",
+    "src/uniocr/_core.py": "44907cf43d5664910dbd1494fb94cf0826c1f084ca9236e69e61e7c038ba3d47",
+    "src/uniocr/__init__.py": "ade77335283cb322d8acb4453392b22dfb496b69fd549305652a1b73acbef6c2"
+  },
+  "unverified": [
+    "Other OS / Python versions",
+    "Physical mixed-DPI hardware",
+    "All previous native GUI families on this EXE",
+    "Concurrent service calls / PDF rendering",
+    "Forced cancellation inside native inference",
+    "Real business DB / operations"
+  ]
+}

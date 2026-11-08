@@ -1,3 +1,5 @@
+import _uni_data_library
+from uni_data.clock_contracts import EXPLICIT_CLOCK,arrival_time_value
 """Parse explicit loading/unloading phrases, retaining vague periods as source notes."""
 import re
 
@@ -7,19 +9,8 @@ PREFIX = re.compile(r'^\s*('+DAY+r')\s*(?:\(([월화수목금토일])(?:요일)?
 CLOCK = r'(?:(?:오전|오후)\s*)?\d{1,2}\s*(?::\s*\d{2}|시(?:\s*\d{1,2}\s*분)?)'
 RANGE = r'(?:(?:오전|오후)\s*)?\d{1,2}(?:\s*(?::\s*\d{2}|시(?:\s*\d{1,2}\s*분)?))?\s*[~∼～–-]\s*'+CLOCK
 WINDOW = re.compile(r'^\s*'+RANGE+r'\s*$')
-EXPLICIT_CLOCK = re.compile(r'^\s*\d{2}\s*:\s*\d{2}\s*$')
 
 
-def arrival_time_value(raw):
-    """Approved arrival convention only; manual/loading/visit parsers stay unchanged."""
-    from request_classification import TIME,time_value,normalized
-    match=TIME.fullmatch(normalized(raw))
-    if not match:return ''
-    period,hour,_=match.groups();hour=int(hour)
-    parsed=time_value(raw)
-    if not parsed or period or EXPLICIT_CLOCK.fullmatch(raw) or hour==0 or hour>12:return parsed
-    if 1<=hour<=5:return f'{hour+12:02d}'+parsed[2:]
-    return parsed if 6<=hour<=11 else ''
 
 
 def apply_arrival_clock(record,candidates,warnings):

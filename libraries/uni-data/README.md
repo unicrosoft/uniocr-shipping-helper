@@ -1,0 +1,102 @@
+# UNI Data Local 0.1.0
+
+Windows 출고도우미 3.35에서 분리한 로컬 SQLite 접근 라이브러리입니다.
+서버, 네트워크, GUI, OCR 인식 실행, 모델 다운로드를 사용하지 않습니다.
+
+## 경계
+
+- `uni_data.sqlite`: 표준 라이브러리만 사용하는 연결·읽기 전용 메타데이터·트랜잭션·백업.
+- `uni_data.Database`: 경로를 명시하는 출고 저장 API. 반환값은 기존 `Shipment`, `Item`, `Task`입니다.
+- 저장·원문 보관·사전·배차 계획·제이엘·증빙·배송 확인·휴지통·조회는 기존 SQL과 업무 규칙을 재사용합니다.
+- 순수 날짜/권역/방문/배차 규칙과 저장 계약은 패키지 안에 있습니다. OCR 자동 분류 실행, 화면, 클립보드, 전역 단축키, QSettings는 앱에 남아 있습니다.
+- `shipping` extra는 `uniocr-local==0.1.0`의 기존 Word 자료형과 문서 디코더를 사용합니다. OCR 모델 없이 테스트할 수 있습니다. OCR 엔진은 불러오지 않습니다.
+
+기존 DB 형식 6과 테이블/컬럼/인덱스/파일 위치는 변경하지 않았습니다. 새 형식을 도입하지 않습니다.
+구형 파일의 기존 업그레이드는 백업 후 그대로 재사용합니다. 외부 API는 자동 전환을 기본적으로 차단합니다.
+앱의 호환용 `ShippingStore`는 기존 경로 선택·전환 동작을 유지합니다. 새 호출자는 아래 `Database`를 사용하세요.
+
+## 설치
+
+Python 3.12 Windows x64에서 검증했습니다. 오프라인 묶음의 `wheelhouse`를 사용합니다.
+
+```powershell
+python -m pip install --no-index --find-links ./wheelhouse "uni-data-local[shipping,test]==0.1.0"
+```
+
+공통 SQLite 기반만 필요하면 `uni-data-local==0.1.0`을 설치합니다. 이 경우 OCR/이미지 의존성이 없습니다.
+이 묶음에는 DB, 요청서, 모델, 설정, 개발 로그를 포함하지 않습니다.
+
+## 외부 호출
+
+```python
+from uni_data import Database, Shipment, Item
+
+with Database("synthetic.sqlite3", create=True) as db:
+    record = db.save(Shipment(
+        customer="합성 거래처", shipping_company="jiwoo",
+        items=[Item("합성 품목", "12", "박스", "합성 규격", "원문 비고")],
+    ))
+    record.memo = "검수 메모"
+    record = db.save(record)  # 이전 version과 비교하여 동시 수정 충돌 차단
+    print(record.id)
+```
+
+실제 DB 경로를 기본값으로 선택하지 않습니다. `create=True`는 없는 파일만 생성합니다.
+구형 파일은 `MigrationRequired(version)`으로 중단합니다. 별도 사본과 백업 계획을 확인한 후에만
+`Database(copy_path, upgrade=True)`를 호출하세요. 전환 전 백업 경로는 `migration_backup`입니다.
+파일이 최신 형식이면 `Database(path)`로 열 수 있습니다. 파일이 없거나 손상/타 형식/미지원 미래 버전이면 수정하지 않습니다.
+
+### 주요 메서드
+
+| 기능 | 호출 |
+| --- | --- |
+| 출고/체크리스트/품목 저장 | `get`, `save`, `list`, `history` |
+| OCR 결과 보관/등록/검수 | `register_request`, `register_requests`, `request_evidence`, `has_request`, `intake`, `pending_intake_count`, `review_request` |
+| 로컬 승인 사전 | `dictionary_entries`, `approve_dictionary`, `delete_dictionary` |
+| 배차 준비일 | `dispatch_plan`, `save_dispatch_plan`, `dispatch_history` |
+| 요청문/배차 확정 | `dispatch_draft`, `save_dispatch_draft`, `record_dispatch_copy`, `dispatch_confirmation`, `save_dispatch_confirmation`, `dispatch_events` |
+| 증빙 | `proof_context`, `set_pallet`, `add_proofs`, `proofs`, `proof`, `set_proof_trashed` |
+| 배송 확인 | `delivery`, `set_delivery_completed` |
+| 통합 조회 | `query(Inquiry(...))` (`uni_data.shipping_query`) |
+| 휴지통 | `set_trashed`, `trash_entries` |
+| 파일 관리 | `metadata`, `backup`, `restore`, `close` |
+
+정확한 인자와 반환형은 `src/uni_data/api.py`에 명시되어 있습니다. 새 업무 규칙/기본값을 추가하지 않습니다.
+`save()`는 새 저장 결과를 반환하므로 이후 편집은 반환값으로 계속하세요. 출고 `version`과 각 기능의 `revision`은
+조회 결과를 그대로 전달합니다. 충돌/미지원 입력/저장 실패는 기존 `ShippingError`로 알립니다.
+요청서 등록에는 `RegistrationEvidence`(`uni_data.request_storage`)와
+`RequestPacket/SourceEvidence/PageEvidence`(`uni_data.evidence`)를 전달합니다.
+`register_requests`는 전체를 하나의 트랜잭션으로 처리하며 일부 실패 시 전체를 롤백합니다.
+원문/보정문·좌표·신뢰도·원본 파일 BLOB은 기존 형식을 유지합니다. 라이브러리 자체는 OCR을 수행하지 않습니다.
+
+`record_dispatch_copy`는 기존 GUI가 확인한 **클립보드 복사 성공**을 기록하는 API입니다.
+문자열 생성이나 복사 시도만으로 호출하면 안 되며, 실제 전송/기사 배정/배송 완료를 의미하지 않습니다.
+`restore`는 명시적인 복원 요청이며 현재 DB의 복구용 백업을 먼저 남깁니다. 백업은 기존 파일을 덮어쓰지 않습니다.
+증빙 파일의 `ProofFile`(`uni_data.proof_files`)은 기존 콘텐츠/해시/파일명 검증을 거칩니다.
+
+## 수명과 실패 처리
+
+인스턴스/SQLite 연결은 생성한 스레드에서만 사용하고 `with` 또는 `close()`로 닫습니다.
+다중 창의 편집 충돌, 잠금/디스크 오류, 원문 등록 중 실패는 기존 트랜잭션과 버전 검사로 보호합니다.
+강제 프로세스 종료, 저장장치 고장, 모든 파일시스템의 원자성까지 보장하지 않습니다.
+공통 `backup()`은 미커밋 연결에서는 대기하지 않고 오류를 반환합니다. 저장/롤백 후 다시 호출하세요.
+원문·DB를 로그로 출력하거나 외부 전송하지 마세요. 임의의 SQL 실행은 저장 API가 아닌 명시적인 인프라 계층의 책임입니다.
+
+## 단독 테스트
+
+앱 소스/Qt/엔진/모델이 없는 환경에 wheel과 test extra를 설치한 뒤:
+
+```powershell
+python -m pytest ./source/tests -q -c ./installed-tests.ini
+```
+
+`installed-tests.ini`에는 `[pytest]`만 두면 됩니다. 소스 checkout에서는:
+
+```powershell
+python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests -q
+```
+
+`tests/test_sqlite.py`는 표준 Python과 pytest만으로 실행됩니다. 나머지는 shipping extra가 필요합니다.
+검사 중 앱/Qt/RapidOCR/ONNXRuntime를 import하면 실패하는 차단기를 사용합니다.
+개인 DB는 단독 테스트 입력에 포함되지 않습니다. 형식 4 보존 검사는 별도 `scripts/verify_data_copy.py`로
+개발 폴더의 격리 사본에만 실행하고 요약 해시만 남깁니다.

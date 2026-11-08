@@ -35,7 +35,7 @@ def test_registration_is_atomic_and_archive_roundtrips_original_ocr_review_and_p
     assert archived['classification']['proposed']['customer']=='가상 원문'
     assert archived['assignments']==[{'field':'customer','text':'수정 승인값'}]
     assert len(archived['packet'].sources)==2 and asdict(store.get(old.id))==before
-    assert store.connection.execute('PRAGMA user_version').fetchone()[0]==5
+    assert store.connection.execute('PRAGMA user_version').fetchone()[0]==6
     backups=list(store.path.parent.glob('before-request-archive-*.sqlite3'))
     assert len(backups)==1
     previous=ShippingStore(backups[0])

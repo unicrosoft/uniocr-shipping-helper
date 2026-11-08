@@ -80,7 +80,7 @@ def test_current_catalog_covers_source_functions_without_loading_the_application
         cases.extend(case(node.name,module=path.stem) for node in tree.body
                      if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and node.name.startswith('test_'))
     result=reporter.group_results(definition,cases)
-    assert result['counted_features']==46
+    assert result['counted_features']==47
     assert any(f['id']=='list_sort' and f['scenario_count']>0 for f in result['features'])
     assert result['raw_scenarios']==sum(f['scenario_count'] for f in result['features'])==len(cases)
     assert all(f['scenario_count']>0 for f in result['features'])
