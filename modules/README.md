@@ -1,3 +1,15 @@
+## 3.42 균형형 화면 검사
+
+`./scripts/test-dashboard-module.ps1`은 기존 현황 집계·업무 이동과 균형형 배치·원문·기존 업무 수·스크롤·팔레트 그리기를 시험 DB로 확인합니다. 집계·정렬 및 라이브러리 API를 변경하지 않습니다.
+
+최종 EXE는 `verify-dashboard.ps1`, `verify-input.ps1`, `verify-modules.ps1`, `verify-backup-flow.ps1`에 같은 배포 폴더를 지정해 **순서대로** 확인합니다. 네이티브 창·키보드·클립보드·전역 캡처가 공유되므로 GUI 검사를 동시에 실행하지 않습니다. [3.42 적용 결과](../docs/BALANCED-UI-3.42-VERIFICATION.md)에 각 검사와 초기 실패를 구분합니다.
+
+## 3.41 입력·검수 단독 검사
+
+`./scripts/test-input-module.ps1` — `modules/input`의 합성 자료/시험 DB로 명시적 반복값 선택·품목 편집·원본 연결·키보드·미저장 보호를 검사합니다. 기존 등록/검수/사전/현황/모듈 회귀와 구분합니다.
+
+`./scripts/verify-input.ps1 -Release <새 배포 폴더>` — 출고 단독과 업무돌이 EXE의 Qt100%·200% 입력/검수 흐름을 검사합니다. 실제 OCR 연결은 `verify-modules.ps1`, 현황은 `verify-dashboard.ps1`, 백업은 `verify-backup-flow.ps1`로 별도 검증합니다. 라이브러리 전체 검사를 반복할 필요는 없습니다.
+
 # 페이지 모듈과 메뉴판
 
 업무돌이는 `PageSpec`을 받는 메뉴판이다. OCR/출고/DB를 import하지 않는다.
@@ -30,6 +42,21 @@
 
 ## 검사 순서
 
+3.40의 현황·작업 이동은 `scripts/test-dashboard-module.ps1`로 독립 검사한다.
+`shipping_dashboard`는 기존 일력 결과·배차·증빙·일정 판정을 읽기 전용으로 묶고,
+같은 결과를 카드 건수와 목록 필터에 사용한다. 파레트 없음의 전표 제외는 조회만 바꾸고 저장된 업무는 유지한다.
+`scripts/verify-dashboard.ps1 -Release <새 폴더>`는 두 EXE의 Qt100%·200% 카드/필터/포커스/좁은 창을 검사한다.
+기존 `verify-modules.ps1`와 `verify-backup-flow.ps1`은 각각 OCR/업무 연결과 복원 수명을 별도로 확인한다.
+새 현황 검사를 기존 기능 수에 시나리오별로 중복 합산하지 않는다.
+
+완료 색상·일일 백업/복원은 출고 모듈에 속하며 공통 OCR/DB 라이브러리를 수정하지 않는다.
+`scripts/test-backup-module.ps1`은 별도의 임시 DB로 핵심·중단·복원·UI 시나리오를 검사한다.
+`scripts/verify-backup-flow.ps1 -Release releases/Workdori-modules-0.2.3-3.39`은
+두 EXE의 같은 시험 흐름을 Qt 100%·200%에서 검사한다. 배율 반복을 기능 수로 합산하지 않는다.
+3.39는 지금 전체 백업, 목록 구분, 복원과 되돌리기의 세 차례 실행 수명을 같은 검사에 추가했다.
+수동·복원 전 묶음은 일일 보관 기간 정리 대상에서 제외하며, 기존 3.38 묶음은 원본 그대로 읽는다.
+기존 모듈 회귀와 증빙/OCR 검사는 별도로 실행하며 전체 라이브러리 검사 결과로 확대하지 않는다.
+
 개발용 명령은 PowerShell 7에서 실행한다. 일반 사용자가 명령이나 내부 파일을 편집할 필요는 없다.
 
 ```powershell
@@ -38,6 +65,7 @@
 ./scripts/test-change.ps1 -Scope ui
 ./scripts/test-change.ps1 -Scope desktop
 ./scripts/test-change.ps1 -Scope data
+./scripts/test-change.ps1 -Scope proof
 ./scripts/test-change.ps1 -Scope all -Full
 ```
 
@@ -64,8 +92,26 @@ DB는 임시 폴더에 기존 저장 계약인 `uni_data.shipping_store.Shipping
 ```
 
 일반 사용자는 배포 EXE를 연다. 출고 화면의 첫 실행에서는 기존 자료 파일 또는 새 작업 폴더를
-GUI로 선택하며, 이후 같은 위치를 사용한다. 현재 형식6 외 파일은 자동 변환하지 않고 안내한다.
+GUI로 선택하며, 이후 같은 위치를 사용한다. 현재 형식은 7이다. 이전 형식은 사용자가 승인하면 검증된 백업을 먼저 만들고 전환한다.
 기존 사용자 DB를 임의로 찾아 열거나 생성하지 않는다. 기존 출고도우미 진입점과 배포는 유지한다.
+
+## 증빙 모듈 (3.36)
+
+`modules/proofs`는 전체 앱 창을 import하지 않는 독립 증빙 검사이다. 첨부 원본 보관 → 별도 로컬 프로세스 OCR → 원본/항목 대조 → 명시적인 사용자 확인 → 업무 화면 경고 갱신을 검사한다.
+원본과 검수 저장은 `uni_data.proof_review`, 비교는 `proof_comparison`, 작업 실행은 `proof_ocr.ProofOCR`, GUI는 `proof_ui`/`proof_review_ui`가 맡는다. 기존 OCR 라이브러리·모델·숫자 규칙은 변경하지 않는다.
+
+`-Scope proof`는 데이터 라이브러리 → 실제 증빙 모듈 → 출고 모듈 → 메뉴 조립 순으로 실행한다. 배포 EXE는 같은 진입점에서 `--proof-ocr-worker`로 독립 작업을 수행하며 DB 경로나 개인 설정을 전달하지 않는다. 원본 바이트와 OCR 결과는 파이프로만 전달한다. 이 내부 인자는 사용자가 직접 입력하는 기능이 아니다.
+
+기존 47개 기능은 기존 카탈로그로 집계하고 증빙 OCR·검수·추적은 별도 신규 기능으로 검증한다. DPI·종류·실패·반복 시나리오를 각각 기능으로 중복 집계하지 않는다. 자동 완료·반복 팝업·마감은 추가하지 않는다.
+
+### 3.37의 제한된 표 연결 보완 검사
+
+이번처럼 증빙 표 연결만 수정할 때는 `scripts/test-proof-module.ps1`로 관련 검사만 실행한다.
+라이브러리 전체와 모든 모듈을 포함하는 `test-change -Scope proof`를 이번 검사의 필수 절차로 사용하지 않는다.
+`scripts/build-modules.ps1 -Modules menu,shipping`으로 영향을 받은 두 EXE만 새 폴더에 만들 수 있다.
+`scripts/verify-proof-flow.ps1 -Release <새 폴더> -Config <비공개 시험 입력>`은 같은 증빙 흐름만 실제 EXE/Qt100%·200%로 확인한다.
+검사용 입력 설정은 일반 사용자 기능이 아니며 업무 자료와 함께 Git/배포본에 넣지 않는다. 결과에는 원문/스크린샷을 남기지 않고 임시 DB 제거와 원본 보존 여부를 검사한다.
+한 부 샘플의 표가 연결되어도 불확실한 머리글·품목 철자·문서 날짜는 확인 필요로 남긴다. 저장 형식은7 그대로이다.
 
 독립 모듈과 메뉴 조립은 동일 페이지/컨트롤러를 사용한다. 새 EXE는 모드만 다르며
 기존 `app.MainWindow`/`shipping_app.ShippingWindow`를 실행하지 않는다.

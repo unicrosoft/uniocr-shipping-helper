@@ -34,7 +34,7 @@ a.binaries = [entry for entry in a.binaries
               if Path(entry[0]).name.lower() not in {'icuuc.dll', 'icudt78.dll'}]
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name=name,
-    icon=str(app/'assets/uniocr.ico'), version=str(app/'assets/Modules.version'),
+    icon=str(app/'assets/uniocr.ico'), version=str(app/'assets/ShippingHelper.version' if mode=='shipping' else app/'assets/Modules.version'),
     debug=False, bootloader_ignore_signals=False, strip=False, upx=True,
     upx_exclude=[], runtime_tmpdir=None, console=False, disable_windowed_traceback=False,
     argv_emulation=False, target_arch=None, codesign_identity=None, entitlements_file=None)

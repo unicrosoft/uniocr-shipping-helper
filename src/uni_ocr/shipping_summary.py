@@ -53,7 +53,7 @@ TASK_CAPTIONS={'물품 및 수량 확인':'수량 확인 대기','배차 접수'
                '차량 및 기사 확인':'차량·기사 확인'}
 
 
-def priority_work(row):
+def priority_work(row, *, limit=2):
     """At most two read-only hints; never invent tasks, deadlines or actual dispatch facts."""
     if row['status']!='active':return ()
     pending=list(row.get('pending_titles',()))
@@ -87,7 +87,8 @@ def priority_work(row):
         elif title=='상차시간 조율' and 'loading' in reasons:rank=22
         elif title=='특이사항 전달 및 확인' and row.get('special','').strip():rank=25
         add(rank,TASK_CAPTIONS.get(title,title))
-    return tuple(dict.fromkeys(text for _,_,text in sorted(candidates)))[:2]
+    result=tuple(dict.fromkeys(text for _,_,text in sorted(candidates)))
+    return result if limit is None else result[:limit]
 
 
 def calendar_caption(row, *, compact=False):

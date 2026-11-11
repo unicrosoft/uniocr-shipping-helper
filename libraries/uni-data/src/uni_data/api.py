@@ -13,7 +13,7 @@ class MigrationRequired(ShippingError):
     def __init__(self, version):
         self.version = version
         self.target_version = SCHEMA_VERSION
-        super().__init__('구형 출고 데이터입니다. 백업 후 형식 전환을 명시적으로 요청해야 열 수 있습니다. 파일은 변경하지 않았습니다.')
+        super().__init__('이전 형식의 출고 자료입니다. 원본은 변경하지 않았습니다. 백업 후 전환을 명시적으로 요청해야 열 수 있습니다.')
 
 
 class Database:
@@ -95,6 +95,26 @@ class Database:
 
     def pending_intake_count(self):
         return self._backend().pending_intake_count()
+
+    def begin_proof_ocr(self, record, identifier, *, restart=False):
+        from .proof_review import start
+        return start(self._backend(),record,identifier,restart=restart)
+
+    def finish_proof_ocr(self, shipment_id, identifier, run, *, raw=None, state='ready'):
+        from .proof_review import finish
+        return finish(self._backend(),shipment_id,identifier,run,raw=raw,state=state)
+
+    def proof_review(self, shipment_id, identifier, *, run_id=None):
+        from .proof_review import read
+        return read(self._backend(),shipment_id,identifier,run_id=run_id)
+
+    def confirm_proof_review(self, record, identifier, **verification):
+        from .proof_review import confirm
+        return confirm(self._backend(),record,identifier,**verification)
+
+    def proof_warnings(self, identifiers=None):
+        from .proof_review import summaries
+        return summaries(self._backend(),identifiers)
 
     def review_request(self, record, assignments=()):
         return self._backend().review_request(record, assignments)

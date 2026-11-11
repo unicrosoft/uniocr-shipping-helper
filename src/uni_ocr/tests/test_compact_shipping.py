@@ -22,11 +22,15 @@ def test_compact_header_preserves_counts_and_gives_workspace_majority(window,qap
     r=record(window);w=window.workspace
     window.resize(*size);qapp.processEvents()
     assert (window.width(),window.height())==size
-    for widget in (w.day,w.filter_button,w.request_button,w.tools_button,w.total_card,w.detail):
+    for widget in (w.day,w.filter_button,w.request_button,w.tools_button,w.dashboard.cards['all'],w.detail):
         assert widget.isVisible() and window.rect().contains(QRect(widget.mapTo(window,QPoint()),widget.size()))
-    assert w.splitter.height()>window.height()*.55
+    # This legacy host also contains the OCR chrome. Since 3.40 the shipping
+    # page reserves space for six cards; its list/detail still take a majority
+    # of that page, rather than 55% of the unrelated whole OCR window.
+    assert w.splitter.height()>w.height()*.5
     assert w.total_card.value.text()==w.pending_card.value.text()==w.active_card.value.text()=='1'
-    assert w.total_card.height()<32 and w.detail.horizontalScrollBar().maximum()==0
+    assert w.dashboard.cards['all'].value.text()=='1건' and w.detail.horizontalScrollBar().maximum()==0
+    assert not w.total_card.isVisible()  # 3.40 kept this legacy summary in the tools menu.
     assert w.detail.basic_info.isVisible() and w.detail.special_text.isVisible()
     w.detail.show_section('tasks');qapp.processEvents()
     assert w.detail.viewport().rect().contains(QRect(w.detail.task_toggles[r.tasks[0].id].mapTo(w.detail.viewport(),QPoint()),w.detail.task_toggles[r.tasks[0].id].size()))
@@ -99,9 +103,16 @@ def test_list_and_detail_scroll_independently_and_view_never_writes(window,qapp)
 
 def test_tool_menu_contains_all_existing_utilities_and_native_refresh(window,qapp):
     record(window);w=window.workspace
-    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원'}
+    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원','목록 요약 표시'}
     before=asdict(w.current)
     choose_action(qapp,w.tools_button,w.refresh_action)
+    assert asdict(w.current)==before
+    summary=next(a for a in w.tools_menu.actions() if a.text()=='목록 요약 표시')
+    choose_action(qapp,w.tools_button,summary)
+    assert all(control.isVisible() for control in w.summary_controls)
+    assert w.total_card.value.text()=='1'
+    choose_action(qapp,w.tools_button,summary)
+    assert not any(control.isVisible() for control in w.summary_controls)
     assert asdict(w.current)==before
 
 

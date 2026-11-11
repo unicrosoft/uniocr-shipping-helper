@@ -4,7 +4,7 @@ from qa_company import synthetic_proofs
 from qa_company import synthetic_company
 from dataclasses import asdict
 from pathlib import Path
-from PySide6.QtCore import QDate,QPoint,QRect
+from PySide6.QtCore import QDate,QPoint,QRect,Qt
 from PySide6.QtTest import QTest
 from shipping_store import Shipment,Task,Item
 
@@ -49,17 +49,24 @@ def check_layout(window,application,count):
         assert menu.parentWidget().rect().contains(menu.geometry())
         assert menu.geometry().left()>toggle.geometry().right()
     for first,second in zip(rows,rows[1:]):assert first.geometry().bottom()<second.geometry().top()
-    if window.height()>=800:
-        last=list(w.detail.task_toggles.values())[-1]
-        assert w.detail.viewport().rect().contains(QRect(last.mapTo(w.detail.viewport(),QPoint()),last.size()))
+    # 3.40 reserves a bounded daily overview. Check access by the independent
+    # detail scroll rather than requiring the entire checklist above the fold.
+    last=list(w.detail.task_toggles.values())[-1]
+    previous_scroll=w.detail.verticalScrollBar().value()
+    w.detail.ensureWidgetVisible(last,0,8);application.processEvents()
+    assert w.detail.viewport().rect().contains(QRect(last.mapTo(w.detail.viewport(),QPoint()),last.size()))
+    assert w.splitter.height()>120
+    assert all(w.dashboard.rect().contains(card.geometry()) for card in w.dashboard.cards.values())
+    w.detail.verticalScrollBar().setValue(previous_scroll)
     item_rects=[w.daily_list.visualItemRect(w.daily_list.item(i)) for i in range(count)]
-    assert all(rect.height()==68 for rect in item_rects)
+    heights=[88 if w.daily_list.item(i).data(Qt.ItemDataRole.UserRole+1).get('proof_status',{}).get('warning') else 68 for i in range(count)]
+    assert [rect.height() for rect in item_rects]==heights
     visible=sum(w.daily_list.viewport().rect().contains(rect) for rect in item_rects)
     w.daily_list.verticalScrollBar().setValue(w.daily_list.verticalScrollBar().maximum());application.processEvents()
     assert w.daily_list.visualItemRect(w.daily_list.item(count-1)).bottom()<w.daily_list.viewport().height()
     w.daily_list.verticalScrollBar().setValue(0)
     return {'count':count,'size':[window.width(),window.height()],'fully_visible_cards':visible,
-            'card_height':68,'default_task_row_heights':[row.height() for row in rows]}
+            'card_heights':heights,'default_task_row_heights':[row.height() for row in rows]}
 
 
 def exercise(window,application,destination):

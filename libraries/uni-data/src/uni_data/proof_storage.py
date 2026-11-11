@@ -108,6 +108,8 @@ def set_pallet(store,record,state,revision):
         # An existing completion is preserved; changing the classification never silently reopens it.
         store.connection.execute('INSERT INTO proof_pallets VALUES(?,?,?,?) ON CONFLICT(shipment_id) DO UPDATE SET state=excluded.state,revision=excluded.revision,updated_at=excluded.updated_at',
             (record.id,state,revision+1,timestamp()))
+        from .proof_review import invalidate
+        invalidate(store,record)
         event(store,record.id,'파레트 출고 구분 수정',{'이전':PALLETS[before['pallet']],'변경':PALLETS[state]})
         return revision+1
 
@@ -127,6 +129,8 @@ def add(store,record,kind,files):
             store.connection.execute('INSERT INTO proof_files VALUES(?,?,?,?,?,?,?,?,?,?)',
                 (identifier,record.id,kind,f.name,f.media_type,f.sha256,f.data,timestamp(),'',1))
             event(store,record.id,'증빙 첨부',{'종류':KINDS[kind],'파일':f.name})
+        from .proof_review import attached
+        attached(store,ids)
         return tuple(ids)
 
 
@@ -164,6 +168,8 @@ def trash(store,record,identifier,revision,*,restore=False):
         if not restore and needed and data[category]<=1 and any(t.state=='done' and not t.excluded and family(store,current,t)==category for t in current.tasks):
             raise ShippingError('완료 업무의 마지막 필수 증빙입니다. 해당 업무를 먼저 완료 해제한 뒤 삭제해 주세요. 기존 파일은 보존합니다.')
         store.connection.execute('UPDATE proof_files SET deleted_at=?,revision=revision+1 WHERE id=?',('' if restore else timestamp(),identifier))
+        from .proof_review import file_changed
+        file_changed(store,identifier)
         event(store,record.id,'증빙 복원' if restore else '증빙 삭제(복원 가능)',{'종류':KINDS[row['kind']],'파일':row['name']})
 
 

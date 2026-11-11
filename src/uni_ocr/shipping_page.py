@@ -35,6 +35,10 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         self.workspace.review_requested.connect(self.review_registered_request)
         self.workspace.dictionary_requested.connect(self.open_dictionary)
         self.workspace.storage_requested.connect(self.show_storage)
+        from backup_ui import BackupController
+        self.backups=BackupController(self,settings_path)
+        self.workspace.tools_menu.addSeparator()
+        self.workspace.tools_menu.addAction('일일 백업·복원',self.backups.show)
 
     @property
     def busy(self):
@@ -87,7 +91,7 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         return not any(dialog is not None for dialog in self._dialogs())
 
     def _dialogs(self):
-        return (self.request_dialog, self.archive_dialog, self.dictionary_dialog,
+        return (getattr(getattr(self,'backups',None),'dialog',None),self.request_dialog, self.archive_dialog, self.dictionary_dialog,
                 *(getattr(self.workspace, name, None) for name in
                   ('proof_dialog', 'jl_dialog', 'rules_editor', 'task_confirmation',
                    'trash_dialog', 'dispatch_editor', 'editor')))
@@ -104,6 +108,7 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
             dialog.reject()
             if dialog.isVisible():
                 return False
+        self.backups.shutdown()
         return True
 
 

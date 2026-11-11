@@ -90,7 +90,7 @@ def test_cached_ocr_intake_adds_evidence_without_replacing_user_ocr(tmp_path):
     d=classify(built);saved=store.register_request(synthetic_company(d.record),registration_evidence(built,d),automatic=True)
     store.close();store=ShippingStore(path);archive=store.request_evidence(saved.id)
     assert archive['packet']==built and classify(archive['packet']).record.visit_date=='2026-11-10'
-    assert store.get(saved.id).visit_date=='2026-11-10' and store.connection.execute('PRAGMA user_version').fetchone()[0]==6
+    assert store.get(saved.id).visit_date=='2026-11-10' and store.connection.execute('PRAGMA user_version').fetchone()[0]==7
     store.close()
 
 def test_full_year_weekday_and_invalid_calendar_dates_must_match():

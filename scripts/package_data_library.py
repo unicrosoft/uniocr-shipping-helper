@@ -64,7 +64,7 @@ def main():
     shutil.copytree(ocr / 'licenses', target / 'licenses')
     # The data library needs the decoder contracts; no OCR model files are copied.
     (target / 'installed-tests.ini').write_text('[pytest]\naddopts = -p no:cacheprovider\n', encoding='utf-8')
-    manifest = {'version': '0.1.0', 'database_format_changed': False, 'models_included': False,
+    manifest = {'version': '0.2.1', 'database_format_changed': False, 'models_included': False,
                 'private_data_included': False, 'files': {
                     p.relative_to(target).as_posix(): sha(p) for p in target.rglob('*') if p.is_file()}}
     (target / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

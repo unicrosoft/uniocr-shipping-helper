@@ -107,10 +107,11 @@ class RecognitionDialog(QDialog):
 
 
 class OriginalText(QPlainTextEdit):
-    def __init__(self,copy_callback):
+    def __init__(self,copy_callback,*,copy_caption='원문 복사'):
         super().__init__()
         self.setReadOnly(True)
         self.copy_callback=copy_callback
+        self.copy_caption=copy_caption
 
     def copy(self):
         text=self.textCursor().selectedText().replace('\u2029','\n')
@@ -122,13 +123,14 @@ class OriginalText(QPlainTextEdit):
 
     def contextMenuEvent(self,event):
         menu=QMenu(self)
-        copy_action=menu.addAction('원문 복사',self.copy)
+        copy_action=menu.addAction(self.copy_caption,self.copy)
         copy_action.setEnabled(self.textCursor().hasSelection())
         menu.addAction('전체 선택',self.selectAll)
         menu.exec(event.globalPos())
 
 
 class EvidencePane(QWidget):
+    page_loaded=Signal()
     def __init__(self,packet,owner,parent=None,*,row_scope=None,dictionary=()):
         super().__init__(parent)
         self.packet,self.owner=packet,owner
@@ -198,12 +200,14 @@ class EvidencePane(QWidget):
             if self.row_focus:self.row_focus.page_failed()
             self.text.clear();self.copy_button.setEnabled(False)
             self.notice.setText('페이지 이미지를 표시하지 못했습니다. 기존 보관 자료는 변경하지 않았습니다. 메모리와 정상 백업을 확인해 주세요.')
+            self.page_loaded.emit()
             return
         self.copy_button.setEnabled(True)
         self.view.set_page(qimage,list(words))
         self.text.setPlainText(selection_text(words))
         self.pages.setToolTip(source.name)
         if self.row_focus:self.row_focus.page_loaded()
+        self.page_loaded.emit()
 
     def selection(self):
         source,page=self.page_refs[self.pages.currentIndex()]
@@ -265,6 +269,16 @@ class RequestReview(ShipmentEditor):
         form_layout.insertWidget(1,self.autofill_button)
         self.save_button.setText('검토 완료 · 일력으로' if self.existing else '검수 완료 · 출고 등록')
         self.evidence=EvidencePane(packet,owner,self,row_scope=self.classification.row_scope,dictionary=self.classification.dictionary)
+        self.evidence.layout().setContentsMargins(0,0,0,0);self.evidence.layout().setSpacing(3)
+        # Compact this editable review only; archive/standalone OCR layouts stay unchanged.
+        from PySide6.QtWidgets import QSizePolicy
+        tools=next(self.evidence.layout().itemAt(i).layout() for i in range(self.evidence.layout().count())
+            if self.evidence.layout().itemAt(i).layout() is not None and self.evidence.layout().itemAt(i).layout().indexOf(self.evidence.mode)>=0)
+        self.evidence.layout().removeWidget(self.evidence.pages);tools.insertWidget(0,self.evidence.pages,1)
+        self.evidence.mode.setItemText(0,'검수 OCR');self.evidence.mode.setItemText(1,'최초 OCR')
+        self.evidence.mode.setToolTip('검수에 사용한 OCR / 처음 OCR 선택')
+        self.evidence.pages.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Fixed)
+        self.evidence.mode.setMinimumWidth(0);self.evidence.mode.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Fixed)
         left=QWidget()
         left_layout=QVBoxLayout(left)
         left_layout.setContentsMargins(0,0,0,0)
@@ -305,24 +319,28 @@ class RequestReview(ShipmentEditor):
         warnings.setPlainText('\n'.join(messages))
         reasons.addWidget(warnings)
         self.left_tabs.addTab(reason,'추출 근거·확인 필요')
-        left_layout.addWidget(plain_label('이미 출고로 접수했습니다. 원문을 보며 필요한 항목만 수정하세요. 체크리스트는 일력에서 바로 관리할 수 있습니다.' if self.existing else
-            '원문과 항목을 대조한 뒤 직접 수정하고 등록해 주세요. 모든 페이지가 한 출고에 보관됩니다.'))
+        left_layout.addWidget(plain_label('원문 대조 · 이 출고만 수정' if self.existing else '원문 대조 · 미정은 그대로'))
         left_layout.addWidget(self.left_tabs,1)
+        from shipping_widgets import FoldSection
+        utility=QWidget();utility_layout=QVBoxLayout(utility);utility_layout.setContentsMargins(0,0,0,0)
+        self.review_tools=FoldSection('원문 지정·승인 사전 · 펼치기',utility)
+        self.review_tools.toggle.setToolTip('원문 글자를 먼저 선택한 뒤 펼쳐 항목에 지정하거나 사전에 등록할 수 있습니다. 접어도 선택과 입력은 유지됩니다.')
+        left_layout.addWidget(self.review_tools)
         assignment=QHBoxLayout()
+        utility_layout.addLayout(assignment)
         targets={key:caption for key,caption in FIELD_LABELS.items() if key not in ('urgent','status','cancel_reason','memo','shipping_company','dispatch_method')}
         targets.update({'item_name':'선택 품목 행의 품목명','item_quantity':'선택 품목 행의 수량','item_unit':'선택 품목 행의 단위'})
         self.target=combo(targets,'customer')
         self.assign_button=button('선택 글자를 항목에 넣기',self.assign_selection)
         assignment.addWidget(self.target,1);assignment.addWidget(self.assign_button)
-        left_layout.addLayout(assignment)
         dictionary_actions=QGridLayout()
+        utility_layout.addLayout(dictionary_actions)
         self.dictionary_label_button=button('항목명 등록',lambda:self.edit_dictionary('label'))
         self.dictionary_customer_button=button('거래처 표현 등록',lambda:self.edit_dictionary('customer'))
         self.dictionary_destination_button=button('하차지 표현 등록',lambda:self.edit_dictionary('destination'))
         self.dictionary_manage_button=button('사전 관리',self.manage_dictionary)
         for n,control in enumerate((self.dictionary_label_button,self.dictionary_customer_button,self.dictionary_destination_button,self.dictionary_manage_button)):
             dictionary_actions.addWidget(control,n//2,n%2)
-        left_layout.addLayout(dictionary_actions)
         splitter=QSplitter(Qt.Orientation.Horizontal)
         self.review_splitter=splitter;self.review_form=form
         splitter.addWidget(left);splitter.addWidget(form)
@@ -333,6 +351,9 @@ class RequestReview(ShipmentEditor):
         arrange(self)
         from destination_review import install
         install(self,self.editor_layout.layout)
+        self.install_assistance()
+        from review_assistance import ReviewAssistance
+        self.review_assistance=ReviewAssistance(self)
         self.initial=asdict(self.value())
 
     def fill_empty_fields(self):
@@ -449,7 +470,8 @@ class RequestReview(ShipmentEditor):
         self.dictionary_dialog=dialog
         try:dialog.exec()
         finally:self.dictionary_dialog=None;dialog.deleteLater()
-        self.evidence.notice.setText('사전 변경은 다음 요청서부터 반영합니다. 현재 검수 내용과 OCR 원문은 유지합니다.')
+        self.assistance.refresh_choices()
+        self.evidence.notice.setText('자동 분류는 다음 요청서부터 반영합니다. 기존·승인 값 선택 목록은 갱신했으며 현재 입력과 OCR 원문은 유지합니다.')
 
     def reject(self):
         if self.dictionary_dialog is not None:

@@ -1,7 +1,7 @@
 from copy import deepcopy
 from dataclasses import asdict
 import pytest
-from PySide6.QtCore import Qt,QTimer,QObject,Signal
+from PySide6.QtCore import Qt,QTimer,QObject,Signal,QDate
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QDialog,QMessageBox
 from test_app import qapp,pump
@@ -96,6 +96,15 @@ def test_confirmed_assignment_search_and_detail_are_separate_from_dispatch_recei
     assert '배차 완료' in window.workspace.detail.jl_state.text() and '배차 접수' in window.workspace.detail.jl_state.text()
     assert storage.read(window.store,r.id)[0].reference_fare=='150,000원' and window.store.get(r.id).status=='active'
     editor.deleteLater()
+
+
+def test_completed_dispatch_focus_uses_same_calendar_policy_as_list(qapp,window):
+    r,dialog=ready(window);dialog.copy();pump(qapp,lambda:not dialog.pending);dialog.done(0);dialog.deleteLater()
+    w=window.workspace
+    w.day.setDate(QDate(2026,11,9))
+    assert any(row['id']==r.id for row in window.store.list(on_date='2026-11-09'))
+    w.focus_registered(window.store.get(r.id))
+    assert w.day.date()==QDate(2026,11,10) and w.current.id==r.id
 
 
 def test_ocr_cancel_company_step_has_no_partial_registration(window,monkeypatch):

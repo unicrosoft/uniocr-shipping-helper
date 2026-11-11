@@ -1,6 +1,6 @@
-# UNI Data Local 0.1.0
+# UNI Data Local 0.2.1
 
-Windows 출고도우미 3.35에서 분리한 로컬 SQLite 접근 라이브러리입니다.
+Windows 출고도우미 3.37의 로컬 SQLite 접근 라이브러리입니다.
 서버, 네트워크, GUI, OCR 인식 실행, 모델 다운로드를 사용하지 않습니다.
 
 ## 경계
@@ -11,7 +11,7 @@ Windows 출고도우미 3.35에서 분리한 로컬 SQLite 접근 라이브러�
 - 순수 날짜/권역/방문/배차 규칙과 저장 계약은 패키지 안에 있습니다. OCR 자동 분류 실행, 화면, 클립보드, 전역 단축키, QSettings는 앱에 남아 있습니다.
 - `shipping` extra는 `uniocr-local==0.1.0`의 기존 Word 자료형과 문서 디코더를 사용합니다. OCR 모델 없이 테스트할 수 있습니다. OCR 엔진은 불러오지 않습니다.
 
-기존 DB 형식 6과 테이블/컬럼/인덱스/파일 위치는 변경하지 않았습니다. 새 형식을 도입하지 않습니다.
+기존 출고·요청서·첨부 원본 테이블은 유지하고, 형식7에서 증빙 OCR·검수 전용 테이블 4개를 추가합니다. 형식6 이하 전환 전에 백업을 남기며 이전 버전은 형식7을 열 수 없습니다.
 구형 파일의 기존 업그레이드는 백업 후 그대로 재사용합니다. 외부 API는 자동 전환을 기본적으로 차단합니다.
 앱의 호환용 `ShippingStore`는 기존 경로 선택·전환 동작을 유지합니다. 새 호출자는 아래 `Database`를 사용하세요.
 
@@ -20,10 +20,10 @@ Windows 출고도우미 3.35에서 분리한 로컬 SQLite 접근 라이브러�
 Python 3.12 Windows x64에서 검증했습니다. 오프라인 묶음의 `wheelhouse`를 사용합니다.
 
 ```powershell
-python -m pip install --no-index --find-links ./wheelhouse "uni-data-local[shipping,test]==0.1.0"
+python -m pip install --no-index --find-links ./wheelhouse "uni-data-local[shipping,test]==0.2.0"
 ```
 
-공통 SQLite 기반만 필요하면 `uni-data-local==0.1.0`을 설치합니다. 이 경우 OCR/이미지 의존성이 없습니다.
+공통 SQLite 기반만 필요하면 `uni-data-local==0.2.0`을 설치합니다. 이 경우 OCR/이미지 의존성이 없습니다.
 이 묶음에는 DB, 요청서, 모델, 설정, 개발 로그를 포함하지 않습니다.
 
 ## 외부 호출
@@ -100,3 +100,16 @@ python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests -
 검사 중 앱/Qt/RapidOCR/ONNXRuntime를 import하면 실패하는 차단기를 사용합니다.
 개인 DB는 단독 테스트 입력에 포함되지 않습니다. 형식 4 보존 검사는 별도 `scripts/verify_data_copy.py`로
 개발 폴더의 격리 사본에만 실행하고 요약 해시만 남깁니다.
+
+
+## 증빙 OCR·사용자 검수 (0.2)
+
+`proof_comparison`은 엔진을 실행하지 않는 보수적 비교 함수입니다. 검출한 항목명/표 머리글·행 연결을 사용하며 역할·수량·일자가 불명확하면 확인 필요로 남깁니다. 문서 날짜를 현재 날짜로 채우지 않습니다.
+
+0.2.1은 증빙 비교에만 좌표 기반 물리 행/열을 구성합니다. 원본 OCR 영역 번호·텍스트를 바꾸지 않습니다. 주변 정확한 머리글과 단일 불확실 후보가 뒷받침하는 품목 열은 확인 필요로 표시하고, 품목 철자가 다르면 수량을 강제로 연결하지 않습니다. 반환 필드의 선택적 `lines`는 해당 원본 영역 번호들을 가리키며 기존 `line`도 유지합니다. DB 형식7과 기존 저장 계약은 그대로입니다. 이번 변경의 검증 범위는 관련 증빙 검사/업무 흐름이며 라이브러리 전체 검사를 재실행하지 않았습니다.
+
+`proof_review`는 원문 단어/좌표/신뢰도, 실행별 결과, 사용자 확인 시각·메모와 변경 후 재확인을 보관합니다. 원본 BLOB과 체크리스트를 수정하지 않습니다. GUI/모델 없이 단독 테스트할 수 있습니다.
+외부 `Database` API는 `begin_proof_ocr`, `finish_proof_ocr`, `proof_review(run_id=...)`, `confirm_proof_review`, `proof_warnings`를 제공합니다. 반환된 expected_key/run_id/revision은 호출자 내부 검증 계약이며 일반 사용자에게 입력을 요구하지 않습니다.
+
+실제 OCR 실행은 앱의 별도 로컬 작업 프로세스가 기존 UniOCR 라이브러리로 수행합니다. 이 저장 라이브러리는 OCR을 실행하지 않습니다.
+배송/수령 완료 후 필수 인수증·영수증·거래명세서 중 하나가 없으면 경고합니다. 실제 파레트 출고 있음일 때 전표가 필요하며, 파레트 없음은 전표 미첨부에서 제외합니다. 완료된 출고도 미해결 증빙 경고를 유지하고 취소·휴지통은 제외합니다. 체크리스트 해당 없음/제외로 필수 첨부 경고를 없애지 않습니다.

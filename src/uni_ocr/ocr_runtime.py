@@ -1132,6 +1132,9 @@ def run_application(application, *, startup=False, namespace='Main', window_fact
 
 
 def main():
+    if '--proof-ocr-worker' in sys.argv[1:]:
+        from proof_worker_entry import main as worker
+        sys.exit(worker())
     install_offline_guard()
     if len(sys.argv)==3 and sys.argv[1]=='--verify-inquiry':
         from inquiry_verification import run

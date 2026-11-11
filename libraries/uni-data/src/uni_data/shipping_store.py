@@ -17,7 +17,7 @@ LEGACY_DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '�
                         '차량 및 기사 확인', '상차시간 조율', '특이사항 전달 및 확인', '영수증 처리', '전표 마감')
 DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '배차 접수', '영수증 처리', '전표 마감')
 APPLICATION_ID = 0x554F4333
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 
 
 class ShippingError(Exception):
@@ -159,7 +159,7 @@ from .sqlite import connect as _connect, transaction as _transaction_scope, back
 def _check_database(connection):
     version=connection.execute('PRAGMA user_version').fetchone()[0]
     if (connection.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID or
-            version not in (1,2,3,4,5,SCHEMA_VERSION)):
+            version not in (1,2,3,4,5,6,SCHEMA_VERSION)):
         raise ShippingError('이 출고 데이터의 형식을 지원하지 않습니다. 파일은 변경하지 않았습니다.')
     if connection.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
         raise ShippingError('출고 데이터가 손상되었습니다. 파일을 보존하고 정상 백업을 선택해 주세요.')
@@ -190,6 +190,8 @@ def _check_database(connection):
     validate_proofs(connection,required=version>=5)
     from .delivery_storage import validate_extension as validate_delivery
     validate_delivery(connection,required=version>=6)
+    from .proof_review import validate_extension as validate_review
+    validate_review(connection,required=version>=7)
 
 
 def _upgrade_item_columns(connection):
@@ -249,6 +251,14 @@ def _upgrade_delivery_tables(connection):
     _check_database(connection)
 
 
+def _upgrade_review_tables(connection):
+    if connection.execute('PRAGMA user_version').fetchone()[0]!=6:return
+    from .proof_review import create_extension
+    create_extension(connection)
+    connection.execute('PRAGMA user_version=7')
+    _check_database(connection)
+
+
 class ShippingStore:
     def __init__(self, path=None):
         self.path = Path(path) if path is not None else default_database_path()
@@ -262,7 +272,7 @@ class ShippingStore:
                 self._create_schema()
             _check_database(self.connection)
             if self.connection.execute('PRAGMA user_version').fetchone()[0]<SCHEMA_VERSION:
-                prefix='before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
+                prefix='before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
                 recovery=self.path.with_name(prefix+datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8]+'.sqlite3')
                 self.backup(recovery)
                 with self._transaction():
@@ -272,6 +282,7 @@ class ShippingStore:
                     _upgrade_dispatch_columns(self.connection)
                     _upgrade_proof_tables(self.connection)
                     _upgrade_delivery_tables(self.connection)
+                    _upgrade_review_tables(self.connection)
                 self.migration_backup=recovery
         except (OSError, sqlite3.Error, ShippingError) as exc:
             self.close()
@@ -308,6 +319,8 @@ class ShippingStore:
             create_proofs(self.connection)
             from .delivery_storage import create_extension as create_delivery
             create_delivery(self.connection)
+            from .proof_review import create_extension as create_review
+            create_review(self.connection)
 
     def _transaction(self):
         return _transaction_scope(self.connection, error_type=ShippingError)
@@ -353,6 +366,7 @@ class ShippingStore:
                 raise ShippingError('다른 작업에서 이 출고 건이 변경되었습니다. 창을 다시 열어 최신 내용을 확인해 주세요. 입력 내용은 아직 저장하지 않았습니다.')
             from .visit_shipping import prepare
             restored=prepare(record,before)
+            from .proof_review import invalidate
             from .proof_storage import guard_completion,bind_tasks
             guard_completion(self,record,before)
             if before is not None and asdict(before) == asdict(record) and _review_assignments is None:
@@ -405,6 +419,7 @@ class ShippingStore:
             if _review_assignments is not None:
                 from .request_intake import mark_reviewed
                 mark_reviewed(self.connection,record,_review_assignments)
+            invalidate(self,record)
         return record
 
     def register_request(self, record, evidence, *, automatic=False):
@@ -616,6 +631,7 @@ class ShippingStore:
                         _upgrade_dispatch_columns(output)
                         _upgrade_proof_tables(output)
                         _upgrade_delivery_tables(output)
+                        _upgrade_review_tables(output)
                         output.commit()
                     except Exception:
                         output.rollback()

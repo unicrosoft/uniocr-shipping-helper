@@ -312,7 +312,7 @@ def test_new_arrival_proposal_and_raw_archive_survive_reopen_without_rewriting_o
     try:
         assert asdict(store.get(old.id))==original and store.get(new.id).unloading_time=='13:00'
         assert store.request_evidence(new.id)['packet']==before and data==before
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==6
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==7
     finally:store.close()
 
 

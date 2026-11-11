@@ -112,6 +112,7 @@ class Probe:
             self.pdf_and_region()
             if self.mode != 'ocr':
                 self.shipping_flow()
+                self.proof_flow()
             self.capture_from_tray()
             self.module.host.grab().save(str(self.root / 'assembled.png'))
             self.check(True, 'owned synthetic window rendered')
@@ -247,6 +248,75 @@ class Probe:
                    'registered request bytes and original OCR archived')
         self.expected = {'id': saved.id, 'task_id': saved.tasks[0].id, 'registered_id': registered.id}
 
+    def proof_flow(self):
+        from proof_ui import ProofDialog
+        from PySide6.QtCore import QProcess
+        from proof_review_ui import ProofReviewDialog
+        from proof_files import load
+        from uni_data import proof_review,proof_storage,delivery_storage
+        from shipping_store import Shipment,Item
+        store=self.module.store;workspace=self.module.shipping.workspace
+        record=store.get(self.expected['id'])
+        image=Image.new('RGB',(1200,650),'white');draw=ImageDraw.Draw(image)
+        font=ImageFont.truetype('C:/Windows/Fonts/malgun.ttf',34)
+        for i,text in enumerate(('인수증','거래처: 합성 검증 거래처','품목명: 합성 품목 | 규격: 규격 | 수량: 12 | 단위: 박스','납품일: 2026-11-10')):
+            draw.text((30,30+i*100),text,font=font,fill='black')
+        paths=[self.root/'synthetic-proof.png',self.root/'synthetic-proof.jpg',self.root/'synthetic-proof.pdf']
+        image.save(paths[0]);image.save(paths[1]);image.save(paths[2],'PDF',save_all=True,append_images=[image],resolution=150)
+        ids=[]
+        for path,kind in zip(paths,('delivery_receipt','statement','pallet_slip')):
+            ids.extend(proof_storage.add(store,record,kind,[load(path)]))
+        manager=ProofDialog(store,record,'receipt',workspace,on_saved=lambda _:workspace.refresh())
+        manager.show();self.app.processEvents()
+        try:
+            manager.ocr.enqueue(ids[:1])
+            self.wait(lambda:manager.ocr.process is not None and manager.ocr.process.state()==QProcess.ProcessState.Running,'proof subprocess start')
+            manager.ocr.process.kill()
+            self.wait(lambda:not manager.ocr.running,'proof child exit containment')
+            self.check(proof_review.read(store,record.id,ids[0])['state']=='failed' and self.module.ocr.thread.isRunning(),
+                       'proof child unexpected termination is isolated from application and existing OCR')
+            manager.ocr.enqueue(ids)
+            self.wait(lambda:manager.ocr.process is not None,'proof retry starts')
+            self.wait(lambda:not manager.ocr.running,'three proof OCR jobs finish')
+            values=[proof_review.read(store,record.id,identifier) for identifier in ids]
+            self.check(all(v['state']=='ready' and v['raw']['offline'] for v in values),'receipt statement and pallet slip OCR results separately stored offline')
+            self.check([len(v['raw']['pages']) for v in values]==[1,1,2],'multi-page proof PDF keeps separate pages')
+            self.check(all(proof_review.original(store,record.id,identifier).data==path.read_bytes() for identifier,path in zip(ids,paths)),
+                       'proof original files preserved through child failure retry and OCR')
+            self.check(all(task.state==old.state for task,old in zip(store.get(record.id).tasks,record.tasks)),
+                       'proof OCR never auto-completes checklist')
+            manager.resize(min(640,manager.screen().availableGeometry().width()-24),480);self.app.processEvents()
+            for control in (manager.review_button,manager.retry_button,manager.stop_button,manager.remove_button):
+                self.check(manager.rect().contains(control.mapTo(manager,control.rect().bottomRight())),'proof manager control remains visible: '+control.text())
+            manager.grab().save(str(self.root/'proof-manager.png'))
+            review=ProofReviewDialog(store,record.id,ids[0],manager);review.show();self.app.processEvents()
+            try:
+                self.check(bool(review.raw.toPlainText()) and bool(review.view.words),'proof original image and selectable raw OCR visible')
+                review.raw.selectAll();review.raw.copy()
+                self.wait(lambda:self.app.clipboard().text()==review.raw.toPlainText(),'proof original copy')
+                self.check(bool(self.app.clipboard().text()),'proof raw OCR copy uses shared protected writer')
+                review.note.setPlainText('합성 원본 대조 확인')
+                with self.answer(QMessageBox.StandardButton.Yes):review.confirm()
+                self.check(bool(proof_review.read(store,record.id,ids[0])['verified_at']),'explicit human proof review and timestamp persisted')
+                review.grab().save(str(self.root/'proof-review.png'))
+            finally:review.note.clear();review.reject();review.deleteLater()
+            for identifier in ids[1:]:
+                data=proof_review.read(store,record.id,identifier)
+                proof_review.confirm(store,record,identifier,expected=data['expected_key'],run=data['run_id'],revision=data['file_revision'])
+            proof_storage.set_pallet(store,record,'no',0)
+            delivery_storage.set_completed(store,record,True,0)
+            self.check(not proof_review.summaries(store)[record.id]['warning'],'resolved delivered proof removes warning without changing checklist')
+            missing=store.save(Shipment(customer='합성 증빙 미첨부',shipping_company='jiwoo',request_date='2026-11-10'))
+            proof_storage.set_pallet(store,missing,'no',0);delivery_storage.set_completed(store,missing,True,0)
+            workspace.refresh();workspace.proof_queue_button.click()
+            self.check(len(workspace.rows)==1 and workspace.rows[0]['id']==missing.id and workspace.rows[0]['proof_status']['warning'],
+                       'global proof count opens paginated missing-evidence inquiry for the correct shipment')
+            self.check('증빙 확인 필요' in workspace.detail.proof_attention.text(),'proof reason remains visible in detail')
+            workspace.grab().save(str(self.root/'proof-warning.png'))
+            self.expected.update(proof_ship=record.id,proof_id=ids[0],proof_sha=hashlib.sha256(paths[0].read_bytes()).hexdigest())
+        finally:
+            manager.reject();manager.deleteLater();self.app.processEvents()
+
     def capture_from_tray(self):
         from screen_capture import WindowsCapture
         from capture_verification import FixturePanel, fixture_image
@@ -320,6 +390,11 @@ def run(application, destination, mode):
                 record = with_store.get(probe.expected['id'])
                 probe.check(record.customer == '합성 검증 거래처' and record.tasks[0].state == 'done', 'shipping data and completion survive reopen')
                 probe.check(with_store.has_request(probe.expected['registered_id']), 'archived original accessible after reopen')
+                if 'proof_id' in probe.expected:
+                    from uni_data import proof_review
+                    proof=proof_review.read(with_store,probe.expected['proof_ship'],probe.expected['proof_id'])
+                    probe.check(bool(proof['verified_at']) and bool(proof['raw']) and len(proof['runs'])==2,'proof OCR human confirmation and earlier failed run survive reopening')
+                    probe.check(proof_review.warning_count(with_store)==1,'unresolved proof warning survives reopening')
             finally:
                 with_store.close()
     except Exception as exc:

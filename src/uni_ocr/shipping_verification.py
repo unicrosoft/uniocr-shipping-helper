@@ -198,7 +198,10 @@ def exercise(root, application, window, check):
     wait(lambda: application.clipboard().text() == 'Hello')
     check(application.clipboard().text() == 'Hello', 'OCR double-click still copies original text')
     window.view.select([i for i, word in enumerate(window.view.words) if word.text in ('Hello', 'world')])
+    window.activateWindow()
+    check(QTest.qWaitForWindowActive(window,3000),'OCR window active before native keyboard copy')
     window.view.setFocus()
+    check(window.view.hasFocus(),'OCR view owns keyboard focus before Ctrl+C')
     QTest.keyClick(window.view, Qt.Key.Key_C, Qt.KeyboardModifier.ControlModifier)
     wait(lambda: application.clipboard().text() == 'Hello world')
     check(application.clipboard().text() == 'Hello world', 'OCR Ctrl+C still copies original selection')
@@ -232,6 +235,11 @@ def exercise(root, application, window, check):
     check(window.pages.currentIndex() == 1 and application.clipboard().image().size().width() == 901, 'successful capture returns to OCR and copies image')
     window.shipping_button.click()
     workspace.refresh()
+    # Since 3.40 these secondary counters remain available through the tools menu.
+    summary_action=next(a for a in workspace.tools_menu.actions() if a.text()=='목록 요약 표시')
+    window.show();window.activateWindow();application.processEvents()
+    check(QTest.qWaitForWindowActive(window,3000),'shipping window active before native tools menu')
+    if not summary_action.isChecked():choose_action(application,workspace.tools_button,summary_action)
     available = window.screen().availableGeometry()
     desktop_size = (max(640, min(1120, available.width()-24)), max(480, min(820, available.height()-48)))
     for width, height in (desktop_size, (640, 480)):

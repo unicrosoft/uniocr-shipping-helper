@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "policy": "기존 47기능은 원래 카탈로그로 유지. 증빙 OCR·대조·사용자 검수·미처리 추적은 신규 기능 1건으로 별도 집계. 증빙 종류·배율·실패·재실행은 세부 시나리오이며 기능 수에 중복 합산하지 않음.",
+  "features": [
+    {
+      "id": "proof_ocr_review_tracking",
+      "title": "증빙 OCR 대조·검수 및 미처리 추적",
+      "modules": ["proof_module", "proof_review", "statement_tables"],
+      "native_families": ["modules-exe"],
+      "counted": true
+    }
+  ],
+  "overrides": []
+}

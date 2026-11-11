@@ -71,6 +71,39 @@ def test_cancel_data_choice_creates_no_files_and_releases_guard(qapp, tmp_path):
 
 
 @pytest.mark.shipping_module
+@pytest.mark.parametrize('approve',[False,True])
+def test_schema6_gui_upgrade_requires_confirmation_and_preserves_backup(qapp,tmp_path,monkeypatch,approve):
+    import sqlite3
+    from PySide6.QtWidgets import QMessageBox
+    from shipping_store import ShippingStore,Shipment
+    from shipping_launch import DatabaseChoice
+    from module_launcher import run
+    from hotkey_settings import HotkeySettings
+    path=tmp_path/'synthetic-six.db';store=ShippingStore(path)
+    record=store.save(Shipment(customer='합성 이전 자료',shipping_company='jiwoo'))
+    with store.connection:
+        for table in ('proof_review_events','proof_review_heads','proof_ocr_runs','proof_review_meta'):store.connection.execute('DROP TABLE '+table)
+        store.connection.execute('PRAGMA user_version=6')
+    store.close();before=path.read_bytes();asked=[];backups=[]
+    def answer(*args,**kwargs):
+        asked.append(True)
+        return QMessageBox.StandardButton.Yes if approve else QMessageBox.StandardButton.No
+    monkeypatch.setattr(QMessageBox,'question',answer)
+    choices=iter((DatabaseChoice(path),None))
+    def observe(module,guard):
+        assert approve and module.store.get(record.id).customer==record.customer
+        backups.append(module.store.migration_backup)
+        QTimer.singleShot(0,module.request_exit)
+    assert run(qapp,mode='shipping',settings_store=HotkeySettings(tmp_path/'settings.ini'),enable_tray=False,
+               select_database=lambda:next(choices),observer=observe,guard_factory=Guard)==0
+    assert len(asked)==1
+    if approve:
+        with sqlite3.connect(backups[0]) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==6
+        with sqlite3.connect(path) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==7
+    else:assert path.read_bytes()==before and not backups
+
+
+@pytest.mark.shipping_module
 def test_old_or_unknown_database_is_rejected_without_upgrade(tmp_path):
     from contextlib import closing
     from uni_data.sqlite import connect

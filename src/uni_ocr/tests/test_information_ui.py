@@ -62,7 +62,7 @@ def test_v1_upgrade_backups_preserves_old_tasks_times_items_history_and_reopen(t
         assert asdict(with_db.get(before['id']))==before
         assert with_db.history(before['id'])==history
         assert with_db.list()[0]['pending_count']==7
-        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==6
+        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==7
         new=with_db.save(synthetic_company(Shipment(customer='새 출고')))
         assert [t.title for t in new.tasks]==list(DEFAULT_TASKS) and len(new.tasks)==5
         assert len(with_db.get(before['id']).tasks)==10
@@ -103,7 +103,7 @@ def test_legacy_restore_upgrades_temporary_copy_without_changing_source(tmp_path
     try:
         assert path.read_bytes()==raw and asdict(store.get(before['id']))==before
         assert store.history(before['id'])==history
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==6
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==7
         recover=ShippingStore(recovery)
         try:assert asdict(recover.get(current.id))==asdict(current)
         finally:recover.close()
@@ -210,7 +210,8 @@ def test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable(wind
     window.resize(width,700);window.show();w.refresh();QTest.qWait(40)
     title=w.detail.findChild(QLabel,'detailCustomer')
     assert title.text()==customer and title.textFormat()==Qt.TextFormat.PlainText
-    assert title.font().pixelSize()==46 and title.wordWrap()
+    assert title.font().pixelSize()==46 and not title.wordWrap()
+    assert title.toolTip()==customer
     assert title.parentWidget().rect().contains(title.geometry())
     assert title.height()>=title.heightForWidth(title.width())
     assert title.parentWidget().geometry().bottom()<w.detail.basic_info.y()

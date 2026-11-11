@@ -85,7 +85,9 @@ def test_saved_shipping_checklist_reopens_after_ocr_navigation(qapp, assembled):
         items=[Item('검증 품목', '12', '박스', '규격', '비고')]))
     workspace = module.shipping.workspace
     workspace.day.setDate(QDate(2026, 11, 10))
+    workspace.refresh()  # Today may already be 11/10; setDate then emits no dateChanged signal.
     workspace.on_task_change(saved.id, saved.tasks[0].id, 'done')
+    assert store.get(saved.id).tasks[0].state == 'done'
     before = asdict(store.get(saved.id))
     module.reveal_ocr()
     module.reveal_shipping()

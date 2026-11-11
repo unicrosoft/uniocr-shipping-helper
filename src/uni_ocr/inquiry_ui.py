@@ -1,6 +1,6 @@
 """Inquiry controls; existing workspace owns lists, details and editors."""
 from PySide6.QtCore import Signal,QDate,QTimer
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QDateEdit,QPushButton,QButtonGroup
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QDateEdit,QPushButton,QButtonGroup,QCheckBox,QToolButton,QMenu
 from ui_layout import FlowLayout
 from shipping_query import Inquiry,VIEWS,DATE_BASES,PERIODS,SORTS,period_range
 from jl_dispatch import COMPANIES,METHODS
@@ -36,6 +36,8 @@ class InquiryControls(QWidget):
         self.sort=choose(SORTS,'통합 조회 정렬')
         for control in (self.basis,self.period,self.company,self.method,self.kind,self.sort):
             control.setMinimumWidth(0);flow.addWidget(control);control.currentIndexChanged.connect(self.reset)
+        self.proof_only=QCheckBox('증빙 확인 필요');self.proof_only.setAccessibleName('증빙 확인 필요만 조회')
+        self.proof_only.toggled.connect(self.reset);flow.addWidget(self.proof_only)
         outer.addWidget(filters)
         self.range_box=QWidget();row=QHBoxLayout(self.range_box);row.setContentsMargins(0,0,0,0)
         self.start=QDateEdit(QDate.currentDate());self.end=QDateEdit(QDate.currentDate())
@@ -56,7 +58,7 @@ class InquiryControls(QWidget):
         start,end=(self.start.date().toString('yyyy-MM-dd'),self.end.date().toString('yyyy-MM-dd')) if self.period.currentData()=='custom' else period_range(self.period.currentData(),w.clock().date())
         return Inquiry(view=self.view,query=w.search.text(),company=self.company.currentData(),method=self.method.currentData(),
             shipment_type=self.kind.currentData(),status=w.status_value,date_basis=self.basis.currentData(),start=start,end=end,
-            sort=self.sort.currentData(),page=self.page,unreviewed=w.unreviewed_only.isChecked(),scope=w.scope.currentData(),day=w.day.date().toString('yyyy-MM-dd'))
+            sort=self.sort.currentData(),page=self.page,proof_only=self.proof_only.isChecked(),unreviewed=w.unreviewed_only.isChecked(),scope=w.scope.currentData(),day=w.day.date().toString('yyyy-MM-dd'))
     def loaded(self,result):
         self.page=result['page'];self.count=result['count'];size=result['page_size']
         self.previous.setEnabled(self.page>0);self.next.setEnabled((self.page+1)*size<self.count)
@@ -64,11 +66,19 @@ class InquiryControls(QWidget):
         self.caption.setText(f'{first}~{last} / {self.count}건 · 기준: '+self.basis.currentText())
 
 def navigation(w):
-    bar=WrappingPanel();layout=bar.layout();w.inquiry_buttons={};group=QButtonGroup(bar);group.setExclusive(True);w.inquiry_group=group
+    bar=QWidget();layout=QHBoxLayout(bar);layout.setContentsMargins(0,0,0,0);layout.setSpacing(4)
+    w.inquiry_buttons={};group=QButtonGroup(bar);group.setExclusive(True);w.inquiry_group=group
     owner=w.window()
+    more=QToolButton();more.setText('세부 조회 ▾');more.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+    more.setAccessibleName('배차·배송 세부 조회');menu=QMenu(more);more.setMenu(menu)
     for key,title in {'day':'일력',**VIEWS}.items():
         button=getattr(owner,'shipping_button' if key=='day' else 'search_button' if key=='all' else '_missing_inquiry_control',None)
         if button is None:button=QPushButton(title)
-        button.setText(title);button.setCheckable(True);group.addButton(button);layout.addWidget(button)
+        button.setText(title);button.setCheckable(True);group.addButton(button)
+        if key in ('day','all'):layout.addWidget(button)
+        else:
+            button.setParent(bar);button.hide()
+            action=menu.addAction(title);action.triggered.connect(button.click)
         button.setChecked(key=='day');button.clicked.connect(lambda checked=False,view=key:w.show_inquiry(view));w.inquiry_buttons[key]=button
+    layout.addWidget(more);layout.addStretch()
     return bar

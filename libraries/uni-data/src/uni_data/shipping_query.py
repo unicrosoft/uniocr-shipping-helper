@@ -32,13 +32,14 @@ class Inquiry:
     unreviewed:bool=False
     scope:str='all'  # Existing selected-day and undated searches remain available.
     day:str=''
+    proof_only:bool=False
 
     def validate(self):
         if (self.view not in VIEWS or self.company not in ('all',*COMPANIES) or self.method not in ('all','na',*METHODS)
             or self.shipment_type not in ('all','general','visit') or self.status not in ('',*STATUSES)
             or self.date_basis not in DATE_BASES or self.sort not in SORTS or self.scope not in ('all','day','undated')
             or type(self.page) is not int or self.page<0 or type(self.page_size) is not int or not 1<=self.page_size<=100
-            or not isinstance(self.query,str) or type(self.unreviewed) is not bool):
+            or not isinstance(self.query,str) or type(self.unreviewed) is not bool or type(self.proof_only) is not bool):
             raise ShippingError('조회 조건을 다시 선택해 주세요.')
         if any(v and not valid_day(v) for v in (self.start,self.end,self.day)) or (self.start and self.end and self.start>self.end):
             raise ShippingError('조회 시작일과 종료일을 확인해 주세요.')
@@ -134,6 +135,9 @@ def fetch(store,spec,*,policy=None):
             clauses.append('s.'+name+'=?');params.append(value)
     if spec.unreviewed:
         clauses.append("intake.state='unreviewed'" if intake_join else '0')
+    if spec.proof_only:
+        from .proof_review import warning_clause
+        clauses.append(warning_clause())
     base+=' WHERE '+' AND '.join(clauses)
     outer=[]
     if spec.method=='na':outer.append("(shipment_type='visit' OR receipt_state='na')")

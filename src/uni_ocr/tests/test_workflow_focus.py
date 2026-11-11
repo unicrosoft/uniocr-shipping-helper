@@ -115,8 +115,9 @@ def test_compact_window_preserves_counts_information_first_and_scrolls_to_checkl
     w.detail.show_section('tasks');qapp.processEvents()
     first=next(iter(w.detail.task_toggles.values()))
     assert w.detail.viewport().rect().contains(QRect(first.mapTo(w.detail.viewport(),QPoint()),first.size()))
-    assert w.total_card.isVisible() and w.pending_card.isVisible()
+    assert w.dashboard.cards['all'].isVisible() and w.dashboard.cards['schedule'].isVisible()
     assert w.total_card.value.text()==w.pending_card.value.text()=='1'
-    assert w.total_card.height()<32
+    assert w.dashboard.cards['all'].value.text()=='1건' and w.dashboard.cards['all'].height()<=56
     window.resize(1120,820);qapp.processEvents()
-    assert w.total_card.isVisible() and w.total_card.value.text()=='1' and w.total_card.height()<32
+    assert w.dashboard.cards['all'].isVisible() and w.dashboard.cards['all'].value.text()=='1건'
+    assert w.dashboard.cards['all'].height()<=56

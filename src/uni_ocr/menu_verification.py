@@ -53,8 +53,9 @@ def choose_action(application,button,action):
             QTest.keyClick(menu,Qt.Key.Key_Return)
         except Exception as exc:
             errors.append(exc);menu.close()
-    QTimer.singleShot(20,select)
     position=QPoint(button.width()-5,button.height()//2) if button.popupMode()==QToolButton.ToolButtonPopupMode.MenuButtonPopup else button.rect().center()
+    QTest.mouseMove(button,position)
+    QTimer.singleShot(20,select)
     QTest.mouseClick(button,Qt.MouseButton.LeftButton,pos=position)
     deadline=time.monotonic()+5
     while not selected and not errors and time.monotonic()<deadline:QTest.qWait(10)

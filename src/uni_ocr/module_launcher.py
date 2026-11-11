@@ -5,6 +5,7 @@ repository and native instance guard until all borrowed pages/workers stop.
 """
 import argparse
 from pathlib import Path
+from dataclasses import replace
 import sys
 
 from PySide6.QtCore import QThread
@@ -15,12 +16,12 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.1.0'
+MODULE_VERSION = '0.2.7'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
         enable_tray=True, namespace='Main', startup_manager=None, observer=None,
-        select_database=None, guard_factory=SingleInstance, show_errors=True):
+        select_database=None, guard_factory=SingleInstance, show_errors=True,restart=None):
     guard = None
     composition = None
     store = None
@@ -38,6 +39,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             from shipping_launch import (DatabaseChoice, DatabaseChoiceDialog, remembered_database,
                                           remember_database, open_repository)
             from shipping_store import ShippingError
+            from uni_data.api import MigrationRequired
             safe_errors += (ShippingError,)
             choice = DatabaseChoice(Path(database).absolute(), create=True) if database is not None else remembered_database(settings_store)
             while store is None:
@@ -54,7 +56,17 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                     if choice is None:
                         return 0
                 try:
+                    from daily_backup import recover_pending
+                    recover_pending(choice.path,settings_store.path)
                     store = open_repository(choice)
+                except MigrationRequired:
+                    if database is not None or not show_errors:
+                        raise
+                    if startup:return 1
+                    answer=QMessageBox.question(None,'출고 자료 백업 후 전환',
+                        '증빙 OCR·검수 이력을 보관하려면 자료를 새 형식으로 전환해야 합니다.\n같은 폴더에 이전 버전용 백업을 먼저 남깁니다. 이전 버전에서는 백업 파일을 사용해야 합니다.\n백업 후 전환할까요?',
+                        QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
+                    choice=replace(choice,upgrade=True) if answer==QMessageBox.StandardButton.Yes else None
                 except ShippingError as exc:
                     if database is not None or not show_errors:
                         raise
@@ -88,14 +100,30 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             while composition.ocr.thread.isRunning():
                 application.processEvents()
                 QThread.msleep(5)
+            if composition.shipping is not None:composition.shipping.backups.shutdown()
             composition.host.hide()
             composition.host.deleteLater()
         if connected:
             application.aboutToQuit.disconnect(guard.stop_accepting)
-        if guard is not None:
-            guard.close()
         if store is not None:
             store.close()
+        pending=(composition.shipping.backups.pending_restore if composition is not None and composition.shipping is not None else None)
+        if pending:
+            from backup_restore import restore_closed
+            from daily_backup import BackupError
+            try:
+                restore_closed(store.path,settings_store,pending)
+            except Exception as exc:
+                message=str(exc) if isinstance(exc,(BackupError,SettingsError)) else '선택한 백업으로 복원하지 못했습니다. 정상 백업을 확인한 뒤 다시 시도해 주세요.'
+                if show_errors:QMessageBox.warning(None,'백업 복원 결과',message+'\n복원 전 보관본이 만들어졌다면 자료 폴더의 ‘복원 전 보관’에서 확인할 수 있습니다. 중단된 복원은 다음 실행 시 먼저 복구합니다.')
+        if guard is not None:
+            guard.close()
+        if pending:
+            if restart is not None:restart()
+            else:
+                from backup_restore import restart_application
+                if not restart_application(mode,settings_store.path,store.path,namespace,enable_tray) and show_errors:
+                    QMessageBox.information(None,'복원 후 다시 열기','자료 복원 절차가 끝났습니다. 프로그램을 다시 실행해 자료를 확인해 주세요.')
         application.setQuitOnLastWindowClosed(previous_quit_mode)
 
 
@@ -109,10 +137,29 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--no-tray', action='store_true')
     parser.add_argument(STARTUP_FLAG, action='store_true', dest='startup')
     parser.add_argument('--verify-module', type=Path)
+    parser.add_argument('--verify-proof-flow',type=Path)
+    parser.add_argument('--verify-backup-flow',type=Path)
+    parser.add_argument('--verify-dashboard',type=Path)
+    parser.add_argument('--verify-input',type=Path)
     args = parser.parse_args(argv)
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_input is not None:
+        if args.module=='ocr':raise ValueError('Input QA needs shipping')
+        from input_probe import run as verify_input
+        return verify_input(application,args.verify_input,args.module)
+    if args.verify_dashboard is not None:
+        if args.module=='ocr':raise ValueError('Dashboard QA needs shipping')
+        from dashboard_probe import run as verify_dashboard
+        return verify_dashboard(application,args.verify_dashboard,args.module)
+    if args.verify_backup_flow is not None:
+        if args.module=='ocr':raise ValueError('Backup QA needs the shipping module')
+        from backup_flow_probe import run as verify_backup
+        return verify_backup(application,args.verify_backup_flow,args.module)
+    if args.verify_proof_flow is not None:
+        from proof_flow_probe import run as verify_proof
+        return verify_proof(application,args.verify_proof_flow)
     if args.verify_module is not None:
         from module_verification import run as verify
         return verify(application, args.verify_module, args.module)

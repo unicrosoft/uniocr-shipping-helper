@@ -147,7 +147,7 @@ def test_v5_migration_backup_and_restore_leave_old_records_and_proofs_unchanged(
     try:
         backup=upgraded.migration_backup;assert backup
         with closing(sqlite3.connect(backup)) as c:assert list(c.iterdump())==original_dump and c.execute('PRAGMA user_version').fetchone()[0]==5
-        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==6
+        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==7
         assert asdict(upgraded.get(r.id))==before and len(proof_storage.listing(upgraded,r.id))==1
         assert not delivery.read(upgraded,r.id)['completed_at']
         delivery.set_completed(upgraded,r,True,0);upgraded.restore(backup)

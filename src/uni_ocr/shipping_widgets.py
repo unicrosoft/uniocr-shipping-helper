@@ -1,6 +1,6 @@
 """Presentation widgets for the daily cards and visible checklist. No database writes."""
 from PySide6.QtCore import Qt, QSize, QRectF, QPointF, Signal, QTimer
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPalette
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QToolButton,
     QCheckBox, QMenu, QPlainTextEdit, QScrollArea, QStyledItemDelegate, QStyle, QLayout, QSizePolicy,
     QGridLayout, QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView, QApplication)
@@ -44,7 +44,9 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         self.expanded_id = None
 
     def sizeHint(self, option, index):
-        return QSize(220, 108 if self.search else self.HEIGHT)
+        row=index.data(Qt.ItemDataRole.UserRole+1) or {}
+        warning=row.get('proof_status',{}).get('warning',False)
+        return QSize(0, (108 if self.search else self.HEIGHT)+(20 if warning else 0))
 
     def paint(self, painter, option, index):
         row = index.data(Qt.ItemDataRole.UserRole + 1)
@@ -55,18 +57,28 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         selected = bool(option.state & QStyle.StateFlag.State_Selected)
         urgent = bool(row['urgent'] and row['status'] == 'active')
         closed=row['status']!='active'
-        painter.setBrush(QColor('#f5f5f6' if selected else '#ffffff'))
-        painter.setPen(QPen(QColor('#dfe2e6'),1) if selected else Qt.PenStyle.NoPen)
+        proof=row.get('proof_status',{})
+        warning=bool(proof.get('warning'))
+        complete=bool(row.get('work_complete') and not warning and not self.search)
+        # The shell may keep a system Window palette while this page uses its own
+        # local theme. Its explicitly styled list text reflects the actual scheme.
+        dark=option.palette.color(QPalette.ColorRole.Text).lightness()>128
+        warning_bg='#5c4b22' if dark else '#FFF3C4'
+        warning_fg='#fff4ce' if dark else '#503b13'
+        painter.setBrush(QColor(warning_bg if warning else '#383c42' if complete and dark else '#eef0f2' if complete else '#3c424c' if selected and dark else '#f5f5f6' if selected else '#282b30' if dark else '#ffffff'))
+        painter.setPen(QPen(QColor('#d2a138' if warning else '#8795aa' if complete else '#dfe2e6'),2 if warning or complete else 1) if selected else Qt.PenStyle.NoPen)
         painter.drawRoundedRect(rect, 7, 7)
         x, y = int(rect.left()+10), int(rect.top()+8)
         width = int(rect.width()-20)
         font = QFont(option.font)
         font.setBold(True)
         painter.setFont(font)
-        painter.setPen(QColor('#8b9097' if closed else '#25282c'))
+        painter.setPen(QColor(warning_fg if warning else '#e0e3e7' if complete and dark else '#59616b' if complete else '#b5bdc8' if closed and dark else '#8b9097' if closed else '#edf0f4' if dark else '#25282c'))
         title = ('★ ' if row['urgent'] else '') + shipment_title(row)
         if row.get('inquiry'):title+=' · '+row['inquiry_company']
         state,kind=(STATUSES[row['status']],row['status']) if self.search else card_status(row)
+        if warning:state,kind='증빙 확인 필요','attention'
+        elif complete:state,kind='업무 완료','completed'
         badge_width=painter.fontMetrics().horizontalAdvance(state)+16
         painter.drawText(x, y+16, painter.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, max(30,width-badge_width-8)))
         badge = QRectF(rect.right()-badge_width-10, rect.top()+7, badge_width, 20)
@@ -95,16 +107,22 @@ class ShipmentCardDelegate(QStyledItemDelegate):
             preferred_date=min(painter.fontMetrics().horizontalAdvance(card_arrival(row)),int(width*.6))
             hint_width=min(max(0,width-preferred_date-10),painter.fontMetrics().horizontalAdvance(caption)+2) if caption else 0
             date_width=width-hint_width-(10 if caption else 0)
-            painter.setPen(QColor('#999da3' if closed else '#7c8188'))
+            painter.setPen(QColor(warning_fg if warning and dark else '#c3c8cf' if dark else '#999da3' if closed else '#7c8188'))
             painter.drawText(x,y+43,painter.fontMetrics().elidedText(card_arrival(row),Qt.TextElideMode.ElideRight,max(0,date_width)))
             if caption:
                 text=painter.fontMetrics().elidedText(caption,Qt.TextElideMode.ElideRight,hint_width)
                 painter.drawText(QRectF(rect.right()-10-hint_width,y+26,hint_width,23),Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter,text)
+            if warning:
+                painter.setPen(QColor(warning_fg))
+                painter.drawText(x,y+63,painter.fontMetrics().elidedText(' · '.join(proof['reasons']),Qt.TextElideMode.ElideRight,width))
             painter.restore();return
         for offset, (text, color) in enumerate(lines):
-            painter.setPen(QColor('#979ba1' if closed else color))
+            painter.setPen(QColor(warning_fg if warning and dark else '#979ba1' if closed else color))
             painter.drawText(x, y+34+offset*18,
                              painter.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, width))
+        if warning:
+            painter.setPen(QColor(warning_fg))
+            painter.drawText(x,y+92,painter.fontMetrics().elidedText(' · '.join(proof['reasons']),Qt.TextElideMode.ElideRight,width))
         painter.restore()
 
 
@@ -240,12 +258,13 @@ class ShipmentDetails(QScrollArea):
     confirmation_requested = Signal(str)
     proof_requested = Signal(str,str)
     delivery_requested = Signal(str)
+    work_requested = Signal(str,object)
 
     def __init__(self, *, edit_control=None,document_controls=None):
         super().__init__()
         self.setWidgetResizable(True)
         self.setObjectName('detailScroll')
-        self.setMinimumWidth(260)
+        self.setMinimumWidth(220)
         self.card = QFrame()
         self.card.setObjectName('detailCard')
         self.layout = QVBoxLayout(self.card)
@@ -274,6 +293,7 @@ class ShipmentDetails(QScrollArea):
         return edit
 
     def load(self, record, *, info='', memo='', history='', dispatch_text='', dispatch_reason='',intake=None,summary_context=None):
+        priority_expanded=bool(getattr(self,'priority_label',None) is not None and hasattr(self.priority_label,'toggle') and self.priority_label.toggle.isChecked())
         opened = {key for key,section in self.sections.items() if section.toggle.isChecked()}
         extra_open=self.extra_section is not None and self.extra_section.toggle.isChecked()
         scroll = self.verticalScrollBar().value()
@@ -294,6 +314,7 @@ class ShipmentDetails(QScrollArea):
         self.dispatch_summary,self.dispatch_edit=None,None
         self.delivery_button=None
         self.priority_label,self.calendar_reason=None,None
+        self.proof_actions,self.dispatch_notice=None,None
         self.basic_info,self.item_table,self.special_text=None,None,None
         self.extra_section=None
         self.sections, self.task_actions, self.task_toggles, self.task_menu_buttons, self.task_rows = {}, {}, {}, {}, {}
@@ -307,7 +328,9 @@ class ShipmentDetails(QScrollArea):
             self.layout.addWidget(label('출고를 선택하면 상세 정보와 업무 체크리스트를 확인할 수 있습니다.', 'muted'))
             self.layout.addStretch()
             return
-        title = label(('★ ' if record.urgent else '') + shipment_title({**(summary_context or {}),**vars(record)}), 'detailCustomer')
+        from ui_layout import ElidingLabel
+        title = ElidingLabel(('★ ' if record.urgent else '') + shipment_title({**(summary_context or {}),**vars(record)}))
+        title.setObjectName('detailCustomer')
         title.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
         actions=QWidget();title_row=QHBoxLayout(actions);title_row.setContentsMargins(0,0,0,0)
         title_bar=DetailHeading(title,actions)
@@ -321,6 +344,37 @@ class ShipmentDetails(QScrollArea):
         self.delivery_button.clicked.connect(lambda _,sid=record.id:self.delivery_requested.emit(sid))
         title_row.addWidget(self.delivery_button)
         if self.edit_control is not None:title_row.addWidget(self.edit_control);self.edit_control.show()
+        proof=(summary_context or {}).get('proof_status',{})
+        proof_warning=bool(proof.get('warning'))
+        self.proof_attention=label((proof.get('caption') or '증빙 대기')+
+            (' · '+' · '.join(proof.get('reasons',[])) if proof.get('warning') else ''),'proofAttention' if proof.get('warning') else 'muted')
+        self.proof_attention.setAccessibleName('출고 증빙 확인 상태')
+        from ui_layout import FlowLayout
+        proof_actions=QWidget();self.proof_actions=proof_actions
+        self.proof_action_layout=FlowLayout();proof_actions.setLayout(self.proof_action_layout)
+        proof_layout=self.proof_action_layout
+        for category,caption in (('receipt','영수증·인수증·명세서'),('slip','파레트 전표')):
+            control=QToolButton();control.setText(caption)
+            control.clicked.connect(lambda checked=False,k=category,sid=record.id:self.proof_requested.emit(sid,'@'+k));proof_layout.addWidget(control)
+        if proof_warning:
+            self.layout.addWidget(self.proof_attention)
+            self.layout.addWidget(proof_actions)
+        context={**(summary_context or {}),**vars(record)}
+        context['pending_titles']=[task.title for task in record.tasks if task.state=='pending' and not task.excluded]
+        from shipping_dashboard import actions
+        from dashboard_widgets import ActionList
+        work=actions(context,context.get('display_day',''))
+        if proof_warning:
+            # The warning and its two category entry points already occupy the top.
+            work=tuple(action for action in work if action.target!='proof')
+        if work:
+            self.priority_label=ActionList(work,expanded=same and priority_expanded)
+            self.priority_label.requested.connect(lambda action,sid=record.id:self.work_requested.emit(sid,action))
+            self.layout.addWidget(self.priority_label)
+        if context.get('regional_result') or context.get('priority_reason'):
+            self.dispatch_notice=label(dispatch_text if context.get('regional_result') else '배차 우선순위 · '+context['priority_label'],'muted')
+            self.dispatch_notice.setToolTip(dispatch_reason or context.get('priority_reason',''))
+            self.layout.addWidget(self.dispatch_notice)
         if intake:
             self.intake_label=label(('요청서 미검토 · 필요한 항목은 나중에 수정할 수 있습니다.' if intake['state']=='unreviewed' else
                 '요청서 검토 완료 · '+intake['reviewed_at'].replace('T',' ')[:19])+'\n접수일 '+intake['received_day']+' · 문서의 요청일과 별도',
@@ -347,6 +401,10 @@ class ShipmentDetails(QScrollArea):
             basic.addWidget(field,index//2,index%2)
         basic.setColumnStretch(0,1);basic.setColumnStretch(1,1)
         self.layout.addWidget(self.basic_info)
+        reason=calendar_caption(context)
+        if reason:
+            self.calendar_reason=label('이 날짜에 표시: '+reason,'muted')
+            self.layout.addWidget(self.calendar_reason)
         from jl_dispatch import COMPANIES,METHODS
         confirmation=(summary_context or {}).get('jl_confirmation')
         received=any(t.title.strip()=='배차 접수' and t.state=='done' and not t.excluded for t in record.tasks)
@@ -356,8 +414,8 @@ class ShipmentDetails(QScrollArea):
         self.company_label=self.jl_state
         if confirmation:
             self.layout.addWidget(label('기사: '+confirmation['driver']+' · '+confirmation['vehicle']+' · '+confirmation['phone']+'\n확정 운임비: '+confirmation['confirmed_fare']))
-        jl_actions=QWidget();jl_layout=QHBoxLayout(jl_actions);jl_layout.setContentsMargins(0,0,0,0);jl_layout.setSpacing(5)
-        jl_layout.addWidget(self.jl_state,1)
+        self.layout.addWidget(self.jl_state)
+        jl_actions=QWidget();jl_layout=FlowLayout();jl_actions.setLayout(jl_layout)
         self.jl_button=QToolButton();self.jl_button.setText('배차 요청서 작성');self.jl_button.setEnabled(not is_visit(record) and record.status=='active' and record.dispatch_method!='gosok')
         self.jl_button.clicked.connect(lambda _,sid=record.id:self.jl_requested.emit(sid));jl_layout.addWidget(self.jl_button)
         self.confirmation_button=QToolButton();self.confirmation_button.setText('배차 완료 정보');self.confirmation_button.setEnabled(not is_visit(record) and record.status=='active')
@@ -375,22 +433,11 @@ class ShipmentDetails(QScrollArea):
         self.special_text.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
         self.special_text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.layout.addWidget(self.special_text)
-        context={**(summary_context or {}),**vars(record)}
         if context.get('regional_result'):
-            recommendation=label(dispatch_text,'muted')
-            recommendation.setToolTip(dispatch_reason);self.layout.addWidget(recommendation)
             evidence=label(dispatch_reason)
             evidence.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             evidence.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
             self.layout.addWidget(FoldSection('배차 판단 근거',evidence))
-        elif context.get('priority_reason'):
-            priority=label('배차 우선순위 · '+context['priority_label'],'muted')
-            priority.setToolTip(context['priority_reason']);self.layout.addWidget(priority)
-        context['pending_titles']=[task.title for task in record.tasks if task.state=='pending' and not task.excluded]
-        reason=calendar_caption(context)
-        if reason:
-            self.calendar_reason=label('이 날짜에 표시: '+reason,'muted')
-            self.layout.addWidget(self.calendar_reason)
         preparation=QWidget();preparation_layout=QHBoxLayout(preparation)
         preparation_layout.setContentsMargins(0,0,0,0)
         self.dispatch_summary=label(dispatch_text,'muted')
@@ -408,16 +455,6 @@ class ShipmentDetails(QScrollArea):
         self.dispatch_copy.setEnabled(not is_visit(record))
         self.dispatch_copy.clicked.connect(lambda _,sid=record.id:self.dispatch_copy_requested.emit(sid))
         preparation_layout.addWidget(self.dispatch_copy)
-        hints=priority_work(context)
-        if hints:
-            priority_panel=QFrame();priority_panel.setObjectName('priorityPanel')
-            priority_layout=QVBoxLayout(priority_panel);priority_layout.setContentsMargins(9,7,9,7);priority_layout.setSpacing(3)
-            priority_layout.addWidget(label('우선 확인','priorityTitle'))
-            self.priority_label=label(' · '.join(hints),'priorityWork')
-            self.priority_label.setMinimumWidth(0)
-            self.priority_label.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
-            self.priority_label.setToolTip('저장된 정보와 실제 미완료 상태의 읽기 전용 요약입니다.\n일정 누락·배차 변경/긴급/준비일·해당 날짜 상하차 업무를 참고합니다. 마감이나 업무를 생성하지 않습니다.')
-            priority_layout.addWidget(self.priority_label);self.layout.addWidget(priority_panel)
         checklist_bar=QWidget();checklist_heading=QHBoxLayout(checklist_bar);checklist_heading.setContentsMargins(0,0,0,0)
         checklist_heading.addWidget(label('업무 체크리스트', 'sectionTitle'),1)
         tasks=[task for task in record.tasks if not task.excluded]
@@ -493,6 +530,9 @@ class ShipmentDetails(QScrollArea):
         excluded = sum(task.excluded for task in record.tasks)
         if excluded:self.task_layout.addWidget(label(f'제외한 업무 {excluded}개 · 출고 수정에서 복원할 수 있습니다.','muted'))
         self.layout.addWidget(self.task_page)
+        if not proof_warning:
+            self.layout.addWidget(self.proof_attention)
+            self.layout.addWidget(proof_actions)
         dispatch=QWidget();dispatch_layout=QVBoxLayout(dispatch);dispatch_layout.setContentsMargins(0,0,0,0)
         dispatch_layout.addWidget(state_label)
         dispatch_layout.addWidget(label('배차 요청 준비','sectionTitle'));dispatch_layout.addWidget(preparation)
@@ -528,6 +568,7 @@ class ShipmentDetails(QScrollArea):
 
     def show_section(self, key):
         if key=='tasks': target=self.task_page if self.record else self.card
+        elif key=='proof':target=self.proof_attention
         elif key in self.sections:
             self.extra_section.open()
             self.sections[key].open()

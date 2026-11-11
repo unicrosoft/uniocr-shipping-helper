@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QPushButton, QFileDialog
 import _uni_data_library
 from uni_data.sqlite import inspect
 from uni_data.shipping_store import ShippingStore, ShippingError, SCHEMA_VERSION, APPLICATION_ID
+from uni_data.api import MigrationRequired
 from hotkey_settings import SettingsError
 from shipping_widgets import label
 
@@ -19,6 +20,7 @@ DATABASE_KEY = 'modules/database'
 class DatabaseChoice:
     path: Path
     create: bool = False
+    upgrade: bool = False
 
 
 def remembered_database(settings):
@@ -64,8 +66,10 @@ def open_repository(choice):
             metadata = inspect(path)
         except (OSError, sqlite3.Error) as exc:
             raise ShippingError('자료 파일을 읽지 못했습니다. 원본은 변경하지 않았습니다. 정상 백업이나 다른 자료를 선택해 주세요.') from exc
-        if metadata.application_id != APPLICATION_ID or metadata.version != SCHEMA_VERSION:
+        if metadata.application_id != APPLICATION_ID or metadata.version not in range(1,SCHEMA_VERSION+1):
             raise ShippingError('이 자료는 현재 메뉴판에서 바로 열 수 없습니다. 원본은 변경하지 않았습니다. 기존 버전에서 확인하거나 별도의 새 작업 폴더를 선택해 주세요.')
+        if metadata.version < SCHEMA_VERSION and not choice.upgrade:
+            raise MigrationRequired(metadata.version)
     elif not choice.create:
         raise ShippingError('연결했던 자료 파일을 찾지 못했습니다. 새로 만들지 않았습니다. 원래 파일이나 백업을 선택해 주세요.')
     return ShippingStore(path)

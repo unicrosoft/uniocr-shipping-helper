@@ -27,7 +27,7 @@ try {
         ('--basetemp=' + (Join-Path $run.Directory 'core-tmp')) ('--junitxml=' + (Join-Path $run.Directory 'core.xml'))
     if ($LASTEXITCODE -ne 0) { throw 'Core-only tests failed.' }
     & $isolated -m pip install --disable-pip-version-check --no-index --no-cache-dir --find-links (Join-Path $bundleRoot 'wheelhouse') `
-        -r (Join-Path $bundleRoot 'requirements-runtime-lock.txt') 'uni-data-local[shipping]==0.1.0'
+        -r (Join-Path $bundleRoot 'requirements-runtime-lock.txt') 'uni-data-local[shipping]==0.2.1'
     if ($LASTEXITCODE -ne 0) { throw 'Shipping extra offline installation failed.' }
     & $isolated -m pip check
     if ($LASTEXITCODE -ne 0) { throw 'Installed dependencies are inconsistent.' }
