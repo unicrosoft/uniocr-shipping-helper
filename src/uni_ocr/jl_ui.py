@@ -37,7 +37,15 @@ class CopyReceipt(QObject):
     """Observe the existing writer's bounded retry result, correlated by generation."""
     def __init__(self,owner,body,callback,parent):
         super().__init__(parent);self.owner=owner;self.body=body;self.callback=callback;self.finished=False
-        self.timer=QTimer(self);self.timer.setSingleShot(True);self.timer.timeout.connect(lambda:self.finish(False))
+        self.timer=QTimer(self);self.timer.setSingleShot(True);self.timer.timeout.connect(self.check_timeout)
+
+    def check_timeout(self):
+        if (self.owner.copy_generation==self.generation and not getattr(self.owner,'closing',False)
+                and getattr(self.owner,'copy_pending_generation',None)==self.generation):
+            # The writer owns a bounded retry sequence; a slow native call is not its final outcome.
+            self.timer.start(1000)
+            return
+        self.finish(False)
 
     def start(self):
         if not all(hasattr(self.owner,k) for k in ('copy_generation','copy_status','copy_text')):self.finish(False);return

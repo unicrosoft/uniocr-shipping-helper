@@ -14,16 +14,18 @@ import _uni_data_library
 from uni_data import proof_review
 
 
-class ProofReviewDialog(TextClipboardMixin,QDialog):
+class ProofReviewPanel(TextClipboardMixin,QWidget):
     copy_status=Signal(str)
+    confirmed=Signal()
+    message=Signal(str)
+    review_state_changed=Signal()
 
     def __init__(self,store,shipment_id,identifier,parent=None):
         super().__init__(parent)
         self.store=store;self.shipment_id=shipment_id;self.identifier=identifier
-        self.document=None;self.data=None;self.record=None;self.closing=False;self.copy_generation=0
-        self.setWindowTitle('증빙 원본 · OCR 대조 · 사용자 확인')
-        area=self.screen().availableGeometry();self.resize(min(1200,area.width()-32),min(820,area.height()-48))
-        self.setMinimumSize(600,400)
+        self.document=None;self.data=None;self.record=None;self.closing=False;self.copy_generation=0;self.fields=[]
+        self.displayed_run=None;self.refresh_reason=''  # Presentation only; storage remains authoritative.
+        self.setMinimumSize(0,0)
         layout=QVBoxLayout(self)
         layout.addWidget(plain_label('인식되지 않은 항목은 확인 필요로 남깁니다. 원문·출고 정보와 체크리스트를 자동 변경하지 않습니다.'))
         splitter=QSplitter();layout.addWidget(splitter,1)
@@ -39,7 +41,7 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
         right=QWidget();column=QVBoxLayout(right);column.setContentsMargins(0,0,0,0)
         self.caption=plain_label();column.addWidget(self.caption)
         self.run_choice=QComboBox();self.run_choice.setAccessibleName('현재 또는 이전 증빙 OCR 결과')
-        self.run_choice.currentIndexChanged.connect(self.reload);column.addWidget(self.run_choice)
+        self.run_choice.currentIndexChanged.connect(self.choose_run);column.addWidget(self.run_choice)
         tabs=QTabWidget();column.addWidget(tabs,1)
         self.table=QTableWidget(0,4);self.table.setHorizontalHeaderLabels(['항목','증빙 OCR','출고 기록','대조'])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -51,14 +53,14 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
         tabs.addTab(self.raw,'OCR 원문')
         self.history=QPlainTextEdit();self.history.setReadOnly(True);tabs.addTab(self.history,'검수 이력')
         self.gaps=plain_label();column.addWidget(self.gaps)
+        self.reload_button=button('최신 내용 다시 확인',self.request_reload);column.addWidget(self.reload_button)
         column.addWidget(plain_label('검수 메모 · 선택 입력'))
         self.note=QPlainTextEdit();self.note.setMaximumHeight(70);self.note.setAccessibleName('증빙 검수 메모');column.addWidget(self.note)
         splitter.addWidget(right);splitter.setSizes([550,650])
         self.status=plain_label();layout.addWidget(self.status)
         self.toast_timer=QTimer(self);self.toast_timer.setSingleShot(True)
-        actions=QHBoxLayout();actions.addWidget(button('최신 내용 다시 확인',self.reload));actions.addStretch()
-        self.confirm_button=button('내용 확인 저장',self.confirm);actions.addWidget(self.confirm_button)
-        actions.addWidget(button('닫기',self.reject));layout.addLayout(actions)
+        # The owning dialog places this one button outside its scrollable body.
+        self.confirm_button=button('내용 확인 저장',self.confirm);self.confirm_button.setParent(self)
         file=proof_review.original(store,shipment_id,identifier)
         self.document=BytesDocument(file.data,file.name)
         self.page.setRange(1,self.document.count);self.page.valueChanged.connect(self.render)
@@ -68,11 +70,41 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
         text=self.view.selected_text()
         if text:self.copy_text(text)
 
-    def reload(self,*_):
+    @property
+    def dirty(self):return bool(self.note.toPlainText())
+
+    def may_leave(self):
+        return not self.dirty or QMessageBox.question(self,'검수 메모 미저장',
+            '저장하지 않은 검수 메모를 버리고 이동하거나 닫을까요? 취소하면 입력과 현재 원본을 유지합니다.',
+            QMessageBox.StandardButton.Discard|QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel)==QMessageBox.StandardButton.Discard
+
+    def notify(self,text):
+        self.status.setText(text);self.message.emit(text)
+
+    def choose_run(self,*_):
+        selected=self.run_choice.currentData()
+        if selected==self.displayed_run:return
+        if not self.may_leave():
+            self.run_choice.blockSignals(True);self.run_choice.setCurrentIndex(max(0,self.run_choice.findData(self.displayed_run)));self.run_choice.blockSignals(False)
+            return
+        self.note.clear();self.displayed_run=selected;self.reload()
+
+    def request_reload(self):
+        if not self.may_leave():return
+        self.note.clear();self.reload()
+
+    def reload(self,*_,allow_changed=False):
         try:
-            self.record=self.store.get(self.shipment_id)
-            selected=self.run_choice.currentData()
-            self.data=proof_review.read(self.store,self.shipment_id,self.identifier,run_id=selected)
+            record=self.store.get(self.shipment_id)
+            selected=self.displayed_run
+            data=proof_review.read(self.store,self.shipment_id,self.identifier,run_id=selected)
+            identity=lambda value:tuple(value[k] for k in ('run_id','expected_key','file_revision','state','historical'))
+            if not allow_changed and self.data is not None and self.dirty and identity(self.data)!=identity(data):
+                self.refresh_reason='changed'
+                self.notify('검수 중 자료가 바뀌었습니다. 메모는 유지합니다. 최신 내용 다시 확인을 눌러 주세요.')
+                self.confirm_button.setEnabled(False);return
+            self.record=record;self.data=data;self.refresh_reason=''
             self.run_choice.blockSignals(True);self.run_choice.clear();self.run_choice.addItem('현재 결과',None)
             for run in self.data['runs']:
                 if run['id']!=self.data['latest_run_id']:
@@ -100,7 +132,9 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
             self.gaps.setText('확인 필요: '+' · '.join(comparison['missing']) if comparison and comparison['missing'] else
                               '날짜는 문서 일자와 예정일의 의미가 다를 수 있습니다. 원본을 확인해 주세요.')
             self.render()
-        except ShippingError as exc:self.status.setText(str(exc));self.confirm_button.setEnabled(False)
+        except ShippingError as exc:
+            self.refresh_reason='read_error';self.notify(str(exc));self.confirm_button.setEnabled(False)
+        finally:self.review_state_changed.emit()
 
     def render(self,*_):
         if self.document is None:return
@@ -110,7 +144,7 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
             words=read_words(raw['pages'][index]['words']) if raw and index<len(raw['pages']) else ()
             self.view.set_page(QImage(data,image.width,image.height,image.width*3,QImage.Format.Format_RGB888).copy(),words)
         except Exception:
-            self.status.setText('이 페이지를 표시하지 못했습니다. 첨부 원본은 유지됩니다. 원본 내보내기로 확인해 주세요.')
+            self.notify('이 페이지를 표시하지 못했습니다. 첨부 원본은 유지됩니다. 원본 내보내기로 확인해 주세요.')
 
     def focus_source(self,row,column):
         if not 0<=row<len(self.fields):return
@@ -119,7 +153,7 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
         self.view.select([i for i,w in enumerate(self.view.words) if w.line in lines])
 
     def confirm(self):
-        if self.data is None:return
+        if self.data is None or not self.confirm_button.isEnabled():return
         comparison=self.data['comparison']
         if comparison is None or comparison['state']!='일치':
             answer=QMessageBox.question(self,'증빙 직접 확인','불일치·확인 필요 항목 또는 OCR 미인식 내용까지 원본으로 확인했나요?\n출고 기록과 OCR 원문은 그대로 두고 사용자 확인 이력을 저장합니다.',
@@ -128,12 +162,43 @@ class ProofReviewDialog(TextClipboardMixin,QDialog):
         try:
             proof_review.confirm(self.store,self.record,self.identifier,expected=self.data['expected_key'],run=self.data['run_id'],
                                  revision=self.data['file_revision'],note=self.note.toPlainText())
-            self.note.clear();self.reload();self.status.setText('사용자 확인을 저장했습니다. 업무 체크리스트는 자동 완료하지 않습니다.')
-        except ShippingError as exc:self.status.setText(str(exc))
+            self.note.clear();self.reload();self.notify('사용자 확인을 저장했습니다. 업무 체크리스트는 자동 완료하지 않습니다.');self.confirmed.emit()
+        except ShippingError as exc:
+            self.refresh_reason='save_error';self.notify(str(exc));self.confirm_button.setEnabled(False)
+            self.review_state_changed.emit()
 
-    def reject(self):
-        if self.note.toPlainText().strip() and QMessageBox.question(self,'검수 메모 미저장','검수 메모를 저장하지 않고 닫을까요?',
-            QMessageBox.StandardButton.Discard|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)!=QMessageBox.StandardButton.Discard:return
+    def dispose(self):
         self.closing=True
         if self.document is not None:self.document.close();self.document=None
+
+
+class ProofReviewDialog(QDialog):
+    """Existing single-file entry point, sharing the same review panel and guards."""
+    def __init__(self,store,shipment_id,identifier,parent=None):
+        super().__init__(parent)
+        self.setWindowTitle('증빙 원본 · OCR 대조 · 사용자 확인')
+        area=self.screen().availableGeometry();self.resize(min(1200,area.width()-32),min(820,area.height()-48))
+        self.setMinimumSize(600,400)
+        layout=QVBoxLayout(self)
+        self.panel=ProofReviewPanel(store,shipment_id,identifier,self);layout.addWidget(self.panel,1)
+        actions=QHBoxLayout();actions.addStretch();actions.addWidget(self.panel.confirm_button)
+        actions.addWidget(button('닫기',self.reject));layout.addLayout(actions)
+
+    def __getattr__(self,name):
+        panel=self.__dict__.get('panel')
+        if panel is not None and hasattr(panel,name):return getattr(panel,name)
+        raise AttributeError(name)
+
+    focus_source=ProofReviewPanel.focus_source
+
+    def reload(self,*_):
+        # Keep the existing explicit single-file reload API: show fresh data,
+        # retaining its draft. Background OCR refresh uses the guarded panel API.
+        self.panel.reload(allow_changed=True)
+
+    def reject(self):
+        if not self.panel.may_leave():return
         super().reject()
+
+    def done(self,result):
+        self.panel.dispose();super().done(result)

@@ -28,6 +28,11 @@ python -m pip install --no-index --find-links ./wheelhouse "uni-data-local[shipp
 
 ## 외부 호출
 
+`uni_data.shipping_query.identifiers(store, inquiry, policy=...)`는 기존 `fetch`와 같은 조건·정렬에서
+페이지 제한 없이 출고 ID만 반환하는 읽기 전용 경계입니다. 일관된 읽기 시점을 사용하고
+호출자가 이미 시작한 트랜잭션을 종료하지 않으며, 원본 파일·OCR 본문이나 업무 상태를 수정하지 않습니다.
+기존 `fetch`의 100건 페이지 계약과 DB 형식7은 유지합니다.
+
 ```python
 from uni_data import Database, Shipment, Item
 

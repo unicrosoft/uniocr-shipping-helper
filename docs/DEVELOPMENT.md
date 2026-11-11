@@ -1,5 +1,13 @@
 # 업무돌이 / 독립 모듈 개발
 
+## 현재 기준 출고도우미 3.45와 업무돌이 0.2.9
+
+현재 재현 절차는 [3.45 테스트·빌드 안내](TEST-AND-BUILD-3.45.md)에 모았다. [3.44 증빙 연속 검수](PROOF-QUEUE-3.44-VERIFICATION.md), [제이엘 복사 확인 수정](JL-COPY-20261111-VERIFICATION.md), [3.45 재검수 진입점](PROOF-RECHECK-3.45-VERIFICATION.md)의 실제 검증 범위와 제한을 구분한다. 현재 지원 저장 형식은7이며 실제 업무 DB 대신 매번 별도 시험 DB와 합성 자료를 사용한다.
+
+Git에는 EXE·모델 가중치·로컬 의존성·개인 설정·실제 문서가 없다. 기존 오프라인 보관본으로 모델과 고정 의존성을 먼저 준비한다. 증빙 검수의 내용 확인 저장·업무 완료·다음 이동과 수동 OCR은 독립 조작이다. GUI 검사는 화면과 클립보드를 공유하므로 순서대로 실행한다. 변경하지 않은 라이브러리 전체 검사를 반복할 필요는 없으며 변경한 경계와 관련 사용자 흐름을 검증한다.
+
+아래는 이전 구조 및 검증 기록이다. 당시의 형식6·버전·전체 검사 결과를 현재 형식7이나 이번 패치의 검증 결과로 해석하지 않는다.
+
 업무돌이는 메뉴판이며 공통 기능을 소유하지 않습니다. [현재 구조](WORKDORI-ARCHITECTURE.md), [최종 실행·배포 결과](WORKDORI-MODULES-VERIFICATION.md), [정확한 모듈 계약과 명령](../modules/README.md)을 참조하세요.
 
 소스·빌드에는 libraries/uniocr, uni-data, uni-ui, uni-desktop을 함께 보관합니다. 변경 범위의 test-change 프로필로 독립 모듈을 검사한 뒤 메뉴 조립을 검사하고, 배포 전 -Full로 기존 회귀를 실행합니다. 새 배포는 build-modules.ps1로 만들고 verify-modules.ps1로 각 EXE를 기본/Qt200%에서 확인합니다. 공통 설치 wheel은 verify-shared-library-package.ps1이 새 환경에서 오프라인 검사합니다.

@@ -12,6 +12,7 @@ import proof_storage as storage
 from proof_ocr import ProofOCR
 from ui_layout import FlowLayout
 from uni_data import proof_review
+from proof_actions import complete_task,connected_tasks
 
 
 class ProofViewer(QDialog):
@@ -51,7 +52,7 @@ class ProofDialog(QDialog):
         super().__init__(parent)
         if category not in ('receipt','slip'):raise ShippingError('증빙 업무를 다시 선택해 주세요.')
         if task_id is None:
-            candidates=[t for t in record.tasks if not t.excluded and storage.family(store,record,t)==category]
+            candidates=connected_tasks(store,record,category)
             if len(candidates)==1:task_id=candidates[0].id
         self.store=store;self.record=deepcopy(record);self.category=category;self.task_id=task_id;self.on_saved=on_saved;self.viewer=None;self.source_picker=None;self.review_dialog=None;self.rows=[];self._closing=False
         self.review_states={};self.current_task=None
@@ -203,11 +204,7 @@ class ProofDialog(QDialog):
         try:
             if self.category=='slip' and self.pallet.currentData()!=self.saved_pallet:
                 self.error.setText('파레트 출고 구분을 먼저 저장해 주세요.');return
-            record=self.store.get(self.record.id)
-            if record.version!=self.record.version:raise ShippingError('출고가 변경되었습니다. 창을 다시 열어 확인해 주세요.')
-            task=next((t for t in record.tasks if t.id==self.task_id and not t.excluded),None)
-            if task is None:raise ShippingError('완료할 업무를 찾지 못했습니다. 출고를 다시 선택해 주세요.')
-            task.state='done';self.record=self.store.save(record,'증빙 확인 후 업무 완료');self.changed();self.accept()
+            self.record=complete_task(self.store,self.record,self.task_id,self.category);self.changed();self.accept()
         except ShippingError as exc:self.error.setText(str(exc))
 
     def reject(self):
@@ -232,7 +229,7 @@ class ProofDialog(QDialog):
     def ocr_changed(self):
         if self._closing:return
         self.changed();self.refresh()
-        if self.review_dialog is not None:self.review_dialog.reload()
+        if self.review_dialog is not None:self.review_dialog.panel.reload()
 
     def stop_ocr(self):
         self.ocr.cancel()

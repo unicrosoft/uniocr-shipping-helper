@@ -27,30 +27,41 @@ class TextClipboardMixin:
     def prepare_native_copy(self):
         # A newer input-field Copy supersedes pending OCR/capture writes, even if native copy succeeds.
         self.copy_generation+=1
+        self.copy_pending_generation=None
 
     def copy_text(self, text):
         if not text:
             return
         self.copy_generation += 1
+        self.copy_pending_generation=self.copy_generation
         self._write_clipboard(text, self.copy_generation, 0)
 
     def _write_clipboard(self, text, generation, attempt):
         if generation != self.copy_generation or self.closing:
+            if getattr(self,'copy_pending_generation',None)==generation:self.copy_pending_generation=None
             return
-        clipboard = QApplication.clipboard()
-        data = protected_mime()
-        data.setText(text)
-        clipboard.setMimeData(data)
-        if clipboard.text() == text:
-            self.status.setText(f'✓ 복사했습니다 ({len(text)}자)')
-            self.copy_status.emit(self.status.text())
-        elif attempt < 3:
-            # Windows may briefly hold the clipboard while another consumer
-            # processes a previous change. Retry without blocking the UI.
-            self.status.setText('클립보드에 복사하고 있습니다…')
-            QTimer.singleShot(40, lambda: self._write_clipboard(text, generation, attempt + 1))
-            return
-        else:
-            self.status.setText('클립보드 복사에 실패했습니다. 다시 시도해 주세요.')
-            self.copy_status.emit(self.status.text())
-        self.toast_timer.start(2500)
+        retry=False
+        try:
+            clipboard = QApplication.clipboard()
+            data = protected_mime()
+            data.setText(text)
+            clipboard.setMimeData(data)
+            if clipboard.text() == text:
+                self.copy_pending_generation=None
+                self.status.setText(f'✓ 복사했습니다 ({len(text)}자)')
+                self.copy_status.emit(self.status.text())
+            elif attempt < 3:
+                # Native Windows calls can outlast a consumer's wall-clock timeout.
+                # Keep ownership until this existing bounded retry sequence finishes.
+                self.status.setText('클립보드에 복사하고 있습니다…')
+                QTimer.singleShot(40, lambda: self._write_clipboard(text, generation, attempt + 1))
+                retry=True
+                return
+            else:
+                self.copy_pending_generation=None
+                self.status.setText('클립보드 복사에 실패했습니다. 다시 시도해 주세요.')
+                self.copy_status.emit(self.status.text())
+            self.toast_timer.start(2500)
+        finally:
+            if not retry and getattr(self,'copy_pending_generation',None)==generation:
+                self.copy_pending_generation=None

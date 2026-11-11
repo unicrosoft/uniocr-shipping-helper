@@ -509,6 +509,9 @@ class ShippingWorkspace(QWidget):
         list_heading=QHBoxLayout()
         list_heading.addWidget(self.section_label('출고 목록'))
         list_heading.addStretch()
+        self.proof_review_queue_button=button('증빙 연속 검수',self.open_proof_queue)
+        self.proof_review_queue_button.setAccessibleName('현재 일력 조회 전체 증빙 연속 검수')
+        list_heading.addWidget(self.proof_review_queue_button)
         from shipping_priority import SORT_MODES
         self.sort_button=QToolButton();self.sort_button.setObjectName('quietTool')
         self.sort_button.setAccessibleName('일력 목록 정렬');self.sort_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -557,7 +560,10 @@ class ShippingWorkspace(QWidget):
         self.splitter.setStretchFactor(0,2)
         self.splitter.setStretchFactor(1,3)
         day_layout.addWidget(self.splitter,1)
-        search_layout.addWidget(self.section_label('출고 이력 검색'))
+        search_heading=QHBoxLayout();search_heading.addWidget(self.section_label('출고 이력 검색'));search_heading.addStretch()
+        self.search_proof_review_queue_button=button('증빙 연속 검수',self.open_proof_queue)
+        self.search_proof_review_queue_button.setAccessibleName('현재 통합 조회 전체 증빙 연속 검수')
+        search_heading.addWidget(self.search_proof_review_queue_button);search_layout.addLayout(search_heading)
         search_layout.addWidget(self.inquiry)
         search_row = QHBoxLayout()
         self.search = ShippingLineEdit()
@@ -907,6 +913,25 @@ class ShippingWorkspace(QWidget):
         return (self.editor is not None or self.dispatch_editor is not None or self.rules_editor is not None
                 or self.jl_dialog is not None or self.proof_dialog is not None or QApplication.activeModalWidget() is not None)
 
+    def open_proof_queue(self):
+        if self.browsing_blocked():return
+        # Apply pending input once, without resetting any current filter.
+        if not self.refresh():return
+        from proof_queue_data import capture
+        from proof_queue_ui import ProofQueueDialog
+        dialog=None
+        try:
+            identities=capture(self.store,self.review_scope)
+            if not identities:
+                self.notice.setText('현재 조회 조건에 맞는 검수 출고가 없습니다.');return
+            dialog=ProofQueueDialog(self.store,identities,self.review_scope.caption,self,selected_id=self.selected_id)
+            self.proof_dialog=dialog;dialog.exec()
+        except ShippingError as exc:self.notice.setText(str(exc))
+        finally:
+            if dialog is not None:dialog.deleteLater()
+            self.proof_dialog=None
+            self.refresh()
+
     def set_dashboard_filter(self,key):
         from shipping_dashboard import CARDS
         if key not in CARDS:return
@@ -934,9 +959,11 @@ class ShippingWorkspace(QWidget):
         self.weekday.setText(('월요일','화요일','수요일','목요일','금요일','토요일','일요일')[self.day.date().dayOfWeek()-1])
         scope='day' if self.mode=='day' else self.scope.currentData()
         try:
+            applied_spec=None
             if self.mode=='search':
                 from shipping_query import fetch
-                result=fetch(self.store,self.inquiry.specification(self),policy=policy)
+                applied_spec=self.inquiry.specification(self)
+                result=fetch(self.store,applied_spec,policy=policy)
                 self.inquiry.loaded(result);rows=result['rows']
             else:rows=self.store.list(on_date=self.day.date().toString('yyyy-MM-dd'),dispatch_policy=policy)
             intake_count=self.store.pending_intake_count()
@@ -1045,6 +1072,19 @@ class ShippingWorkspace(QWidget):
             self.detail_panel.setVisible(bool(rows))
             self.search_list.itemDelegate().expanded_id=self.expanded_id
             self.search_list.viewport().update()
+        from proof_queue_data import ReviewScope
+        if self.mode=='search':
+            from shipping_query import VIEWS,DATE_BASES
+            caption='통합 조회 · '+VIEWS[applied_spec.view]+' · '+DATE_BASES[applied_spec.date_basis]
+            caption+=' · '+(applied_spec.start or '시작 제한 없음')+' ~ '+(applied_spec.end or '종료 제한 없음')
+            caption+=' · '+' · '.join(control.currentText() for control in (self.inquiry.company,self.inquiry.method,self.inquiry.kind,self.inquiry.sort,self.scope))
+            caption+=(' · 증빙 확인 필요' if applied_spec.proof_only else '')+(' · 미검토' if applied_spec.unreviewed else '')
+            caption+=(' · '+STATUSES[applied_spec.status] if applied_spec.status else '')+(' · 검색: '+applied_spec.query if applied_spec.query else '')
+        else:
+            from shipping_dashboard import CARDS
+            caption='일력 '+self.day.date().toString('yyyy-MM-dd')+' · '+CARDS[self.dashboard_filter][0]
+        self.review_scope=ReviewScope(self.mode,self.day.date().toString('yyyy-MM-dd'),self.sort_mode,self.dashboard_filter,policy,applied_spec,caption)
+        self.proof_review_queue_button.setEnabled(bool(rows));self.search_proof_review_queue_button.setEnabled(bool(total))
         return True
 
     def select_record(self, item, previous=None):

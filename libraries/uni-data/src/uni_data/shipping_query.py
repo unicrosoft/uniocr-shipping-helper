@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from datetime import date,timedelta,datetime
 from functools import lru_cache
+from contextlib import contextmanager
 import json
 from .shipping_store import ShippingError,database_read,STATUSES
 from .shipping_priority import valid_day
@@ -77,6 +78,30 @@ def confirmation_warning(payload,fare):
 
 @database_read
 def fetch(store,spec,*,policy=None):
+    return _fetch(store,spec,policy=policy)
+
+
+@contextmanager
+def read_snapshot(store):
+    """One consistent read; never commit or roll back a caller's transaction."""
+    connection=store.connection
+    if connection is None:raise ShippingError('출고 데이터가 닫혀 있습니다.')
+    owned=not connection.in_transaction
+    if owned:connection.execute('BEGIN')
+    try:
+        yield
+    finally:
+        if owned:connection.rollback()  # Read-only snapshot; no business writes.
+
+
+@database_read
+def identifiers(store,spec,*,policy=None):
+    """All matching identities in the same order as fetch, without loading BLOBs."""
+    with read_snapshot(store):
+        return tuple(dict.fromkeys(_fetch(store,spec,policy=policy,identities_only=True)))
+
+
+def _fetch(store,spec,*,policy=None,identities_only=False):
     spec.validate();c=store.connection
     tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     from .shipping_trash import visible_clause
@@ -159,8 +184,9 @@ def fetch(store,spec,*,policy=None):
         if value:outer.extend([expression+"!=''",expression+operator+'?']);params.append(value)
     where=' WHERE '+' AND '.join(outer) if outer else ''
     sql='WITH inquiry AS ('+base+') '
-    count=c.execute(sql+'SELECT COUNT(*) FROM inquiry'+where,params).fetchone()[0]
-    page=min(spec.page,max(0,(count-1)//spec.page_size))
+    if not identities_only:
+        count=c.execute(sql+'SELECT COUNT(*) FROM inquiry'+where,params).fetchone()[0]
+        page=min(spec.page,max(0,(count-1)//spec.page_size))
     key={'scheduled':"CASE WHEN shipment_type='visit' THEN visit_day ELSE loading_day END",
          'newest':'created_at','oldest':'created_at','loading':'loading_day','arrival':'unloading_day',
          'received':date_expression['received'],'confirmed':date_expression['confirmed'],'delivered':date_expression['delivered']}[spec.sort]
@@ -170,6 +196,8 @@ def fetch(store,spec,*,policy=None):
         # Visit start belongs to the actual stored visit schedule, never an invented time.
         if spec.sort=='scheduled':clock="CASE WHEN shipment_type='visit' THEN NULLIF((SELECT visit_start FROM shipments WHERE shipments.id=inquiry.id),'') ELSE NULLIF(loading_time,'') END"
         order+=','+clock+' IS NULL ASC,'+clock+' ASC'
+    if identities_only:
+        return [r['id'] for r in c.execute(sql+'SELECT id FROM inquiry'+where+' ORDER BY '+order+',registration_order ASC',params)]
     metadata=[dict(r) for r in c.execute(sql+'SELECT * FROM inquiry'+where+' ORDER BY '+order+',registration_order ASC LIMIT ? OFFSET ?',[*params,spec.page_size,page*spec.page_size])]
     rows={r['id']:r for r in store.list(identifiers=[r['id'] for r in metadata],dispatch_policy=policy)}
     result=[]

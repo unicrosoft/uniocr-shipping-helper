@@ -61,6 +61,16 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
             self._copy_generation = value
 
     @property
+    def copy_pending_generation(self):
+        return (getattr(self.ports.clipboard,'copy_pending_generation',None) if self.ports.clipboard is not None
+                else getattr(self,'_copy_pending_generation',None))
+
+    @copy_pending_generation.setter
+    def copy_pending_generation(self,value):
+        if self.ports.clipboard is not None:self.ports.clipboard.copy_pending_generation=value
+        else:self._copy_pending_generation=value
+
+    @property
     def copy_status(self):
         return self.ports.clipboard.copy_status if self.ports.clipboard is not None else self._copy_status
 

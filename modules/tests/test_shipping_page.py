@@ -71,6 +71,7 @@ def test_navigation_and_clipboard_are_explicit_ports(qapp, tmp_path):
         copied = []
         page.copy_status.connect(copied.append)
         page.copy_text('원문 그대로 1O')
+        assert page.copy_pending_generation is None
         assert copied and copied[-1].startswith('✓ 복사했습니다')
         assert qapp.clipboard().text() == '원문 그대로 1O'
         data = qapp.clipboard().mimeData()
@@ -80,6 +81,33 @@ def test_navigation_and_clipboard_are_explicit_ports(qapp, tmp_path):
         qapp.clipboard().clear()
         page.deleteLater()
         store.close()
+
+
+def test_delegated_clipboard_pending_state_keeps_jl_receipt_alive(qapp,tmp_path):
+    from PySide6.QtCore import QObject,Signal
+    from jl_ui import CopyReceipt
+    class ClipboardOwner(QObject):
+        copy_status=Signal(str)
+        copy_generation=0
+        copy_pending_generation=None
+        def copy_text(self,text):
+            self.copy_generation+=1;self.copy_pending_generation=self.copy_generation
+    owner=ClipboardOwner();store=ShippingStore(tmp_path/'synthetic.db')
+    page=ShippingPage(store,settings_path=tmp_path/'settings.ini',ports=ShippingPorts(clipboard=owner))
+    results=[];body='합성 제이엘 요청문'
+    try:
+        receipt=CopyReceipt(page,body,results.append,page);receipt.start()
+        assert page.copy_pending_generation==owner.copy_generation
+        receipt.timer.timeout.emit()
+        assert results==[]
+        qapp.clipboard().setText(body);owner.copy_pending_generation=None
+        owner.copy_status.emit('✓ 복사했습니다')
+        assert results==[True] and page.copy_pending_generation is None
+        page.copy_text('다음 합성 복사');page.prepare_native_copy()
+        assert owner.copy_pending_generation is None and page.copy_generation==owner.copy_generation
+        assert not store.list()
+    finally:
+        qapp.clipboard().clear();page.deleteLater();store.close();owner.deleteLater()
 
 
 def test_open_editor_state_blocks_page_leave(qapp, tmp_path):

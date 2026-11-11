@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.7'
+MODULE_VERSION = '0.2.9'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -141,10 +141,15 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-backup-flow',type=Path)
     parser.add_argument('--verify-dashboard',type=Path)
     parser.add_argument('--verify-input',type=Path)
+    parser.add_argument('--verify-proof-queue',type=Path)
     args = parser.parse_args(argv)
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_proof_queue is not None:
+        if args.module=='ocr':raise ValueError('Proof queue QA needs shipping')
+        from proof_queue_probe import run as verify_proof_queue
+        return verify_proof_queue(application,args.verify_proof_queue,args.module)
     if args.verify_input is not None:
         if args.module=='ocr':raise ValueError('Input QA needs shipping')
         from input_probe import run as verify_input
