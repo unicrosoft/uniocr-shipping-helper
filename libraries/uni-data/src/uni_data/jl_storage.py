@@ -158,6 +158,8 @@ def save_confirmation(store,record,value,revision):
         store.connection.execute('INSERT INTO jl_confirmations VALUES(?,?,?,?,?) ON CONFLICT(shipment_id) DO UPDATE SET revision=excluded.revision,recorded_at=excluded.recorded_at,payload_json=excluded.payload_json,confirmed_fare_won=excluded.confirmed_fare_won',
             (record.id,revision,timestamp(),json.dumps(asdict(value),ensure_ascii=False),amount(value.confirmed_fare)))
         event(store,record.id,'배차 완료 정보 수정' if before else '배차 완료 · 기사 배정 확인',asdict(before) if before else {},asdict(value))
+        from .jl_fares import snapshot
+        snapshot(store, current, value, revision, before)
         return revision
 
 
@@ -174,6 +176,21 @@ def history_text(entries):
         lines.append(entry['at']+' · '+entry['action'])
         if entry['action']=='제이엘 요청문 복사':lines.append('  클립보드 복사 성공 · 실제 전송·기사 배정은 별도 확인');continue
         before=json.loads(entry['before_json']);after=json.loads(entry['after_json'])
+        if entry['action']=='제이엘 요청문 검수 보관':
+            old_manual=(before.get('manual') or {}).get('body','')
+            new_manual=(after.get('manual') or {}).get('body','')
+            if old_manual!=new_manual:
+                lines.append('  수기 수정본: '+(new_manual or '비어 있음'))
+            for key,caption in (('fare_source','생성 초안 운임 출처'),('manual_fare_source','수기 수정본 운임 출처')):
+                if before.get(key)!=after.get(key):
+                    source=after.get(key) or {}
+                    lines.append('  '+caption+': '+(source.get('label') or ('사용자 직접 입력' if source.get('kind')=='manual' else '미기록')))
+            if before.get('review_basis')!=after.get('review_basis') or before.get('review_body')!=after.get('review_body'):
+                lines.append('  현재 관련 정보와 수기 문구 재확인 기록')
+            continue
+        if entry['action']=='제이엘 수기 요청문 복사':
+            lines.append('  선택한 수기 문구 클립보드 복사 성공 · 실제 전송·기사 배정은 별도 확인')
+            continue
         for key,caption in captions.items():
             if before.get(key)!=after.get(key):lines.append('  '+caption+': '+str(before.get(key,'미입력'))+' → '+str(after.get(key,'미입력')))
     return '\n'.join(lines)

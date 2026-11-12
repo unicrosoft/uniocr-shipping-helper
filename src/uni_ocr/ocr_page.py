@@ -50,10 +50,12 @@ class OCRPage(QWidget):
         layout.setSpacing(5)
         header = QHBoxLayout()
         title = QLabel('유니 OCR')
+        self.title_label = title
         title.setStyleSheet('font-size: 23px; font-weight: 700; color: #172554;')
         header.addWidget(title)
         header.addStretch()
         privacy = QLabel('● 로컬 처리 · 문서 외부 전송 없음')
+        self.privacy_label = privacy
         privacy.setStyleSheet('color: #147d55;')
         header.addWidget(privacy)
         self.settings_button=QPushButton('설정')
@@ -188,6 +190,27 @@ class OCRPage(QWidget):
         self.view.selection_changed.connect(commands.selection_changed)
         self.view.region_selected.connect(commands.start_region)
         self.view.review_changed.connect(commands.update_review_navigation)
+
+    def apply_workspace_theme(self, theme):
+        """Optional presentation only; no image/word/selection rebuild."""
+        from PySide6.QtGui import QColor
+        from uni_ui.theme import ocr_window_style, controls_style
+        self.setPalette(theme.palette())
+        self.tool_panel.content.setObjectName('ocrToolContent')
+        self.setStyleSheet(ocr_window_style(theme.controls) + controls_style(theme.controls) +
+            f'QFrame#toolGroup {{background:{theme.surface};border-color:{theme.border};}} '
+            f'QLabel#toolGroupTitle {{color:{theme.muted};}} '
+            f'QWidget#ocrToolContent {{background:{theme.background};}} '
+            f'QPlainTextEdit, QListWidget, QSpinBox {{background:{theme.surface};color:{theme.text};'
+            f'selection-background-color:{theme.accent};selection-color:#10244B;}} '
+            f'QListWidget::item:selected {{background:{theme.bar};color:{theme.text};}} '
+            f'QSpinBox:disabled {{color:{theme.muted};background:{theme.bar};}}')
+        self.preview.setPalette(theme.palette())
+        self.documents.list.setPalette(theme.palette())
+        self.tool_panel.viewport().setPalette(theme.palette())
+        self.title_label.setStyleSheet(f'font-size:23px;font-weight:700;color:{theme.text};')
+        self.privacy_label.setStyleSheet('color:#84D7B1;' if theme.name == 'dark' else 'color:#147d55;')
+        self.view.setBackgroundBrush(QColor(theme.bar))
 
     def expose_legacy_controls(self, controller):
         """Compatibility bridge for existing controllers/tests, not another UI copy."""

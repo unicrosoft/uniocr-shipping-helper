@@ -3,7 +3,7 @@
 All repositories and preference locations are supplied by the caller. This layer
 neither discovers a user's DB nor changes its format. Pages borrow the repository.
 """
-from PySide6.QtCore import QThread
+from PySide6.QtCore import QThread, QTimer
 from PySide6.QtWidgets import QApplication, QPushButton, QStackedWidget, QToolBar
 import _uni_ui_library
 from uni_ui.pages import Page, PageSpec
@@ -50,6 +50,11 @@ class DesktopComposition:
         self.ocr.exit_gate = self.prepare_exit
         self.ocr.page_requested.connect(self.reveal_ocr)
         if mode == 'menu':
+            self.host.fit_workspace()
+            self.host.theme_gate = self.may_change_theme
+            self.host.theme_changed.connect(self.apply_workspace_theme)
+            self.host.menu.current_changed.connect(self.menu_selected)
+            self.host.version.setText('업무돌이 ' + (QApplication.instance().applicationVersion() or '개발본') + ' · 로컬')
             self.host.menu.select('shipping')
         elif mode == 'ocr':
             self.host.setCentralWidget(self.ocr.ocr_page)
@@ -87,6 +92,8 @@ class DesktopComposition:
         QApplication.instance().setQuitOnLastWindowClosed(self.previous_quit_mode)
 
     def ocr_page(self):
+        if self.mode == 'menu':
+            self.ocr.ocr_page.apply_workspace_theme(self.host.workspace_theme)
         return Page(self.ocr.ocr_page, self.ocr.may_leave)
 
     def shipping_page(self):
@@ -99,7 +106,22 @@ class DesktopComposition:
                     current_request=lambda: current_inputs(self.ocr),
                     ocr_busy=lambda: self.ocr.busy, is_closing=lambda: self.ocr.closing,
                     reveal=self.reveal_shipping, request_exit=self.request_exit))
+            if self.mode == 'menu':
+                self.shipping.apply_workspace_theme(self.host.workspace_theme)
         return Page(self.shipping, self.shipping.may_leave)
+
+    def may_change_theme(self):
+        return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
+                and (self.shipping is None or self.shipping.may_leave()))
+
+    def apply_workspace_theme(self, theme):
+        self.ocr.ocr_page.apply_workspace_theme(theme)
+        if self.shipping is not None:
+            self.shipping.apply_workspace_theme(theme)
+
+    def menu_selected(self, key):
+        if key == 'ocr':
+            QTimer.singleShot(0, self.ocr.update_chrome_size)
 
     def reveal_ocr(self):
         if self.mode == 'menu':

@@ -162,7 +162,9 @@ def copy_issues(draft,company,method,*,held_dates=()):
         required.append('AJ' if draft.pallet_kind.strip() in ('AJ','아주','아주파레트','아주파렛트') else draft.pallet_kind.strip())
         required.append(draft.pallet_specification.strip().lower())
     if draft.include_company:required.append(COMPANIES.get(company,'미지정'))
-    if draft.boxes.strip():required.append(draft.boxes.strip()+'box')
+    if draft.boxes.strip() and not re.search(r'(?i)(?<![\d.])'+re.escape(draft.boxes.strip())+r'\s*(?:box|박스|상자)(?![A-Za-z\d])',draft.body):
+        result.append('본문의 박스 수 일치(부분 숫자 일치 제외)')
+    if draft.delivery.strip():required.append(draft.delivery)
     if draft.body.strip() and any(v.strip() and compact(v) not in compact(draft.body) for v in required):
         result.append('본문의 필수 정보 일치(입력칸 수정 후 요청문 다시 생성)')
     return result

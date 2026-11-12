@@ -224,3 +224,7 @@ class ConfirmationDialog(SavedDialog):
         self.saved=self.record;self.initial=self.state()
         if self.on_saved:self.on_saved(self.record.id)
         self.accept()
+
+
+from jl_request_review import reviewed_dialog
+RequestDialog = reviewed_dialog(RequestDialog)

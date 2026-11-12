@@ -44,6 +44,14 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
     def busy(self):
         return self.ports.ocr_busy()
 
+    def apply_workspace_theme(self, theme):
+        """An opt-in page palette; never refresh/query/save business data."""
+        from shipping_style import shipping_style
+        self.setPalette(theme.palette())
+        self.workspace.setPalette(theme.palette())
+        self.workspace.setStyleSheet(shipping_style(theme.controls))
+        self.workspace.update()
+
     @property
     def closing(self):
         return self._closing or self.ports.is_closing()

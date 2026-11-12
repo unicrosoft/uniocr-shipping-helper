@@ -9,7 +9,7 @@ import re
 
 from PySide6.QtCore import Qt, QSignalBlocker, Signal
 from PySide6.QtWidgets import (QWidget, QMainWindow, QHBoxLayout, QVBoxLayout,
-                              QListWidget, QStackedWidget, QPushButton)
+                              QListWidget, QStackedWidget, QPushButton, QTabBar)
 from .widgets import plain_label
 
 
@@ -40,9 +40,13 @@ class PageMenu(QWidget):
     """
     current_changed = Signal(str)
     page_failed = Signal(str, str)  # Key and exception TYPE only; no document text.
+    leave_blocked = Signal(str)
 
-    def __init__(self, specs, parent=None):
+    def __init__(self, specs, parent=None, *, navigation_mode='list'):
         super().__init__(parent)
+        if navigation_mode not in ('list', 'tabs'):
+            raise ValueError('Unknown navigation mode')
+        self.navigation_mode = navigation_mode
         self.specs = tuple(specs)
         keys = [s.key for s in self.specs]
         if len(keys) != len(set(keys)):
@@ -51,6 +55,9 @@ class PageMenu(QWidget):
         self.current_key = None
         self._changing = False
         outer = QVBoxLayout(self)
+        if navigation_mode == 'tabs':
+            outer.setContentsMargins(0, 0, 0, 0)
+            outer.setSpacing(0)
         self.error = plain_label()
         self.error.setAccessibleName('페이지 연결 안내')
         self.error.hide()
@@ -61,18 +68,39 @@ class PageMenu(QWidget):
         outer.addWidget(self.error)
         outer.addWidget(self.retry, 0, Qt.AlignmentFlag.AlignRight)
         row = QHBoxLayout()
-        self.navigation = QListWidget()
+        self.navigation = QTabBar() if navigation_mode == 'tabs' else QListWidget()
         self.navigation.setAccessibleName('업무 메뉴')
-        self.navigation.setMinimumWidth(120)
-        self.navigation.setMaximumWidth(220)
+        if navigation_mode == 'list':
+            self.navigation.setMinimumWidth(120)
+            self.navigation.setMaximumWidth(220)
+        else:
+            self.navigation.setExpanding(False)
+            self.navigation.setDrawBase(False)
+            self.navigation.setTabsClosable(False)
+            self.navigation.setMovable(False)
         self.stack = QStackedWidget()
         self.empty = plain_label('메뉴에서 업무를 선택해 주세요.' if self.specs else '연결된 업무가 없습니다.')
         self.stack.addWidget(self.empty)
         for spec in self.specs:
-            self.navigation.addItem(spec.title)
-            self.navigation.item(self.navigation.count()-1).setToolTip(spec.title)
-        self.navigation.currentRowChanged.connect(self._selected_row)
-        row.addWidget(self.navigation)
+            if navigation_mode == 'list':
+                self.navigation.addItem(spec.title)
+                self.navigation.item(self.navigation.count()-1).setToolTip(spec.title)
+            else:
+                index = self.navigation.addTab(spec.title)
+                self.navigation.setTabToolTip(index, spec.title)
+        if navigation_mode == 'list':
+            self.navigation.currentRowChanged.connect(self._selected_row)
+            row.addWidget(self.navigation)
+        else:
+            self.navigation.currentChanged.connect(self._selected_row)
+            self.tab_strip = QWidget()
+            self.tab_strip.setObjectName('workspaceTabStrip')
+            self.tab_layout = QHBoxLayout(self.tab_strip)
+            self.tab_layout.setContentsMargins(12, 4, 12, 0)
+            self.tab_layout.setSpacing(12)
+            self.tab_layout.addWidget(self.navigation)
+            outer.insertWidget(0, self.tab_strip)
+            row.setContentsMargins(0, 0, 0, 0)
         row.addWidget(self.stack, 1)
         outer.addLayout(row, 1)
 
@@ -82,7 +110,11 @@ class PageMenu(QWidget):
 
     def _sync_selection(self):
         with QSignalBlocker(self.navigation):
-            self.navigation.setCurrentRow(next((i for i, s in enumerate(self.specs) if s.key == self.current_key), -1))
+            index = next((i for i, s in enumerate(self.specs) if s.key == self.current_key), -1)
+            if self.navigation_mode == 'list':
+                self.navigation.setCurrentRow(index)
+            else:
+                self.navigation.setCurrentIndex(index)
 
     def _fail(self, key, exc):
         self.error.setText('업무 화면을 열지 못했습니다. 이전 화면과 입력은 유지됩니다. 다시 열기를 시도해 주세요.')
@@ -106,6 +138,7 @@ class PageMenu(QWidget):
             current = self._pages.get(self.current_key)
             if current is not None and current.may_leave() is not True:
                 self._sync_selection()
+                self.leave_blocked.emit(self.current_key)
                 return False
             page = self._pages.get(key)
             if page is None:
