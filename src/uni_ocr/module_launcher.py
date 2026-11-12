@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.11'
+MODULE_VERSION = '0.2.12'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -144,10 +144,15 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-proof-queue',type=Path)
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
+    parser.add_argument('--verify-workflow-repairs',type=Path)
     args = parser.parse_args(argv)
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_workflow_repairs is not None:
+        if args.module=='ocr':raise ValueError('Workflow QA needs shipping')
+        from workflow_repair_probe import run as verify_workflow
+        return verify_workflow(application,args.verify_workflow_repairs,args.module)
     if args.verify_workspace is not None:
         if args.module != 'menu': raise ValueError('Workspace QA needs menu mode')
         from workspace_probe import run as verify_workspace

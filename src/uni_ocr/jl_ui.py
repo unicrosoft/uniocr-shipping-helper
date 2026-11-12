@@ -74,10 +74,13 @@ class CopyReceipt(QObject):
 
 class SavedDialog(QDialog):
     def setup(self,title,parent):
+        from uni_ui.widgets import inherit_workspace_palette
+        inherit_workspace_palette(self,parent)
         self.setWindowTitle(title);self.setMinimumSize(560,380)
         area=self.screen().availableGeometry();self.resize(min(1100,area.width()-32),min(740,area.height()-48))
         self.saved=None;self.pending=False;self.receipt=None
-        self.outer=QVBoxLayout(self);self.error=plain_label();self.error.setStyleSheet('color:#b42318;')
+        self.outer=QVBoxLayout(self);self.error=plain_label()
+        self.error.setStyleSheet('color:'+ (self.property('ownedNoticeColor') or '#b42318')+';')
 
     def reject(self):
         if self.pending:return
@@ -94,7 +97,8 @@ class RequestDialog(SavedDialog):
         self.draft=stored or seed(record)
         self.basis=storage.date_basis(store,record);self.held=storage.holds(store,record)
         self.outer.addWidget(plain_label('출고 정보로 시작하는 별도 요청문입니다. 초안과 보완 내용은 이 출고에 연결되며 OCR 원문·원래 일정은 덮어쓰지 않습니다. 복사는 카카오톡 전송이나 기사 배정 확인이 아닙니다.'))
-        form_widget=QWidget();form=QFormLayout(form_widget);form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        form_widget=QWidget();form_widget.setObjectName('ownedDialogForm')
+        form=QFormLayout(form_widget);form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows);form_widget.setMinimumWidth(0)
         self.company=combo(COMPANIES,record.shipping_company);self.method=combo(METHODS,record.dispatch_method)
         form.addRow('출고 회사',self.company);form.addRow('배차 수단',self.method)

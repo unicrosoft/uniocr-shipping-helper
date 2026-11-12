@@ -22,6 +22,8 @@ class ProofReviewPanel(TextClipboardMixin,QWidget):
 
     def __init__(self,store,shipment_id,identifier,parent=None):
         super().__init__(parent)
+        from uni_ui.widgets import inherit_workspace_palette
+        inherit_workspace_palette(self,parent)
         self.store=store;self.shipment_id=shipment_id;self.identifier=identifier
         self.document=None;self.data=None;self.record=None;self.closing=False;self.copy_generation=0;self.fields=[]
         self.displayed_run=None;self.refresh_reason=''  # Presentation only; storage remains authoritative.

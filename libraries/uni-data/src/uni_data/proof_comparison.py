@@ -201,8 +201,16 @@ def compare(record, pages, *, kind):
         add(label, actual, expected, line, always_check=duplicate,
             reason='같은 역할의 표현이 여러 개여서 확인 필요' if duplicate else '')
     item_sources = []
+    pallet_page=None;pallet_context=False
     for line in lines:
         text = line['text']
+        if line['page']!=pallet_page:
+            pallet_page=line['page'];pallet_context=False
+        if kind=='pallet_slip':
+            if re.fullmatch(r'파[레렛]트(?:출고)?전표',normalized(text)):
+                pallet_context=True
+            # A product section ends the short-label context until another explicit heading.
+            if re.search(r'품목|품명|상품명|상품코드|물품',text):pallet_context=False
         for m in re.finditer(r'(출고일|납품일|배송일|인수일|작성일|일자)\s*[:：]\s*([^|;]+)', text):
             label, actual = m.groups()
             expected = record.loading_date if label == '출고일' else record.unloading_date if label in ('납품일','배송일') else ''
@@ -218,6 +226,10 @@ def compare(record, pages, *, kind):
         if name:
             item_sources.append((name, segments, line, True))
         if kind == 'pallet_slip':
+            if not name and any(key.startswith('파레트 ') for key in segments):pallet_context=True
+            if pallet_context and not name:
+                for short,full in (('규격','파레트 규격'),('수량','파레트 수량')):
+                    if short in segments and full not in segments:segments[full]=segments[short]
             for key in ('파레트 종류','파레트 규격','파레트 수량'):
                 if key in segments:
                     add(key, segments[key], '', line, always_check=True,

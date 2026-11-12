@@ -126,9 +126,54 @@ def extract_rows(page,aliases,builtin_aliases,excluded=()):
             gap=value_box[1]-label_box[3]
             value=clean(' '.join(word.text for _,word in rows[position+1])).strip(' |')
             unknown_caption=re.match(r'^[가-힣A-Za-z][^:：]{0,20}[:：]',value)
-            if 0<=gap<=1.5*height and abs(label_box[0]-value_box[0])<=1.5*height and not unknown_caption:
+            if (0<=gap<=1.5*height and abs(label_box[0]-value_box[0])<=1.5*height and not unknown_caption
+                    and not (values[0].field=='special' and special_boundary(value))):
                 old=values[0]
                 values=[FieldValue(old.field,value,old.alias,old.words+tuple(i for i,_ in rows[position+1]),old.line,
                     old.raw_line+'\n'+' '.join(word.text for _,word in rows[position+1]))]
                 consumed.add(position+1)
+        if len(values)==1 and values[0].field=='special':
+            values=[extend_special(values[0],position,rows,parsed,consumed,page,excluded)]
+        # A literal vehicle condition is separate from its conservatively parsed kind.
+        for found in tuple(values):
+            if found.field=='vehicle' and found.alias=='차량':
+                from request_schedule import transport_value
+                kind=transport_value(found.value)
+                if kind:values.append(FieldValue('transport',kind,found.alias,found.words,found.line,found.raw_line))
         yield position,values
+
+
+def extend_special(value,position,rows,parsed,consumed,page,excluded):
+    """Nearby aligned prose only; keep source rows and stop at another data region."""
+    from bisect import bisect_left
+    barrier_y=sorted(bounds([(i,page.words[i])])[1] for i in excluded)
+    anchor=rows[position]
+    starts=[bounds([(i,w)])[0] for i,w in anchor if w.order==0]
+    previous=rows[position]
+    indices=list(value.words);content=value.value;raw=value.raw_line
+    cursor=position+1
+    # The existing label-only pairing already consumed the first value row.
+    if cursor in consumed:
+        previous=rows[cursor];cursor+=1
+    while cursor<len(rows):
+        row=rows[cursor]
+        if parsed[cursor] or cursor in consumed:break
+        line=' '.join(w.text for _,w in row)
+        a,b=bounds(previous),bounds(row);height=max(1,a[3]-a[1],b[3]-b[1])
+        barrier=bisect_left(barrier_y,a[3])
+        if barrier<len(barrier_y) and barrier_y[barrier]<=b[1]:break
+        if not 0<=b[1]-a[3]<=1.5*height or not any(abs(b[0]-x)<=1.5*height for x in starts):break
+        if special_boundary(line):break
+        # Isolated, widely separated OCR blocks can be table cells, not prose.
+        if any(w.order==0 and bounds([(i,w)])[0]-bounds([row[n-1]])[2]>=3*height
+               for n,(i,w) in enumerate(row) if n):break
+        content+=('\n' if content else '')+line
+        raw+='\n'+line;indices.extend(i for i,_ in row);consumed.add(cursor)
+        previous=row;cursor+=1
+    return FieldValue(value.field,content,value.alias,tuple(dict.fromkeys(indices)),value.line,raw)
+
+
+def special_boundary(line):
+    return bool(re.match(r'^\s*[가-힣A-Za-z][^:：]{0,20}[:：]',line)
+        or re.search(r'\d{2,4}[- )]\d{3,4}[- ]\d{4}|@|https?://|[|\t]',line)
+        or len(set(re.findall(r'품목|품명|규격|수량|단위|합계',line)))>=2)

@@ -50,6 +50,8 @@ class ProofViewer(QDialog):
 class ProofDialog(QDialog):
     def __init__(self,store,record,category,parent=None,*,task_id=None,on_saved=None,ocr_factory=None):
         super().__init__(parent)
+        from uni_ui.widgets import inherit_workspace_palette
+        inherit_workspace_palette(self,parent)
         if category not in ('receipt','slip'):raise ShippingError('증빙 업무를 다시 선택해 주세요.')
         if task_id is None:
             candidates=connected_tasks(store,record,category)
@@ -79,7 +81,8 @@ class ProofDialog(QDialog):
         self.retry_button=button('다시 OCR',self.retry_ocr);self.stop_button=button('OCR 중지',self.stop_ocr)
         for b in (self.open_button,self.export_button,self.remove_button,self.review_button,self.retry_button,self.stop_button):actions.addWidget(b)
         layout.addLayout(actions)
-        self.error=plain_label();self.error.setStyleSheet('color:#b42318;');layout.addWidget(self.error)
+        self.error=plain_label()
+        self.error.setStyleSheet('color:'+(self.property('ownedNoticeColor') or '#b42318')+';');layout.addWidget(self.error)
         self.status=plain_label();layout.addWidget(self.status)
         self.table.itemSelectionChanged.connect(self.render_status)
         bottom=QHBoxLayout();bottom.addStretch();self.complete_button=button('증빙 확인 후 업무 완료',self.complete)

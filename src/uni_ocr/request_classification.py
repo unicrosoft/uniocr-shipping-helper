@@ -72,7 +72,7 @@ def classify(packet, dictionary=(), *, _years=None,_word_indices=None):
                         value = rule.target
                         rules.append(rule.id)
                     used_rules.update(rules)
-                    raw_line=' '.join(page.words[i].text for i in dict.fromkeys(found.words))
+                    raw_line=(found.raw_line if field=='special' else ' '.join(page.words[i].text for i in dict.fromkeys(found.words)))
                     candidate = Candidate(field,value,source.id,page.index,found.line,found.words,raw_line,
                                           original_value if rules else '',tuple(rules))
                     candidates.setdefault(field,[]).append(candidate)
@@ -100,7 +100,7 @@ def classify(packet, dictionary=(), *, _years=None,_word_indices=None):
         if len(unique)>1 and field not in ('request_date','loading_date','unloading_date'):
             warnings.append(f'{field}: 서로 다른 값이 있어 자동 선택하지 않았습니다.')
             continue
-        value=unique[0]
+        value=choices[0].value if field=='special' else unique[0]
         if field in ('request_date','loading_date','unloading_date'):
             resolved=[resolve(c.value,years[c.source_id],date_value,time_value,reference=reference,field=field) for c in choices]
             dates={(d,t) for d,t,_ in resolved if d}

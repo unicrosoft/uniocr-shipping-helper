@@ -106,6 +106,8 @@ def extract_instructions(page,aliases,custom_aliases=()):
             from request_schedule import transport_value
             kind=transport_value(transport.group(1))
             if kind:result.append(value('transport',kind,'',group))
+            if aliases.get('차량')=='vehicle' and '차량' not in custom_aliases:
+                result.append(value('vehicle',transport.group(1),'차량',group))
         elif re.fullmatch(r'\s*\d+[.)]\s*(?:자차|용차)\s*\d+(?:\.\d+)?\s*톤\s*',raw):
             from request_schedule import transport_value
             kind=transport_value(raw)

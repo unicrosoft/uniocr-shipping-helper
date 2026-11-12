@@ -22,7 +22,8 @@ ALIASES = {name:key for key,names in LABELS.items() for name in names}
 
 EXTRA_ALIASES = {'상차일자':'loading_date','하차일자':'unloading_date',
     '수신':'recipient','상호':'customer','품목/제품/규격':'item_name',
-    '배송지':'unloading_place','출고처':'unloading_place','주의해야할사항':'special'}
+    '배송지':'unloading_place','출고처':'unloading_place','주의해야할사항':'special',
+    '차량':'vehicle'}
 
 
 DATE = re.compile(r'^(\d{4})\s*[년./-]\s*(\d{1,2})\s*[월./-]\s*(\d{1,2})\s*일?(?:\s*\([월화수목금토일](?:요일)?\))?(?:\s+(.+))?$')
@@ -48,7 +49,12 @@ def time_value(value):
 
 
 def date_value(value):
-    match = DATE.fullmatch(normalized(value))
+    value=normalized(value)
+    # Only the fixed-width ISO date + HH:MM has an unambiguous lost boundary.
+    # Short day/hour runs, suffixes and invalid dates are left for human review.
+    joined=re.fullmatch(r'(\d{4}-\d{2}-\d{2})(\d{2}:\d{2})',value)
+    if joined:value=joined[1]+' '+joined[2]
+    match = DATE.fullmatch(value)
     if not match:return '', ''
     year,month,day,clock = match.groups()
     try: day = date(int(year),int(month),int(day)).isoformat()
