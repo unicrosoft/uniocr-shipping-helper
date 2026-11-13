@@ -69,11 +69,14 @@ class ReviewDelegate(QStyledItemDelegate):
         warning=row.get('proof_status',{}).get('warning',False)
         complete=row.get('work_complete',False) and not warning
         selected=bool(option.state & QStyle.StateFlag.State_Selected)
-        bg=('#5c4b22' if dark else '#FFF3C4') if warning else ('#383c42' if dark else '#eef0f2') if complete else ('#282b30' if dark else '#ffffff')
+        selection=self.property('workspaceSelection')
+        ordinary=(selection if selected else option.palette.color(option.palette.ColorRole.Base).name()) if selection else ('#282b30' if dark else '#ffffff')
+        bg=('#5c4b22' if dark else '#FFF3C4') if warning else ('#383c42' if dark else '#eef0f2') if complete else ordinary
         fg=('#fff4ce' if dark else '#503b13') if warning else ('#edf0f4' if dark else '#25282c')
         painter.setBrush(QColor(bg));painter.setPen(Qt.PenStyle.NoPen);painter.drawRoundedRect(rect,6,6)
         if selected:
-            painter.setBrush(Qt.BrushStyle.NoBrush);painter.setPen(QPen(QColor('#d2a138' if warning else '#8795aa'),2));painter.drawRoundedRect(rect,6,6)
+            border=option.palette.color(option.palette.ColorRole.Highlight).name() if selection and not complete else '#8795aa'
+            painter.setBrush(Qt.BrushStyle.NoBrush);painter.setPen(QPen(QColor('#d2a138' if warning else border),2));painter.drawRoundedRect(rect,6,6)
         metrics=option.fontMetrics;x=int(rect.x()+9);y=int(rect.y()+metrics.ascent()+7);width=max(10,int(rect.width()-18))
         title=('★ ' if row.get('urgent') else '')+(row.get('customer') or '거래처 미확인')
         texts=[title,row.get('queue_schedule',''),*short_reasons(row)]

@@ -65,8 +65,11 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         dark=option.palette.color(QPalette.ColorRole.Text).lightness()>128
         warning_bg='#5c4b22' if dark else '#FFF3C4'
         warning_fg='#fff4ce' if dark else '#503b13'
-        painter.setBrush(QColor(warning_bg if warning else '#383c42' if complete and dark else '#eef0f2' if complete else '#3c424c' if selected and dark else '#f5f5f6' if selected else '#282b30' if dark else '#ffffff'))
-        painter.setPen(QPen(QColor('#d2a138' if warning else '#8795aa' if complete else '#dfe2e6'),2 if warning or complete else 1) if selected else Qt.PenStyle.NoPen)
+        workspace_selection=self.property('workspaceSelection')
+        ordinary=(workspace_selection if selected else option.palette.color(QPalette.ColorRole.Base).name()) if workspace_selection else ('#3c424c' if selected and dark else '#f5f5f6' if selected else '#282b30' if dark else '#ffffff')
+        painter.setBrush(QColor(warning_bg if warning else '#383c42' if complete and dark else '#eef0f2' if complete else ordinary))
+        border=option.palette.color(QPalette.ColorRole.Highlight).name() if workspace_selection else '#dfe2e6'
+        painter.setPen(QPen(QColor('#d2a138' if warning else '#8795aa' if complete else border),2 if warning or complete else 1) if selected else Qt.PenStyle.NoPen)
         painter.drawRoundedRect(rect, 7, 7)
         x, y = int(rect.left()+10), int(rect.top()+8)
         width = int(rect.width()-20)

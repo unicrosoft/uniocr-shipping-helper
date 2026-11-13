@@ -19,11 +19,19 @@ class WorkspaceTheme:
     accent: str = '#699BF7'
 
     @property
+    def selection(self):
+        return '#253750' if self.name=='dark' else '#E7EFFF'
+
+    @property
+    def accent_text(self):
+        return self.text if self.name=='dark' else '#366AC5'
+
+    @property
     def controls(self):
         return replace(DEFAULT_THEME, background=self.background, surface=self.surface,
             control_text=self.text, input_text=self.text, control_border=self.border,
             input_border=self.border, editor_surface=self.surface, editor_border=self.border,
-            selected=self.bar, selected_text=self.text, selected_border=self.accent,
+            selected=self.selection, selected_text=self.text, selected_border=self.accent,
             hover=self.bar, disabled_text=self.muted, disabled_surface=self.bar)
 
     def palette(self):
@@ -44,18 +52,62 @@ class WorkspaceTheme:
             palette.setColor(QPalette.ColorGroup.Disabled, role, QColor(self.muted))
         return palette
 
+    def content_style(self):
+        """Opt-in module/dialog density; standalone defaults remain independent."""
+        return f'''
+QWidget {{font-family:"{self.controls.font_family}";font-size:14px;}}
+QPushButton,QToolButton {{font-size:13px;padding:7px 12px;border-radius:6px;}}
+QLineEdit,QDateEdit,QTimeEdit,QSpinBox,QDoubleSpinBox,QComboBox,QKeySequenceEdit {{font-size:14px;background:{self.surface};color:{self.text};border:1px solid {self.border};border-radius:6px;padding:6px 10px;selection-background-color:{self.accent};selection-color:#10244B;}}
+QPushButton#workspacePrimary,QToolButton#workspacePrimary,QPushButton#primaryAction,QToolButton#primaryAction,QPushButton#workspaceOpen,QPushButton#journalPrimary {{background:{self.accent};color:#10244B;border:1px solid {self.accent};font-weight:600;}}
+QPushButton#workspacePrimary:disabled,QPushButton#primaryAction:disabled,QPushButton#workspaceOpen:disabled,QPushButton#journalPrimary:disabled {{background:{self.bar};color:{self.muted};border-color:{self.border};}}
+QPlainTextEdit,QTextEdit {{font-size:15px;background:{self.surface};color:{self.text};border:1px solid {self.border};border-radius:8px;padding:12px;selection-background-color:{self.accent};selection-color:#10244B;}}
+QListWidget,QListView,QTreeView {{background:{self.background};color:{self.text};border:0;outline:0;}}
+QTabWidget::pane {{border:0;}}
+QTabBar::tab {{font-size:13px;padding:9px 16px;border:0;border-radius:6px;background:{self.bar};color:{self.muted};}}
+QTabBar::tab:selected {{background:{self.selection};color:{self.accent_text};}}
+QTableView {{font-size:14px;background:{self.surface};alternate-background-color:{self.bar};color:{self.text};gridline-color:{self.border};}}
+QHeaderView::section {{background:{self.bar};color:{self.text};padding:6px;border:0;}}
+QGroupBox {{border:1px solid {self.border};border-radius:7px;margin-top:12px;padding-top:10px;}}
+QGroupBox::title {{subcontrol-origin:margin;left:10px;color:{self.muted};}}
+QMenu,QComboBox QAbstractItemView {{background:{self.surface};color:{self.text};selection-background-color:{self.selection};selection-color:{self.text};}}
+QCheckBox,QRadioButton {{color:{self.text};spacing:7px;}}
+QCheckBox:disabled,QRadioButton:disabled {{color:{self.muted};}}
+QCheckBox::indicator {{width:18px;height:18px;}}
+QScrollBar:vertical {{width:10px;background:{self.background};margin:2px;}}
+QScrollBar::handle:vertical {{background:{self.border};min-height:24px;border-radius:4px;}}
+QScrollBar:horizontal {{height:10px;background:{self.background};margin:2px;}}
+QScrollBar::handle:horizontal {{background:{self.border};min-width:24px;border-radius:4px;}}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {{height:0;}}
+QScrollBar::add-line:horizontal,QScrollBar::sub-line:horizontal {{width:0;}}
+QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical,QScrollBar::add-page:horizontal,QScrollBar::sub-page:horizontal {{background:transparent;}}
+QToolTip {{background:{self.surface};color:{self.text};border:1px solid {self.border};}}
+'''
+
+    def dialog_style(self):
+        return controls_style(self.controls)+self.content_style()+f'''
+QDialog,QMessageBox,QWidget#ownedDialogForm {{background:{self.background};color:{self.text};}}
+QLabel {{color:{self.text};background:transparent;}}
+QCalendarWidget QWidget {{background:{self.surface};color:{self.text};}}
+QDialog#shipmentEditor,QWidget#editorForm,QScrollArea#editorScroll {{background:{self.background};color:{self.text};}}
+QLabel#editorHeading {{font-size:14px;font-weight:600;color:{self.text};}}
+QLabel#editorCaption {{font-size:12px;color:{self.muted};}}
+QLabel#unspecifiedInput {{color:{self.muted};background:{self.surface};border:1px solid {self.border};border-radius:6px;}}
+QFrame#editorSection {{border:0;border-bottom:1px solid {self.border};}}
+'''
+
     def style(self):
-        return controls_style(self.controls) + f'''
+        return controls_style(self.controls) + self.content_style() + f'''
 QMainWindow, QWidget#workspaceHome {{background:{self.background};color:{self.text};}}
 QFrame#workspaceFooter, QWidget#workspaceTabStrip {{background:{self.bar};color:{self.text};}}
 QFrame#workspaceFooter {{border-top:1px solid {self.border};}}
 QLabel {{color:{self.text};background:transparent;}}
 QLabel#workspaceMuted {{color:{self.muted};font-size:12px;}}
-QLabel#workspaceBrand {{font-size:17px;font-weight:700;padding:6px 4px;}}
-QLabel#workspaceHero {{font-size:28px;font-weight:700;}}
-QLabel#workspaceHeading {{font-size:22px;font-weight:700;}}
-QTabBar::tab {{background:{self.bar};color:{self.muted};border-top:2px solid transparent;padding:12px 17px;border-top-left-radius:6px;border-top-right-radius:6px;}}
-QTabBar::tab:selected {{background:{self.background};color:{self.text};border-top-color:{self.accent};}}
+QLabel#workspaceBrand {{font-size:16px;font-weight:700;padding:6px 4px;}}
+QLabel#workspaceHero {{font-size:25px;font-weight:700;}}
+QLabel#workspaceHeading {{font-size:20px;font-weight:700;}}
+QComboBox#workspaceThemeChoice {{font-size:13px;}}
+QTabBar#workspaceModuleTabs::tab {{background:{self.bar};color:{self.muted};border:0;border-top:2px solid transparent;padding:12px 14px;border-top-left-radius:6px;border-top-right-radius:6px;}}
+QTabBar#workspaceModuleTabs::tab:selected {{background:{self.background};color:{self.accent_text};border-top-color:{self.accent};}}
 QTabBar::tab:hover:!selected {{background:{self.surface};}}
 QFrame#workspaceHomeCard {{background:{self.surface};border:1px solid {self.border};border-radius:8px;}}
 QPushButton#workspaceOpen {{background:{self.accent};color:#10244B;border-color:{self.accent};padding:8px 14px;}}
@@ -80,7 +132,7 @@ class WorkspaceHome(QWidget):
         self.setObjectName('workspaceHome')
         content = QWidget(); content.setObjectName('workspaceHome')
         layout = QVBoxLayout(content)
-        layout.setContentsMargins(24, 24, 24, 16)
+        layout.setContentsMargins(24, 18, 24, 12)
         layout.setSpacing(14)
         layout.addWidget(plain_label('필요한 도구를 한 창에서.', 'workspaceHero'))
         layout.addWidget(plain_label('탭을 바꿔도 열어 둔 문서와 입력은 그대로 남습니다.', 'workspaceMuted'))
@@ -88,7 +140,7 @@ class WorkspaceHome(QWidget):
         self.cards = []; self.columns = 0
         for spec in specs:
             card = QFrame(); card.setObjectName('workspaceHomeCard')
-            row = QVBoxLayout(card); row.setContentsMargins(22, 22, 22, 22); row.setSpacing(18)
+            row = QVBoxLayout(card); row.setContentsMargins(18, 18, 18, 18); row.setSpacing(14)
             row.addWidget(plain_label(spec.title, 'workspaceHeading'))
             control = QPushButton('작업 공간 열기  →'); control.setObjectName('workspaceOpen')
             control.clicked.connect(lambda checked=False, key=spec.key: self.requested.emit(key))

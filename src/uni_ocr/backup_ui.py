@@ -4,7 +4,7 @@ from pathlib import Path
 from threading import Event
 from datetime import date
 from datetime import datetime
-from PySide6.QtCore import QObject,QThread,QTimer,Signal,QSettings,Qt
+from PySide6.QtCore import QObject,QThread,QTimer,Signal,Slot,QSettings,Qt
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QSpinBox,
     QPushButton,QFileDialog,QListWidget,QListWidgetItem,QMessageBox,QComboBox)
 from hotkey_settings import HotkeySettings,SettingsError
@@ -108,7 +108,7 @@ class BackupController(QObject):
         self.worker.finished.connect(self.result)
         self.worker.finished.connect(self.worker.deleteLater)
         self.worker.finished.connect(self.thread.quit,Qt.ConnectionType.DirectConnection)
-        self.thread.finished.connect(self.finished);self.thread.start();self.changed.emit()
+        self.thread.finished.connect(self.finished,Qt.ConnectionType.QueuedConnection);self.thread.start();self.changed.emit()
         self.page.workspace.restore_action.setEnabled(False)
 
     def result(self,value):
@@ -124,8 +124,13 @@ class BackupController(QObject):
         if not value['ok'] and not self.shutting_down:self.page.workspace.notice.setText(self.status)
         self.changed.emit()
 
+    @Slot()
     def finished(self):
-        thread=self.thread;self.thread=None;self.worker=None
+        thread=self.thread
+        # finished() precedes native/deferred-delete cleanup. Keep the Python
+        # worker wrapper alive until its own thread has finished deleting it.
+        if thread is not None:thread.wait()
+        self.thread=None;self.worker=None
         if thread is not None:thread.deleteLater()
         self.page.workspace.restore_action.setEnabled(not self.shutting_down)
         self.changed.emit()

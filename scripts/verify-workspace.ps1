@@ -27,7 +27,7 @@ try {
         $results+=@{scale=$scale;checks=$report.checks.Count;report=(Join-Path $case 'result.json')}
         Write-Output ('Workdori EXE '+$scale+'x: '+$report.checks.Count+' workspace checks passed')
     }
-    $scope='actual tabbed shipping/OCR pages, unsaved guards, original clipboard, existing local OCR while hidden, theme isolation, PDF state, DB7/reopen, Qt 100/200 percent; synthetic data only; no native capture-drag verification'
+    $scope='all four retained module pages and owned editor/JL/evidence dialogs, common dark/light design and 640px, journal drafts, unsaved guards, original clipboard, existing local OCR while hidden, theme isolation, PDF state, DB7/reopen, Qt 100/200 percent; synthetic data only; no native capture-drag verification'
     @{passed=$true;scope=$scope;results=$results} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $run.Directory 'summary.json') -Encoding utf8
     $manifest.verified=$true;$artifact.verified=$true
     $manifest | Add-Member -NotePropertyName verification_scope -NotePropertyValue $scope -Force

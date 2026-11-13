@@ -197,7 +197,8 @@ class OCRPage(QWidget):
         from uni_ui.theme import ocr_window_style, controls_style
         self.setPalette(theme.palette())
         self.tool_panel.content.setObjectName('ocrToolContent')
-        self.setStyleSheet(ocr_window_style(theme.controls) + controls_style(theme.controls) +
+        self.open_button.setObjectName('workspacePrimary')
+        self.setStyleSheet(ocr_window_style(theme.controls) + controls_style(theme.controls) + theme.content_style() +
             f'QFrame#toolGroup {{background:{theme.surface};border-color:{theme.border};}} '
             f'QLabel#toolGroupTitle {{color:{theme.muted};}} '
             f'QWidget#ocrToolContent {{background:{theme.background};}} '
@@ -206,9 +207,12 @@ class OCRPage(QWidget):
             f'QListWidget::item:selected {{background:{theme.bar};color:{theme.text};}} '
             f'QSpinBox:disabled {{color:{theme.muted};background:{theme.bar};}}')
         self.preview.setPalette(theme.palette())
+        # The compact 36px preview must still fit one full line and the
+        # QTextDocument margins; large editor padding would clip original text.
+        self.preview.setStyleSheet('padding:2px 6px;')
         self.documents.list.setPalette(theme.palette())
         self.tool_panel.viewport().setPalette(theme.palette())
-        self.title_label.setStyleSheet(f'font-size:23px;font-weight:700;color:{theme.text};')
+        self.title_label.setStyleSheet(f'font-size:25px;font-weight:700;color:{theme.text};')
         self.privacy_label.setStyleSheet('color:#84D7B1;' if theme.name == 'dark' else 'color:#147d55;')
         self.view.setBackgroundBrush(QColor(theme.bar))
 

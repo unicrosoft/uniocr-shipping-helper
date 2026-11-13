@@ -49,7 +49,10 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         from shipping_style import shipping_style
         self.setPalette(theme.palette())
         self.workspace.setPalette(theme.palette())
-        self.workspace.setStyleSheet(shipping_style(theme.controls))
+        self.workspace.setStyleSheet(shipping_style(theme.controls)+theme.content_style())
+        for view in (self.workspace.daily_list,self.workspace.search_list):
+            view.itemDelegate().setProperty('workspaceSelection',theme.selection)
+            view.viewport().update()
         self.workspace.update()
 
     @property

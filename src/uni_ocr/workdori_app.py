@@ -22,10 +22,12 @@ class WorkdoriWindow(ModuleWindow):
         self.workspace_theme = THEMES['dark']
         self.home = WorkspaceHome(pages)
         self.menu = PageMenu((PageSpec('home', '홈', lambda: Page(self.home)), *pages), self, navigation_mode='tabs')
+        self.menu.navigation.setObjectName('workspaceModuleTabs')
         self.menu.tab_layout.insertWidget(0, plain_label('업무돌이', 'workspaceBrand'))
         self.menu.tab_layout.addStretch()
         self.theme_choice = QComboBox(); self.theme_choice.addItem('다크', 'dark'); self.theme_choice.addItem('라이트', 'light')
-        self.theme_choice.setAccessibleName('작업 공간 테마'); self.theme_choice.setFixedWidth(76)
+        self.theme_choice.setObjectName('workspaceThemeChoice')
+        self.theme_choice.setAccessibleName('작업 공간 테마'); self.theme_choice.setFixedWidth(104)
         self.theme_choice.setToolTip('현재 실행 중인 작업 공간에 적용합니다.')
         self.menu.tab_layout.addWidget(self.theme_choice)
         central = QWidget(); outer = QVBoxLayout(central); outer.setContentsMargins(0, 0, 0, 0); outer.setSpacing(0)
@@ -49,6 +51,8 @@ class WorkdoriWindow(ModuleWindow):
             shortcut.activated.connect(lambda key=spec.key: self.menu.select(key) if QApplication.activeModalWidget() is None else None)
             self.shortcuts.append(shortcut)
         self._apply_theme(self.workspace_theme)
+        from uni_ui.presentation import WorkspacePresentation
+        self.presentation=WorkspacePresentation(self)
 
     def fit_workspace(self):
         self.setMinimumSize(640, 480)

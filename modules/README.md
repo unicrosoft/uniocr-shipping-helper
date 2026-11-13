@@ -1,3 +1,29 @@
+## 업무돌이 0.2.18 전체 모듈 UI
+
+공통 UI는 opt-in 표시 계층으로 조립하며 기존 단독 실행 기본 스타일과 전역 팔레트는 바꾸지 않는다. runtime의 새 표시 검사22사례와 기존 업무일지·입력·현황·증빙·백업 검사를 재사용한다.
+
+[적용·실제 검증·제한](../docs/WORKSPACE-UI-0.2.18-VERIFICATION.md) · [테스트·빌드](../docs/TEST-AND-BUILD-0.2.18.md)
+
+이전 기록은 아래에 보존합니다.
+
+## 업무돌이0.2.17 업무일지 UI
+
+승인한 상단 날짜/새 기록·640px 좌우 목록/본문·편집 영역 하단 고정 조작을 기존 페이지에 적용했다. 신규 `modules/journal/tests/test_review_layout.py`는 실제 작업 공간의 빈 날짜/32기록/미저장/저장 거부/대비/키보드 흐름을 시험 DB로 검사한다. 기존 저장·입력 보호·확인창·모듈 경계 검사는 유지한다. [실제 결과·화면·제한](../docs/JOURNAL-UI-0.2.17-VERIFICATION.md)과 [검사·빌드](../docs/TEST-AND-BUILD-0.2.17.md)를 따른다. 독립 라이브러리 전체 검사는 반복하지 않는다.
+
+## 업무돌이 0.2.16 기동 수명 수정
+
+백업 종료 신호 이후 네이티브 정리까지 작업 객체를 보존한다. 새 `modules/backups/tests/test_worker_lifetime.py`와 태그 있는 시험 DB 전용 `scripts/verify_startup_restarts.py`로 수명 경계·당일 백업 존재 조건의 반복 재실행을 확인한다. [실제 결과·한계](../docs/STARTUP-0.2.16-VERIFICATION.md)와 [검사·빌드](../docs/TEST-AND-BUILD-0.2.16.md)를 참조한다. 출고 형식7·업무일지 형식1·독립 라이브러리와 기존 단독 EXE는 유지한다.
+
+## 업무돌이 0.2.15 확인창 가독성
+
+두 업무일지 확인창에만 명시적 테마를 적용했다. [재현/통과/실패/제한](../docs/WORK-JOURNAL-0.2.15-VERIFICATION.md)과 [이번 수정의 검사·빌드](../docs/TEST-AND-BUILD-0.2.15.md)를 따른다. 확인창 검사는 통과했지만 기존 기동 중단으로 전체 EXE 재실행 검증은 실패했다. 이전 UI 설계와 업무 규칙·저장 형식은 유지한다.
+
+## 업무일지 균형형 — 업무돌이 0.2.14
+
+`work_journal`은 출고·OCR 의존성이 없는 별도 로컬 저장과 페이지다. 조립부가 저장소 수명을 소유하고 PageMenu의 단일 페이지 보관을 재사용한다. 출고 DB 형식7과 단독 실행은 유지한다. [저장/사용 설계](../docs/WORK-JOURNAL-V1.md)와 [검사·빌드 절차](../docs/TEST-AND-BUILD-0.2.14.md)를 참조한다. 기존 출고 백업은 업무일지 파일을 포함하지 않는다.
+
+`./scripts/test-journal-module.ps1`은 업무일지33검사와 기존 조립/신규 경계40검사를 순차 실행한다. `verify-journal.ps1 -Release <새 통합 배포 폴더>`는 Qt100/200별 생성·재실행 프로세스와 실제 OCR·출고 데이터 보존을 시험 자료로 확인한다. 전체 라이브러리 검사는 반복하지 않는다. [균형형 UI 적용 설계](../docs/WORK-JOURNAL-BALANCED.md)와 [실패·제한을 포함한 검증](../docs/WORK-JOURNAL-0.2.14-VERIFICATION.md)을 함께 확인한다.
+
 ## 업무돌이 0.2.11 통합 탭
 
 [실제 연결·검증·제한](../docs/WORKSPACE-0.2.11-VERIFICATION.md)과 [검사·빌드 절차](../docs/TEST-AND-BUILD-0.2.11.md)에 모듈별 페이지 수명/미저장 이동 거부/진행 OCR/테마 경계를 정리했다. `verify-workspace.ps1`는 통합 EXE만 시험 DB와 합성 자료로 검사한다. 기존 목록 모드·단독 진입점·DB 형식7은 유지한다. 기존 실제 캡처 드래그 검사의 Windows 입력 거부 실패를 다른 흐름 통과로 대체하지 않는다.

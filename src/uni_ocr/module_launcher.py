@@ -16,12 +16,12 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.12'
+MODULE_VERSION = '0.2.18'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
         enable_tray=True, namespace='Main', startup_manager=None, observer=None,
-        select_database=None, guard_factory=SingleInstance, show_errors=True,restart=None):
+        select_database=None, guard_factory=SingleInstance, show_errors=True,restart=None,journal_path=None):
     guard = None
     composition = None
     store = None
@@ -79,7 +79,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             if database is None:
                 remember_database(settings_store, store.path)
         composition = DesktopComposition(store=store, settings_store=settings_store, mode=mode,
-            startup_manager=startup_manager, enable_tray=enable_tray)
+            startup_manager=startup_manager, enable_tray=enable_tray, journal_path=journal_path)
         composition.attach_instance(guard)
         application.aboutToQuit.connect(guard.stop_accepting)
         connected = True
@@ -101,6 +101,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                 application.processEvents()
                 QThread.msleep(5)
             if composition.shipping is not None:composition.shipping.backups.shutdown()
+            composition.close_journal()
             composition.host.hide()
             composition.host.deleteLater()
         if connected:
@@ -145,10 +146,16 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
     parser.add_argument('--verify-workflow-repairs',type=Path)
+    parser.add_argument('--verify-journal',type=Path)
+    parser.add_argument('--journal-phase',choices=('create','reopen'),default='create')
     args = parser.parse_args(argv)
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_journal is not None:
+        if args.module!='menu':raise ValueError('Notebook QA requires the integrated workspace')
+        from work_journal.probe import run as verify_journal
+        return verify_journal(application,args.verify_journal,args.journal_phase)
     if args.verify_workflow_repairs is not None:
         if args.module=='ocr':raise ValueError('Workflow QA needs shipping')
         from workflow_repair_probe import run as verify_workflow

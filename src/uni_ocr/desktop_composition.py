@@ -13,7 +13,7 @@ from ocr_runtime import OCRController
 
 class DesktopComposition:
     def __init__(self, *, store=None, settings_store, startup_manager=None,
-                 mode='menu', enable_tray=True):
+                 mode='menu', enable_tray=True, journal_path=None):
         if mode not in ('menu', 'ocr', 'shipping'):
             raise ValueError('Unknown module mode')
         if mode != 'ocr' and store is None:
@@ -21,12 +21,16 @@ class DesktopComposition:
         self.mode = mode
         self.store = store  # Borrowed; the entry point closes its owned DB after shutdown.
         self.shipping = None
+        self.journal = None
+        self.journal_store = None
+        self.journal_path = journal_path
         self._exit_prepared = False
         if mode == 'menu':
             from workdori_app import WorkdoriWindow
             self.host = WorkdoriWindow((
                 PageSpec('shipping', '출고도우미', self.shipping_page),
                 PageSpec('ocr', 'UniOCR', self.ocr_page),
+                PageSpec('journal', '업무일지', self.journal_page),
             ))
         else:
             self.host = ModuleWindow()
@@ -114,10 +118,32 @@ class DesktopComposition:
         return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
                 and (self.shipping is None or self.shipping.may_leave()))
 
+    def journal_page(self):
+        if self.journal is None:
+            from work_journal.store import JournalStore, default_path
+            from work_journal.page import JournalPage
+            store = JournalStore(self.journal_path if self.journal_path is not None else default_path())
+            try:
+                page = JournalPage(store)
+                page.apply_workspace_theme(self.host.workspace_theme)
+            except Exception:
+                store.close()
+                raise
+            self.journal_store = store
+            self.journal = page
+        # Switching tabs keeps drafts in the same widget; only final exit asks.
+        return Page(self.journal)
+
+    def close_journal(self):
+        if self.journal_store is not None:
+            self.journal_store.close()
+
     def apply_workspace_theme(self, theme):
         self.ocr.ocr_page.apply_workspace_theme(theme)
         if self.shipping is not None:
             self.shipping.apply_workspace_theme(theme)
+        if self.journal is not None:
+            self.journal.apply_workspace_theme(theme)
 
     def menu_selected(self, key):
         if key == 'ocr':
@@ -152,6 +178,9 @@ class DesktopComposition:
     def prepare_exit(self):
         if self._exit_prepared:
             return True
+        # Ask before stopping existing shipping workers or backup services.
+        if self.journal is not None and not self.journal.prepare_close():
+            return False
         if self.shipping is not None and not self.shipping.prepare_close():
             return False
         self._exit_prepared = True

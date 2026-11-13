@@ -48,3 +48,7 @@ private/
 *.user
 settings.json
 settings.local.json
+
+# Journal design captures and local QA reports are reproducible outputs.
+prototypes/work-journal-ui-0.2.16/captures/
+prototypes/work-journal-ui-0.2.16/boundary-result.json

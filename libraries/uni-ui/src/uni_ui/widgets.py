@@ -17,7 +17,7 @@ def inherit_workspace_palette(dialog,parent):
             dialog.setProperty('ownedNoticeColor','#ffaaa0' if theme.name=='dark' else '#b42318')
             # Ancestor styles color the editor surface but Qt can still reset its
             # text role to the application default. Bind both at this window boundary.
-            dialog.setStyleSheet(f'QDialog {{background:{theme.background};color:{theme.text};}} '
+            dialog.setStyleSheet(theme.dialog_style()+f'QDialog {{background:{theme.background};color:{theme.text};}} '
                 f'QWidget#ownedDialogForm {{background:{theme.background};color:{theme.text};}} '
                 f'QLabel {{color:{theme.text};background:transparent;}} '
                 f'QPlainTextEdit {{background:{theme.surface};color:{theme.text};}}')

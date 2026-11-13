@@ -74,7 +74,8 @@ def assembled(qapp, tmp_path):
             def read(self): return self.value
             def write(self, value): self.value = value
         composition = DesktopComposition(store=store, settings_store=HotkeySettings(folder / 'settings.ini'),
-            startup_manager=WindowsStartup(backend=RunBackend()), mode=mode, enable_tray=False)
+            startup_manager=WindowsStartup(backend=RunBackend()), mode=mode, enable_tray=False,
+            journal_path=folder/'journal.sqlite3')
         compositions.append(composition)
         composition.start()
         return composition
@@ -84,8 +85,14 @@ def assembled(qapp, tmp_path):
         for dialog in (composition.ocr.settings_dialog, composition.ocr.numeric_dialog, composition.ocr.region_dialog):
             if dialog is not None:
                 dialog.reject()
+        if composition.journal is not None:
+            # Synthetic-fixture cleanup must also finish after a failed assertion.
+            todo=composition.journal.todo;todo.new_text.clear()
+            if todo.selected is not None:todo.edit_text.setText(todo.rows[todo.selected]['text'])
+            composition.journal.entries.body.setPlainText(composition.journal.entries.original)
         composition.request_exit()
         wait(qapp, lambda: not composition.ocr.thread.isRunning())
+        composition.close_journal()
         composition.host.deleteLater()
         qapp.processEvents()
     for store in stores:

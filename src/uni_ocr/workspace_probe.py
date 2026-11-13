@@ -89,7 +89,7 @@ def run(app, output):
                 w = composition.shipping.workspace
                 palette = QPalette(app.palette())
                 check(host.menu.current_key == 'shipping', 'existing shipping startup preserved')
-                check([s.key for s in host.menu.specs] == ['home','shipping','ocr'], 'one fixed tab per module')
+                check([s.key for s in host.menu.specs] == ['home','shipping','ocr','journal'], 'one fixed tab per module')
                 check(host.workspace_theme.name == 'dark', 'charcoal dark default')
                 original_ocr = ocr.ocr_page; original_shipping = composition.shipping
                 w.clock = lambda: datetime(2034, 6, 21, 10)
@@ -182,11 +182,45 @@ def run(app, output):
                 check(host.isMaximized(),'real maximize state')
                 host.showNormal();host.resize(640,480);settle()
                 check(host.width()==640 and host.height()==480,'640x480 minimum remains usable')
-                check(all(host.menu.navigation.rect().contains(host.menu.navigation.tabRect(i)) for i in range(3)),'all tabs remain visible in narrow window')
+                check(all(host.menu.navigation.rect().contains(host.menu.navigation.tabRect(i)) for i in range(4)),'all tabs remain visible in narrow window')
                 check(host.rect().contains(host.footer.geometry()),'footer remains visible in narrow window')
                 shot(host,'shipping-narrow')
                 host.menu.select('ocr');settle();shot(host,'ocr-narrow')
                 check(ocr.tool_panel.height() <= 220 and ocr.preview.height() >=36,'OCR height budget uses actual page area')
+                check(ocr.preview.viewport().height()>=ocr.preview.fontMetrics().height()+2*ocr.preview.document().documentMargin(),'minimum OCR preview fits a full original-text line')
+                host.menu.select('journal');journal=composition.journal
+                journal.todo.new_text.setText('미저장 할 일 · 탭 전환 보호')
+                journal.tabs.setCurrentIndex(1)
+                journal.entries.body.setPlainText('미저장 업무일지\n테마와 탭 전환으로 저장하거나 덮어쓰지 않습니다.')
+                draft=journal.entries.body.toPlainText()
+                journal_before=journal.store.connection.serialize()
+                from jl_ui import RequestDialog
+                from proof_ui import ProofDialog
+                from proof_review_ui import ProofReviewDialog
+                for theme_index,theme_name in enumerate(('dark','light')):
+                    host.theme_choice.setCurrentIndex(theme_index)
+                    for key in ('home','shipping','ocr','journal'):
+                        host.menu.select(key);host.resize(640,480);settle()
+                        check(host.width()==640 and host.height()==480,'minimum window '+key+' '+theme_name)
+                        shot(host,'unified-'+key+'-'+theme_name+'-narrow')
+                        host.resize(1220,800);settle();shot(host,'unified-'+key+'-'+theme_name)
+                    check(journal.entries.body.toPlainText()==draft and journal.todo.new_text.text()=='미저장 할 일 · 탭 전환 보호','journal drafts survive '+theme_name)
+                    host.menu.select('shipping')
+                    dialogs=(('editor',lambda:ShipmentEditor(store,store.get(records[0].id),w)),
+                             ('jl',lambda:RequestDialog(store,store.get(records[0].id),w)),
+                             ('proofs',lambda:ProofDialog(store,store.get(records[2].id),'receipt',w)),
+                             ('proof-review',lambda:ProofReviewDialog(store,records[2].id,identifier,w)))
+                    for name,create in dialogs:
+                        dialog=create();dialog.show();settle()
+                        try:
+                            check(dialog.property('workspacePresentationTheme')==theme_name,'owned '+name+' uses '+theme_name)
+                            if name=='editor':
+                                check(dialog.request_date.known.palette().color(QPalette.ColorRole.WindowText).name().lower()==host.workspace_theme.text.lower(),'editor checkbox readable '+theme_name)
+                            shot(dialog,'unified-'+name+'-'+theme_name)
+                        finally:dialog.reject();dialog.deleteLater();settle()
+                check(journal.store.connection.serialize()==journal_before,'presentation never saves journal drafts')
+                check(len(host.menu._pages)==4,'all four modules have one retained instance')
+                journal.entries.body.setPlainText(journal.entries.original);journal.todo.new_text.clear()
                 check([asdict(store.get(r.id)) for r in records]==baseline,'navigation and theme do not modify shipment or checklist')
                 check(store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'database remains format 7')
                 check((settings.read_bytes() if settings.exists() else None)==preferences,'settings draft and theme leave persistent settings intact')
@@ -197,10 +231,14 @@ def run(app, output):
                 if editor is not None:
                     editor.inputs['customer'].setText(records[1].customer);editor.reject();w.editor=None
                 if composition.ocr.settings_dialog is not None:composition.ocr.settings_dialog.reject()
+                if composition.journal is not None:
+                    composition.journal.todo.new_text.clear()
+                    composition.journal.entries.body.setPlainText(composition.journal.entries.original)
                 composition.request_exit()
         QTimer.singleShot(150,drive)
     try:
         code=launch(app,mode='menu',settings_store=HotkeySettings(root/'settings.ini'),database=root/'synthetic.sqlite3',
+                    journal_path=root/'journal.sqlite3',
                     enable_tray=False,guard_factory=Guard,show_errors=False,observer=observe,
                     startup_manager=WindowsStartup(backend=MemoryRun()))
         check(code==0,'owned runtime exits cleanly')
