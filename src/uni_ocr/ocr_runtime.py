@@ -210,7 +210,8 @@ class OCRBehavior(TextClipboardMixin):
         self.settings_dialog=None
         self.startup_manager=startup_manager if startup_manager is not None else WindowsStartup(sys.executable if getattr(sys,'frozen',False) else None)
         self.host.setWindowTitle('유니 OCR 2.0 RC2 · 오프라인 문서 복사')
-        self.host.setWindowIcon(application_icon())
+        product_icon=getattr(self.host,'product_icon',None)
+        self.host.setWindowIcon(application_icon() if product_icon is None else product_icon)
         self.exit_requested=False
         self.instance_guard=None
         self.host.setMinimumSize(600, 420)

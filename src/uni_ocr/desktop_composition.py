@@ -13,7 +13,7 @@ from ocr_runtime import OCRController
 
 class DesktopComposition:
     def __init__(self, *, store=None, settings_store, startup_manager=None,
-                 mode='menu', enable_tray=True, journal_path=None):
+                 mode='menu', enable_tray=True, journal_path=None, calendar_path=None):
         if mode not in ('menu', 'ocr', 'shipping'):
             raise ValueError('Unknown module mode')
         if mode != 'ocr' and store is None:
@@ -24,6 +24,9 @@ class DesktopComposition:
         self.journal = None
         self.journal_store = None
         self.journal_path = journal_path
+        self.calendar = None
+        self.calendar_store = None
+        self.calendar_path = calendar_path
         self._exit_prepared = False
         if mode == 'menu':
             from workdori_app import WorkdoriWindow
@@ -31,6 +34,7 @@ class DesktopComposition:
                 PageSpec('shipping', '출고도우미', self.shipping_page),
                 PageSpec('ocr', 'UniOCR', self.ocr_page),
                 PageSpec('journal', '업무일지', self.journal_page),
+                PageSpec('calendar', '달력', self.calendar_page),
             ))
         else:
             self.host = ModuleWindow()
@@ -38,7 +42,11 @@ class DesktopComposition:
         self.previous_quit_mode = QApplication.instance().quitOnLastWindowClosed()
         self.ocr = OCRController(self.host, settings_store, enable_tray=enable_tray,
                                  startup_manager=startup_manager)
+        self.backups = None
         try:
+            if mode == 'menu':
+                from workspace_backup.ui import CommonBackups
+                self.backups = CommonBackups(self)
             self.install_pages()
         except Exception:
             self.abort_initialization()
@@ -55,6 +63,11 @@ class DesktopComposition:
         self.ocr.page_requested.connect(self.reveal_ocr)
         if mode == 'menu':
             self.host.fit_workspace()
+            self.backup_button = QPushButton('백업·복원')
+            self.backup_button.setAccessibleName('업무돌이 공통 백업·복원')
+            self.backup_button.clicked.connect(self.backups.show)
+            self.host.footer.layout().insertWidget(1, self.backup_button)
+            self.backups.changed.connect(self.backup_status_changed)
             self.host.theme_gate = self.may_change_theme
             self.host.theme_changed.connect(self.apply_workspace_theme)
             self.host.menu.current_changed.connect(self.menu_selected)
@@ -85,6 +98,7 @@ class DesktopComposition:
         self.ocr.capture_hotkey.close()
         self.ocr.tray.close()
         self.ocr.worker.cancelled.set()
+        if self.backups is not None:self.backups.shutdown()
         self.ocr.stop_worker.emit()
         # No user jobs can have started during page assembly. Use the ordinary
         # worker shutdown, never terminate a thread or close the borrowed DB.
@@ -94,6 +108,12 @@ class DesktopComposition:
         self.host.hide()
         self.host.deleteLater()
         QApplication.instance().setQuitOnLastWindowClosed(self.previous_quit_mode)
+
+    def backup_status_changed(self):
+        self.backup_button.setToolTip(self.backups.status)
+        self.backup_button.setText('백업 확인 필요' if self.backups.last_failed else '백업·복원')
+        if self.backups.last_failed and self.shipping is not None:
+            self.shipping.workspace.notice.setText(self.backups.status)
 
     def ocr_page(self):
         if self.mode == 'menu':
@@ -106,6 +126,7 @@ class DesktopComposition:
             from shipping_ports import ShippingPorts
             from request_document import current_inputs
             self.shipping = ShippingPage(self.store, settings_path=self.ocr.settings_store.path,
+                backup_factory=(lambda *_: self.backups) if self.backups is not None else None,
                 ports=ShippingPorts(clipboard=self.ocr,
                     current_request=lambda: current_inputs(self.ocr),
                     ocr_busy=lambda: self.ocr.busy, is_closing=lambda: self.ocr.closing,
@@ -116,7 +137,8 @@ class DesktopComposition:
 
     def may_change_theme(self):
         return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
-                and (self.shipping is None or self.shipping.may_leave()))
+                and (self.shipping is None or self.shipping.may_leave())
+                and (self.calendar is None or self.calendar.may_leave()))
 
     def journal_page(self):
         if self.journal is None:
@@ -138,12 +160,32 @@ class DesktopComposition:
         if self.journal_store is not None:
             self.journal_store.close()
 
+    def calendar_page(self):
+        if self.calendar is None:
+            from work_calendar.store import CalendarStore, default_path
+            from work_calendar.page import CalendarPage
+            store = CalendarStore(self.calendar_path if self.calendar_path is not None else default_path())
+            try:
+                page = CalendarPage(store)
+                page.apply_workspace_theme(self.host.workspace_theme)
+            except Exception:
+                store.close()
+                raise
+            self.calendar_store, self.calendar = store, page
+        return Page(self.calendar, self.calendar.may_leave)
+
+    def close_calendar(self):
+        if self.calendar_store is not None:
+            self.calendar_store.close()
+
     def apply_workspace_theme(self, theme):
         self.ocr.ocr_page.apply_workspace_theme(theme)
         if self.shipping is not None:
             self.shipping.apply_workspace_theme(theme)
         if self.journal is not None:
             self.journal.apply_workspace_theme(theme)
+        if self.calendar is not None:
+            self.calendar.apply_workspace_theme(theme)
 
     def menu_selected(self, key):
         if key == 'ocr':
@@ -178,7 +220,12 @@ class DesktopComposition:
     def prepare_exit(self):
         if self._exit_prepared:
             return True
+        if self.backups is not None and self.backups.capture_dialog is not None:
+            self.backups.stop.set()
+            return False  # The cancellable capture must finish before repositories close.
         # Ask before stopping existing shipping workers or backup services.
+        if self.calendar is not None and not self.calendar.prepare_close():
+            return False
         if self.journal is not None and not self.journal.prepare_close():
             return False
         if self.shipping is not None and not self.shipping.prepare_close():

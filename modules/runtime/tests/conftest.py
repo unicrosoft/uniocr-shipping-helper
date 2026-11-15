@@ -75,9 +75,11 @@ def assembled(qapp, tmp_path):
             def write(self, value): self.value = value
         composition = DesktopComposition(store=store, settings_store=HotkeySettings(folder / 'settings.ini'),
             startup_manager=WindowsStartup(backend=RunBackend()), mode=mode, enable_tray=False,
-            journal_path=folder/'journal.sqlite3')
+            journal_path=folder/'journal.sqlite3', calendar_path=folder/'calendar.sqlite3')
         compositions.append(composition)
         composition.start()
+        if composition.backups is not None:
+            wait(qapp, lambda: composition.backups.attempt_day is not None and not composition.backups.busy)
         return composition
 
     yield create
@@ -93,6 +95,7 @@ def assembled(qapp, tmp_path):
         composition.request_exit()
         wait(qapp, lambda: not composition.ocr.thread.isRunning())
         composition.close_journal()
+        composition.close_calendar()
         composition.host.deleteLater()
         qapp.processEvents()
     for store in stores:

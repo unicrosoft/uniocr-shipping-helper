@@ -1,3 +1,13 @@
+# 달력 모듈 추가 — 업무돌이0.2.21
+
+`src/uni_ocr/work_calendar`는 범용 날짜 일정의 독립 기능 영역입니다. `rules.py`는 조회 기간의 반복 날짜 계산, `store.py`는 별도 WDCA/형식1 저장, `editor.py`는 입력·보호, `views.py`와 `page.py`는 월/주/일 UI를 담당합니다. 기존 출고DB7·업무일지DB1·OCR/증빙/배차 라이브러리는 소유하거나 변환하지 않습니다. 저장소는 composition에서 지연 생성·테마 연결·종료 정리를 수행합니다.
+
+단독 검사: `.venv/Scripts/python.exe -m pytest -c modules/calendar/pytest.ini modules/calendar/tests -q`
+
+기존 출고 백업에 달력을 자동 포함하지 않으며 별도 저장 위치와 실제 검사 범위를 [달력 문서](../docs/CALENDAR-0.2.21.md)에 기록합니다. [빌드·네이티브 재실행 검사](../docs/TEST-AND-BUILD-0.2.21.md)는 시험DB만 사용합니다.
+
+이전 모듈 안내는 아래에 보존합니다.
+
 ## 업무돌이 0.2.18 전체 모듈 UI
 
 공통 UI는 opt-in 표시 계층으로 조립하며 기존 단독 실행 기본 스타일과 전역 팔레트는 바꾸지 않는다. runtime의 새 표시 검사22사례와 기존 업무일지·입력·현황·증빙·백업 검사를 재사용한다.

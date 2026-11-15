@@ -148,7 +148,10 @@ def test_information_first_layout_literal_details_and_independent_scroll(window,
     w.refresh();window.resize(*size);QTest.qWait(30)
     detail=w.detail;before=asdict(w.current)
     assert w.daily_list.count()==count and w.total_card.value.text()==str(count)
-    assert detail.basic_info.isVisible() and detail.item_table.isVisible() and detail.special_text.isVisible()
+    assert detail.basic_info.isVisible() and detail.special_text.isVisible()
+    assert not detail.items_section.toggle.isChecked()
+    detail.items_section.open();qapp.processEvents()
+    assert detail.item_table.isVisible()
     assert not detail.extra_section.toggle.isChecked()
     assert detail.basic_values['상차 예정'].text()==day+' · 10:00'
     assert detail.basic_values['하차 예정'].text()==day+' · 11:00'
@@ -156,7 +159,8 @@ def test_information_first_layout_literal_details_and_independent_scroll(window,
     assert detail.basic_values['기사'].text()=='가상 기사' and detail.basic_values['운송'].text()=='용차'
     assert detail.special_text.text()==special
     assert [detail.item_table.item(0,c).text() for c in range(5)]==['합성 품명','1000개입','2+3','박스','원문 비고']
-    assert detail.basic_info.y()<detail.item_table.y()<detail.special_text.y()<detail.task_page.y()<detail.extra_section.y()
+    assert detail.layout.indexOf(detail.special_text)<detail.layout.indexOf(detail.basic_info)<detail.layout.indexOf(detail.items_section)<detail.layout.indexOf(detail.extra_section)
+    assert w.workbench.work_card.isAncestorOf(detail.task_page)
     assert detail.horizontalScrollBar().maximum()==0 and detail.item_table.horizontalScrollBar().maximum()==0
     assert detail.item_table.verticalScrollBar().maximum()==0
     detail.ensureWidgetVisible(detail.special_text);qapp.processEvents()
@@ -198,7 +202,8 @@ def test_empty_and_long_information_has_no_guesses_and_keeps_original_text(windo
     assert w.detail.special_text.text()==r.special
     assert w.detail.item_table.rowCount()==20
     assert w.detail.item_table.verticalScrollBar().maximum()==0 and w.detail.horizontalScrollBar().maximum()==0
-    assert w.detail.task_page.y()>w.detail.special_text.y()+w.detail.special_text.height()
+    assert w.workbench.work_card.isAncestorOf(w.detail.task_page)
+    assert w.detail.layout.indexOf(w.detail.special_text)<w.detail.layout.indexOf(w.detail.items_section)
 
 
 @pytest.mark.parametrize('width',[640,1120])
@@ -210,7 +215,7 @@ def test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable(wind
     window.resize(width,700);window.show();w.refresh();QTest.qWait(40)
     title=w.detail.findChild(QLabel,'detailCustomer')
     assert title.text()==customer and title.textFormat()==Qt.TextFormat.PlainText
-    assert title.font().pixelSize()==46 and not title.wordWrap()
+    assert title.font().pixelSize()==56 and not title.wordWrap()
     assert title.toolTip()==customer
     assert title.parentWidget().rect().contains(title.geometry())
     assert title.height()>=title.heightForWidth(title.width())

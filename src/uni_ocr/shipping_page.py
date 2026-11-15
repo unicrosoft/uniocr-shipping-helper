@@ -12,7 +12,7 @@ from shipping_store import ShippingStore
 class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
     _copy_status = Signal(str)
 
-    def __init__(self, store: ShippingStore, *, settings_path, ports=None, parent=None):
+    def __init__(self, store: ShippingStore, *, settings_path, ports=None, parent=None, backup_factory=None):
         super().__init__(parent)
         self.store = store  # Borrowed repository. Opening/closing belongs to composition.
         self.ports = ports or ShippingPorts()
@@ -36,9 +36,9 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         self.workspace.dictionary_requested.connect(self.open_dictionary)
         self.workspace.storage_requested.connect(self.show_storage)
         from backup_ui import BackupController
-        self.backups=BackupController(self,settings_path)
+        self.backups=(backup_factory(self,settings_path) if backup_factory is not None else BackupController(self,settings_path))
         self.workspace.tools_menu.addSeparator()
-        self.workspace.tools_menu.addAction('일일 백업·복원',self.backups.show)
+        self.workspace.tools_menu.addAction('공통 백업·복원' if backup_factory is not None else '일일 백업·복원',self.backups.show)
 
     @property
     def busy(self):

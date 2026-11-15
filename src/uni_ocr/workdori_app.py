@@ -15,6 +15,9 @@ class WorkdoriWindow(ModuleWindow):
 
     def __init__(self, pages):
         super().__init__()
+        from workdori_branding import workdori_icon
+        self.product_icon=workdori_icon()
+        self.setWindowIcon(self.product_icon)
         self.setWindowTitle(self.product_name)
         self.resize(1280, 840)
         self.setMinimumSize(640, 480)

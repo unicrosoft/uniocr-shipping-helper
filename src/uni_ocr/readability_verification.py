@@ -40,24 +40,25 @@ def check_layout(window,application,count):
     assert w.new_action in w.request_button.menu().actions() and w.new_action.isEnabled()
     for widget in (w.day,w.request_button,w.tools_button,w.filter_button,w.detail):
         assert window.rect().contains(QRect(widget.mapTo(window,QPoint()),widget.size()))
+    w.detail.show_section('tasks');application.processEvents();QTest.qWait(20)
     rows=[w.detail.task_layout.itemAt(i).widget() for i in range(w.detail.task_layout.count())]
     rows=[row for row in rows if row and row.findChildren(type(next(iter(w.detail.task_toggles.values()))))]
-    assert rows and all(row.height()==30 for row in rows)
+    assert rows and all(row.height()==(34 if w.workbench.compact else 40) for row in rows), ([row.height() for row in rows],w.workbench.compact)
     for identity,toggle in w.detail.task_toggles.items():
         menu=w.detail.task_menu_buttons[identity]
         assert toggle.parentWidget().rect().contains(toggle.geometry())
         assert menu.parentWidget().rect().contains(menu.geometry())
         assert menu.geometry().left()>toggle.geometry().right()
     for first,second in zip(rows,rows[1:]):assert first.geometry().bottom()<second.geometry().top()
-    # 3.40 reserves a bounded daily overview. Check access by the independent
-    # detail scroll rather than requiring the entire checklist above the fold.
+    # The approved work panel scrolls independently from shipment details.
     last=list(w.detail.task_toggles.values())[-1]
-    previous_scroll=w.detail.verticalScrollBar().value()
+    previous_scroll=w.workbench.work_scroll.verticalScrollBar().value()
     w.detail.ensureWidgetVisible(last,0,8);application.processEvents()
-    assert w.detail.viewport().rect().contains(QRect(last.mapTo(w.detail.viewport(),QPoint()),last.size()))
+    viewport=w.workbench.work_scroll.viewport()
+    assert viewport.rect().contains(QRect(last.mapTo(viewport,QPoint()),last.size()))
     assert w.splitter.height()>120
     assert all(w.dashboard.rect().contains(card.geometry()) for card in w.dashboard.cards.values())
-    w.detail.verticalScrollBar().setValue(previous_scroll)
+    w.workbench.work_scroll.verticalScrollBar().setValue(previous_scroll)
     item_rects=[w.daily_list.visualItemRect(w.daily_list.item(i)) for i in range(count)]
     heights=[88 if w.daily_list.item(i).data(Qt.ItemDataRole.UserRole+1).get('proof_status',{}).get('warning') else 68 for i in range(count)]
     assert [rect.height() for rect in item_rects]==heights

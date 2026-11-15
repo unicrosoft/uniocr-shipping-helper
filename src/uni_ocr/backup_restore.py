@@ -16,9 +16,11 @@ def restore_closed(database,settings_store,archive):
     return restore_pair(database,settings_store.path,archive,transform_settings=rebind)
 
 
-def restart_application(mode,settings,database,namespace,tray):
+def restart_application(mode,settings,database,namespace,tray,*,journal=None,calendar=None):
     args=['--module',mode,'--settings',str(settings),'--database',str(database),'--namespace',namespace]
     if not tray:args.append('--no-tray')
+    if journal is not None:args.extend(['--journal-database',str(journal)])
+    if calendar is not None:args.extend(['--calendar-database',str(calendar)])
     if not getattr(sys,'frozen',False):args.insert(0,str(Path(__file__).with_name({'menu':'workdori_entry.py','shipping':'shipping_entry.py','ocr':'ocr_entry.py'}[mode])))
     started,_=QProcess.startDetached(sys.executable,args,str(Path(database).parent))
     return started

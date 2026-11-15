@@ -1,0 +1,507 @@
+{
+  "date": "2026-11-15",
+  "synthetic_only": true,
+  "product_code_changed_for_ole": false,
+  "exe_rebuilt_for_ole": false,
+  "exe_sha256": "070b69a647e819da0b2c24246d7c5745f9a1c00a6b1deccd539f5ca03795a1d5",
+  "source_fingerprints": {
+    "historical_exe_files": 508,
+    "unchanged_historical_files": 508,
+    "current_files": 509,
+    "added_qa_only": [
+      "scripts/verify_clipboard_ole.py"
+    ]
+  },
+  "clipboard_comparison": {
+    "restricted": {
+      "passed": false,
+      "expected_exit_code": 1,
+      "cases": [
+        {
+          "case": "hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "pumped-hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "native-hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "visible",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": true,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "visible-pumped",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": true,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "show-hide",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        }
+      ]
+    },
+    "normal": {
+      "passed": true,
+      "expected_exit_code": 0,
+      "cases": [
+        {
+          "case": "hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "pumped-hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "native-hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "visible",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": true,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "visible-pumped",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": true,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "show-hide",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        }
+      ]
+    }
+  },
+  "initial_workspace": {
+    "passed": false,
+    "results": [
+      {
+        "scale": 1,
+        "exit_code": 1,
+        "passed": false,
+        "frozen": true,
+        "business_database_used": false,
+        "checks": 102,
+        "failed_checks": [
+          "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+          "native clipboard contains selected original text"
+        ]
+      },
+      {
+        "scale": 2,
+        "exit_code": 1,
+        "passed": false,
+        "frozen": true,
+        "business_database_used": false,
+        "checks": 102,
+        "failed_checks": [
+          "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+          "native clipboard contains selected original text"
+        ]
+      }
+    ]
+  },
+  "revalidated_workspace": {
+    "passed": true,
+    "results": [
+      {
+        "scale": 1,
+        "exit_code": 0,
+        "passed": true,
+        "frozen": true,
+        "business_database_used": false,
+        "checks": 103,
+        "failed_checks": []
+      },
+      {
+        "scale": 2,
+        "exit_code": 0,
+        "passed": true,
+        "frozen": true,
+        "business_database_used": false,
+        "checks": 103,
+        "failed_checks": []
+      }
+    ]
+  },
+  "limitations": [
+    "Original failure foreground state was not recorded",
+    "No specific Windows policy or security product identified",
+    "Other PCs, lock screen, RDP and mixed physical DPI not verified"
+  ],
+  "excluded_intermediate_runs": "Overlapping comparison attempts are not final evidence"
+}

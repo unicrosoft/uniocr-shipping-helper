@@ -89,8 +89,19 @@ def run(app, output):
                 w = composition.shipping.workspace
                 palette = QPalette(app.palette())
                 check(host.menu.current_key == 'shipping', 'existing shipping startup preserved')
-                check([s.key for s in host.menu.specs] == ['home','shipping','ocr','journal'], 'one fixed tab per module')
+                check([s.key for s in host.menu.specs] == ['home','shipping','ocr','journal','calendar'], 'one fixed tab per module including calendar')
                 check(host.workspace_theme.name == 'dark', 'charcoal dark default')
+                from workdori_branding import workdori_icon
+                expected_icon=workdori_icon()
+                check(not expected_icon.isNull(),'bundled Workdori sprout icon available')
+                def icon_image(icon):return icon.pixmap(32,32).toImage()
+                check(icon_image(host.windowIcon())==icon_image(expected_icon),'actual workspace window uses approved icon')
+                check(host.windowIcon().pixmap(64,64).save(str(root/'brand-window.png')),'window icon captured')
+                report['tray_available']=ocr.tray.available
+                if ocr.tray.available:
+                    check(icon_image(ocr.tray.icon.icon())==icon_image(expected_icon),'actual native tray uses approved icon')
+                    check(ocr.tray.icon.icon().pixmap(64,64).save(str(root/'brand-tray.png')),'native tray icon captured')
+                else:report['unverified']=['native system tray unavailable in this desktop session']
                 original_ocr = ocr.ocr_page; original_shipping = composition.shipping
                 w.clock = lambda: datetime(2034, 6, 21, 10)
                 records = []
@@ -158,8 +169,17 @@ def run(app, output):
                 check(app.palette()==palette,'workspace theme does not mutate application palette')
                 check((settings.read_bytes() if settings.exists() else None)==settings_before,'theme choice does not write settings')
                 cursor=ocr.preview.textCursor();cursor.select(QTextCursor.SelectionType.Document);ocr.preview.setTextCursor(cursor)
-                ocr.copy_preview_selection();wait(lambda:'복사했습니다' in ocr.status.text(),'native original copy')
-                check(app.clipboard().text()==original[-1],'native clipboard contains selected original text')
+                copy_results=[];ocr.copy_status.connect(copy_results.append)
+                try:
+                    ocr.copy_preview_selection()
+                    wait(lambda:bool(copy_results) or ocr.copy_pending_generation is None,'native original copy result')
+                    try:
+                        check(any('✓ 복사했습니다' in value for value in copy_results),
+                              'native original copy reports success; '+ocr.status.text())
+                    except AssertionError as exc:report['errors'].append(str(exc))
+                finally:ocr.copy_status.disconnect(copy_results.append)
+                try:check(app.clipboard().text()==original[-1],'native clipboard contains selected original text')
+                except AssertionError as exc:report['errors'].append(str(exc))
                 shot(host,'ocr-light')
                 host.menu.select('shipping');shot(host,'shipping-light')
                 host.theme_choice.setCurrentIndex(0)
@@ -182,7 +202,7 @@ def run(app, output):
                 check(host.isMaximized(),'real maximize state')
                 host.showNormal();host.resize(640,480);settle()
                 check(host.width()==640 and host.height()==480,'640x480 minimum remains usable')
-                check(all(host.menu.navigation.rect().contains(host.menu.navigation.tabRect(i)) for i in range(4)),'all tabs remain visible in narrow window')
+                check(all(host.menu.navigation.rect().contains(host.menu.navigation.tabRect(i)) for i in range(len(host.menu.specs))),'all tabs remain visible in narrow window')
                 check(host.rect().contains(host.footer.geometry()),'footer remains visible in narrow window')
                 shot(host,'shipping-narrow')
                 host.menu.select('ocr');settle();shot(host,'ocr-narrow')
@@ -199,7 +219,7 @@ def run(app, output):
                 from proof_review_ui import ProofReviewDialog
                 for theme_index,theme_name in enumerate(('dark','light')):
                     host.theme_choice.setCurrentIndex(theme_index)
-                    for key in ('home','shipping','ocr','journal'):
+                    for key in ('home','shipping','ocr','journal','calendar'):
                         host.menu.select(key);host.resize(640,480);settle()
                         check(host.width()==640 and host.height()==480,'minimum window '+key+' '+theme_name)
                         shot(host,'unified-'+key+'-'+theme_name+'-narrow')
@@ -219,7 +239,11 @@ def run(app, output):
                             shot(dialog,'unified-'+name+'-'+theme_name)
                         finally:dialog.reject();dialog.deleteLater();settle()
                 check(journal.store.connection.serialize()==journal_before,'presentation never saves journal drafts')
-                check(len(host.menu._pages)==4,'all four modules have one retained instance')
+                if ocr.tray.available:
+                    host.hide();ocr.tray.open_action.trigger();settle()
+                    check(host.isVisible() and journal.entries.body.toPlainText()==draft,'native tray reopen retains journal draft')
+                    check(icon_image(host.windowIcon())==icon_image(expected_icon),'tray reopen retains Workdori icon')
+                check(len(host.menu._pages)==5,'all five module pages have one retained instance')
                 journal.entries.body.setPlainText(journal.entries.original);journal.todo.new_text.clear()
                 check([asdict(store.get(r.id)) for r in records]==baseline,'navigation and theme do not modify shipment or checklist')
                 check(store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'database remains format 7')
@@ -234,12 +258,13 @@ def run(app, output):
                 if composition.journal is not None:
                     composition.journal.todo.new_text.clear()
                     composition.journal.entries.body.setPlainText(composition.journal.entries.original)
-                composition.request_exit()
+                from work_calendar.probe import finish_verification
+                finish_verification(app,composition,report)
         QTimer.singleShot(150,drive)
     try:
         code=launch(app,mode='menu',settings_store=HotkeySettings(root/'settings.ini'),database=root/'synthetic.sqlite3',
-                    journal_path=root/'journal.sqlite3',
-                    enable_tray=False,guard_factory=Guard,show_errors=False,observer=observe,
+                    journal_path=root/'journal.sqlite3',calendar_path=root/'calendar.sqlite3',
+                    enable_tray=True,guard_factory=Guard,show_errors=False,observer=observe,
                     startup_manager=WindowsStartup(backend=MemoryRun()))
         check(code==0,'owned runtime exits cleanly')
         if not report['errors']:

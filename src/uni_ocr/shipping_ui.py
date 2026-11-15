@@ -503,7 +503,7 @@ class ShippingWorkspace(QWidget):
         self.daily_list = self.make_list(False)
         self.search_list = self.make_list(True)
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
-        list_panel = QWidget()
+        list_panel = QWidget();self.daily_list_panel=list_panel
         panel_layout = QVBoxLayout(list_panel)
         panel_layout.setContentsMargins(0,0,0,0)
         list_heading=QHBoxLayout()
@@ -529,7 +529,8 @@ class ShippingWorkspace(QWidget):
         filters_menu=QMenu(self.filter_button);filters_menu.addAction(self.preparation_only);self.filter_button.setMenu(filters_menu)
         filters_menu.setToolTipsVisible(True)
         list_heading.addWidget(self.filter_button)
-        panel_layout.addLayout(list_heading)
+        self.daily_heading_bar=QWidget();self.daily_heading_bar.setLayout(list_heading)
+        panel_layout.addWidget(self.daily_heading_bar)
         panel_layout.addWidget(self.daily_list)
         list_panel.setMinimumWidth(200)
         self.edit_button=button('수정',self.edit_record)
@@ -542,6 +543,7 @@ class ShippingWorkspace(QWidget):
         document_controls=QWidget();documents_layout=QHBoxLayout(document_controls);documents_layout.setContentsMargins(0,0,0,0)
         documents_layout.addWidget(self.review_button);documents_layout.addWidget(self.source_button);documents_layout.addStretch()
         self.detail=ShipmentDetails(edit_control=self.edit_button,document_controls=document_controls)
+        self.workbench=self.detail.workbench;self.workbench.owner=self
         self.detail.task_changed.connect(self.on_task_change)
         self.detail.dispatch_requested.connect(self.open_dispatch_editor)
         self.detail.work_requested.connect(self.navigate_work)
@@ -551,14 +553,19 @@ class ShippingWorkspace(QWidget):
         self.close_detail.hide()
         heading.addWidget(self.close_detail)
         detail_layout.addLayout(heading)
-        detail_layout.addWidget(self.detail)
+        detail_layout.addWidget(self.workbench)
         self.splitter.addWidget(list_panel)
         self.splitter.addWidget(self.detail_panel)
         self.splitter.setCollapsible(0,False)
         self.splitter.setCollapsible(1,False)
-        self.splitter.setSizes([400,600])
-        self.splitter.setStretchFactor(0,2)
-        self.splitter.setStretchFactor(1,3)
+        self.splitter.setSizes([380,1520])
+        self.splitter.setStretchFactor(0,1)
+        self.splitter.setStretchFactor(1,4)
+        self.compact_bar=QWidget();compact_layout=QHBoxLayout(self.compact_bar);compact_layout.setContentsMargins(0,0,0,0)
+        self.compact_record=QComboBox();self.compact_record.setAccessibleName('일력 출고 선택')
+        compact_layout.addWidget(self.compact_record,1);self.compact_record.setMinimumWidth(100);self.compact_record.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Fixed);self.compact_bar.hide()
+        self.compact_record.currentIndexChanged.connect(self.select_compact_record)
+        day_layout.addWidget(self.compact_bar)
         day_layout.addWidget(self.splitter,1)
         search_heading=QHBoxLayout();search_heading.addWidget(self.section_label('출고 이력 검색'));search_heading.addStretch()
         self.search_proof_review_queue_button=button('증빙 연속 검수',self.open_proof_queue)
@@ -836,9 +843,10 @@ class ShippingWorkspace(QWidget):
         self.close_detail.setVisible(mode=='search')
         self.detail_panel.setVisible(True)
         self.refresh()
-        if mode=='day' and changed:self.splitter.setSizes(self.daily_sizes or [400,600])
+        if mode=='day' and changed:self.splitter.setSizes(self.daily_sizes or [380,1520])
         if mode=='search' and changed:self.search_splitter.setSizes([400,600])
         self.mode_changed.emit(mode)
+        self.reflow_workbench()
 
     def showEvent(self,event):
         super().showEvent(event)
@@ -849,8 +857,32 @@ class ShippingWorkspace(QWidget):
     def initialize_panel_sizes(self):
         if self.mode=='day':
             width=self.splitter.width()
-            self.splitter.setSizes([width*2//5,width*3//5])
+            self.splitter.setSizes([width//5,width*4//5])
             self.daily_sizes=self.splitter.sizes()
+        self.reflow_workbench()
+
+    def select_compact_record(self,index):
+        identity=self.compact_record.itemData(index)
+        for row in range(self.daily_list.count()):
+            if self.daily_list.item(row).data(Qt.ItemDataRole.UserRole)==identity:
+                self.daily_list.setCurrentRow(row);break
+
+    def reflow_workbench(self):
+        if not hasattr(self,'workbench'):return
+        tiny=self.width()<820 and self.mode=='day'
+        self.daily_list_panel.setVisible(not tiny)
+        self.compact_bar.setVisible(tiny)
+        layout=self.daily_heading_bar.parentWidget().layout()
+        if tiny and self.daily_heading_bar.parentWidget() is not self.compact_bar:
+            layout.removeWidget(self.daily_heading_bar);self.compact_bar.layout().addWidget(self.daily_heading_bar);self.daily_heading_bar.show()
+        elif not tiny and self.daily_heading_bar.parentWidget() is not self.daily_list_panel:
+            layout.removeWidget(self.daily_heading_bar);self.daily_list_panel.layout().insertWidget(0,self.daily_heading_bar);self.daily_heading_bar.show()
+        self.daily_heading_bar.layout().itemAt(0).widget().setVisible(not tiny)
+        self.proof_review_queue_button.setText('증빙 검수' if tiny else '증빙 연속 검수')
+        self.workbench.reflow()
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event);self.reflow_workbench()
 
     def move_day(self, delta):self.day.setDate(self.day.date().addDays(delta))
 
@@ -1001,6 +1033,9 @@ class ShippingWorkspace(QWidget):
         self.proof_queue_button.setToolTip('현재 날짜와 별도로 전체 미처리 증빙을 한 출고당 한 건으로 집계합니다. 배송 완료 건도 증빙 해결까지 표시합니다.')
         self.intake_queue_button.setText(f'미검토 요청서 {intake_count}건')
         self.rows=rows
+        self.compact_record.blockSignals(True);self.compact_record.clear()
+        for row in rows:self.compact_record.addItem(('★ ' if row['urgent'] else '')+shipment_title(row),row['id'])
+        self.compact_record.blockSignals(False)
         listing=self.list_widget
         scroll_value=listing.verticalScrollBar().value()
         previous=self.selected_id
@@ -1089,6 +1124,9 @@ class ShippingWorkspace(QWidget):
 
     def select_record(self, item, previous=None):
         self.selected_id=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        self.compact_record.blockSignals(True)
+        self.compact_record.setCurrentIndex(self.compact_record.findData(self.selected_id))
+        self.compact_record.blockSignals(False)
         self.selections[self.mode]=self.selected_id
         self.edit_button.setEnabled(self.selected_id is not None)
         try:

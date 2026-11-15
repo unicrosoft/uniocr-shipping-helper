@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업무돌이 0.2.22 · 달력 UI 2차 검토</title>
+<style>body{margin:0;background:#171b23;color:#f1f3f8;font:16px/1.7 "Malgun Gothic",sans-serif}main{max-width:1600px;margin:auto;padding:28px}h1{font-size:28px}h2{font-size:22px;margin-top:36px}a{color:#8db6ff}nav{display:flex;gap:16px;flex-wrap:wrap}details{background:#222733;border:1px solid #3d4759;border-radius:8px;padding:14px;margin:14px 0}summary{cursor:pointer;font-weight:bold}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:10px 0}figcaption{font-size:14px;color:#b7c1d0;margin-bottom:5px}img{width:100%;height:auto;display:block;border:1px solid #3d4759}.note{padding:14px;border-left:3px solid #699bf7;background:#222733}.scenario{margin:20px 0}small{color:#b7c1d0}@media(max-width:900px){.pair{grid-template-columns:1fr}main{padding:16px}}</style>
+<main><h1>업무돌이 0.2.22 · 달력 UI 2차 시안</h1>
+<p class="note">실제 Windows Qt 화면입니다. 합성 자료만 사용했습니다. 제품 코드·실제 DB·기존 EXE는 변경하지 않았습니다. 이미지를 누르면 원본 크기로 볼 수 있습니다.</p>
+<nav><a href="#compare">기존 화면과 비교</a><a href="#scenes">많은 일정·긴 본문·빈 날짜</a><a href="#small">작은 창</a><a href="README.md">설계·검증 보고</a></nav>
+<p>월력은 미완료 제목 2~3개와 완료 건수, 주력은 7열과 날짜별 독립 스크롤, 일력은 목록 35% / 상세 65%를 기준으로 정리했습니다.</p>
+<p><small>기존 EXE 촬영은 11월 13일, 시안 촬영은 자정 이후 11월 14일입니다. 같은 합성 자료와 선택일(11월 15일)을 사용하며 ‘오늘’ 표시는 촬영 날짜에 따라 다릅니다.</small></p><h2 id="compare">0.2.22 기존 EXE ↔ 개선 시안 · 같은 합성 자료</h2>
+<details open><summary>다크 · Qt 100% · 월력 / 주력 / 일력</summary>
+<h3>월력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/dark-month.png" target="_blank"><img loading="lazy" src="screenshots/before-100/dark-month.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/dark-month-normal.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-month-normal.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>주력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/dark-week.png" target="_blank"><img loading="lazy" src="screenshots/before-100/dark-week.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/dark-week-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-week-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>일력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/dark-day.png" target="_blank"><img loading="lazy" src="screenshots/before-100/dark-day.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/dark-day-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-day-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+</details>
+<details ><summary>라이트 · Qt 100% · 월력 / 주력 / 일력</summary>
+<h3>월력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/light-month.png" target="_blank"><img loading="lazy" src="screenshots/before-100/light-month.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/light-month-normal.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-month-normal.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>주력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/light-week.png" target="_blank"><img loading="lazy" src="screenshots/before-100/light-week.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/light-week-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-week-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>일력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-100/light-day.png" target="_blank"><img loading="lazy" src="screenshots/before-100/light-day.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-100/light-day-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-day-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+</details>
+<details ><summary>다크 · Qt 200% · 월력 / 주력 / 일력</summary>
+<h3>월력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/dark-month.png" target="_blank"><img loading="lazy" src="screenshots/before-200/dark-month.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/dark-month-normal.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-month-normal.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>주력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/dark-week.png" target="_blank"><img loading="lazy" src="screenshots/before-200/dark-week.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/dark-week-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-week-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>일력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/dark-day.png" target="_blank"><img loading="lazy" src="screenshots/before-200/dark-day.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/dark-day-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-day-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+</details>
+<details ><summary>라이트 · Qt 200% · 월력 / 주력 / 일력</summary>
+<h3>월력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/light-month.png" target="_blank"><img loading="lazy" src="screenshots/before-200/light-month.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/light-month-normal.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-month-normal.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>주력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/light-week.png" target="_blank"><img loading="lazy" src="screenshots/before-200/light-week.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/light-week-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-week-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+<h3>일력</h3><div class="pair"><figure><figcaption>기존 0.2.22 EXE</figcaption><a href="screenshots/before-200/light-day.png" target="_blank"><img loading="lazy" src="screenshots/before-200/light-day.png" alt="기존 0.2.22 EXE"></a></figure><figure><figcaption>개선 시안 · 제품 미적용</figcaption><a href="screenshots/after-200/light-day-baseline.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-day-baseline.png" alt="개선 시안 · 제품 미적용"></a></figure></div>
+</details>
+<h2 id="scenes">추가 합성 시나리오</h2><p>추가 시나리오는 기존 EXE와 같은 자료를 비교한 화면이 아닙니다. 주력의 일별 건수는 0 / 1 / 10 / 24 / 3 / 6 / 0건입니다.</p>
+<details><summary>다크 · Qt 100% · 많은 일정 / 완료 혼합 / 긴 본문 / 빈 날짜</summary>
+<figure><figcaption>월력 · 24건인 날짜</figcaption><a href="screenshots/after-100/dark-month-many.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-month-many.png" alt="월력 · 24건인 날짜"></a></figure>
+<figure><figcaption>주력 · 7열 · 완료/미완료 혼합</figcaption><a href="screenshots/after-100/dark-week-density.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-week-density.png" alt="주력 · 7열 · 완료/미완료 혼합"></a></figure>
+<figure><figcaption>일력 · 긴 제목과 원문 본문</figcaption><a href="screenshots/after-100/dark-day-long.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-day-long.png" alt="일력 · 긴 제목과 원문 본문"></a></figure>
+<figure><figcaption>일정이 없는 날짜</figcaption><a href="screenshots/after-100/dark-day-empty.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-day-empty.png" alt="일정이 없는 날짜"></a></figure>
+</details>
+<details><summary>라이트 · Qt 100% · 많은 일정 / 완료 혼합 / 긴 본문 / 빈 날짜</summary>
+<figure><figcaption>월력 · 24건인 날짜</figcaption><a href="screenshots/after-100/light-month-many.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-month-many.png" alt="월력 · 24건인 날짜"></a></figure>
+<figure><figcaption>주력 · 7열 · 완료/미완료 혼합</figcaption><a href="screenshots/after-100/light-week-density.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-week-density.png" alt="주력 · 7열 · 완료/미완료 혼합"></a></figure>
+<figure><figcaption>일력 · 긴 제목과 원문 본문</figcaption><a href="screenshots/after-100/light-day-long.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-day-long.png" alt="일력 · 긴 제목과 원문 본문"></a></figure>
+<figure><figcaption>일정이 없는 날짜</figcaption><a href="screenshots/after-100/light-day-empty.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-day-empty.png" alt="일정이 없는 날짜"></a></figure>
+</details>
+<details><summary>다크 · Qt 200% · 많은 일정 / 완료 혼합 / 긴 본문 / 빈 날짜</summary>
+<figure><figcaption>월력 · 24건인 날짜</figcaption><a href="screenshots/after-200/dark-month-many.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-month-many.png" alt="월력 · 24건인 날짜"></a></figure>
+<figure><figcaption>주력 · 7열 · 완료/미완료 혼합</figcaption><a href="screenshots/after-200/dark-week-density.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-week-density.png" alt="주력 · 7열 · 완료/미완료 혼합"></a></figure>
+<figure><figcaption>일력 · 긴 제목과 원문 본문</figcaption><a href="screenshots/after-200/dark-day-long.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-day-long.png" alt="일력 · 긴 제목과 원문 본문"></a></figure>
+<figure><figcaption>일정이 없는 날짜</figcaption><a href="screenshots/after-200/dark-day-empty.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-day-empty.png" alt="일정이 없는 날짜"></a></figure>
+</details>
+<details><summary>라이트 · Qt 200% · 많은 일정 / 완료 혼합 / 긴 본문 / 빈 날짜</summary>
+<figure><figcaption>월력 · 24건인 날짜</figcaption><a href="screenshots/after-200/light-month-many.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-month-many.png" alt="월력 · 24건인 날짜"></a></figure>
+<figure><figcaption>주력 · 7열 · 완료/미완료 혼합</figcaption><a href="screenshots/after-200/light-week-density.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-week-density.png" alt="주력 · 7열 · 완료/미완료 혼합"></a></figure>
+<figure><figcaption>일력 · 긴 제목과 원문 본문</figcaption><a href="screenshots/after-200/light-day-long.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-day-long.png" alt="일력 · 긴 제목과 원문 본문"></a></figure>
+<figure><figcaption>일정이 없는 날짜</figcaption><a href="screenshots/after-200/light-day-empty.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-day-empty.png" alt="일정이 없는 날짜"></a></figure>
+</details>
+<h2 id="small">작은 창 · 640 × 480 논리 크기</h2><p>주력은 7열을 유지하며 가로로 스크롤합니다. 월력은 달력 아래 목록·상세를, 일력은 목록 아래 상세를 배치합니다. 본문만 스크롤하며 수정·삭제는 하단에 남습니다.</p>
+<details><summary>다크 · Qt 100% · 작은 창</summary>
+<figure><figcaption>월력</figcaption><a href="screenshots/after-100/dark-small-month.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-small-month.png" alt="월력"></a></figure>
+<figure><figcaption>주력 · 7열 유지</figcaption><a href="screenshots/after-100/dark-small-week.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-small-week.png" alt="주력 · 7열 유지"></a></figure>
+<figure><figcaption>일력</figcaption><a href="screenshots/after-100/dark-small-day.png" target="_blank"><img loading="lazy" src="screenshots/after-100/dark-small-day.png" alt="일력"></a></figure>
+</details>
+<details><summary>라이트 · Qt 100% · 작은 창</summary>
+<figure><figcaption>월력</figcaption><a href="screenshots/after-100/light-small-month.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-small-month.png" alt="월력"></a></figure>
+<figure><figcaption>주력 · 7열 유지</figcaption><a href="screenshots/after-100/light-small-week.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-small-week.png" alt="주력 · 7열 유지"></a></figure>
+<figure><figcaption>일력</figcaption><a href="screenshots/after-100/light-small-day.png" target="_blank"><img loading="lazy" src="screenshots/after-100/light-small-day.png" alt="일력"></a></figure>
+</details>
+<details><summary>다크 · Qt 200% · 작은 창</summary>
+<figure><figcaption>월력</figcaption><a href="screenshots/after-200/dark-small-month.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-small-month.png" alt="월력"></a></figure>
+<figure><figcaption>주력 · 7열 유지</figcaption><a href="screenshots/after-200/dark-small-week.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-small-week.png" alt="주력 · 7열 유지"></a></figure>
+<figure><figcaption>일력</figcaption><a href="screenshots/after-200/dark-small-day.png" target="_blank"><img loading="lazy" src="screenshots/after-200/dark-small-day.png" alt="일력"></a></figure>
+</details>
+<details><summary>라이트 · Qt 200% · 작은 창</summary>
+<figure><figcaption>월력</figcaption><a href="screenshots/after-200/light-small-month.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-small-month.png" alt="월력"></a></figure>
+<figure><figcaption>주력 · 7열 유지</figcaption><a href="screenshots/after-200/light-small-week.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-small-week.png" alt="주력 · 7열 유지"></a></figure>
+<figure><figcaption>일력</figcaption><a href="screenshots/after-200/light-small-day.png" target="_blank"><img loading="lazy" src="screenshots/after-200/light-small-day.png" alt="일력"></a></figure>
+</details>
+<p class="note">제품 적용은 승인 후 별도 단계입니다. 이 시제품의 완료 체크는 메모리에만 반영되며, 등록·수정·삭제·백업은 실제 저장 기능과 연결하지 않았습니다.</p></main></html>

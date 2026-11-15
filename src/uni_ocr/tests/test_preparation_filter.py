@@ -62,7 +62,9 @@ def test_toggle_off_restores_ordinary_rows_and_keeps_visible_selection(window,qa
     assert w.current.id==rec.id
     assert not w.detail.dispatch_edit.isVisible()
     w.detail.sections['dispatch'].toggle.click()
-    assert w.detail.record.id==rec.id and w.detail.dispatch_edit.isVisible() and w.detail.task_page.isVisible()
+    assert w.detail.record.id==rec.id and w.detail.dispatch_edit.isVisible()
+    w.detail.show_section("tasks");qapp.processEvents()
+    assert w.detail.task_page.isVisible()
     w.preparation_only.trigger()
     assert shown(window)=={rec.id,manual_case.id,overlap.id,ordinary.id,other.id} and w.current.id==rec.id
     assert w.total_card.value.text()=='5' and ' · 배차 준비 건만 보기' not in w.counts.text()

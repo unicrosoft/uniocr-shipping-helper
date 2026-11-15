@@ -13,7 +13,8 @@ def manifest(root):
         for path in folder.rglob('*'):
             if any(part in {'__pycache__', 'build', 'dist', '.pytest_cache'} or part.endswith('.egg-info') for part in path.parts):
                 continue
-            if path.is_file() and path.suffix in allowed:
+            asset=path.parent==root/'src/uni_ocr/assets' and path.suffix in {'.svg','.png','.ico'}
+            if path.is_file() and (path.suffix in allowed or asset):
                 with path.open('rb') as stream:
                     files[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, 'sha256').hexdigest()
     return files

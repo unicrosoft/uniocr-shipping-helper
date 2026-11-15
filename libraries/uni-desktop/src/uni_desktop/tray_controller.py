@@ -30,7 +30,8 @@ class SystemTrayController(QObject):
         self.menu.addSeparator()
         self.quit_action=self.menu.addAction('완전 종료')
         self.quit_action.triggered.connect(actions.request_exit)
-        self.icon=QSystemTrayIcon(application_icon(),window)
+        icon=window.windowIcon()
+        self.icon=QSystemTrayIcon(application_icon() if icon.isNull() else icon,window)
         self.icon.setContextMenu(self.menu)
         self.icon.activated.connect(self.activated)
         self.window=actions

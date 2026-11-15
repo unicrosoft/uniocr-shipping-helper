@@ -151,7 +151,8 @@ def test_work_navigation_reaches_existing_control_without_completion(store,works
     elif target=='proof':
         control=workspace.detail.proof_attention
         from PySide6.QtCore import QRect,QPoint
-        assert workspace.detail.viewport().rect().contains(QRect(control.mapTo(workspace.detail.viewport(),QPoint()),control.size()))
+        viewport=workspace.workbench.work_scroll.viewport()
+        assert viewport.rect().contains(QRect(control.mapTo(viewport,QPoint()),control.size()))
     else:assert workspace.detail.task_toggles[task.id].hasFocus()
     assert store.connection.total_changes==writes and asdict(store.get(value.id))==before
 
@@ -175,9 +176,10 @@ def test_compact_responsive_cards_and_large_customer(store,workspace,qapp,count)
         if count:
             from PySide6.QtWidgets import QLabel
             title=workspace.detail.findChild(QLabel,'detailCustomer')
-            assert title and '46px' in workspace.styleSheet()
+            assert title and '56px' in workspace.styleSheet()
             assert workspace.detail.special_text.text()=='긴 특이사항 원문\n'*30
             panel=workspace.detail.priority_label
+            workspace.detail.ensureWidgetVisible(panel.toggle);qapp.processEvents()
             assert len(panel.buttons)>2 and not panel.more.isVisible()
             panel.toggle.click();assert panel.more.isVisible()
             panel.toggle.click();assert not panel.more.isVisible()

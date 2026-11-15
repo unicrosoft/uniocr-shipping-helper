@@ -1,0 +1,5 @@
+captures/
+preservation-before.json
+current-rule-check.json
+*.png
+__pycache__/

@@ -8,7 +8,7 @@ def test_journal_lazy_single_page_tab_drafts_and_theme_preserve_shipping(qapp,as
     module=assembled();host=module.host
     assert module.journal is None and not module.journal_path.exists()
     before=deepcopy(module.store.list())
-    assert [s.key for s in host.menu.specs]==['home','shipping','ocr','journal']
+    assert [s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar']
     assert host.menu.select('journal');page=module.journal
     page.todo.new_text.setText('미저장 할 일')
     page.entries.body.setPlainText('미저장 여러 줄\n합성 업무일지')

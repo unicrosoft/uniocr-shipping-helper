@@ -22,6 +22,7 @@ def test_heading_and_inquiry_share_one_row(workspace,qapp):
 def test_existing_task_shortcuts_are_identifiable_and_preserve_long_original(store,workspace,qapp):
     value=record(store,special='전달사항 원문\n'*35);before=asdict(value)
     workspace.refresh();qapp.processEvents();d=workspace.detail;nav=d.priority_label
+    workspace.activateWindow();assert QTest.qWaitForWindowActive(workspace,3000)
     assert any('업무 바로가기' in label.text() for label in nav.findChildren(QLabel))
     assert '체크리스트' in nav.toggle.text() and '이동' in nav.toggle.toolTip()
     writes=store.connection.total_changes
@@ -53,12 +54,13 @@ def test_proof_and_actions_precede_all_original_information(store,workspace,qapp
     before=asdict(store.get(value.id));writes=store.connection.total_changes
     workspace.refresh();d=workspace.detail
     assert d.proof_attention.objectName()=='proofAttention'
-    indices=[d.layout.indexOf(w) for w in (d.proof_attention,d.proof_actions,d.priority_label,d.basic_info,d.item_table,d.special_text,d.task_page)]
+    indices=[workspace.workbench.work_layout.indexOf(w) for w in (d.task_page,d.proof_attention,d.proof_actions,d.priority_label)]
     assert indices==sorted(indices) and min(indices)>=0
+    assert d.layout.indexOf(d.special_text)<d.layout.indexOf(d.basic_info)<d.layout.indexOf(d.items_section)
     assert all(a.target!='proof' for a in d.priority_label.actions)
     assert d.dispatch_notice and d.layout.indexOf(d.dispatch_notice)<d.layout.indexOf(d.basic_info)
     assert d.dispatch_notice.toolTip()
-    assert d.calendar_reason and d.layout.indexOf(d.calendar_reason)<d.layout.indexOf(d.item_table)
+    assert d.calendar_reason and d.layout.indexOf(d.calendar_reason)<d.layout.indexOf(d.items_section)
     assert d.special_text.text()==value.special
     assert asdict(store.get(value.id))==before and store.connection.total_changes==writes
 
@@ -82,8 +84,9 @@ def test_refresh_keeps_each_proof_category_signal_single(store,workspace,qapp):
 def test_clear_proof_state_moves_nonwarning_controls_below_tasks(store,workspace):
     record(store);workspace.refresh();d=workspace.detail
     assert d.proof_attention.objectName()=='muted'
-    assert d.layout.indexOf(d.priority_label)<d.layout.indexOf(d.basic_info)
-    assert d.layout.indexOf(d.proof_actions)>d.layout.indexOf(d.task_page)
+    layout=workspace.workbench.work_layout
+    assert layout.indexOf(d.task_page)<layout.indexOf(d.proof_actions)<layout.indexOf(d.priority_label)
+    assert d.layout.indexOf(d.special_text)<d.layout.indexOf(d.basic_info)
 
 
 def test_existing_nine_tasks_and_detail_scroll_survive_refresh(store,workspace,qapp):

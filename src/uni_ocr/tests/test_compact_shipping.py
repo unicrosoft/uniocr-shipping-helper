@@ -27,19 +27,24 @@ def test_compact_header_preserves_counts_and_gives_workspace_majority(window,qap
     # This legacy host also contains the OCR chrome. Since 3.40 the shipping
     # page reserves space for six cards; its list/detail still take a majority
     # of that page, rather than 55% of the unrelated whole OCR window.
-    assert w.splitter.height()>w.height()*.5
+    if size[0]>=820:assert w.splitter.height()>w.height()*.5
+    else:
+        # The approved narrow mode replaces the left list with a selector.
+        assert w.compact_record.isVisible() and not w.daily_list.isVisible()
+        assert w.splitter.height()>150
     assert w.total_card.value.text()==w.pending_card.value.text()==w.active_card.value.text()=='1'
     assert w.dashboard.cards['all'].value.text()=='1건' and w.detail.horizontalScrollBar().maximum()==0
     assert not w.total_card.isVisible()  # 3.40 kept this legacy summary in the tools menu.
     assert w.detail.basic_info.isVisible() and w.detail.special_text.isVisible()
     w.detail.show_section('tasks');qapp.processEvents()
-    assert w.detail.viewport().rect().contains(QRect(w.detail.task_toggles[r.tasks[0].id].mapTo(w.detail.viewport(),QPoint()),w.detail.task_toggles[r.tasks[0].id].size()))
+    viewport=w.workbench.work_scroll.viewport()
+    assert viewport.rect().contains(QRect(w.detail.task_toggles[r.tasks[0].id].mapTo(viewport,QPoint()),w.detail.task_toggles[r.tasks[0].id].size()))
 
 
-def test_initial_split_is_four_to_six_and_user_drag_survives_search(window,qapp):
+def test_approved_split_and_user_drag_survives_search(window,qapp):
     record(window);w=window.workspace
-    window.resize(1120,820);qapp.processEvents();w.initialize_panel_sizes();qapp.processEvents()
-    before=w.splitter.sizes();assert .38<before[0]/sum(before)<.42
+    window.resize(1920,1080);qapp.processEvents();w.initialize_panel_sizes();qapp.processEvents()
+    before=w.splitter.sizes();assert .18<before[0]/sum(before)<.22
     handle=w.splitter.handle(1);center=handle.rect().center()
     QTest.mousePress(handle,Qt.MouseButton.LeftButton,pos=center)
     QTest.mouseMove(handle,center+QPoint(70,0),delay=30)
@@ -91,7 +96,8 @@ def test_list_and_detail_scroll_independently_and_view_never_writes(window,qapp)
         tasks=[Task('긴 확인 업무 '+('가상 내용 '*12)) for _ in range(20)],memo='보존 메모',special='보존 특이사항')))
     w.refresh();window.resize(720,500);qapp.processEvents()
     before={row['id']:asdict(window.store.get(row['id'])) for row in w.rows}
-    assert w.daily_list.verticalScrollBar().maximum()>0 and w.detail.verticalScrollBar().maximum()>0
+    w.detail.ensureWidgetVisible(list(w.detail.task_toggles.values())[-1]);qapp.processEvents()
+    assert w.daily_list.verticalScrollBar().maximum()>0 and w.workbench.work_scroll.verticalScrollBar().maximum()>0
     first=w.detail.verticalScrollBar().value();w.daily_list.verticalScrollBar().setValue(100)
     assert w.detail.verticalScrollBar().value()==first
     list_scroll=w.daily_list.verticalScrollBar().value();w.detail.verticalScrollBar().setValue(100)

@@ -67,11 +67,11 @@ def test_real_shipment_editor_and_ocr_settings_share_style_without_saving(qapp,a
 
 
 @pytest.mark.menu_integration
-def test_all_four_tabs_and_theme_selector_fit_minimum_window(qapp,assembled):
+def test_all_five_tabs_and_theme_selector_fit_minimum_window(qapp,assembled):
     m=assembled();h=m.host;h.resize(640,480);qapp.processEvents()
     assert h.width()==640 and h.height()==480
-    assert h.menu.navigation.count()==4
-    assert all(h.menu.navigation.rect().contains(h.menu.navigation.tabRect(i)) for i in range(4))
+    assert h.menu.navigation.count()==5
+    assert all(h.menu.navigation.rect().contains(h.menu.navigation.tabRect(i)) for i in range(5))
     point=h.theme_choice.mapTo(h,QPoint())
     assert point.x()+h.theme_choice.width()<=640 and h.theme_choice.width()>=100
     assert h.menu.select('ocr')

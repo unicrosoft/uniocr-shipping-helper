@@ -69,7 +69,7 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         ordinary=(workspace_selection if selected else option.palette.color(QPalette.ColorRole.Base).name()) if workspace_selection else ('#3c424c' if selected and dark else '#f5f5f6' if selected else '#282b30' if dark else '#ffffff')
         painter.setBrush(QColor(warning_bg if warning else '#383c42' if complete and dark else '#eef0f2' if complete else ordinary))
         border=option.palette.color(QPalette.ColorRole.Highlight).name() if workspace_selection else '#dfe2e6'
-        painter.setPen(QPen(QColor('#d2a138' if warning else '#8795aa' if complete else border),2 if warning or complete else 1) if selected else Qt.PenStyle.NoPen)
+        painter.setPen(QPen(QColor('#699BF7' if dark else '#366AC5'),2) if selected else Qt.PenStyle.NoPen)
         painter.drawRoundedRect(rect, 7, 7)
         x, y = int(rect.left()+10), int(rect.top()+8)
         width = int(rect.width()-20)
@@ -164,11 +164,11 @@ class TaskCheckBox(QCheckBox):
     def paintEvent(self,event):
         painter=QPainter(self);painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         state=self.checkState();checked=state!=Qt.CheckState.Unchecked
-        painter.setPen(QPen(QColor('#25282c' if checked else '#cfd2d8'),1))
-        painter.setBrush(QColor('#25282c' if checked else '#ffffff'))
+        painter.setPen(QPen(QColor('#699BF7' if checked else '#a9b3c5'),1))
+        painter.setBrush(QColor('#699BF7' if checked else self.palette().color(QPalette.ColorRole.Base)))
         painter.drawEllipse(QRectF(3,3,18,18))
         if checked:
-            painter.setPen(QPen(QColor('white'),1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
+            painter.setPen(QPen(QColor('#10244B'),1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
             if state==Qt.CheckState.Checked:
                 painter.drawLine(QPointF(7,12),QPointF(10.5,15.5));painter.drawLine(QPointF(10.5,15.5),QPointF(17,8.5))
             else:painter.drawLine(QPointF(7,12),QPointF(17,12))
@@ -285,6 +285,8 @@ class ShipmentDetails(QScrollArea):
         self.info = self.text_area()
         self.memo = self.text_area()
         self.history = self.text_area()
+        from shipping_workbench import DetailWorkbench
+        self.workbench=DetailWorkbench(self)
         self.load(None)
 
     @staticmethod
@@ -301,6 +303,7 @@ class ShipmentDetails(QScrollArea):
         extra_open=self.extra_section is not None and self.extra_section.toggle.isChecked()
         scroll = self.verticalScrollBar().value()
         same = self.record is not None and record is not None and self.record.id == record.id
+        self.workbench.begin_load()
         # These text widgets are re-used. Detach before deleting their old section containers.
         for edit in (self.info,self.memo,self.history):
             edit.hide()
@@ -316,9 +319,12 @@ class ShipmentDetails(QScrollArea):
         self.intake_label=None
         self.dispatch_summary,self.dispatch_edit=None,None
         self.delivery_button=None
+        self.checklist_bar,self.task_progress=None,None
+        self.jl_button,self.confirmation_button,self.jl_actions=None,None,None
         self.priority_label,self.calendar_reason=None,None
         self.proof_actions,self.dispatch_notice=None,None
         self.basic_info,self.item_table,self.special_text=None,None,None
+        self.items_section=None
         self.extra_section=None
         self.sections, self.task_actions, self.task_toggles, self.task_menu_buttons, self.task_rows = {}, {}, {}, {}, {}
         self.proof_buttons={}
@@ -330,6 +336,7 @@ class ShipmentDetails(QScrollArea):
                 if control is not None:control.setParent(self.card)
             self.layout.addWidget(label('출고를 선택하면 상세 정보와 업무 체크리스트를 확인할 수 있습니다.', 'muted'))
             self.layout.addStretch()
+            self.workbench.compose(None,{},same,opened)
             return
         from ui_layout import ElidingLabel
         title = ElidingLabel(('★ ' if record.urgent else '') + shipment_title({**(summary_context or {}),**vars(record)}))
@@ -418,13 +425,11 @@ class ShipmentDetails(QScrollArea):
         if confirmation:
             self.layout.addWidget(label('기사: '+confirmation['driver']+' · '+confirmation['vehicle']+' · '+confirmation['phone']+'\n확정 운임비: '+confirmation['confirmed_fare']))
         self.layout.addWidget(self.jl_state)
-        jl_actions=QWidget();jl_layout=FlowLayout();jl_actions.setLayout(jl_layout)
+        jl_actions=QWidget();self.jl_actions=jl_actions;jl_layout=FlowLayout();jl_actions.setLayout(jl_layout)
         self.jl_button=QToolButton();self.jl_button.setText('배차 요청서 작성');self.jl_button.setEnabled(not is_visit(record) and record.status=='active' and record.dispatch_method!='gosok')
         self.jl_button.clicked.connect(lambda _,sid=record.id:self.jl_requested.emit(sid));jl_layout.addWidget(self.jl_button)
         self.confirmation_button=QToolButton();self.confirmation_button.setText('배차 완료 정보');self.confirmation_button.setEnabled(not is_visit(record) and record.status=='active')
         self.confirmation_button.clicked.connect(lambda _,sid=record.id:self.confirmation_requested.emit(sid));jl_layout.addWidget(self.confirmation_button)
-        for action in (self.jl_button,self.confirmation_button):
-            action.setFixedHeight(20);action.setStyleSheet('font-size:11px;padding:0 4px;')
         self.layout.addWidget(jl_actions)
         self.layout.addWidget(label('품목 및 수량','sectionTitle'))
         if record.items:
@@ -458,7 +463,7 @@ class ShipmentDetails(QScrollArea):
         self.dispatch_copy.setEnabled(not is_visit(record))
         self.dispatch_copy.clicked.connect(lambda _,sid=record.id:self.dispatch_copy_requested.emit(sid))
         preparation_layout.addWidget(self.dispatch_copy)
-        checklist_bar=QWidget();checklist_heading=QHBoxLayout(checklist_bar);checklist_heading.setContentsMargins(0,0,0,0)
+        checklist_bar=QWidget();self.checklist_bar=checklist_bar;checklist_heading=QHBoxLayout(checklist_bar);checklist_heading.setContentsMargins(0,0,0,0)
         checklist_heading.addWidget(label('업무 체크리스트', 'sectionTitle'),1)
         tasks=[task for task in record.tasks if not task.excluded]
         actionable=sum(t.state!='na' for t in tasks) if is_visit(record) else len(tasks)
@@ -557,8 +562,14 @@ class ShipmentDetails(QScrollArea):
         self.layout.addWidget(self.extra_section)
         if same and extra_open:self.extra_section.open()
         self.layout.addStretch()
+        self.workbench.compose(record,summary_context or {},same,opened)
         if same:self.verticalScrollBar().setValue(scroll)
         else:self.verticalScrollBar().setValue(0)
+
+    def ensureWidgetVisible(self,widget,xmargin=50,ymargin=50):
+        area=self.workbench.reveal(widget)
+        if area is self:return super().ensureWidgetVisible(widget,xmargin,ymargin)
+        return area.ensureWidgetVisible(widget,xmargin,ymargin)
 
     def request_task_change(self,shipment_id,task_id,state):
         if self.record is None or self.record.id!=shipment_id:return
@@ -570,7 +581,9 @@ class ShipmentDetails(QScrollArea):
         if state!=task.state:self.task_changed.emit(shipment_id,task_id,state)
 
     def show_section(self, key):
-        if key=='tasks': target=self.task_page if self.record else self.card
+        if key=='items' and self.items_section is not None:
+            self.items_section.open();target=self.items_section
+        elif key=='tasks': target=next(iter(self.task_rows.values()),self.task_page) if self.record else self.card
         elif key=='proof':target=self.proof_attention
         elif key in self.sections:
             self.extra_section.open()

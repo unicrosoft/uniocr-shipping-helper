@@ -16,12 +16,12 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.18'
+MODULE_VERSION = '0.2.23'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
         enable_tray=True, namespace='Main', startup_manager=None, observer=None,
-        select_database=None, guard_factory=SingleInstance, show_errors=True,restart=None,journal_path=None):
+        select_database=None, guard_factory=SingleInstance, show_errors=True,restart=None,journal_path=None,calendar_path=None):
     guard = None
     composition = None
     store = None
@@ -57,6 +57,12 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                         return 0
                 try:
                     from daily_backup import recover_pending
+                    from workspace_backup.format import targets as backup_targets
+                    from workspace_backup.restore import recover_pending as recover_workspace
+                    from work_journal.store import default_path as journal_default
+                    from work_calendar.store import default_path as calendar_default
+                    recover_workspace(backup_targets(choice.path, journal_path or journal_default(),
+                                                     calendar_path or calendar_default(), settings_store.path))
                     recover_pending(choice.path,settings_store.path)
                     store = open_repository(choice)
                 except MigrationRequired:
@@ -79,7 +85,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             if database is None:
                 remember_database(settings_store, store.path)
         composition = DesktopComposition(store=store, settings_store=settings_store, mode=mode,
-            startup_manager=startup_manager, enable_tray=enable_tray, journal_path=journal_path)
+            startup_manager=startup_manager, enable_tray=enable_tray, journal_path=journal_path, calendar_path=calendar_path)
         composition.attach_instance(guard)
         application.aboutToQuit.connect(guard.stop_accepting)
         connected = True
@@ -102,6 +108,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                 QThread.msleep(5)
             if composition.shipping is not None:composition.shipping.backups.shutdown()
             composition.close_journal()
+            composition.close_calendar()
             composition.host.hide()
             composition.host.deleteLater()
         if connected:
@@ -113,7 +120,11 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             from backup_restore import restore_closed
             from daily_backup import BackupError
             try:
-                restore_closed(store.path,settings_store,pending)
+                if composition.backups is not None:
+                    from workspace_backup.restore import restore as restore_workspace
+                    restore_workspace(composition.backups.paths,pending,legacy=composition.backups.pending_legacy)
+                else:
+                    restore_closed(store.path,settings_store,pending)
             except Exception as exc:
                 message=str(exc) if isinstance(exc,(BackupError,SettingsError)) else '선택한 백업으로 복원하지 못했습니다. 정상 백업을 확인한 뒤 다시 시도해 주세요.'
                 if show_errors:QMessageBox.warning(None,'백업 복원 결과',message+'\n복원 전 보관본이 만들어졌다면 자료 폴더의 ‘복원 전 보관’에서 확인할 수 있습니다. 중단된 복원은 다음 실행 시 먼저 복구합니다.')
@@ -123,7 +134,8 @@ def run(application, *, mode, settings_store, database=None, startup=False,
             if restart is not None:restart()
             else:
                 from backup_restore import restart_application
-                if not restart_application(mode,settings_store.path,store.path,namespace,enable_tray) and show_errors:
+                if not restart_application(mode,settings_store.path,store.path,namespace,enable_tray,
+                                           journal=journal_path,calendar=calendar_path) and show_errors:
                     QMessageBox.information(None,'복원 후 다시 열기','자료 복원 절차가 끝났습니다. 프로그램을 다시 실행해 자료를 확인해 주세요.')
         application.setQuitOnLastWindowClosed(previous_quit_mode)
 
@@ -134,6 +146,8 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--module', choices=('menu', 'ocr', 'shipping'), default=default_mode)
     parser.add_argument('--settings', type=Path)
     parser.add_argument('--database', type=Path)
+    parser.add_argument('--journal-database', type=Path)
+    parser.add_argument('--calendar-database', type=Path)
     parser.add_argument('--namespace', default='Main')
     parser.add_argument('--no-tray', action='store_true')
     parser.add_argument(STARTUP_FLAG, action='store_true', dest='startup')
@@ -145,13 +159,26 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-proof-queue',type=Path)
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
+    parser.add_argument('--verify-three-column',type=Path)
     parser.add_argument('--verify-workflow-repairs',type=Path)
     parser.add_argument('--verify-journal',type=Path)
+    parser.add_argument('--verify-work-calendar',dest='verify_calendar',type=Path)
+    parser.add_argument('--verify-common-backup',type=Path)
+    parser.add_argument('--backup-phase',choices=('create','reopen','returned'),default='create')
+    parser.add_argument('--calendar-phase',choices=('create','reopen'),default='create')
     parser.add_argument('--journal-phase',choices=('create','reopen'),default='create')
     args = parser.parse_args(argv)
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_common_backup is not None:
+        if args.module!='menu':raise ValueError('Common backup QA needs menu mode')
+        from workspace_backup.probe import run as verify_backup
+        return verify_backup(application,args.verify_common_backup,args.backup_phase)
+    if args.verify_calendar is not None:
+        if args.module!='menu':raise ValueError('Calendar QA requires the integrated workspace')
+        from work_calendar.probe import run as verify_calendar
+        return verify_calendar(application,args.verify_calendar,args.calendar_phase)
     if args.verify_journal is not None:
         if args.module!='menu':raise ValueError('Notebook QA requires the integrated workspace')
         from work_journal.probe import run as verify_journal
@@ -164,6 +191,10 @@ def main(default_mode='menu', argv=None):
         if args.module != 'menu': raise ValueError('Workspace QA needs menu mode')
         from workspace_probe import run as verify_workspace
         return verify_workspace(application, args.verify_workspace)
+    if args.verify_three_column is not None:
+        if args.module=='ocr':raise ValueError('Shipping QA needs menu or shipping mode')
+        from three_column_probe import run as verify_three_column
+        return verify_three_column(application,args.verify_three_column,args.module)
     if args.verify_jl_review is not None:
         if args.module=='ocr':raise ValueError('JL review QA needs shipping')
         from jl_review_probe import run as verify_jl_review
@@ -192,4 +223,5 @@ def main(default_mode='menu', argv=None):
         return verify(application, args.verify_module, args.module)
     return run(application, mode=args.module, settings_store=HotkeySettings(args.settings),
         database=args.database, startup=args.startup, enable_tray=not args.no_tray, namespace=args.namespace,
+        journal_path=args.journal_database,calendar_path=args.calendar_database,
         startup_manager=WindowsStartup(sys.executable if getattr(sys, 'frozen', False) else None))

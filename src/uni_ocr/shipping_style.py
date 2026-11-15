@@ -19,7 +19,7 @@ QFrame#dateCard, QFrame#countBadge {background:transparent; border:0;}
 QLabel#countValue {font-size:13px; font-weight:600; color:#454950;}
 QLabel#muted {color:#7c7f85; font-size:12px;}
 QLabel#sectionTitle {font-weight:600; color:#34373c; font-size:13px;}
-QLabel#detailCustomer {font-weight:700; font-size:46px; color:#25282c;}
+QLabel#detailCustomer {font-weight:700; font-size:56px; color:#25282c;}
 QLabel#attention {color:#a44520; background:#fff7ec; padding:8px; border-radius:7px;}
 QLabel#proofAttention {color:#503b13; background:#FFF3C4; padding:5px; border-radius:5px;}
 QFrame#priorityPanel {background:#f6f6f7;border:0;border-radius:8px;}
@@ -44,6 +44,19 @@ QCheckBox#taskCircle {padding:0;}
 QCheckBox#taskCircle::indicator {width:18px; height:18px;}
 QSplitter::handle {background:#f4f4f6; width:4px; height:4px;}'''
 
+_WORKBENCH_STYLE='''
+QFrame#shippingWorkPanel {background:white;border:0;border-radius:7px;}
+QScrollArea#shippingWorkScroll {border:0;background:transparent;}
+QFrame#shippingWorkPanel QLabel#shippingTaskName {font-size:15px;}
+QFrame#shippingWorkPanel QLabel#muted {font-size:13px;}
+QFrame#shippingWorkPanel QLabel#shippingTaskState {font-size:12px;color:#7c7f85;}
+QFrame#shippingWorkPanel QLabel#shippingDeliveryState {font-size:13px;font-weight:600;}
+QFrame#shippingWorkPanel QToolButton {font-size:14px;}
+QToolButton#shippingDeliveryAction {background:#699BF7;color:#10244B;border:0;padding:5px 10px;border-radius:5px;}
+QLabel#shippingInstructions {background:#f4f5f6;border-left:3px solid #699BF7;border-radius:5px;padding:12px;font-size:14px;}
+QLabel#shippingCargo {font-size:16px;font-weight:600;}
+'''
+
 
 def shipping_style(theme=None):
     if theme is None:
@@ -54,7 +67,7 @@ def shipping_style(theme=None):
             selected_border='#a6b8cf',disabled_text='#a2a9b2',disabled_surface='#30343b',
             input_border='#4a515b',input_text='#edf0f4',editor_surface='#282b30',editor_border='#454b55') if dark else DEFAULT_THEME
     dark=QColor(theme.surface).lightness()<128
-    feature = _FEATURE_STYLE.replace('font-family:"Malgun Gothic"', 'font-family:"'+theme.font_family+'"')
+    feature = (_FEATURE_STYLE+_WORKBENCH_STYLE).replace('font-family:"Malgun Gothic"', 'font-family:"'+theme.font_family+'"')
     feature = feature.replace('background:white', 'background:'+theme.surface)
     colors={'#fff':theme.surface,'#e4e6e9':theme.control_border,'#838b96':theme.selected_border,
         '#f4f5f6':theme.selected,'#8c939d':theme.selected_border,'#27292d':theme.control_text,
