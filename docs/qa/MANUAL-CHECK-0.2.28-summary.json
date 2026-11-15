@@ -1,0 +1,71 @@
+{
+  "version": "0.2.28",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "scope": "Synthetic manual PC check kit preparation, not other-PC test completion",
+  "zip_file": "Workdori-0.2.28-manual-check-kit-20261115-205844-970767.zip",
+  "zip_bytes": 175489880,
+  "zip_sha256": "4bdaef34594a20655a49a56da379379dd7d601cbaed37e03a528d2a2a718bab5",
+  "file_count": 119,
+  "exe_sha256": "901538e20dcdb41c2e283d12a02cbc6d117f066342574934cff331c2ae96a807",
+  "original_zip_unchanged": true,
+  "product_code_changed": false,
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "seed_counts": {
+    "shipments": 2,
+    "item_rows": 3,
+    "todos": 3,
+    "completed_todos": 1,
+    "journal_entries": 3,
+    "calendar_series": 28,
+    "calendar_nov15": 25,
+    "calendar_completed_nov15": 9
+  },
+  "checklist_items": 28,
+  "initial_checklist_status": "미실행",
+  "shared_html_sha256": "d4c3303557301da51246523a71ca4905dcfca7457c7200040131c2cf12e1955c",
+  "preparation_checks": {
+    "launcher_launch_close_relaunch": true,
+    "exact_trial_hashes_preserved": true,
+    "storage_prepared_color_markers_preserved": true,
+    "marker_was_entered_through_gui": false,
+    "seed_integrity": true,
+    "seven_seed_colors": true,
+    "seed_formats": [
+      7,
+      1,
+      2
+    ],
+    "partial_trial_and_changed_seed_refused": true,
+    "powershell_51_syntax": true,
+    "checklist_dom_logic": true,
+    "local_txt_contents": true,
+    "unsaved_guard_after_export_request": true,
+    "zip_crc_and_extracted_hashes": true
+  },
+  "business_database_used": false,
+  "real_documents_used": false,
+  "personal_settings_used": false,
+  "excluded_runtime_trial_profile": true,
+  "boundaries": [
+    "Explicit paths are not OS isolation; use only kit files in file pickers",
+    "Do not change startup or global shortcut settings",
+    "Use trial launcher, not EXE directly",
+    "No automatic checklist pass states; user records each result",
+    "TXT export is a download request; verify actual saved file"
+  ],
+  "unverified": [
+    "Other physical PC",
+    "Genuinely Python-uninstalled clean PC",
+    "Actual browser rendering/download",
+    "Full 28-case manual GUI flow: coordinate geometry unavailable",
+    "All Windows/security policy/IME and mixed DPI combinations",
+    "Production data/large workloads/long running use"
+  ],
+  "note": "Current PC launcher verification used the existing EXE. Development tools built synthetic fixtures; end-user kit does not require Python/Node. Initial guard-test hardlink setup was denied; copying the owned EXE allowed the negative guard tests without permissions changes.",
+  "report": "docs/MANUAL-CHECK-0.2.28.md"
+}
