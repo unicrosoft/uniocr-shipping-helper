@@ -1,0 +1,199 @@
+{
+  "version": "0.2.27",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "product_commit": "23affd41c131824a782bbc52226b6c77f7230021",
+  "passed": true,
+  "verification_kind": "existing shipped ZIP; fresh extraction; actual frozen EXE; current Windows PC; synthetic data only",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "archive": {
+    "filename": "Workdori-0.2.27-other-PC-20261115-183233-194471.zip",
+    "bytes": 175244776,
+    "sha256": "0a5945c92727ec484b1b102b5b2387ff4a29bdd582fb9ae53650da61d9e04e0c",
+    "file_count": 106,
+    "crc_verified": true,
+    "extracted_hashes_match_before_and_after": true,
+    "no_extra_files_in_payload": true
+  },
+  "exe": {
+    "filename": "업무돌이-0.2.27.exe",
+    "sha256": "4a17c780280975297b58f45ae106bfa13431fda5fe5f663746ef5b2f27bf68fe",
+    "matches_original_release": true,
+    "source_files_matched": 531
+  },
+  "environment": {
+    "current_windows_pc": true,
+    "qt_scale_factors": [
+      1,
+      2
+    ],
+    "external_python_environment_removed": true,
+    "path_windows_system_folders_only": true,
+    "bundled_python_qt_models_used": true,
+    "orchestrator_uses_development_python": true,
+    "temporary_profile_and_explicit_test_paths": true,
+    "business_database_used": false,
+    "original_business_documents_used": false,
+    "personal_settings_used": false,
+    "startup_settings_test_double": true,
+    "sqlite_access_limited_to_test_root": true,
+    "offline": true
+  },
+  "results": [
+    {
+      "scale": 1,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {},
+      "unverified": []
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 237,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "unverified": []
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "unverified": []
+    },
+    {
+      "scale": 2,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {},
+      "unverified": []
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 235,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      },
+      "unverified": []
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "unverified": []
+    }
+  ],
+  "calendar_captures_pixels": {
+    "1x-dark": [
+      640,
+      480
+    ],
+    "1x-light": [
+      640,
+      480
+    ],
+    "2x-dark": [
+      1280,
+      960
+    ],
+    "2x-light": [
+      1280,
+      960
+    ]
+  },
+  "physical_other_pc_verified": false,
+  "python_uninstalled_clean_pc_verified": false,
+  "native_wide_qt200_verified": false,
+  "extreme_height_matrix_rerun": false,
+  "all_layouts_verified": false,
+  "prior_layout_space_constraints_resolved": false,
+  "unverified": [
+    "another physical PC",
+    "physically Python-uninstalled clean PC",
+    "Qt200 wide physical layout, actual Windows display setting changes, mixed DPI, multiple monitors and other security/IME configurations",
+    "real business data, large datasets and long-running use",
+    "full journal CRUD, full backup/restore, closing preview, physical printing, capture drag and global hotkeys"
+  ],
+  "original_zip_and_exe_unchanged": true,
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "new_zip_created": false,
+  "prior_unit_tests_rerun": false,
+  "independent_library_tests_rerun": false,
+  "preservation_stage": {
+    "tests_rerun": false,
+    "databases_opened": false,
+    "raw_logs_reports_screenshots_uploaded": false
+  },
+  "local_evidence_root": ".local/workdori-027-unpacked-run-20261115-183949-006894"
+}
