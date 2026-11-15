@@ -1,0 +1,159 @@
+{
+  "version": "0.2.25",
+  "shipping_version": "3.49",
+  "business_database_used": false,
+  "automated": {
+    "passed": 370,
+    "new_cases": 15,
+    "profiles": [
+      {
+        "profile": "engine-release",
+        "passed": 39,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-engine-release.xml"
+      },
+      {
+        "profile": "runtime",
+        "passed": 70,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-runtime.xml"
+      },
+      {
+        "profile": "dashboard",
+        "passed": 94,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-dashboard.xml"
+      },
+      {
+        "profile": "journal",
+        "passed": 54,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-journal.xml"
+      },
+      {
+        "profile": "calendar",
+        "passed": 67,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-calendar.xml"
+      },
+      {
+        "profile": "legacy",
+        "passed": 46,
+        "skipped": 0,
+        "report": ".local\\common-backup-025-legacy.xml"
+      }
+    ],
+    "runtime_deselected": 1,
+    "full_independent_libraries_run": false
+  },
+  "executable": {
+    "file": "업무돌이-0.2.25.exe",
+    "sha256": "620d63831eb300627b9ba83aba4518f3e04a2aa87b8b7e0722894b702260f5ca",
+    "source_files_matched": 515,
+    "changed_or_added_source_files": [
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/workspace_backup/inspection.py",
+      "src/uni_ocr/workspace_backup/probe.py",
+      "src/uni_ocr/workspace_backup/ui.py",
+      "modules/common-backup/tests/test_selection.py",
+      "modules/runtime/tests/test_common_backup.py",
+      "scripts/build-modules.ps1",
+      "scripts/verify-common-backup.ps1"
+    ]
+  },
+  "native_common_backup": {
+    "passed": true,
+    "report": "verification\\common-backup-exe-20261115-150454-533\\summary.json",
+    "results": [
+      {
+        "scale": 1,
+        "phase": "create",
+        "checks": 30
+      },
+      {
+        "scale": 1,
+        "phase": "reopen",
+        "checks": 11
+      },
+      {
+        "scale": 1,
+        "phase": "returned",
+        "checks": 5
+      },
+      {
+        "scale": 2,
+        "phase": "create",
+        "checks": 30
+      },
+      {
+        "scale": 2,
+        "phase": "reopen",
+        "checks": 11
+      },
+      {
+        "scale": 2,
+        "phase": "returned",
+        "checks": 5
+      }
+    ],
+    "scope": "Integrated common backup: synthetic shipping DB7 with embedded original request/proof, saved manual JL body and checklist completion, journal DB1 with completed todo and calendar DB1 with occurrence completion; settings; real manual backup, Qt non-native picker of an external archive, explicit reinspection, damaged/foreign workspace refusal, original legacy reader reinspection, unsaved veto, explicit confirmation/shutdown/full restore, fresh process reopen, restore-before recovery, second fresh process; dark/light, Qt 100/200 and small dialog. Existing archive format and identity protection retained. No actual business DB, Windows-native picker automation, full OCR/capture/tray suite."
+  },
+  "native_workspace": {
+    "passed": true,
+    "report": "verification\\workspace-exe-20261115-150836-748\\summary.json",
+    "results": [
+      {
+        "scale": 1,
+        "checks": 104
+      },
+      {
+        "scale": 2,
+        "checks": 104
+      }
+    ],
+    "scope": "all five retained workspace pages including calendar and owned editor/JL/evidence dialogs, common dark/light design and 640px, journal drafts, unsaved guards, original clipboard, existing local OCR while hidden, theme isolation, PDF state, DB7/reopen, Qt 100/200 percent; explicit synthetic DB paths only; no native capture-drag verification"
+  },
+  "readonly_original_readback": {
+    "passed": true,
+    "scope": "Readonly source API and PNG decode against synthetic DBs restored/returned by final EXE; no document-preview UI claim.",
+    "results": [
+      {
+        "scale": 1,
+        "canonical_request_readback": true,
+        "original_sha256_valid": true,
+        "proof_readback_valid": true,
+        "png_decode_valid": true,
+        "database_unchanged": true
+      },
+      {
+        "scale": 2,
+        "canonical_request_readback": true,
+        "original_sha256_valid": true,
+        "proof_readback_valid": true,
+        "png_decode_valid": true,
+        "database_unchanged": true
+      }
+    ]
+  },
+  "previous_artifact_hashes_unchanged": true,
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1,
+    "workspace_archive": 1,
+    "legacy_archive": 1
+  },
+  "initial_failures": [
+    "Before implementation: missing inspection API (expected).",
+    "New test SQLite handle not explicitly closed; corrected test connection lifetime.",
+    "Qt file picker automation lost filename on directory load; corrected QA filename typing without product picker changes."
+  ],
+  "limits": [
+    "Synthetic data only.",
+    "Qt non-native picker exercised; Windows native picker automation not verified.",
+    "No cross-path import or physical-PC binding.",
+    "No real power loss/disk exhaustion, other PC, large business dataset, long-running or mixed physical DPI verification.",
+    "Original readback uses read-only source APIs against EXE-restored synthetic DBs, not preview UI automation."
+  ]
+}

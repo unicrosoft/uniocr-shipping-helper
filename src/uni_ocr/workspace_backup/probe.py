@@ -5,10 +5,13 @@ import json
 import os
 import sys
 import time
+import shutil
+import zipfile
+from dataclasses import asdict
 from PySide6.QtCore import QTimer, Qt, QBuffer, QIODevice
 from PySide6.QtGui import QImage, QColor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QFileDialog, QLineEdit
 
 
 def run(app, output, phase):
@@ -63,6 +66,32 @@ def run(app, output, phase):
     def capture(widget,name):
         app.processEvents();QTest.qWait(80)
         check(widget.grab().save(str(root/(name+'.png'))),'native screen '+name)
+    def choose_file(dialog,path):
+        # Exercise a real Qt picker without relying on native OS dialog automation.
+        original=QFileDialog.getOpenFileName;timer=QTimer();timer.setInterval(50)
+        configured=[False];started=time.monotonic()
+        def choose():
+            picker=QApplication.activeModalWidget()
+            if isinstance(picker,QFileDialog):
+                if not configured[0]:
+                    picker.setDirectory(str(path.parent));configured[0]=True
+                elif time.monotonic()-started>8:
+                    capture(picker,'file-picker-failure');report['errors'].append('Qt file picker did not accept: '+str(picker.selectedFiles()));picker.reject()
+                else:
+                    # Changing directory loads asynchronously and can clear an early name.
+                    # Type into the real filename control after that transition.
+                    edit=picker.findChild(QLineEdit,'fileNameEdit')
+                    if edit is not None:
+                        edit.setFocus();edit.clear();QTest.keyClicks(edit,path.name)
+                        if picker.selectedFiles():picker.accept()
+        def open_picker(*args):
+            return original(*args,options=QFileDialog.Option.DontUseNativeDialog)
+        try:
+            QFileDialog.getOpenFileName=open_picker
+            timer.timeout.connect(choose);timer.start();dialog.open_archive.click()
+            wait(lambda:not dialog.c.busy)
+        finally:
+            timer.stop();QFileDialog.getOpenFileName=original
     if phase=='create':BackupSettings(paths['settings'],paths['shipping']).save(str(root/'backups'),14)
     expected={} if phase=='create' else json.loads((root/'expected.json').read_text(encoding='utf-8'))
     restarted=[]
@@ -75,13 +104,26 @@ def run(app, output, phase):
                 check(m.host.menu.select('journal'),'journal tab opens')
                 check(m.host.menu.select('calendar'),'calendar tab opens')
                 if phase=='create':
-                    record=m.store.save(Shipment(customer='합성 백업 거래처',shipping_company='jiwoo',memo='보관할 출고 원문'))
                     from proof_files import ProofFile
                     from uni_data import proof_storage
                     image=QImage(40,40,QImage.Format.Format_RGB32);image.fill(QColor('white'))
                     buf=QBuffer();buf.open(QIODevice.OpenModeFlag.WriteOnly);image.save(buf,'PNG');data=bytes(buf.data());buf.close()
+                    from request_document import RequestPacket,SourceEvidence,PageEvidence
+                    from request_storage import RegistrationEvidence
+                    from shipping_store import Item
+                    record=Shipment(customer='합성 백업 거래처',shipping_company='jiwoo',dispatch_method='jl',memo='보관할 출고 원문',
+                        items=[Item('합성 종이컵','4','박스','합성 규격','합성 비고')])
+                    packet=RequestPacket((SourceEvidence('a'*32,'synthetic-request.png','image/png',data,hashlib.sha256(data).hexdigest(),
+                        (PageEvidence(0,40,40,0,data,(),()),)),),{'engine':'synthetic','offline':True})
+                    record=m.store.register_request(record,RegistrationEvidence(packet,{'proposed':asdict(record)}))
+                    record.tasks[0].state='done';record=m.store.save(record)
+                    from jl_dispatch import seed
+                    from uni_data import jl_review
+                    draft=seed(record);draft.body='보존할 합성 수기 요청문'
+                    jl_review.save(m.store,record,draft,0,manual=True)
                     proof_storage.add(m.store,record,'statement',[ProofFile('synthetic.png','image/png',data,hashlib.sha256(data).hexdigest())])
-                    m.journal_store.add_todo('보관할 할 일');m.journal_store.add_entry('2026-11-13','보관할 일지 원문')
+                    todo=m.journal_store.add_todo('보관할 할 일');m.journal_store.set_done(todo,True)
+                    m.journal_store.add_entry('2026-11-13','보관할 일지 원문')
                     m.calendar_store.add(Event('말일 일정','2026-01-31',kind='monthly'))
                     occurrence=m.calendar_store.occurrences('2026-02-28','2026-02-28')[0]
                     m.calendar_store.set_done(occurrence,True)
@@ -110,7 +152,26 @@ def run(app, output, phase):
                     d.list.setCurrentRow(bad_index);check(not d.restore.isEnabled(),'damaged archive restore disabled');capture(d,'damaged')
                     old_index=next(i for i,p in enumerate(c.points) if p['legacy'])
                     d.list.setCurrentRow(old_index);check('업무일지·달력 DB는 그대로' in d.detail.text(),'old archive limits visible');capture(d,'legacy')
-                    target=next(i for i,p in enumerate(c.points) if p['path']==expected['archive']);d.list.setCurrentRow(target)
+                    d.verify.click();wait(lambda:not c.busy)
+                    check(d.list.currentItem().data(Qt.ItemDataRole.UserRole)['valid'],'selected legacy archive reverified by original reader')
+                    picked=root/'picked';picked.mkdir()
+                    selected=picked/'selected.workdori-backup.zip';shutil.copyfile(expected['archive'],selected)
+                    broken=picked/'broken.workdori-backup.zip';broken.write_bytes(b'not a zip')
+                    choose_file(d,broken)
+                    check(not d.restore.isEnabled() and not c.last_failed,'picked damaged file blocks restore without changing daily-backup state')
+                    with zipfile.ZipFile(selected) as z:members={n:z.read(n) for n in z.namelist()}
+                    manifest=json.loads(members['manifest.json']);manifest['workspace']='0'*64
+                    members['manifest.json']=json.dumps(manifest).encode()
+                    foreign=picked/'foreign.workdori-backup.zip'
+                    with zipfile.ZipFile(foreign,'w') as z:
+                        for name,value in members.items():z.writestr(name,value)
+                    choose_file(d,foreign)
+                    check(not d.restore.isEnabled() and '다른 업무 자료' in d.detail.text(),'picked foreign workspace rejected without rebinding')
+                    choose_file(d,selected);expected['archive']=str(selected)
+                    check(d.restore.isEnabled() and '파일 검사 완료' in d.detail.text(),'external picked archive validated and selected')
+                    d.verify.click();wait(lambda:not c.busy)
+                    check(d.list.currentItem().data(Qt.ItemDataRole.UserRole)['valid'],'picked file explicit reinspection succeeds')
+                    check(m.journal.entries.body.toPlainText()=='백업 중에도 보존할 미저장 메모','file picker and inspection preserve draft')
                     from uni_ui.workspace import THEMES
                     for name in ('dark','light'):
                         d.theme=THEMES[name];d.setPalette(d.theme.palette());d.setStyleSheet(d.theme.dialog_style())
@@ -129,7 +190,7 @@ def run(app, output, phase):
                     ui.ask=original_ask;m.journal.prepare_close=original
                     m.journal.entries.body.setPlainText(m.journal.entries.original)
                     c.show();wait(lambda:not c.busy);d=c.dialog
-                    d.list.setCurrentRow(next(i for i,p in enumerate(c.points) if p['path']==expected['archive']))
+                    choose_file(d,Path(expected['archive']))
                 elif phase=='reopen':
                     check(database_hashes()==expected['before'],'fresh process restored all DBs plus original proof/history')
                     m.backup_button.click();wait(lambda:c.dialog is not None and not c.busy);d=c.dialog

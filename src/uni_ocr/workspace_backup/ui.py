@@ -36,11 +36,12 @@ class Worker(QObject):
     captured = Signal()
     capture_requested = Signal()
 
-    def __init__(self, service, legacy, recovery, operation, settings, present, stop):
+    def __init__(self, service, legacy, recovery, operation, settings, present, stop, *, paths=None, selection=None):
         super().__init__()
         self.service=service; self.legacy=legacy; self.recovery=recovery
         self.operation=operation; self.settings=settings; self.present=present; self.stop=stop
         self.ready=Event();self.fresh_settings=None
+        self.paths=paths;self.selection=selection
 
     def begin_capture(self):
         self.capture_requested.emit()
@@ -51,7 +52,10 @@ class Worker(QObject):
 
     def run(self):
         try:
-            if self.operation in ('daily','manual'):
+            if self.operation=='inspect':
+                from .inspection import inspect_archive
+                result=dict(point=inspect_archive(self.paths,self.selection[0],legacy=self.selection[1],stop=self.stop))
+            elif self.operation in ('daily','manual'):
                 result = self.service.create(self.settings, settings_present=self.present,
                     purpose=self.operation, stop=self.stop, captured=self.captured.emit,begin_capture=self.begin_capture)
             else:
@@ -86,6 +90,7 @@ class CommonBackups(QObject):
         self.pending_restore=None; self.pending_legacy=False; self.points=[]; self.select_path=None
         self.status='전체 일일 백업 확인 대기'; self.shutting_down=False; self.attempt_day=None
         self.last_failed=False
+        self.inspection_path=None
         self.timer=QTimer(self); self.timer.setInterval(60000); self.timer.timeout.connect(self.check_day); self.timer.start()
         self.start_timer=QTimer(self); self.start_timer.setSingleShot(True); self.start_timer.timeout.connect(self.check_day); self.start_timer.start(0)
 
@@ -112,34 +117,36 @@ class CommonBackups(QObject):
         if self.idle():
             self.start()
 
-    def start(self, *, scan=False, kind=None):
+    def start(self, *, scan=False, kind=None, archive=None, legacy=False):
         if self.busy or self.shutting_down:
             return
         operation = kind or ('scan' if scan else 'daily')
-        if operation not in ('scan','recovery','daily','manual'):
+        if operation not in ('scan','recovery','daily','manual','inspect'):
             raise ValueError('Unknown backup operation')
+        if operation=='inspect' and archive is None:raise ValueError('Choose an archive to inspect')
         capture=operation in ('daily','manual')
         if capture and not self.idle():
             self.status='열려 있는 작업 창이나 OCR 처리가 끝나면 백업을 다시 시도해 주세요. 입력은 유지합니다.'
             self.changed.emit(); return
         try:
-            config=self.settings.load()
-            service=WorkspaceBackups(self.paths,config['path'],days=config['days'])
-            legacy=None
+            legacy_reader=None;service=None;recovery=None
+            config=self.settings.load() if operation!='inspect' else None
+            if config is not None:service=WorkspaceBackups(self.paths,config['path'],days=config['days'])
             if operation=='scan':
                 try:
                     old_config=BackupSettings(self.paths['settings'],self.paths['shipping']).load()
-                    legacy=DailyBackups(self.paths['shipping'],old_config['path'],days=old_config['days'])
+                    legacy_reader=DailyBackups(self.paths['shipping'],old_config['path'],days=old_config['days'])
                 except SettingsError:
                     pass  # A broken old listing preference must not disable new backups/restores.
-            recovery=WorkspaceBackups(self.paths,self.paths['shipping'].parent/'복원 전 보관')
+            if operation=='recovery':recovery=WorkspaceBackups(self.paths,self.paths['shipping'].parent/'복원 전 보관')
             data,present=self.settings.snapshot() if capture else (b'',False)
         except Exception as exc:
             self.status=str(exc) if isinstance(exc,(BackupError,SettingsError)) else '백업 설정을 확인하지 못했습니다.'
             self.last_failed=True
             self.changed.emit();return
-        self.stop=Event(); self.status='정상 백업 확인·준비 중…' if capture else '백업 목록 확인 중…'
-        self.thread=QThread(self);self.worker=Worker(service,legacy,recovery,operation,data,present,self.stop)
+        self.stop=Event(); self.status='선택한 백업 파일의 형식·무결성 검사 중…' if operation=='inspect' else '정상 백업 확인·준비 중…' if capture else '백업 목록 확인 중…'
+        self.thread=QThread(self);self.worker=Worker(service,legacy_reader,recovery,operation,data,present,self.stop,
+            paths=self.paths,selection=(archive,legacy) if operation=='inspect' else None)
         self.worker.moveToThread(self.thread);self.thread.started.connect(self.worker.run)
         self.worker.capture_requested.connect(self.begin_capture)
         self.worker.captured.connect(self.captured)
@@ -173,7 +180,14 @@ class CommonBackups(QObject):
 
     def result(self, value):
         if value['ok']:
-            self.points=value['points']
+            if value['operation']=='inspect':
+                point=value['point']
+                self.points=sorted([p for p in self.points if p['path']!=point['path']]+[point],
+                    key=lambda p:(p['created_at'],p['path']),reverse=True)
+                self.inspection_path=point['path']
+                self.status=('선택 파일 검사 완료 · 형식·DB·원본 파일 크기/해시를 확인했습니다. 복원은 별도 확인 후 진행합니다.'
+                    if point['valid'] else '선택 파일 검사 실패 · '+point['reason'])
+            else:self.points=value['points']
             if value['operation'] in ('daily','manual'):
                 self.last_failed=False
                 self.select_path=value['path']
@@ -181,13 +195,13 @@ class CommonBackups(QObject):
                 if value['operation']=='daily':
                     point=next(p for p in self.points if p['path']==value['path'])
                     self.attempt_day=(date.fromisoformat(point['day']),tuple(point['files'][k] is not None for k in ROLES))
-            else:
+            elif value['operation']!='inspect':
                 self.status='복원 전 보관 자료를 선택해 주세요.' if value['operation']=='recovery' else '백업 목록을 확인했습니다.'
                 if value.get('legacy_unavailable'):
                     self.status+=' 기존 출고 백업 위치 설정을 읽지 못해 해당 목록은 제외했습니다. 기존 설정과 파일은 유지합니다.'
         else:
             self.status=value['message']
-            if not value.get('cancelled'):self.last_failed=True
+            if not value.get('cancelled') and value['operation']!='inspect':self.last_failed=True
         self.changed.emit()
 
     def finished(self):
@@ -227,6 +241,8 @@ class CommonDialog(QDialog):
         heading=QHBoxLayout();heading.addWidget(QLabel('출고·업무일지·달력 전체 백업'),1)
         self.manual=QPushButton('지금 전체 백업');heading.addWidget(self.manual);layout.addLayout(heading)
         self.coverage=QLabel();self.coverage.setWordWrap(True);layout.addWidget(self.coverage)
+        files=FlowLayout();self.open_archive=QPushButton('통합 백업 파일 선택…');self.verify=QPushButton('선택 파일 무결성 검사')
+        files.addWidget(self.open_archive);files.addWidget(self.verify);layout.addLayout(files)
         hint=QLabel('설정·업무 규칙도 함께 보관합니다. 저장되지 않은 입력은 포함하지 않습니다. 인터넷으로 전송하지 않습니다.');hint.setWordWrap(True);layout.addWidget(hint)
         row=FlowLayout();self.path=QLineEdit();self.path.setAccessibleName('공통 백업 위치');self.path.setMinimumWidth(230)
         self.browse=QPushButton('폴더 선택');self.days=QSpinBox();self.days.setRange(1,2147483647);self.days.setSuffix('일')
@@ -252,6 +268,7 @@ class CommonDialog(QDialog):
             self.valid_config=False;controller.status=str(exc)+' 새 위치와 보관 기간을 직접 확인해 저장해 주세요.'
         self.path.setText(self.original['path']);self.days.setValue(self.original['days'])
         self.manual.clicked.connect(self.backup_now);self.browse.clicked.connect(self.choose);self.save.clicked.connect(self.save_settings)
+        self.open_archive.clicked.connect(self.choose_archive);self.verify.clicked.connect(self.verify_selected)
         self.retry.clicked.connect(lambda:controller.start());self.refresh.clicked.connect(lambda:controller.start(scan=True))
         self.recovery.clicked.connect(lambda:controller.start(kind='recovery'));self.restore.clicked.connect(self.restore_selected)
         self.list.itemSelectionChanged.connect(self.render);self.close_button.clicked.connect(self.reject);controller.changed.connect(self.render)
@@ -271,24 +288,42 @@ class CommonDialog(QDialog):
         except (SettingsError,BackupError) as exc:self.c.status=str(exc)
         self.c.changed.emit()
 
+    def choose_archive(self):
+        if self.c.busy:return
+        path,_=QFileDialog.getOpenFileName(self,'통합 백업 파일 선택','',
+            '업무돌이 통합 백업 (*.workdori-backup.zip);;ZIP 파일 (*.zip)')
+        if path:self.c.start(kind='inspect',archive=path)
+
+    def verify_selected(self):
+        item=self.list.currentItem()
+        if self.c.busy or item is None:return
+        point=item.data(Qt.ItemDataRole.UserRole)
+        self.c.start(kind='inspect',archive=point['path'],legacy=point['legacy'])
+
     def backup_now(self):
         if self.dirty() or not self.valid_config:self.c.status='백업 위치·보관 기간을 먼저 확인하고 저장해 주세요.';self.c.changed.emit();return
         self.c.start(kind='manual')
 
     def render(self):
         c=self.c
+        focus=c.inspection_path;c.inspection_path=None
         self.split.setOrientation(Qt.Orientation.Vertical if self.width()<760 else Qt.Orientation.Horizontal)
         self.coverage.setText('새 전체 백업 포함: '+' / '.join(LABELS[k]+(' (미생성)' if not p.exists() else '') for k,p in c.paths.items()))
         previous=[self.list.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.list.count())]
         if previous!=c.points:
-            self.list.blockSignals(True);selected=self.list.currentItem();path=selected.data(Qt.ItemDataRole.UserRole)['path'] if selected else c.select_path
+            self.list.blockSignals(True);selected=self.list.currentItem();path=focus or (selected.data(Qt.ItemDataRole.UserRole)['path'] if selected else c.select_path)
             self.list.clear()
             for p in c.points:
                 text=(p['created_at'][:19].replace('T',' ')+' · '+('기존 출고' if p['legacy'] else '전체')+' · '+{'daily':'일일','manual':'직접','before-restore':'복원 전'}.get(p['purpose'],'')
                       if p['valid'] else '손상 또는 불완전 · 복원 불가')
+                if p.get('verified_at'):text='선택 파일 · '+text
                 item=QListWidgetItem(text);item.setData(Qt.ItemDataRole.UserRole,p);item.setToolTip(p['path']);self.list.addItem(item)
                 if p['path']==path:self.list.setCurrentItem(item)
             self.list.blockSignals(False)
+        if focus:
+            for index in range(self.list.count()):
+                if self.list.item(index).data(Qt.ItemDataRole.UserRole)['path']==focus:
+                    self.list.setCurrentRow(index);break
         item=self.list.currentItem();point=item.data(Qt.ItemDataRole.UserRole) if item else None
         if point:
             if not point['valid']:text='무결성 또는 파일 형식 검증 실패\n'+point.get('reason','백업 내용을 확인하지 못했습니다.')+'\n복원하지 않습니다. 다른 정상 백업을 선택하세요.'
@@ -299,9 +334,12 @@ class CommonDialog(QDialog):
                        '미생성 모듈은 일반 백업 복원에서 현재 자료를 지우지 않습니다.' if any(v is None for v in point['files'].values()) and point['purpose']!='before-restore' else
                        '포함한 자료와 설정을 함께 되돌립니다. 미생성 보관 상태로 돌아가면 그 모듈의 현재 파일도 제거됩니다.' if any(v is None for v in point['files'].values()) else '포함한 자료와 설정을 함께 되돌립니다.')
                 text+='\n\n미저장 입력 확인 → 현재 자료 별도 보관 → 종료 후 복원 → 재실행·검증\n원본 EXE와 OCR 모델은 교체하지 않습니다.'
+                if point.get('verified_at'):text+='\n\n파일 검사 완료: '+point['verified_at'][:19].replace('T',' ')+'\n기존 자료 묶음 보호 확인 · 파일 크기/SHA256·DB 무결성 확인'
+            text+='\n\n선택 파일: '+point['path']
             self.detail.setText(text)
         self.restore.setEnabled(not c.busy and bool(point and point['valid']))
-        for w in (self.path,self.days,self.save,self.browse,self.manual,self.refresh,self.retry,self.recovery):w.setEnabled(not c.busy)
+        self.verify.setEnabled(not c.busy and bool(point))
+        for w in (self.path,self.days,self.save,self.browse,self.manual,self.refresh,self.retry,self.recovery,self.open_archive):w.setEnabled(not c.busy)
         self.message.setText(c.status)
 
     def resizeEvent(self,event):

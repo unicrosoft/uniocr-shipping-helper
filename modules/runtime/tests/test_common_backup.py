@@ -105,3 +105,74 @@ def test_restore_preserves_actual_ocr_settings_draft(assembled,qapp):
     assert m.ocr.settings_dialog is editor and editor.isVisible()
     assert m.ocr.shortcut_editor.keySequence()==QKeySequence('Ctrl+Alt+F9')
     editor.reject();qapp.processEvents();d.reject()
+
+
+def test_selected_archive_cancel_inspect_and_corruption_preserve_draft(assembled,qapp,monkeypatch):
+    import shutil
+    from pathlib import Path
+    from daily_backup import digest
+    m=assembled();m.host.show();m.host.menu.select('journal')
+    m.journal.entries.body.setPlainText('검사 중 유지할 미저장 원문')
+    c=m.backups;c.show();wait(qapp,lambda:not c.busy);d=c.dialog
+    source=next(p for p in c.points if p['valid'] and not p['legacy'])
+    selected=m.store.path.parent/'selected.workdori-backup.zip';shutil.copyfile(source['path'],selected)
+    settings=c.paths['settings'].read_bytes() if c.paths['settings'].exists() else None
+    before=m.store.connection.serialize();original_points=list(c.points)
+    monkeypatch.setattr('workspace_backup.ui.QFileDialog.getOpenFileName',lambda *_:('',''))
+    d.open_archive.click();assert not c.busy and c.points==original_points
+    # Inspection must not force saving unrelated backup settings.
+    d.path.setText(str(m.store.path.parent/'unsaved-config'))
+    monkeypatch.setattr('workspace_backup.ui.QFileDialog.getOpenFileName',lambda *_:(str(selected),''))
+    d.open_archive.click();wait(qapp,lambda:not c.busy)
+    point=d.list.currentItem().data(Qt.ItemDataRole.UserRole)
+    assert point['path']==str(selected) and point['valid'] and d.restore.isEnabled()
+    assert '파일 검사 완료' in d.detail.text() and '선택 파일' in d.detail.text()
+    assert d.dirty() and m.journal.entries.body.toPlainText()=='검사 중 유지할 미저장 원문'
+    assert m.store.connection.serialize()==before
+    assert (c.paths['settings'].read_bytes() if c.paths['settings'].exists() else None)==settings
+    assert digest(Path(source['path']))==digest(selected)
+    selected.write_bytes(b'corrupt synthetic selected file')
+    d.verify.click();wait(qapp,lambda:not c.busy)
+    assert not d.list.currentItem().data(Qt.ItemDataRole.UserRole)['valid'] and not d.restore.isEnabled()
+    assert '검사 실패' in c.status and not c.last_failed
+    assert m.journal.entries.body.toPlainText()=='검사 중 유지할 미저장 원문'
+    d.path.setText(d.original['path']);d.reject()
+    m.journal.entries.body.setPlainText(m.journal.entries.original)
+
+
+def test_selected_foreign_archive_is_not_rebound_or_restored(assembled,qapp,monkeypatch):
+    import json,zipfile
+    m=assembled();m.host.show();c=m.backups;c.show();wait(qapp,lambda:not c.busy);d=c.dialog
+    source=next(p for p in c.points if p['valid'] and not p['legacy'])
+    with zipfile.ZipFile(source['path']) as z:members={name:z.read(name) for name in z.namelist()}
+    value=json.loads(members['manifest.json']);value['workspace']='0'*64
+    members['manifest.json']=json.dumps(value).encode()
+    selected=m.store.path.parent/'other.workdori-backup.zip'
+    with zipfile.ZipFile(selected,'w') as z:
+        for name,data in members.items():z.writestr(name,data)
+    before=m.store.connection.serialize();settings=c.settings.load()
+    monkeypatch.setattr('workspace_backup.ui.QFileDialog.getOpenFileName',lambda *_:(str(selected),''))
+    d.open_archive.click();wait(qapp,lambda:not c.busy)
+    assert not d.restore.isEnabled() and c.pending_restore is None
+    assert '다른 업무 자료' in d.detail.text()
+    assert m.store.connection.serialize()==before and c.settings.load()==settings
+    assert any(p['valid'] and p['path']==source['path'] for p in c.points)
+    d.reject()
+
+
+def test_selected_legacy_recheck_and_small_controls_remain_accessible(assembled,qapp):
+    from daily_backup import DailyBackups
+    from uni_ui.workspace import THEMES
+    m=assembled();m.host.show();c=m.backups
+    legacy=DailyBackups(c.paths['shipping'],m.store.path.parent/'일일 백업').manual(b'')['path']
+    c.show();wait(qapp,lambda:not c.busy);d=c.dialog
+    d.list.setCurrentRow(next(i for i in range(d.list.count()) if d.list.item(i).data(Qt.ItemDataRole.UserRole)['path']==legacy))
+    d.verify.click();wait(qapp,lambda:not c.busy)
+    point=d.list.currentItem().data(Qt.ItemDataRole.UserRole)
+    assert point['legacy'] and point['valid'] and '업무일지·달력 DB는 그대로' in d.detail.text()
+    for name in ('dark','light'):
+        d.theme=THEMES[name];d.setPalette(d.theme.palette());d.setStyleSheet(d.theme.dialog_style())
+        d.resize(640,480);qapp.processEvents()
+        assert d.rect().contains(d.restore.mapTo(d,d.restore.rect().bottomRight()))
+        assert d.open_archive.isVisible() and d.verify.isEnabled()
+    d.reject()
