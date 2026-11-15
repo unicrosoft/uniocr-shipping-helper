@@ -8,10 +8,11 @@ from PySide6.QtWidgets import QApplication,QMessageBox
 from .rules import Event,CalendarError
 from .editor import EventEditor
 from .views import OccurrenceDelegate
+from .layout_verification import stable_assessment
 
 
 def verify(page,host,root,phase,check,capture,settle):
-    s=page.store;p=page
+    s=page.store;p=page;layout_samples=[]
     def current(series,day='2026-11-15'):return next(r for r in s.occurrences(day,day) if r.series==series)
     if phase=='reopen':
         expected=json.loads((root/'approved-state.json').read_text(encoding='utf8'))
@@ -20,7 +21,7 @@ def verify(page,host,root,phase,check,capture,settle):
             check(value.done==expected['states'][name]['done'] and value.completed_at==expected['states'][name]['completed_at'],'fresh EXE occurrence state '+name)
         past=current(expected['repeat_id'],'2026-01-15')
         check(past.done and past.completed_at==expected['past_stamp'] and past.event.title=='이전 완료 보존 · 합성','fresh EXE prior completed repeat history')
-        return
+        return layout_samples
     long_title=('등록된 제목 전체와 요청 내용을 그대로 보존하며 화면에서만 줄바꿈하는 긴 일정 제목 · 합성. '*4).strip()
     long_body='합성 원문 <b>문자 그대로</b>\n긴 본문과 전달 사항을 줄이지 않고 보관합니다.\n\n'*65
     ids={}
@@ -93,8 +94,10 @@ def verify(page,host,root,phase,check,capture,settle):
         p.date.setDate(QDate(2026,11,15));p.mode.setCurrentIndex(0);settle();p.seed_ratios();settle()
         p.month_list.setCurrentItem(find(ids['3'],p.month_list));settle()
         check(p.month_list.count()>=24,'approved many occurrences in month')
-        if host.devicePixelRatioF()==1:
-            sizes=p.month_side.sizes();check(.57<sizes[0]/sum(sizes)<.63,'actual month list detail 60 40')
+        assessment=stable_assessment(p);assessment['theme']=theme;layout_samples.append(assessment)
+        for finding in assessment['findings']:
+            if finding['status'] in ('pass','fail'):
+                check(finding['status']=='pass',finding['name'])
         capture(host,'approved-'+theme+'-month')
         p.month_detail.document.verticalScrollBar().setValue(p.month_detail.document.verticalScrollBar().maximum());settle()
         capture(host,'approved-'+theme+'-month-body')
@@ -123,3 +126,4 @@ def verify(page,host,root,phase,check,capture,settle):
                 p.week_detail.fold.click();settle();capture(host,'approved-'+theme+'-small-week-collapsed');p.week_detail.fold.click();settle()
     expected={'ids':{'done':ids['5'],'reopened':ids['6']},'states':{name:asdict(current(series)) for name,series in {'done':ids['5'],'reopened':ids['6']}.items()},'repeat_id':repeat_id,'past_stamp':past_stamp}
     (root/'approved-state.json').write_text(json.dumps(expected,ensure_ascii=False,indent=2),encoding='utf8')
+    return layout_samples

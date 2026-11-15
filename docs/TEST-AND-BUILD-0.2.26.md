@@ -53,3 +53,20 @@ source create는 새 빈 폴더만 사용한다. reopen은 같은 모듈·시험
 논리640×480을 확인한 OCR·출고·업무일지·달력·마감 캡처의 실제 크기1280×960을 측정하고 이전100%의640×480과 대조한다. 이는 Qt배율2의 증거이며 Windows 디스플레이 설정 변경이나 다른PC·혼합DPI의 검증으로 해석하지 않는다. 작은 창에서는 본문 스크롤이 필요하다.
 
 [실제200% 결과·미실행2개·제한](ZIP-RUN-0.2.26-QT200-VERIFICATION.md) · [공유 집계](qa/ZIP-RUN-0.2.26-QT200-summary.json). 기록 보존 단계에서 검사/빌드/ZIP생성을 새로 수행하지 않았다.
+
+## 승인 후 보완한 달력 배치 검사기
+
+```powershell
+./scripts/verify-calendar-layout.ps1 -Name calendar-layout-new-run
+$env:QT_QPA_PLATFORM='offscreen'
+$env:QT_SCALE_FACTOR='1'
+.venv/Scripts/python.exe -m pytest -c modules/calendar/pytest.ini modules/calendar/tests -q
+$env:QT_SCALE_FACTOR='2'
+.venv/Scripts/python.exe -m pytest -c modules/calendar/pytest.ini modules/calendar/tests -q
+```
+
+위 환경변수는 검사 전용셸/프로세스에서 사용하며 실제Windows화면검사에는offscreen설정을 제거한다. 실행기는 controlled/native×100/200을 순차 실행하고 기존60:40엄격범위·공간제약·적용대상아님·미실행을 분리한다. 실제화면에 들어오지 않는 요청은 창을 화면밖으로 강제 확대하지 않는다. `passed_executed_checks`와 `all_applicable_passed`를 구분하고 모든 조합 통과로 확대해석하지 않는다. 불완전한 결과를 성공으로 기록하지 않는다.
+
+통합 소스 연결 검사는 기존 `workdori_entry.py --verify-work-calendar <새 시험경로> --calendar-phase create/reopen`을 각 배율의 별도경로에서 실행한다. `passed_scope`는 기존기능이고 새 `month_layout`은 별도다. 이 소스검사기 변경을 이미배포한EXE의 새검사결과로 보고하지 않는다. 제품UI·DB·정식EXE를 수정하거나 새빌드할 필요는 없다.
+
+[결과·상태의미·초기실패·범위](CALENDAR-LAYOUT-VERIFIER-20261115.md) · [집계](qa/CALENDAR-LAYOUT-20261115-summary.json).

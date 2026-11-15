@@ -1,0 +1,312 @@
+{
+  "date": "2026-11-15",
+  "baseline_commit": "820571bb27c0402eb16a988637949a815aeb5a2a",
+  "checker_only": true,
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "source_calendar_widgets_only": true,
+  "business_database_used": false,
+  "personal_settings_used": false,
+  "new_exe_built": false,
+  "existing_exe_zip_unchanged": true,
+  "strict_original_ratio": {
+    "lower_exclusive": 0.57,
+    "upper_exclusive": 0.63,
+    "logical_width_wide_minimum": 1100
+  },
+  "profiles": [
+    {
+      "surface": "controlled",
+      "scale": 1,
+      "qt_platform": "offscreen",
+      "actual_qt_scale": 1.0,
+      "available_logical_screen": [
+        0,
+        0,
+        800,
+        800
+      ],
+      "requested_samples": 36,
+      "status_counts": {
+        "pass": 392,
+        "fail": 0,
+        "space_constraint": 14,
+        "not_applicable": 24,
+        "not_run": 2
+      },
+      "ratio_counts": {
+        "pass": 12,
+        "not_applicable": 12,
+        "space_constraint": 12
+      },
+      "all_applicable_passed": false,
+      "passed_executed_checks": true,
+      "product_ui_unchanged": true,
+      "report": "verification/calendar-layout-checker-verified-20261115/controlled-1/result.json",
+      "matrix_completed": true,
+      "fatal_errors": []
+    },
+    {
+      "surface": "controlled",
+      "scale": 2,
+      "qt_platform": "offscreen",
+      "actual_qt_scale": 2.0,
+      "available_logical_screen": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "requested_samples": 36,
+      "status_counts": {
+        "pass": 392,
+        "fail": 0,
+        "space_constraint": 14,
+        "not_applicable": 24,
+        "not_run": 2
+      },
+      "ratio_counts": {
+        "pass": 12,
+        "not_applicable": 12,
+        "space_constraint": 12
+      },
+      "all_applicable_passed": false,
+      "passed_executed_checks": true,
+      "product_ui_unchanged": true,
+      "report": "verification/calendar-layout-checker-verified-20261115/controlled-2/result.json",
+      "matrix_completed": true,
+      "fatal_errors": []
+    },
+    {
+      "surface": "native",
+      "scale": 1,
+      "qt_platform": "windows",
+      "actual_qt_scale": 1.0,
+      "available_logical_screen": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "requested_samples": 36,
+      "status_counts": {
+        "pass": 432,
+        "fail": 0,
+        "space_constraint": 12,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "ratio_counts": {
+        "pass": 12,
+        "not_applicable": 12,
+        "space_constraint": 12
+      },
+      "all_applicable_passed": false,
+      "passed_executed_checks": true,
+      "product_ui_unchanged": true,
+      "report": "verification/calendar-layout-checker-verified-20261115/native-1/result.json",
+      "matrix_completed": true,
+      "fatal_errors": []
+    },
+    {
+      "surface": "native",
+      "scale": 2,
+      "qt_platform": "windows",
+      "actual_qt_scale": 2.0,
+      "available_logical_screen": [
+        0,
+        0,
+        960,
+        516
+      ],
+      "requested_samples": 36,
+      "status_counts": {
+        "pass": 70,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 8,
+        "not_run": 30
+      },
+      "ratio_counts": {
+        "not_applicable": 6
+      },
+      "all_applicable_passed": false,
+      "passed_executed_checks": true,
+      "product_ui_unchanged": true,
+      "report": "verification/calendar-layout-checker-verified-20261115/native-2/result.json",
+      "matrix_completed": true,
+      "fatal_errors": []
+    }
+  ],
+  "all_requested_conditions_passed": false,
+  "controlled_200_wide_ratio_verified": true,
+  "native_200_wide_visual_verified": false,
+  "regression": [
+    {
+      "scale": 100,
+      "platform": "offscreen",
+      "passed": 87,
+      "new_verifier_cases": 20,
+      "report": ".local/calendar-layout-regression-100-final.xml"
+    },
+    {
+      "scale": 200,
+      "platform": "offscreen",
+      "passed": 87,
+      "new_verifier_cases": 20,
+      "report": ".local/calendar-layout-regression-200-final.xml"
+    }
+  ],
+  "integrated_source": [
+    {
+      "scale": 100,
+      "phase": "create",
+      "mode": "source native Windows",
+      "frozen": false,
+      "passed": true,
+      "checks": 203,
+      "month_layout_status_counts": {
+        "pass": 12,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "report": ".local/calendar-layout-integrated-100-final/create.json"
+    },
+    {
+      "scale": 100,
+      "phase": "reopen",
+      "mode": "source native Windows",
+      "frozen": false,
+      "passed": true,
+      "checks": 19,
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "report": ".local/calendar-layout-integrated-100-final/reopen.json"
+    },
+    {
+      "scale": 200,
+      "phase": "create",
+      "mode": "source native Windows",
+      "frozen": false,
+      "passed": true,
+      "checks": 201,
+      "month_layout_status_counts": {
+        "pass": 10,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "report": ".local/calendar-layout-integrated-200-final/create.json"
+    },
+    {
+      "scale": 200,
+      "phase": "reopen",
+      "mode": "source native Windows",
+      "frozen": false,
+      "passed": true,
+      "checks": 19,
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "report": ".local/calendar-layout-integrated-200-final/reopen.json"
+    }
+  ],
+  "product_ui_store_rules_sha256": {
+    "src/uni_ocr/work_calendar/page.py": "a029f03513f5656dd91782868902073931cc7891711a1090d4f31b0d1927c348",
+    "src/uni_ocr/work_calendar/views.py": "bff1cec768ae71ea5b7485c513efab10086656bb357c8ecf60e1b60b38790c65",
+    "src/uni_ocr/work_calendar/detail.py": "f4637c98fa803e323297526860a2fe9fb84b2557542d5be2c1b7376239638aa0",
+    "src/uni_ocr/work_calendar/editor.py": "3d46273aeec9521f1faad1bcbc6d45ce9b9bb30f156f67280b316b881b81db0c",
+    "src/uni_ocr/work_calendar/store.py": "192526dc370e0e412ab9e9807c5846268e90b19644a46ff4f570fe0425d5c8b3",
+    "src/uni_ocr/work_calendar/rules.py": "5ad2273f7b1586aa17fb9ce7701e59d7416a0be07934719db038c85039b6c7f9"
+  },
+  "initial_failed_reports": [
+    {
+      "report": ".local/calendar-layout-200-controlled-initial/result.json",
+      "status_counts": {
+        "pass": 362,
+        "fail": 22,
+        "space_constraint": 12,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "retained_as_pass": false
+    },
+    {
+      "report": ".local/calendar-layout-200-controlled-focus/result.json",
+      "status_counts": {
+        "pass": 382,
+        "fail": 2,
+        "space_constraint": 12,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "retained_as_pass": false
+    },
+    {
+      "report": ".local/calendar-layout-200-controlled-final/result.json",
+      "status_counts": {
+        "pass": 382,
+        "fail": 2,
+        "space_constraint": 14,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "retained_as_pass": false
+    },
+    {
+      "report": ".local/calendar-layout-100-native-release/result.json",
+      "status_counts": {
+        "pass": 192,
+        "fail": 36,
+        "space_constraint": 12,
+        "not_applicable": 12,
+        "not_run": 0
+      },
+      "retained_as_pass": false
+    }
+  ],
+  "historical_exe_records_rewritten": false,
+  "explanations": [
+    "Space constraints and not-run operations are never counted as passes; exact boundaries remain failures when feasible.",
+    "Controlled offscreen tests use the actual CalendarPage at explicit logical sizes; they do not certify visibility on a physical screen.",
+    "Native200 screen is960x516 logical; oversized requests are not executed.",
+    "Minimum-height30-row controlled cases have viewport46 and row/spacing requirement48; record space constraint and omit the row click rather than pretend it passed.",
+    "Existing functional probe passed means functional checks; month_layout completeness is separate.",
+    "Initial focus-event target/setup and QWidget.move collision were fixed in the verifier only; initial failures retained.",
+    "Offscreen screenshots use a different font backend and show missing Korean glyphs; these certify measured geometry only, not Korean text readability."
+  ],
+  "unverified": [
+    "native wide-window visibility at Qt200 on a sufficiently large physical display",
+    "another PC and physically Python-uninstalled system",
+    "Windows display setting changes, mixed physical DPI, multiple monitors and other IME/security configurations",
+    "production data, long-running operation and actual company print forms"
+  ],
+  "excluded_from_shared_artifact": [
+    "test DBs, original/synthetic document contents, logs, screenshots",
+    "personal settings/absolute profile paths",
+    "EXE, ZIP and model weights"
+  ],
+  "interruption_guard": {
+    "report": ".local/calendar-layout-fatal-injection-20261115/result.json",
+    "expected_worker_exit": 1,
+    "matrix_completed": false,
+    "passed_executed_checks": false,
+    "all_applicable_passed": false,
+    "verified": true
+  }
+}

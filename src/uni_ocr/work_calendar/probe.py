@@ -179,7 +179,10 @@ def run(app,output,phase):
                     p.date.setDate(QDate(2020,2,29));p.mode.setCurrentIndex(2);settle();capture(host,'empty-day')
                     check(p.day_list.count()==0,'empty past date')
                 from .ui_verification import verify as verify_approved
-                verify_approved(p,host,root,phase,check,capture,settle)
+                layout_samples=verify_approved(p,host,root,phase,check,capture,settle)
+                from .layout_verification import summary as layout_summary
+                report['month_layout']=dict(samples=layout_samples,**layout_summary(layout_samples))
+                report['passed_scope']='Existing functional checks; month-layout completeness is reported separately.'
                 check(digest(c.store)==before_shipping and digest(c.journal_store)==before_journal,'calendar never changes shipping or journal data')
                 check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'shipping format 7')
                 check(c.journal_store.connection.execute('PRAGMA user_version').fetchone()[0]==1,'journal format 1')
