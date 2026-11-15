@@ -22,14 +22,9 @@ def capture(store,scope):
     with read_snapshot(store):
         if scope.mode=='search':return identifiers(store,scope.inquiry,policy=scope.policy)
         if scope.mode!='day':raise ShippingError('검수할 조회 화면을 다시 선택해 주세요.')
-        from regional_calendar import ordered
-        from shipping_dashboard import attach_context,project
-        rows=store.list(on_date=scope.day,dispatch_policy=scope.policy)
-        rows=ordered(rows,scope.day,scope.sort,scope.policy.now)
-        states=proof_review.summaries(store,[r['id'] for r in rows])
-        for row in rows:row['proof_status']=states.get(row['id'],{})
-        attach_context(store,rows)
-        return tuple(dict.fromkeys(row['id'] for row in project(rows,scope.day)[scope.group]))
+        from shipping_day_scope import collect
+        groups=collect(store,scope.day,scope.sort,scope.policy)
+        return tuple(row['id'] for row in groups[scope.group])
 
 
 @database_read
@@ -37,7 +32,9 @@ def rows(store,identities):
     """Metadata only, in the immutable session order, including resolved records."""
     from shipping_completion import summaries as completion
     with read_snapshot(store):
-        values=store.list(identifiers=identities)
+        values=[]
+        for offset in range(0,len(identities),200):
+            values.extend(store.list(identifiers=identities[offset:offset+200]))
         states=proof_review.summaries(store,identities)
         finished=completion(store,values,states)
         by_id={row['id']:row for row in values}

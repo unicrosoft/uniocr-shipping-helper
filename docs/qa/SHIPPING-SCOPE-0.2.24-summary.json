@@ -1,0 +1,187 @@
+{
+  "versions": {
+    "workdori": "0.2.24",
+    "shipping_helper": "3.49"
+  },
+  "synthetic_data_only": true,
+  "business_database_used": false,
+  "formats": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "source_files_verified_against_build": 513,
+  "automated": {
+    "passed": 616,
+    "profiles": [
+      {
+        "profile": "related",
+        "tests": 355,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "profile": "runtime-final",
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "profile": "calendar",
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "profile": "journal",
+        "tests": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "profile": "common-backup",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "profile": "backups-final",
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "new_regression_cases": 20,
+    "runtime_factory_failure_deselected": 1,
+    "full_actual_modules_suite_not_run": true,
+    "full_independent_libraries_not_run": true,
+    "repeated_cases_not_added_to_total": [
+      46,
+      140,
+      20
+    ]
+  },
+  "final_executables": {
+    "workdori": {
+      "sha256": "d980cd7ab782c352cec0ce5bf8e89a5913f5f3b1ce90b4bb9c0b5764f6c78343",
+      "checks": {
+        "menu_scope": [
+          {
+            "scale": 1,
+            "phase": "create",
+            "passed_checks": 64,
+            "compact_simultaneous_visibility": true
+          },
+          {
+            "scale": 1,
+            "phase": "reopen",
+            "passed_checks": 6
+          },
+          {
+            "scale": 2,
+            "phase": "create",
+            "passed_checks": 68,
+            "compact_simultaneous_visibility": false
+          },
+          {
+            "scale": 2,
+            "phase": "reopen",
+            "passed_checks": 6
+          }
+        ],
+        "workspace": [
+          {
+            "scale": 1,
+            "phase": "workspace",
+            "passed_checks": 104
+          },
+          {
+            "scale": 2,
+            "phase": "workspace",
+            "passed_checks": 104
+          }
+        ]
+      }
+    },
+    "shipping_helper": {
+      "sha256": "3fbad0f39b6cacf7fc0811d44aefa221c8094b3c99a2cb379f5dc9f1a79fb3b3",
+      "checks": {
+        "shipping_scope": [
+          {
+            "scale": 1,
+            "phase": "create",
+            "passed_checks": 64,
+            "compact_simultaneous_visibility": true
+          },
+          {
+            "scale": 1,
+            "phase": "reopen",
+            "passed_checks": 6
+          },
+          {
+            "scale": 2,
+            "phase": "create",
+            "passed_checks": 68,
+            "compact_simultaneous_visibility": true
+          },
+          {
+            "scale": 2,
+            "phase": "reopen",
+            "passed_checks": 6
+          }
+        ]
+      }
+    }
+  },
+  "backup": {
+    "intermediate_integrated_executable_passed": true,
+    "product_code_identical_to_final": true,
+    "only_later_change": "workspace_probe.py startup-backup readiness check",
+    "repeated_on_final_binary": false,
+    "checks": [
+      {
+        "scale": 1,
+        "phase": "create",
+        "passed_checks": 24
+      },
+      {
+        "scale": 1,
+        "phase": "reopen",
+        "passed_checks": 11
+      },
+      {
+        "scale": 1,
+        "phase": "returned",
+        "passed_checks": 5
+      },
+      {
+        "scale": 2,
+        "phase": "create",
+        "passed_checks": 24
+      },
+      {
+        "scale": 2,
+        "phase": "reopen",
+        "passed_checks": 11
+      },
+      {
+        "scale": 2,
+        "phase": "returned",
+        "passed_checks": 5
+      }
+    ]
+  },
+  "known_failures_and_limits": [
+    "Initial receipt-date-only display fixtures failed and were updated to the approved schedule-date policy without lowering color/completion expectations.",
+    "Compact 200 percent all-tasks-and-delivery simultaneous visibility is false in both old-layout comparison and new UI; individual independent-scroll accessibility passed.",
+    "Initial native narrow-window scroll assertion failed; QA scroll margin corrected while full-control visibility assertion retained.",
+    "Initial workspace navigation overlapped startup-backup capture; protection retained and QA now waits for the real operation boundary.",
+    "Other PC, actual business datasets, physical Windows/mixed-monitor DPI, large real-world datasets and long-running usage are not verified."
+  ]
+}

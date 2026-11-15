@@ -103,6 +103,11 @@ def run(app, output):
                     check(ocr.tray.icon.icon().pixmap(64,64).save(str(root/'brand-tray.png')),'native tray icon captured')
                 else:report['unverified']=['native system tray unavailable in this desktop session']
                 original_ocr = ocr.ocr_page; original_shipping = composition.shipping
+                wait(lambda: composition.backups is None or
+                     (not composition.backups.start_timer.isActive() and not composition.backups.busy),
+                     'startup backup boundary before navigation')
+                check(composition.backups is None or composition.backups.capture_dialog is None,
+                      'startup backup boundary finished before navigation')
                 w.clock = lambda: datetime(2034, 6, 21, 10)
                 records = []
                 for name in ('★ 가온 합성', '한빛 합성', '온유 합성'):

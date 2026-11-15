@@ -13,9 +13,20 @@ class WorkCard(QPushButton):
         self.caption=QLabel(CARDS[key][0]);self.value=QLabel('0건');self.hint=QLabel(CARDS[key][1])
         for label in (self.caption,self.value,self.hint):
             label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-            label.setMinimumWidth(0);layout.addWidget(label)
+            label.setMinimumWidth(0)
+        layout.addWidget(self.caption)
+        if key=='delivery':
+            from PySide6.QtWidgets import QHBoxLayout
+            layout.setContentsMargins(9,2,9,2)
+            line=QHBoxLayout();line.setContentsMargins(0,0,0,0);line.setSpacing(4)
+            line.addWidget(self.value);line.addStretch();line.addWidget(self.hint)
+            self.hint.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
+            self.hint.setStyleSheet('font-size:11px;background:transparent;')
+            layout.addLayout(line)
+        else:
+            layout.addWidget(self.value);layout.addWidget(self.hint)
         self.caption.setObjectName('workCardCaption');self.value.setObjectName('workCardValue')
-        self.hint.hide()  # The existing description remains available in the card tooltip.
+        self.hint.setVisible(key=='delivery')
         self.set_count(0)
 
     def set_count(self,count):
@@ -48,7 +59,15 @@ class Dashboard(QWidget):
     def update_groups(self,groups,day):
         for key,card in self.cards.items():
             card.set_count(len(groups[key]))
-            card.setToolTip(day+' 관련 출고 · '+CARDS[key][1]+'\n같은 출고는 이 카드에서 한 번만 집계합니다. 카드끼리 겹칠 수 있어 건수를 합산하지 않습니다.')
+            from shipping_day_scope import caption
+            text=caption(key,day)
+            if key=='delivery':
+                past=sum((r['visit_date'] if r['shipment_type']=='visit' else r['unloading_date'])<day for r in groups[key])
+                current=len(groups[key])-past
+                card.hint.setText(f'지난 {past}\n선택일 {current}')
+                text+=f' · 지난 {past}건 / 선택일 {current}건 · 실제 배송 지연을 확정하지 않습니다.'
+                card.setAccessibleName(f'배송 확인 {len(groups[key])}건 · 지난 {past}건 · 선택일 {current}건')
+            card.setToolTip(text+'\n같은 출고는 이 카드에서 한 번만 집계합니다. 카드끼리 겹칠 수 있어 건수를 합산하지 않습니다.')
 
 
 class ActionList(QFrame):

@@ -93,6 +93,7 @@ def priority_work(row, *, limit=2):
 
 def calendar_caption(row, *, compact=False):
     """Explain existing membership metadata, without changing the calendar query."""
+    if row.get('delivery_scope_caption'):return row['delivery_scope_caption']
     from dispatch_calendar import REASON_LABELS
     labels=[]
     for reason in row.get('date_reasons',()):

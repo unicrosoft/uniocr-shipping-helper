@@ -151,7 +151,7 @@ class ShippingController:
             if review.exec()==QDialog.DialogCode.Accepted:
                 self.show_page(0)
                 self.workspace.focus_registered(review.saved)
-                self.workspace.notice.setText('검토 내용을 저장했습니다. 일력에서 업무를 계속 관리하세요. 원본과 최초 자동 분류는 보존했습니다.')
+                self.workspace.notice.setText('검토 내용을 저장했습니다. 출고 목록에서 업무를 계속 관리하세요. 원본과 최초 자동 분류는 보존했습니다.')
         except ShippingError as exc:self.workspace.notice.setText(str(exc))
         finally:self.request_dialog=None;review.deleteLater()
 

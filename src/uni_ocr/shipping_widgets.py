@@ -46,7 +46,7 @@ class ShipmentCardDelegate(QStyledItemDelegate):
     def sizeHint(self, option, index):
         row=index.data(Qt.ItemDataRole.UserRole+1) or {}
         warning=row.get('proof_status',{}).get('warning',False)
-        return QSize(0, (108 if self.search else self.HEIGHT)+(20 if warning else 0))
+        return QSize(0, (108 if self.search else self.HEIGHT)+(20 if warning else 0)+(18 if not self.search and row.get('delivery_scope_caption') else 0))
 
     def paint(self, painter, option, index):
         row = index.data(Qt.ItemDataRole.UserRole + 1)
@@ -118,6 +118,8 @@ class ShipmentCardDelegate(QStyledItemDelegate):
             if warning:
                 painter.setPen(QColor(warning_fg))
                 painter.drawText(x,y+63,painter.fontMetrics().elidedText(' · '.join(proof['reasons']),Qt.TextElideMode.ElideRight,width))
+            if row.get('delivery_scope_caption'):
+                painter.drawText(x,y+(81 if warning else 63),painter.fontMetrics().elidedText(row['delivery_scope_caption'],Qt.TextElideMode.ElideRight,width))
             painter.restore();return
         for offset, (text, color) in enumerate(lines):
             painter.setPen(QColor(warning_fg if warning and dark else '#979ba1' if closed else color))

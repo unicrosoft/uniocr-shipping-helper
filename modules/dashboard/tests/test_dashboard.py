@@ -112,7 +112,9 @@ def test_pallet_exemption_keeps_original_task_and_history(store,workspace):
 @pytest.mark.parametrize('field',['loading_place','loading_date','loading_time','unloading_place','arrival_request','visit_date','visit_start'])
 def test_navigation_opens_correct_field_without_filling_unknown(store,workspace,qapp,field):
     value=record(store,shipment_type='visit' if field.startswith('visit') else 'general',visit_place='합성',visit_date='',visit_start='',loading_date='',loading_time='')
-    workspace.refresh();seen=[]
+    workspace.refresh()
+    if field.startswith('visit'):workspace.set_dashboard_filter('schedule')  # Missing visit day is not a confirmed daily schedule.
+    seen=[]
     def inspect():
         editor=workspace.editor
         assert editor.record.id==value.id and editor.tabs.currentIndex()==0

@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication,QDialog,QToolButton
 from PySide6.QtTest import QTest
 
 
-def run(app,output,mode):
+def run(app,output,mode,*,scope_checks=False):
     from module_launcher import run as launch
     from hotkey_settings import HotkeySettings
     from windows_startup import WindowsStartup
@@ -100,7 +100,18 @@ def run(app,output,mode):
                 host.showNormal();host.setWindowFlag(Qt.WindowType.FramelessWindowHint,False);host.showMaximized();settle()
                 b.choose(1);b.work_scroll.verticalScrollBar().setValue(0);settle()
                 check(host.isMaximized(),'normal decorated maximized window')
-                check(all(visible(row) for row in d.task_rows.values()) and visible(d.delivery_button),'maximized five tasks and delivery visible')
+                simultaneous=all(visible(row) for row in d.task_rows.values()) and visible(d.delivery_button)
+                report['maximized_work']={'compact':b.compact,'all_visible_without_scroll':simultaneous,
+                    'viewport_height':b.work_scroll.viewport().height(),'window_height':host.height()}
+                if not b.compact:
+                    check(simultaneous,'maximized five tasks and delivery visible')
+                else:
+                    shot(host,'maximized-work-start')
+                    # The approved compact layout scrolls its independent work pane.
+                    # Record simultaneous visibility separately; do not report it as passed.
+                    for index,control in enumerate((*d.task_rows.values(),d.delivery_button)):
+                        b.work_scroll.ensureWidgetVisible(control,4,4);settle()
+                        check(visible(control),'compact maximized work control fully reachable '+str(index))
                 shot(host,'maximized-work')
                 for name,control in (('jl',d.jl_button),('proof',d.proof_actions.findChildren(QToolButton)[0])):
                     def dismiss(name=name):
@@ -111,7 +122,7 @@ def run(app,output,mode):
                             if dialog:dialog.reject()
                     QTimer.singleShot(120,dismiss);control.click();settle()
                 host.showNormal();host.resize(640,480);settle();check(host.width()==640 and host.height()==480,'minimum 640x480')
-                check(w.compact_record.isVisible(),'narrow record selector');b.choose(1);b.work_scroll.ensureWidgetVisible(d.delivery_button);settle();check(visible(d.delivery_button),'narrow delivery action fully reachable');shot(host,'narrow-work')
+                check(w.compact_record.isVisible(),'narrow record selector');b.choose(1);b.work_scroll.ensureWidgetVisible(d.delivery_button,4,4);settle();check(visible(d.delivery_button),'narrow delivery action fully reachable');shot(host,'narrow-work')
                 # Same repository/objects after module navigation. Never manufacture a completed action.
                 original=composition.shipping
                 composition.reveal_ocr();composition.reveal_shipping();settle()
@@ -119,14 +130,19 @@ def run(app,output,mode):
                 check([asdict(store.get(r.id)) for r in records]==baseline,'UI does not mutate source/checklist/completion timestamps')
                 check(store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'DB format remains 7')
                 saved['records']=baseline
+                if scope_checks:
+                    from day_scope_probe import exercise
+                    exercise(app,composition,root,check,settle,shot)
             except Exception as exc:
                 host.grab().save(str(root/'failure.png'))
                 report['errors'].append(type(exc).__name__+': '+str(exc))
-            finally:composition.request_exit()
+            finally:
+                from work_calendar.probe import finish_verification
+                finish_verification(app,composition,report)
         QTimer.singleShot(80,drive)
     result=launch(app,mode=mode,settings_store=HotkeySettings(root/'settings.ini'),database=root/'synthetic.sqlite3',
         startup_manager=WindowsStartup(backend=RunBackend()),enable_tray=False,namespace='ThreeColumnQA',
-        guard_factory=Guard,observer=observe,journal_path=root/'journal.sqlite3')
+        guard_factory=Guard,observer=observe,journal_path=root/'journal.sqlite3',calendar_path=root/'calendar.sqlite3')
     try:
         reopened=ShippingStore(root/'synthetic.sqlite3')
         try:

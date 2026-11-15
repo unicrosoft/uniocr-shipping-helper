@@ -80,9 +80,10 @@ def test_existing_nine_and_visit_states_and_work_scroll_are_preserved(store,work
     assert asdict(store.get(value.id))==asdict(value)
 
 
-def test_intake_only_calendar_rule_is_not_changed_by_ui_patch(store,workspace):
+def test_intake_only_future_record_is_reachable_in_all_inquiry(store,workspace):
     value=record(store,loading_date='2034-07-24',unloading_date='2034-07-25')
-    workspace.refresh();assert value.id in [r['id'] for r in workspace.rows]
+    workspace.refresh();assert value.id not in [r['id'] for r in workspace.rows]
+    workspace.show_inquiry('all');assert value.id in [r['id'] for r in workspace.rows]
 
 
 def test_freight_summary_does_not_infer_unknown_units_or_pallet_quantities():

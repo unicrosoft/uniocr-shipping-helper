@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.23'
+MODULE_VERSION = '0.2.24'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -160,6 +160,8 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
     parser.add_argument('--verify-three-column',type=Path)
+    parser.add_argument('--verify-day-scope',type=Path)
+    parser.add_argument('--scope-phase',choices=('create','reopen'),default='create')
     parser.add_argument('--verify-workflow-repairs',type=Path)
     parser.add_argument('--verify-journal',type=Path)
     parser.add_argument('--verify-work-calendar',dest='verify_calendar',type=Path)
@@ -171,6 +173,10 @@ def main(default_mode='menu', argv=None):
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_day_scope is not None:
+        if args.module=='ocr':raise ValueError('Shipping scope QA requires menu or shipping mode')
+        from day_scope_probe import run as verify_scope
+        return verify_scope(application,args.verify_day_scope,args.module,args.scope_phase)
     if args.verify_common_backup is not None:
         if args.module!='menu':raise ValueError('Common backup QA needs menu mode')
         from workspace_backup.probe import run as verify_backup

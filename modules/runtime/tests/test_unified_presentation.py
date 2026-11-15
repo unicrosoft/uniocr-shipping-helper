@@ -115,7 +115,8 @@ def test_painted_lists_keep_semantic_colors_and_blue_selection(qapp,assembled,th
     from shipping_store import Shipment
     m=assembled();h=m.host;h.theme_choice.setCurrentIndex(0 if theme=='dark' else 1)
     w=m.shipping.workspace
-    s=m.store.save(Shipment(customer='합성 선택 행',shipping_company='jiwoo',request_date=w.day.date().toString('yyyy-MM-dd')))
+    day=w.day.date().toString('yyyy-MM-dd')
+    s=m.store.save(Shipment(customer='합성 선택 행',shipping_company='jiwoo',request_date=day,loading_date=day))
     w.refresh();qapp.processEvents()
     index=w.daily_list.model().index(0,0)
     row=dict(index.data(Qt.ItemDataRole.UserRole+1))

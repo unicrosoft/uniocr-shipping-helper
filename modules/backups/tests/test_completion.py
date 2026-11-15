@@ -18,7 +18,7 @@ def attachment(color='white'):
 
 
 def complete(store,*,visit=False,pallet='no'):
-    record=store.save(Shipment(customer='합성 거래처',shipping_company='jiwoo',request_date='2026-11-09',
+    record=store.save(Shipment(customer='합성 거래처',shipping_company='jiwoo',request_date='2026-11-09',loading_date='2026-11-09',
         shipment_type='visit' if visit else 'general'))
     files.set_pallet(store,record,pallet,0)
     identifiers=files.add(store,record,'statement',[attachment()])
@@ -104,10 +104,10 @@ def test_overdue_and_evidence_reasons_coexist_and_closed_sort_stays_last(qapp,st
     from shipping_ui import ShippingWorkspace
     from shipping_sort_settings import SortSettings
     from uni_data.dispatch_plan import save
-    pending=store.save(Shipment(customer='합성 긴급',shipping_company='jiwoo',urgent=True,request_date='2026-11-09'))
+    pending=store.save(Shipment(customer='합성 긴급',shipping_company='jiwoo',urgent=True,request_date='2026-11-09',loading_date='2026-11-09'))
     files.add(store,pending,'statement',[attachment()])
     save(store,pending.id,'2026-11-08','09:00',revision=0,shipment_version=pending.version)
-    closed=store.save(Shipment(customer='합성 완료',shipping_company='jiwoo',status='completed',request_date='2026-11-09'))
+    closed=store.save(Shipment(customer='합성 완료',shipping_company='jiwoo',status='completed',request_date='2026-11-09',loading_date='2026-11-09'))
     workspace=ShippingWorkspace(store,sort_settings=SortSettings(tmp_path/'test.ini'),clock=lambda:datetime(2026,11,9,10))
     workspace.day.setDate(QDate(2026,11,9));workspace.refresh()
     tooltip=workspace.list_widget.item(0).toolTip()
