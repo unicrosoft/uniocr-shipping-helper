@@ -1,0 +1,243 @@
+{
+  "version": "0.2.28",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "source_commit": "923827eae678735362fa412a105c3f7fa1e0e424",
+  "zip_file": "Workdori-0.2.28-other-PC-20261115-204548-791773.zip",
+  "zip_sha256": "958b1f757cbd33da560cf2b1a47b642e953d8ba7c1ced79059d6581ceea52264",
+  "exe_sha256": "901538e20dcdb41c2e283d12a02cbc6d117f066342574934cff331c2ae96a807",
+  "fresh_extraction": true,
+  "file_count": 106,
+  "archive_integrity": true,
+  "files_unchanged_after_run": true,
+  "no_extra_files_in_executable_folder": true,
+  "external_python_path_removed": true,
+  "bundled_python_runtime": true,
+  "controller_uses_development_python": true,
+  "python_uninstalled_machine_verified": false,
+  "other_physical_pc_verified": false,
+  "business_database_used": false,
+  "personal_settings_used": false,
+  "original_documents_used": false,
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "initial_restricted_attempt": {
+    "passed": false,
+    "result": {
+      "scale": 1,
+      "stage": "workspace",
+      "exit_code": 1,
+      "passed": false,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 103,
+      "failed_checks": [
+        "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+        "native clipboard contains selected original text"
+      ],
+      "errors": [
+        "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+        "native clipboard contains selected original text"
+      ],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {},
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204713-983923/workspace-1/result.json"
+    },
+    "remaining_stages_not_run": 5,
+    "note": "Two native original clipboard checks failed; same unchanged EXE/test passed in normal desktop context. Exact original OS cause not captured; do not erase the failed attempt."
+  },
+  "results": [
+    {
+      "scale": 1,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {},
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-1/result.json"
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 253,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/calendar-1/create.json"
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "1",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/calendar-1/reopen.json"
+    },
+    {
+      "scale": 2,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {},
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-2/result.json"
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 251,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      },
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/calendar-2/create.json"
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "actual_reported_scale": "2",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "unverified": [],
+      "report": ".local/workdori-028-unpacked-run-20261115-204808-476351/calendar-2/reopen.json"
+    }
+  ],
+  "narrow_screens": [
+    {
+      "scale": 1,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-1/unified-ocr-dark-narrow.png",
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    {
+      "scale": 2,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-2/unified-ocr-dark-narrow.png",
+      "pixels": [
+        1280,
+        960
+      ]
+    },
+    {
+      "scale": 1,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-1/unified-shipping-dark-narrow.png",
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    {
+      "scale": 2,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-2/unified-shipping-dark-narrow.png",
+      "pixels": [
+        1280,
+        960
+      ]
+    },
+    {
+      "scale": 1,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-1/unified-journal-dark-narrow.png",
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    {
+      "scale": 2,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-2/unified-journal-dark-narrow.png",
+      "pixels": [
+        1280,
+        960
+      ]
+    },
+    {
+      "scale": 1,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-1/unified-calendar-dark-narrow.png",
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    {
+      "scale": 2,
+      "file": ".local/workdori-028-unpacked-run-20261115-204808-476351/workspace-2/unified-calendar-dark-narrow.png",
+      "pixels": [
+        1280,
+        960
+      ]
+    }
+  ],
+  "limitations": [
+    "Other physical PC and genuinely Python-free clean PC not tested",
+    "Actual Windows OS scale switch/mixed DPI/multiple monitors not tested",
+    "Initial clipboard failure cause not fully captured",
+    "Native capture drag not retested",
+    "Full shipping/journal CRUD and independent library suites not repeated",
+    "Existing low-height space constraints remain",
+    "Qt200 wide vertical 60:40 inapplicable cases are not passes",
+    "Production data/large workloads/long running use not tested"
+  ],
+  "report": "docs/ZIP-RUN-0.2.28-VERIFICATION.md"
+}

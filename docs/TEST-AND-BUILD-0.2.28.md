@@ -86,3 +86,13 @@ Windows에서 시험이 만든 프로세스·시험 폴더만 사용한다. 새7
 기존0.2.28 EXE의 `--verify-common-backup` 진입점으로 Qt100/200 생성·복원/재실행/복원 전 상태 복귀6개 프로세스를 확인했다. 로컬 `.local/verify-restore-access-exe.ps1`은 시험 프로필과새verification폴더만 만들며 기존배포 build.json은 갱신하지 않는다. 제품384개 지문과EXE는 동일해 재빌드하지 않았다. 이 단계에서는 오류 주입이 소스 수준이고 EXE는 정상 업무 흐름 검사라는 범위를 유지한다.
 
 [재현 조건·실제 결과·미확정 원인](RESTORE-ACCESS-0.2.28.md) · [정제 QA](qa/RESTORE-ACCESS-0.2.28-summary.json).
+
+## 후속: 다른 PC용 ZIP 압축 해제·실행 검증
+
+기존ZIP의SHA256·106개 파일 목록/CRC·파일별SHA256을 확인하고 새 빈 폴더에 경로 이탈·중복 이름·링크를 거부해 압축 해제한다. 그 폴더의EXE로 기존 `--verify-workspace` 및 `--verify-work-calendar` 생성/재실행 진입점을 사용한다. 새 빌드를 사용하거나 ZIP을 덮어쓰지 않는다.
+
+자식EXE의 PATH를Windows시스템폴더만 남기고 PYTHON계열·가상환경·외부Qt경로를 제거한다. LOCALAPPDATA·APPDATA·TEMP·TMP와 세DB/설정을 모두 새 시험 폴더로 지정한다. 기존검사기는 시험루트 밖 SQLite접속과 실제 시작프로그램 등록을 거부한다. Qt100/200의각 workspace·calendar-create·calendar-reopen6단계는 순차 실행하고 종료0/frozen/오류/개별검사/DPR를 대조한다. 작은화면640×480/1280×960과 최종ZIP/EXE·포함106개 파일 지문도 확인한다.
+
+이번 결과는 통합104/104·색상달력253/251·재실행19/19통과이며 초기제한실행의원문복사2실패와그시도의나머지5단계미실행도보존한다. 일반데스크톱에서같은기준으로재실행했으며시험기준이나제품을수정하지않았다. 달력200%의 적용대상아님과이전공간제약은계속별도보고한다.
+
+로컬조율기는 `.local/verify-unpacked-workdori-028.py`, 원본위치는 [실행 보고](ZIP-RUN-0.2.28-VERIFICATION.md)에 기록했다. 조율기에개발Python을사용한것과제품이내장런타임으로실행된것을구분한다. 실제다른물리PC·Python미설치클린PC·Windows자체배율전환/혼합DPI는미검증이다. 원본로그/시험DB/EXE/ZIP은공유집계에포함하지않는다.
