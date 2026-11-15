@@ -24,3 +24,22 @@ source create는 새 빈 폴더만 사용한다. reopen은 같은 모듈·시험
 빌드 대상 이름이 이미 있으면 새 이름으로 실행하며 이전 배포를 덮어쓰지 않는다. 실제EXE검사는 개발Python/PATH없이Qt100/200·다크/라이트·640px/넓은 창과 독립 프로세스 재실행을 확인한다. EXE해시와 현재 빌드 소스를 함께 대조한다. 전체 독립 라이브러리 검사를 반복했다는 의미가 아니다. 실제 인쇄·파일 내보내기·회사 양식 검증은 이번 기능에 포함하지 않는다.
 
 최종 결과와 초기 실패·미검증 범위는 [구현·검증 보고](CLOSING-PREVIEW-0.2.26.md), 공유 가능한 집계는 [합성 QA 요약](qa/CLOSING-0.2.26-summary.json)에 남긴다. 마지막 검사 스크립트가 `build.json`의 단일 범위를 갱신하므로 배포의 `verification-results.json`에서도 조회 검사와 기존 통합 검사를 각각 확인한다. 수정하지 않은 독립 라이브러리 전체 검사나 runtime 제외 사례까지 통과했다고 해석하지 않는다.
+
+## 공유 ZIP 압축 해제 실행 — 2026-11-15 추가 기록
+
+실제 결과와 제한은 [ZIP 실행 보고](ZIP-RUN-0.2.26-VERIFICATION.md)와 [정제 집계](qa/ZIP-RUN-0.2.26-summary.json)에 보존한다. 이번 보존 단계에서 검사나 빌드를 다시 실행하지 않았다.
+
+재현 시에는 현재 배포 ZIP/EXE의 보고된SHA256를 먼저 대조하고, 매번 새 시험 폴더에 전체 압축을 푼다. 경로 이탈·링크·중복 이름을 거부하고 CRC와 포함106개 파일 해시를 확인한다. EXE의 작업 폴더는 그 압축 해제 폴더로 지정한다. 기존 사용자 자료 폴더를 사용하지 않는다.
+
+자식 EXE의PATH는 Windows 시스템 폴더만 남기고 Python 관련 환경변수·VIRTUAL_ENV·외부 Qt플러그인 경로를 제거한다. LOCALAPPDATA·APPDATA·TEMP·TMP는 새 시험 폴더 안으로 지정하고 `QT_SCALE_FACTOR=1`로 실행한다. 환경 변경은 시험 자식 프로세스에만 적용한다. 각 아래 진입점에 별도의 새 시험 경로를 전달한다.
+
+| 순서 | EXE 진입점 | 후속 단계 |
+| --- | --- | --- |
+| 1 | `--verify-workspace <새 시험 루트/workspace>` | 통합 화면·OCR·출고·입력 보호 |
+| 2 | `--verify-work-calendar <새 시험 루트/calendar> --calendar-phase create` | 같은 시험 경로에서 새 프로세스로 `--calendar-phase reopen` |
+| 3 | `--verify-common-backup <새 시험 루트/common-backup> --backup-phase create` | 같은 시험 경로에서 새 프로세스로 `--backup-phase reopen`, 이어서 `returned` |
+| 4 | `--verify-closing <새 시험 루트/closing> --closing-phase create` | 같은 시험 경로에서 새 프로세스로 `--closing-phase reopen` |
+
+합계8프로세스를 순차 실행하고 각각 종료0·실제EXE(`frozen`)·통과·실업무DB미사용·오류 없음과 단계별 기대 확인 수를 대조한다. 저장 자료·DB지문·모듈 상태는 기존 각 검사기에서 대조한다. 검사에는 시험 루트 밖SQLite연결 거부와 시작 프로그램 설정 시험 대역이 들어 있다. 검사가 아닌 일반 프로그램 실행에 실제 업무 경로를 넘기지 않는다. 실패 시 기록을 남기고 성공으로 바꾸지 않는다.
+
+사용한 로컬 실행 조율 도구는 `.local/verify-unpacked-workdori-026.py`이며 배포나Git에 포함하지 않는다. 검사기를 바꾸거나 구형 업무일지 전용 검사를 통과로 바꾸지 않았고, 제품에 이미 내장된 위 진입점만 사용했다. 조율 도구 자체는 개발Python을 쓰므로 Python 미설치 다른PC를 검증한 것으로 해석하지 않는다.

@@ -1,0 +1,152 @@
+{
+  "version": "0.2.26",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "product_commit": "1707c515214b3d1865eff96bfa81d4b44faf1884",
+  "passed": true,
+  "verification_kind": "existing shipped ZIP extracted to a new folder; actual frozen EXE; synthetic data only",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "archive": {
+    "filename": "Workdori-0.2.26-other-PC-20261115-164145.zip",
+    "bytes": 175226137,
+    "sha256": "427c874e47c77d9f8435b05b737f73c93958e3054b161e37ce373317876da256",
+    "file_count": 106,
+    "crc_verified": true,
+    "extracted_hashes_match": true
+  },
+  "exe": {
+    "filename": "업무돌이-0.2.26.exe",
+    "sha256": "2ca3d3a32d9a5609ce12e524bf45d638888b688a423d20006e103fafcecd5bfa",
+    "matches_original_release": true,
+    "source_files_matched": 524
+  },
+  "environment": {
+    "current_windows_pc": true,
+    "qt_scale_factor": 1,
+    "external_python_environment_removed": true,
+    "path_windows_system_folders_only": true,
+    "bundled_python_qt_models_used": true,
+    "orchestrator_uses_development_python": true,
+    "temporary_profile_and_explicit_test_paths": true,
+    "business_database_used": false,
+    "personal_settings_used": false,
+    "startup_settings_test_double": true,
+    "sqlite_access_limited_to_test_root": true,
+    "offline": true
+  },
+  "results": [
+    {
+      "stage": "workspace",
+      "checks": 104,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "calendar-create",
+      "checks": 193,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "calendar-reopen",
+      "checks": 19,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "common-backup-create",
+      "checks": 30,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "common-backup-reopen",
+      "checks": 11,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "common-backup-returned",
+      "checks": 5,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "closing-create",
+      "checks": 30,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    },
+    {
+      "stage": "closing-reopen",
+      "checks": 33,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": []
+    }
+  ],
+  "results_are_independent_feature_count": false,
+  "new_failures_in_this_run": 0,
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "archive_replaced": false,
+  "tests_rerun_in_documentation_step": false,
+  "scope_notes": [
+    "Journal screen/draft protection covered by workspace; saved todo/journal persistence checked through common-backup DB comparison, not a complete journal-specific CRUD UI run.",
+    "Pallet OCR candidates stay literal and are not confirmed movement quantities; reference and manual request fares are not summed as confirmed fares.",
+    "Read-only inquiry/internal preview only; actual print/export and company forms remain disconnected.",
+    "Earlier source/release Qt100/200 and automated351 results are separate from this unpacked ZIP Qt100 run."
+  ],
+  "unverified": [
+    "another physical PC",
+    "clean PC with Python physically uninstalled",
+    "Qt200 in this ZIP execution run",
+    "actual mixed-DPI and multiple-monitor setups",
+    "other security policies and keyboard/IME combinations",
+    "real business data, large datasets and long-running operation"
+  ],
+  "local_evidence_root": ".local/workdori-026-unpacked-run-20261115-164333",
+  "excluded_from_git": [
+    "business databases and originals",
+    "personal settings and credentials",
+    "EXE and ZIP",
+    "model weights",
+    "test databases, raw OCR, logs and captures",
+    "local full reports and absolute profile paths"
+  ]
+}
