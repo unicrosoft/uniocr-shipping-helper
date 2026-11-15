@@ -4,6 +4,7 @@ from PySide6.QtGui import QColor,QFont,QFontMetrics,QPen,QTextLayout,QTextOption
 from PySide6.QtWidgets import (QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,
     QScrollArea,QWidget,QHBoxLayout,QVBoxLayout,QPushButton,QListWidget,QListWidgetItem,QStyledItemDelegate,QStyle,QLabel)
 from .rules import WEEKDAYS,description
+from .colors import COLORS,TITLE_INK
 
 
 class OccurrenceDelegate(QStyledItemDelegate):
@@ -28,7 +29,7 @@ class OccurrenceDelegate(QStyledItemDelegate):
     def sizeHint(self,option,index):
         if not self.parent().two_lines:return QSize(80,self.HEIGHT)
         font=QFont('Malgun Gothic');font.setPixelSize(14)
-        lines=self.title_lines(index.data(Qt.ItemDataRole.UserRole).event.title,font,max(1,self.parent().viewport().width()-48),2)
+        lines=self.title_lines(index.data(Qt.ItemDataRole.UserRole).event.title,font,max(1,self.parent().viewport().width()-57),2)
         return QSize(80,64 if len(lines)>1 else self.HEIGHT)
 
     def paint(self,painter,option,index):
@@ -36,6 +37,10 @@ class OccurrenceDelegate(QStyledItemDelegate):
         selected=bool(option.state & QStyle.StateFlag.State_Selected)
         painter.save();r=option.rect.adjusted(0,1,-1,-1)
         painter.fillRect(r,QColor(c['selection'] if selected else c['bar'] if row.done else c['surface']))
+        hovered=bool(option.state & QStyle.StateFlag.State_MouseOver)
+        if selected or hovered:
+            painter.setPen(QPen(QColor(c['blue'] if selected else c['muted']),2 if selected else 1));painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.drawRoundedRect(QRectF(r.adjusted(1,1,-1,-1)),4,4)
         if selected:painter.fillRect(QRect(r.x(),r.y(),3,r.height()),QColor(c['blue']))
         q=self.check_rect(r);painter.setPen(QPen(QColor(c['blue'] if row.done else c['muted']),1.3))
         painter.setBrush(QColor(c['blue']) if row.done else Qt.BrushStyle.NoBrush)
@@ -45,9 +50,10 @@ class OccurrenceDelegate(QStyledItemDelegate):
             painter.drawLine(q.x()+4,q.y()+9,q.x()+8,q.y()+13);painter.drawLine(q.x()+8,q.y()+13,q.x()+14,q.y()+5)
         text_rect=r.adjusted(38,4,-10,-4)
         font=QFont('Malgun Gothic');font.setPixelSize(14);font.setStrikeOut(row.done);painter.setFont(font)
-        painter.setPen(QColor(c['muted'] if row.done else c['text']))
-        lines=self.title_lines(row.event.title,font,text_rect.width(),2 if self.parent().two_lines else 1)
-        for n,line in enumerate(lines):painter.drawText(text_rect.x(),text_rect.y()+16+n*18,line)
+        lines=self.title_lines(row.event.title,font,max(1,text_rect.width()-8),2 if self.parent().two_lines else 1)
+        painter.fillRect(QRect(text_rect.x(),text_rect.y(),text_rect.width(),18*len(lines)+2),QColor(COLORS[row.event.color_key]))
+        painter.setPen(QColor(TITLE_INK))
+        for n,line in enumerate(lines):painter.drawText(text_rect.x()+4,text_rect.y()+16+n*18,line)
         font.setPixelSize(12);font.setStrikeOut(False);painter.setFont(font);painter.setPen(QColor(c['muted']))
         caption=('완료 기록 보존 · ' if row.archived else '완료 · ' if row.done else '')+description(row.event)
         painter.drawText(text_rect.x(),text_rect.y()+33+(len(lines)-1)*18,painter.fontMetrics().elidedText(caption,Qt.TextElideMode.ElideRight,text_rect.width()))
@@ -60,6 +66,7 @@ class OccurrenceList(QListWidget):
     def __init__(self,parent=None,*,two_lines=False):
         super().__init__(parent);self.two_lines=two_lines;self.pressed_check=None;self.fill_count=0;self.theme=None
         self.setItemDelegate(OccurrenceDelegate(self));self.setMinimumSize(0,0)
+        self.setMouseTracking(True);self.viewport().setMouseTracking(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel);self.setSpacing(1)
         self.currentItemChanged.connect(lambda item,_:self.chosen.emit(item.data(Qt.ItemDataRole.UserRole)) if item else None)
@@ -144,8 +151,10 @@ class CalendarMonthDelegate(QStyledItemDelegate):
         slots=min(slots,max(0,(r.height()-55)//20))
         f.setPixelSize(13);painter.setFont(f);painter.setPen(QColor(c['text'] if same else c['muted']))
         for n,row in enumerate(pending[:slots]):
-            text=painter.fontMetrics().elidedText('• '+row.event.title,Qt.TextElideMode.ElideRight,max(0,r.width()-18))
-            painter.drawText(r.x()+9,r.y()+49+n*20,text)
+            title_rect=QRect(r.x()+7,r.y()+34+n*20,r.width()-14,19)
+            painter.fillRect(title_rect,QColor(COLORS[row.event.color_key]));painter.setPen(QColor(TITLE_INK))
+            text=painter.fontMetrics().elidedText(row.event.title,Qt.TextElideMode.ElideRight,max(1,title_rect.width()-8))
+            painter.drawText(title_rect.x()+4,title_rect.y()+15,text)
         extra=len(pending)-min(len(pending),slots)
         caption=('+'+str(extra)+'건' if extra else '')+('  ·  ' if extra and done else '')+(f'✓ 완료 {done}' if done else '')
         if caption:

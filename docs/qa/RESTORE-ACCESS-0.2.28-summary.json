@@ -1,0 +1,216 @@
+{
+  "date": "2026-11-15",
+  "version": "Workdori 0.2.28 / Shipping 3.50",
+  "finding": {
+    "reproduced_condition": "External owned process reading a file inside the undo directory causes parent directory rename WinError 5; release permits rename.",
+    "distinct_condition": "Directory handle without delete sharing produces WinError 32.",
+    "original_incident_actor": "unknown",
+    "original_spontaneous_failure_reproduced": false,
+    "product_defect_confirmed": false,
+    "checker_defect_in_original_test_confirmed": false
+  },
+  "new_tests": {
+    "file": "modules/common-backup/tests/test_restore_access.py",
+    "count": 7,
+    "scope": "Native Windows handles, transient/persistent denial, exact pre-restore bytes, pending undo protection, blocked startup, fresh process recovery, explicit later restore, DB7/1/2, historical colors/completion preserved"
+  },
+  "ordinary_repeat_runs": [
+    {
+      "location": "temp",
+      "iteration": 0,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/temp-0/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "temp",
+      "iteration": 1,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/temp-1/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "temp",
+      "iteration": 2,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/temp-2/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "temp",
+      "iteration": 3,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/temp-3/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "temp",
+      "iteration": 4,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/temp-4/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "workspace",
+      "iteration": 0,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/workspace-0/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "workspace",
+      "iteration": 1,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/workspace-1/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "workspace",
+      "iteration": 2,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/workspace-2/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "workspace",
+      "iteration": 3,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/workspace-3/pytest.xml",
+      "passed": 2
+    },
+    {
+      "location": "workspace",
+      "iteration": 4,
+      "tests": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/restore-access-repeat-20261115/workspace-4/pytest.xml",
+      "passed": 2
+    }
+  ],
+  "full_suite": {
+    "tests": 48,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": ".local/restore-access-full-final.xml",
+    "passed": 48
+  },
+  "native_temp": {
+    "tests": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": ".local/restore-access-native-temp.xml",
+    "passed": 7
+  },
+  "existing_exe": [
+    {
+      "qt_scale": 1,
+      "phase": "create",
+      "checks": 30,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-1/create.json"
+    },
+    {
+      "qt_scale": 1,
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-1/reopen.json"
+    },
+    {
+      "qt_scale": 1,
+      "phase": "returned",
+      "checks": 5,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-1/returned.json"
+    },
+    {
+      "qt_scale": 2,
+      "phase": "create",
+      "checks": 30,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-2/create.json"
+    },
+    {
+      "qt_scale": 2,
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-2/reopen.json"
+    },
+    {
+      "qt_scale": 2,
+      "phase": "returned",
+      "checks": 5,
+      "passed": true,
+      "exit": 0,
+      "frozen": true,
+      "report": "verification/restore-access-exe-20261115-203226-367/scale-2/returned.json"
+    }
+  ],
+  "product_source_hashes_checked": 384,
+  "product_source_changed": false,
+  "exe_sha256": "901538e20dcdb41c2e283d12a02cbc6d117f066342574934cff331c2ae96a807",
+  "new_exe_built": false,
+  "original_incident_resolved": false,
+  "original_incident_note": "Sufficient reproduction condition and existing recovery verified; historical locking process remains unknown. No retries or permission changes added.",
+  "business_database_used": false,
+  "real_documents_used": false,
+  "personal_settings_used": false,
+  "formats": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "limitations": [
+    "historical incident actor unknown",
+    "EXE access-denial injection not run",
+    "GUI persistent-lock startup presentation not tested",
+    "other physical PC",
+    "Python-free clean PC",
+    "Windows OS scaling changes/mixed DPI/multiple monitors",
+    "production data/large data/long running use",
+    "physical power loss/storage failure"
+  ],
+  "report": "docs/RESTORE-ACCESS-0.2.28.md"
+}

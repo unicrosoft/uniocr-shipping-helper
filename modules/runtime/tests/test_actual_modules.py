@@ -82,11 +82,18 @@ def test_saved_shipping_checklist_reopens_after_ocr_navigation(qapp, assembled):
     module = assembled('shipping')
     store = module.store
     saved = store.save(Shipment(customer='합성 고객', shipping_company='jiwoo', request_date='2026-11-10',
+        loading_date='2026-11-10',
         items=[Item('검증 품목', '12', '박스', '규격', '비고')]))
+    module.reveal_shipping()
     workspace = module.shipping.workspace
     workspace.day.setDate(QDate(2026, 11, 10))
     workspace.refresh()  # Today may already be 11/10; setDate then emits no dateChanged signal.
-    workspace.on_task_change(saved.id, saved.tasks[0].id, 'done')
+    # The current calendar is schedule-based, not request-date-based.
+    assert [row['id'] for row in workspace.rows] == [saved.id]
+    assert workspace.current is not None and workspace.current.id == saved.id
+    toggle = workspace.detail.task_toggles[saved.tasks[0].id]
+    QTest.mouseClick(toggle, Qt.MouseButton.LeftButton)
+    wait(qapp, lambda: store.get(saved.id).tasks[0].state == 'done')
     assert store.get(saved.id).tasks[0].state == 'done'
     before = asdict(store.get(saved.id))
     module.reveal_ocr()
@@ -97,6 +104,21 @@ def test_saved_shipping_checklist_reopens_after_ocr_navigation(qapp, assembled):
     module.request_exit()
     wait(qapp, lambda: not module.ocr.thread.isRunning())
     assert asdict(store.get(saved.id)) == before  # Borrowed store remains usable.
+
+
+@pytest.mark.shipping_module
+def test_request_only_hidden_row_cannot_change_unselected_checklist(qapp, assembled):
+    from shipping_store import Shipment
+    module = assembled('shipping')
+    workspace = module.shipping.workspace
+    saved = module.store.save(Shipment(customer='합성 일정 미정',shipping_company='jiwoo',request_date='2026-11-10'))
+    workspace.day.setDate(QDate(2026,11,10));workspace.refresh()
+    assert workspace.current is None and not workspace.rows
+    before = module.store.connection.serialize()
+    workspace.on_task_change(saved.id,saved.tasks[0].id,'done')
+    assert module.store.connection.serialize() == before
+    assert module.store.get(saved.id).loading_date == ''
+    assert module.store.get(saved.id).tasks[0].state == 'pending'
 
 
 @pytest.mark.ocr_module
@@ -191,7 +213,8 @@ def test_worker_region_delivery_runs_only_on_gui_thread(qapp, assembled, samples
 
 
 @pytest.mark.menu_integration
-def test_menu_capture_cancel_and_native_pixels_keep_shipping_data(qapp, assembled, samples):
+@pytest.mark.native_capture
+def test_menu_capture_cancel_and_native_pixels_keep_shipping_data(qapp, native_capture_environment, assembled, samples):
     import ctypes
     from capture_verification import FixturePanel, fixture_image
     from screen_capture import WindowsCapture

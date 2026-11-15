@@ -2,6 +2,7 @@
 from calendar import monthrange
 from dataclasses import dataclass
 from datetime import date, timedelta
+from .colors import DEFAULT_COLOR, COLORS
 
 
 class CalendarError(Exception):
@@ -29,11 +30,14 @@ class Event:
     details: str = ''
     kind: str = 'once'
     weekday: int = 0
+    color_key: str = DEFAULT_COLOR
 
     def validate(self):
         if not isinstance(self.title,str) or not self.title.strip():
             raise CalendarError('일정명을 입력해 주세요.')
         if not isinstance(self.details,str):raise CalendarError('일정 내용을 글자로 입력해 주세요.')
+        if not isinstance(self.color_key,str) or self.color_key not in COLORS:
+            raise CalendarError('일정의 표시 색상을 다시 선택해 주세요.')
         return self.validate_timing()
 
     def validate_timing(self):

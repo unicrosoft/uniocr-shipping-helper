@@ -109,7 +109,7 @@ def test_owned_dialog_reopen_replaces_theme_without_style_growth(qapp,assembled)
 @pytest.mark.parametrize('state',['normal','warning','complete'])
 def test_painted_lists_keep_semantic_colors_and_blue_selection(qapp,assembled,theme,state):
     from PySide6.QtCore import QRect
-    from PySide6.QtGui import QImage,QPainter,QColor,QStandardItemModel,QStandardItem
+    from PySide6.QtGui import QImage,QPainter,QColor,QStandardItemModel,QStandardItem,QFontMetrics
     from PySide6.QtWidgets import QStyleOptionViewItem,QStyle
     from proof_queue_widgets import ReviewDelegate
     from shipping_store import Shipment
@@ -126,10 +126,28 @@ def test_painted_lists_keep_semantic_colors_and_blue_selection(qapp,assembled,th
     delegates=[w.daily_list.itemDelegate(),ReviewDelegate(w)]
     for delegate in delegates:
         delegate.setProperty('workspaceSelection',h.workspace_theme.selection)
-        option=QStyleOptionViewItem();option.rect=QRect(0,0,320,68);option.font=w.daily_list.font()
-        option.palette=w.daily_list.palette();option.state=QStyle.StateFlag.State_Selected
-        image=QImage(320,68,QImage.Format.Format_ARGB32);image.fill(QColor('#ff00ff'));painter=QPainter(image)
-        try:delegate.paint(painter,option,model.index(0,0))
-        finally:painter.end()
+        assert h.workspace_theme.name == theme
+        option=QStyleOptionViewItem();option.initFrom(w.daily_list)
+        option.font=w.daily_list.font();option.fontMetrics=QFontMetrics(option.font)
+        height=delegate.sizeHint(option,model.index(0,0)).height()
+        option.rect=QRect(0,0,320,height);option.state |= QStyle.StateFlag.State_Selected
+        def render():
+            image=QImage(320,height,QImage.Format.Format_ARGB32);image.fill(QColor('#ff00ff'));painter=QPainter(image)
+            try:delegate.paint(painter,option,model.index(0,0))
+            finally:painter.end()
+            return image
+        image=render()
         expected=h.workspace_theme.selection if state=='normal' else ('#5c4b22' if theme=='dark' else '#fff3c4') if state=='warning' else ('#383c42' if theme=='dark' else '#eef0f2')
-        assert image.pixelColor(160,61).name()==expected.lower()
+        # x=160,y=61 crosses warning text. Inspect the padding beyond the
+        # text/badge bounds, using the delegate's real warning-row height.
+        assert all(image.pixelColor(x,y).name()==expected.lower()
+                   for x in range(311,314) for y in range(height-13,height-10))
+        if state=='warning':
+            ink=QColor('#fff4ce' if theme=='dark' else '#503b13').rgba()
+            assert any(image.pixel(x,y)==ink for y in range(5,height-5) for x in range(8,309))
+        if state in ('warning','complete'):
+            option.state &= ~QStyle.StateFlag.State_Selected
+            unselected=render()
+            assert unselected.pixelColor(312,height-12).name()==expected.lower()
+            assert any(image.pixel(x,y)!=unselected.pixel(x,y)
+                       for x in range(1,4) for y in range(8,height-8))

@@ -100,3 +100,14 @@ def assembled(qapp, tmp_path):
         qapp.processEvents()
     for store in stores:
         store.close()
+
+
+@pytest.fixture
+def native_capture_environment(qapp,request):
+    # A virtual offscreen QScreen is not a Windows monitor. Do not turn a
+    # desktop API failure into a product failure or count this as a pass.
+    request.node.user_properties.append(('qt_platform',qapp.platformName()))
+    if sys.platform != 'win32' or qapp.platformName() != 'windows':
+        pytest.skip('Native capture requires Windows Qt + desktop; run scripts/test-native-capture.ps1. Not verified in this suite.')
+    request.node.user_properties.append(('actual_dpr',qapp.primaryScreen().devicePixelRatio()))
+    return qapp

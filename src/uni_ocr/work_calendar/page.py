@@ -63,6 +63,9 @@ class CalendarPage(QWidget):
         for listing in self.lists:listing.chosen.connect(self.choose);listing.toggled.connect(self.complete)
         self.mode.currentIndexChanged.connect(self.view_changed);self.date.dateChanged.connect(self.date_changed)
         self.apply_workspace_theme(self.theme);self.relayout();self.refresh();self.density.update();QTimer.singleShot(0,self.seed_ratios)
+        if getattr(store,'migration_backup',None):
+            self.message('달력 표시 색상을 사용할 수 있습니다. 이전 자료의 백업을 보관했습니다.')
+            self.status.setToolTip(str(store.migration_backup))
 
     @property
     def detail_panels(self):return (self.month_detail,self.week_detail,self.day_detail)

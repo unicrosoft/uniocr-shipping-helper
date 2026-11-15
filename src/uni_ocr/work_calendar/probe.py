@@ -59,6 +59,10 @@ def run(app,output,phase):
     class Startup:
         def read(self):return None
         def write(self,_):raise AssertionError('No startup writes in calendar QA')
+    from .color_verification import prepare_legacy,roundtrip
+    if phase=='create':
+        prepare_legacy(root/'calendar.sqlite3')
+        roundtrip(root/'color-backup-roundtrip',check)
     saved={}
     def observe(composition,guard):
         def drive():
@@ -72,6 +76,7 @@ def run(app,output,phase):
                 check(host.menu.select('calendar'),'calendar real module tab')
                 p=c.calendar;s=c.calendar_store
                 check(sum(spec.key=='calendar' for spec in host.menu.specs)==1,'one calendar tab only')
+                if phase=='create':check(s.migration_backup is not None,'actual lazy module migrates legacy calendar after backup')
                 if phase=='create':
                     # Registration through the actual toolbar and modal form.
                     failures=[]
@@ -80,6 +85,9 @@ def run(app,output,phase):
                         try:
                             check(isinstance(editor,EventEditor),'actual calendar registration dialog')
                             check(not editor.save_button.isEnabled(),'empty title blocks save')
+                            check(editor.colors.key=='blue','default color blue without mandatory selection')
+                            check(len(editor.colors.buttons)==7,'seven accessible swatches')
+                            editor.colors.buttons['yellow'].click()
                             editor.title.setText('미수 확인 및 보고 · 합성');editor.date.setDate(QDate(2026,1,15))
                             editor.kind.setCurrentIndex(editor.kind.findData('monthly'));editor.details.setPlainText('등록 원문\n실제 입금 상태와 별개인 일정 완료 체크')
                             capture(editor,'registration');editor.save_button.click()
@@ -92,13 +100,29 @@ def run(app,output,phase):
                                   Event('31일 점검 · 합성','2026-01-31',kind='monthly'),
                                   Event('주간 회의 · 합성','2026-11-09',kind='weekly',weekday=0),
                                   Event('한 번 일정 · 합성','2026-11-15','삭제 시험만 위한 자료')):s.add(event)
-                    for index in range(18):s.add(Event(f'일일 합성 업무 {index+1:02}','2026-11-09','긴 합성 내용\n'*8,kind='daily'))
+                    for index in range(18):s.add(Event(f'일일 합성 업무 {index+1:02}','2026-11-09','긴 합성 내용\n'*8,kind='daily',color_key=('yellow','pink','blue','green','purple','orange','gray')[index%7]))
                     p.date.setDate(QDate(2026,11,15));p.mode.setCurrentIndex(2);settle()
                     target=next(i for i in range(p.day_list.count()) if p.day_list.item(i).data(Qt.ItemDataRole.UserRole).event.kind=='monthly')
                     p.day_list.item(target).setCheckState(Qt.CheckState.Checked);settle()
                     complete=next(r for r in s.occurrences('2026-11-15','2026-11-15') if r.event.kind=='monthly')
                     check(complete.done and complete.completed_at,'UI completion saves selected occurrence')
                     check(not next(r for r in s.occurrences('2026-12-15','2026-12-15') if r.series==complete.series).done,'next month not auto completed')
+                    check(complete.event.color_key=='yellow','registration saves chosen yellow')
+                    p.date.setDate(QDate(2026,12,15));settle()
+                    p.choose(next(r for r in p.rows if r.series==complete.series))
+                    def color_form():
+                        editor=QApplication.activeModalWidget()
+                        try:
+                            check(editor.colors.key=='yellow' and not editor.dirty(),'edit reads existing color')
+                            editor.colors.buttons['blue'].click();check(editor.dirty(),'color-only edit protects unsaved input')
+                            capture(editor,'color-following-edit');editor.save_button.click()
+                        except Exception as exc:
+                            failures.append(str(exc))
+                            if editor:editor.done(0)
+                    QTimer.singleShot(80,color_form);p.edit_button.click();settle();check(not failures,'actual color following save')
+                    prior=next(r for r in s.occurrences('2026-11-15','2026-11-15') if r.series==complete.series)
+                    later=next(r for r in s.occurrences('2026-12-15','2026-12-15') if r.series==complete.series)
+                    check(prior.event.color_key=='yellow' and prior.completed_at==complete.completed_at and later.event.color_key=='blue','past yellow and completion time retained; December blue')
                     # Edit the February clamped occurrence, not its original anchor.
                     p.date.setDate(QDate(2026,2,28));settle()
                     index=next(i for i in range(p.day_list.count()) if p.day_list.item(i).data(Qt.ItemDataRole.UserRole).event.title=='31일 점검 · 합성')
@@ -186,7 +210,7 @@ def run(app,output,phase):
                 check(digest(c.store)==before_shipping and digest(c.journal_store)==before_journal,'calendar never changes shipping or journal data')
                 check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'shipping format 7')
                 check(c.journal_store.connection.execute('PRAGMA user_version').fetchone()[0]==1,'journal format 1')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==1,'separate calendar format 1')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==2,'separate calendar format 2')
                 saved.update(calendar=digest(s),shipping=before_shipping,journal=before_journal)
                 if phase=='create':(root/'expected.json').write_text(json.dumps(saved,indent=2),encoding='utf8')
             except Exception as exc:

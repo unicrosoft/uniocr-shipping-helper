@@ -1,0 +1,116 @@
+{
+  "scope": "UI prototype and source-only storage design; not implemented in product",
+  "base_commit": "0ee03b5a0b3663f50ff80367a59a4f50ea2d0aae",
+  "database_opened": false,
+  "database_migration_performed": false,
+  "product_code_changed": false,
+  "exe_built": false,
+  "schema_now": {
+    "calendar": 1,
+    "shipping": 7,
+    "journal": 1
+  },
+  "schema_proposal": {
+    "calendar": 2,
+    "approval_required": true
+  },
+  "results": [
+    {
+      "qt_scale": 100,
+      "actual_dpr": 1.0,
+      "comparison_captures": 36,
+      "prototype_checks": {
+        "dark_new_swatches": true,
+        "dark_new_save_inside": true,
+        "dark_edit_swatches": true,
+        "dark_edit_save_inside": true,
+        "dark_color_only_dirty": true,
+        "dark_preview_not_saved": true,
+        "dark_small_save_inside": true,
+        "dark_edit-completed_swatches": true,
+        "dark_edit-completed_save_inside": true,
+        "dark_row_select_not_complete": true,
+        "light_new_swatches": true,
+        "light_new_save_inside": true,
+        "light_edit_swatches": true,
+        "light_edit_save_inside": true,
+        "light_color_only_dirty": true,
+        "light_preview_not_saved": true,
+        "light_small_save_inside": true,
+        "light_edit-completed_swatches": true,
+        "light_edit-completed_save_inside": true,
+        "light_row_select_not_complete": true,
+        "synthetic_nov_yellow_dec_blue": true,
+        "legacy_default_blue": true,
+        "contrast_all_at_least_4_5": true,
+        "product_tracked_sources_unchanged": true
+      },
+      "failures": [],
+      "physical_screen_certified": false,
+      "qt_platform": "offscreen",
+      "tracked_source_hash_count": 649,
+      "wide_month_split_sizes": [
+        555,
+        370
+      ]
+    },
+    {
+      "qt_scale": 200,
+      "actual_dpr": 2.0,
+      "comparison_captures": 36,
+      "prototype_checks": {
+        "dark_new_swatches": true,
+        "dark_new_save_inside": true,
+        "dark_edit_swatches": true,
+        "dark_edit_save_inside": true,
+        "dark_color_only_dirty": true,
+        "dark_preview_not_saved": true,
+        "dark_small_save_inside": true,
+        "dark_edit-completed_swatches": true,
+        "dark_edit-completed_save_inside": true,
+        "dark_row_select_not_complete": true,
+        "light_new_swatches": true,
+        "light_new_save_inside": true,
+        "light_edit_swatches": true,
+        "light_edit_save_inside": true,
+        "light_color_only_dirty": true,
+        "light_preview_not_saved": true,
+        "light_small_save_inside": true,
+        "light_edit-completed_swatches": true,
+        "light_edit-completed_save_inside": true,
+        "light_row_select_not_complete": true,
+        "synthetic_nov_yellow_dec_blue": true,
+        "legacy_default_blue": true,
+        "contrast_all_at_least_4_5": true,
+        "product_tracked_sources_unchanged": true
+      },
+      "failures": [],
+      "physical_screen_certified": false,
+      "qt_platform": "offscreen",
+      "tracked_source_hash_count": 649,
+      "wide_month_split_sizes": [
+        555,
+        370
+      ]
+    }
+  ],
+  "contrast_ratios": {
+    "노랑": 10.53,
+    "분홍": 7.71,
+    "파랑": 7.51,
+    "초록": 9.17,
+    "보라": 7.21,
+    "주황": 8.62,
+    "회색": 8.84
+  },
+  "rendered_palette_pixel_checks": "all 7 pastel RGBs and dark text pixels confirmed on title rows for dark/light at DPR1/2",
+  "unverified": [
+    "persistent color storage and reopening",
+    "schema migration or rollback",
+    "old/new integrated backup and restore compatibility",
+    "actual EXE/native-window screenshot",
+    "physical Windows DPI changes/mixed DPI",
+    "other PC or security/IME environment",
+    "calendar full product regression"
+  ]
+}

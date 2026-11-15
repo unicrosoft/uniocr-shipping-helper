@@ -3,6 +3,7 @@ from dataclasses import asdict
 from PySide6.QtCore import Qt,QDate
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QFormLayout,QLineEdit,QPlainTextEdit,
     QDateEdit,QComboBox,QDialogButtonBox,QMessageBox,QLabel,QScrollArea,QWidget)
+from .color_picker import ColorPicker
 from .rules import CalendarError,Event,KINDS,WEEKDAYS,description,first_date
 
 
@@ -41,9 +42,11 @@ class EventEditor(QDialog):
         self.kind.setCurrentIndex(self.kind.findData(event.kind))
         self.weekday=QComboBox();self.weekday.addItems(WEEKDAYS);self.weekday.setCurrentIndex(event.weekday);self.weekday.setAccessibleName('매주 반복 요일')
         self.details=QPlainTextEdit(event.details);self.details.setAccessibleName('일정 상세 내용');self.details.setMinimumHeight(140)
+        self.colors=ColorPicker(event.color_key,self.theme,title=event.title,done=bool(item and item.done))
+        self.title.textChanged.connect(self.colors.set_title)
         self.rule_text=QLabel();self.rule_text.setWordWrap(True)
         form.addRow('일정명 *',self.title);form.addRow('기준 날짜 *',self.date)
-        form.addRow('반복',self.kind);form.addRow('요일',self.weekday);form.addRow(self.rule_text)
+        form.addRow('반복',self.kind);form.addRow('요일',self.weekday);form.addRow('표시 색상',self.colors);form.addRow(self.rule_text)
         form.addRow('내용',self.details);area.setWidget(form_widget);outer.addWidget(area,1)
         self.status=QLabel();self.status.setWordWrap(True);self.status.setAccessibleName('일정 저장 안내');outer.addWidget(self.status)
         buttons=QDialogButtonBox(QDialogButtonBox.StandardButton.Save|QDialogButtonBox.StandardButton.Cancel)
@@ -53,10 +56,11 @@ class EventEditor(QDialog):
         self.title.textChanged.connect(self.update_rule);self.kind.currentIndexChanged.connect(self.update_rule)
         self.date.dateChanged.connect(self.update_rule);self.weekday.currentIndexChanged.connect(self.update_rule)
         self.original=asdict(self.value());self.update_rule()
-        for a,b in zip((self.title,self.date,self.kind,self.weekday,self.details),(self.date,self.kind,self.weekday,self.details,self.save_button)):QWidget.setTabOrder(a,b)
+        tab=(self.title,self.date,self.kind,self.weekday,*self.colors.buttons.values(),self.details,self.save_button)
+        for a,b in zip(tab,tab[1:]):QWidget.setTabOrder(a,b)
 
     def value(self):
-        return Event(self.title.text(),self.date.date().toString(Qt.DateFormat.ISODate),self.details.toPlainText(),self.kind.currentData(),self.weekday.currentIndex())
+        return Event(self.title.text(),self.date.date().toString(Qt.DateFormat.ISODate),self.details.toPlainText(),self.kind.currentData(),self.weekday.currentIndex(),self.colors.key)
 
     def dirty(self):return asdict(self.value())!=self.original
 

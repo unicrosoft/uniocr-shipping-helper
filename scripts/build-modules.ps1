@@ -1,6 +1,6 @@
 param([string]$Name = '',[ValidateSet('menu','ocr','shipping')][string[]]$Modules=@('menu','ocr','shipping'))
 . (Join-Path $PSScriptRoot 'common.ps1')
-if (-not $Name) { $Name='Workdori-modules-0.2.27-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff') }
+if (-not $Name) { $Name='Workdori-modules-0.2.28-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff') }
 if (-not $Modules.Count -or @($Modules | Select-Object -Unique).Count -ne $Modules.Count) { throw 'Choose distinct module modes.' }
 if ($Name -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$') { throw 'Use a simple release folder name.' }
 $destination = Join-Path $ProjectRoot ('releases/' + $Name)
@@ -19,7 +19,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Source manifest failed.' }
     $env:PYINSTALLER_CONFIG_DIR = Join-Path $ProjectRoot ('.local/pyinstaller-config/modules-' + $run.Id)
     $names = @{ menu='Workdori'; ocr='UniOCR-module'; shipping='ShippingHelper-module' }
-    $products = @{ menu='업무돌이-0.2.27.exe'; ocr='UniOCR-모듈-0.2.27.exe'; shipping='출고도우미-3.50.exe' }
+    $products = @{ menu='업무돌이-0.2.28.exe'; ocr='UniOCR-모듈-0.2.28.exe'; shipping='출고도우미-3.50.exe' }
     $artifacts = @()
     foreach ($mode in $Modules) {
         $env:UNI_MODULE_BUILD = $mode

@@ -124,7 +124,7 @@ def run(app, output, phase):
                     proof_storage.add(m.store,record,'statement',[ProofFile('synthetic.png','image/png',data,hashlib.sha256(data).hexdigest())])
                     todo=m.journal_store.add_todo('보관할 할 일');m.journal_store.set_done(todo,True)
                     m.journal_store.add_entry('2026-11-13','보관할 일지 원문')
-                    m.calendar_store.add(Event('말일 일정','2026-01-31',kind='monthly'))
+                    m.calendar_store.add(Event('말일 일정','2026-01-31',kind='monthly',color_key='purple'))
                     occurrence=m.calendar_store.occurrences('2026-02-28','2026-02-28')[0]
                     m.calendar_store.set_done(occurrence,True)
                     expected['before']=database_hashes()

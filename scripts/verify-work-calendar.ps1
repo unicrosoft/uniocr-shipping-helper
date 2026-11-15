@@ -31,7 +31,7 @@ try {
             Write-Output ('Calendar EXE '+$scale+'x '+$phase+': '+$report.checks.Count+' checks passed')
         }
     }
-    $scope='Approved calendar UI with real SQLite persistence: separate month list/detail and fixed actions, seven horizontal week columns with independent scroll and bounded folding detail, two-line day title and full literal document, native check/select separation, date reset and same-day scroll retention, explicit recurring edit/delete preserving prior completed history, empty/one/24+ records, save failure, retained module tabs/journal draft, dark/light, native 1920x1080 and 640x480, Qt 100/200, fresh process verifies checked/reopened states and timestamps, DB7/journal DB1/calendar DB1 preservation. No full OCR/capture/tray regression claim.'
+    $scope='Approved calendar UI with real SQLite persistence: separate month list/detail and fixed actions, seven horizontal week columns with independent scroll and bounded folding detail, two-line day title and full literal document, native check/select separation, date reset and same-day scroll retention, explicit recurring edit/delete preserving prior completed history, empty/one/24+ records, save failure, retained module tabs/journal draft, dark/light, native 1920x1080 and 640x480, Qt 100/200, fresh process verifies checked/reopened states and timestamps, DB7/journal DB1/calendar DB2 preservation. No full OCR/capture/tray regression claim.'
     @{passed=$true;scope=$scope;results=$results} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $run.Directory 'summary.json') -Encoding utf8
     $manifest.verified=$true;$artifact.verified=$true
     $manifest | Add-Member -NotePropertyName verification_scope -NotePropertyValue $scope -Force

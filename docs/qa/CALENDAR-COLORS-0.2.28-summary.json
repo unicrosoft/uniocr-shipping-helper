@@ -1,0 +1,211 @@
+{
+  "version": "0.2.28",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "archive_container_version": 1,
+  "base_commit": "0ee03b5a0b3663f50ff80367a59a4f50ea2d0aae",
+  "exe": {
+    "file": "업무돌이-0.2.28.exe",
+    "bytes": 175662611,
+    "sha256": "901538e20dcdb41c2e283d12a02cbc6d117f066342574934cff331c2ae96a807",
+    "build_source_files_matched": 539,
+    "old_release_unchanged": true
+  },
+  "automatic_tests": {
+    "calendar_qt100": {
+      "passed": 116,
+      "failed": 0
+    },
+    "calendar_qt200": {
+      "passed": 116,
+      "failed": 0
+    },
+    "common_backup": {
+      "passed": 41,
+      "failed": 0,
+      "warnings": 1,
+      "warning_reason": "intentional duplicate ZIP member rejection fixture"
+    },
+    "runtime_offscreen": {
+      "passed": 79,
+      "failed": 4,
+      "baseline_reproduced": 3,
+      "environment_incompatible_native_capture": 1,
+      "all_passed": false
+    }
+  },
+  "exe_results": [
+    {
+      "scope": "calendar",
+      "qt_scale": 1,
+      "phase": "create",
+      "checks": 253,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/calendar-exe-20261115-200430-360/scale-1/create.json",
+      "month_layout_status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      }
+    },
+    {
+      "scope": "calendar",
+      "qt_scale": 1,
+      "phase": "reopen",
+      "checks": 19,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/calendar-exe-20261115-200430-360/scale-1/reopen.json",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      }
+    },
+    {
+      "scope": "calendar",
+      "qt_scale": 2,
+      "phase": "create",
+      "checks": 251,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/calendar-exe-20261115-200430-360/scale-2/create.json",
+      "month_layout_status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      }
+    },
+    {
+      "scope": "calendar",
+      "qt_scale": 2,
+      "phase": "reopen",
+      "checks": 19,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/calendar-exe-20261115-200430-360/scale-2/reopen.json",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      }
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 1,
+      "phase": "create",
+      "checks": 30,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-1/create.json"
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 1,
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-1/reopen.json"
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 1,
+      "phase": "returned",
+      "checks": 5,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-1/returned.json"
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 2,
+      "phase": "create",
+      "checks": 30,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-2/create.json"
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 2,
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-2/reopen.json"
+    },
+    {
+      "scope": "common-backup",
+      "qt_scale": 2,
+      "phase": "returned",
+      "checks": 5,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/common-backup-exe-20261115-200540-284/scale-2/returned.json"
+    },
+    {
+      "scope": "workspace",
+      "qt_scale": 1,
+      "phase": "result",
+      "checks": 104,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/workspace-exe-20261115-200856-956/scale-1/result.json"
+    },
+    {
+      "scope": "workspace",
+      "qt_scale": 2,
+      "phase": "result",
+      "checks": 104,
+      "passed": true,
+      "frozen": true,
+      "errors": [],
+      "report": "verification/workspace-exe-20261115-200856-956/scale-2/result.json"
+    }
+  ],
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "old_calendar_archives_readable_without_migration_during_inspection": true,
+  "old_and_new_calendar_archive_restore_and_data_comparison_in_frozen_exe": true,
+  "verified_format1_before_migration_backup": true,
+  "migration_failure_rollback_and_process_interruption_verified": true,
+  "wal_committed_rows_preserved": true,
+  "all_repository_tests_passed": false,
+  "unverified": [
+    "other physical PC",
+    "Python-uninstalled clean PC",
+    "actual Windows scale switching or mixed DPI",
+    "large actual business DB or long running operation",
+    "full independent library suites",
+    "native capture drag on this patch"
+  ],
+  "new_zip_created": false,
+  "git_commit_or_push_performed": false
+}

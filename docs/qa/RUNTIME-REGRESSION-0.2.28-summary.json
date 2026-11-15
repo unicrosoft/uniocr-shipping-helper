@@ -1,0 +1,166 @@
+{
+  "date": "2026-11-15",
+  "product": "Workdori 0.2.28 / Shipping 3.50",
+  "scope": "Regression checker and execution environment only; no product change.",
+  "original_four": {
+    "checklist": "fixture omitted schedule and acted without selected shipment",
+    "capture": "virtual offscreen QScreen has no native Windows monitor",
+    "warning_dark": "pixel sample hit foreground text",
+    "warning_light": "pixel sample hit foreground text"
+  },
+  "reports": {
+    "before_targeted": {
+      "tests": 7,
+      "passed": 4,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-before.xml"
+    },
+    "native_before": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-native-before.xml"
+    },
+    "after_targeted_qt100": {
+      "tests": 9,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "report": ".local/regression4-after.xml"
+    },
+    "full_runtime_qt100": {
+      "tests": 84,
+      "passed": 83,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "report": ".local/regression4-full-offscreen.xml"
+    },
+    "after_targeted_qt200": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-targeted200.xml"
+    },
+    "calendar_db2": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-db2.xml"
+    },
+    "backup_first": {
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-backup.xml"
+    },
+    "backup_repeat_workspace": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-backup-repeat1.xml"
+    },
+    "backup_repeat_temp": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/regression4-backup-temp.xml"
+    }
+  },
+  "native_windows": [
+    {
+      "qt_scale": 1,
+      "actual_dpr": 1.0,
+      "platform": "windows",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "verification/native-capture-runtime-20261115-202126-198/scale-1/pytest.xml"
+    },
+    {
+      "qt_scale": 2,
+      "actual_dpr": 2.0,
+      "platform": "windows",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "verification/native-capture-runtime-20261115-202126-198/scale-2/pytest.xml"
+    }
+  ],
+  "extra_observation": {
+    "status": "unresolved_cause",
+    "operation": "workspace_backup.restore._finish directory rename",
+    "error": "Windows WinError 5 once",
+    "retests": "two fresh paths passed without product changes; not evidence of root cause resolution",
+    "before_restore_archive_valid": true,
+    "rollback_content_matches": {
+      "shipping": true,
+      "journal": true,
+      "calendar": true,
+      "settings": true
+    },
+    "pending_restore_journals": 0,
+    "calendar_format": 2
+  },
+  "build_audit": {
+    "product_hashed_files": 384,
+    "product_mismatches": [],
+    "changed_unbundled_manifest_entries": [
+      "modules/runtime/pytest.ini",
+      "modules/runtime/tests/conftest.py",
+      "modules/runtime/tests/test_actual_modules.py",
+      "modules/runtime/tests/test_unified_presentation.py"
+    ],
+    "exe_sha256": "901538e20dcdb41c2e283d12a02cbc6d117f066342574934cff331c2ae96a807",
+    "failed_trial": {
+      "before_restore_archive_valid": true,
+      "rollback_content_matches": {
+        "shipping": true,
+        "journal": true,
+        "calendar": true,
+        "settings": true
+      },
+      "pending_restore_journals": 0,
+      "calendar_format": 2
+    }
+  },
+  "real_business_database_used": false,
+  "real_documents_used": false,
+  "personal_settings_used": false,
+  "formats": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "new_exe_built": false,
+  "unverified": [
+    "other physical PC",
+    "Python-free clean PC",
+    "actual Windows scaling switch",
+    "mixed DPI/multiple monitors",
+    "production business data",
+    "large/long running workloads",
+    "full independent library suites",
+    "cause of isolated backup rename access denial"
+  ],
+  "report": "docs/RUNTIME-REGRESSION-0.2.28-FOLLOWUP.md"
+}

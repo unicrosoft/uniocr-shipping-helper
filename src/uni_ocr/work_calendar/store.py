@@ -7,8 +7,7 @@ from pathlib import Path
 import sqlite3
 from .rules import CalendarError, Event, day, dates, occurs
 
-APPLICATION_ID=0x57444341  # WDCA
-FORMAT=1
+from .schema import APPLICATION_ID, FORMAT, SCHEMA, validate_schema
 
 
 def default_path():
@@ -34,17 +33,11 @@ class Occurrence:
     def key(self):return self.series,self.date
 
 
-SCHEMA={
-    'series':('id','revision','created_at'),
-    'versions':('id','series_id','title','details','anchor','kind','weekday','valid_from','valid_until'),
-    'completions':('series_id','day','done','completed_at','updated_at','snapshot'),
-    'changes':('id','series_id','operation','changed_at','before_json','after_json'),
-}
 
 
 class CalendarStore:
     def __init__(self,path):
-        self.path=Path(path).absolute();self.connection=None;self.missing_day='last_day'
+        self.path=Path(path).absolute();self.connection=None;self.missing_day='last_day';self.migration_backup=None
         try:
             self.path.parent.mkdir(parents=True,exist_ok=True)
             self.connection=sqlite3.connect(self.path,timeout=1)
@@ -57,17 +50,16 @@ class CalendarStore:
                 names={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
                 if app==0 and version==0 and not names:
                     c.execute('CREATE TABLE series(id INTEGER PRIMARY KEY AUTOINCREMENT,revision INTEGER NOT NULL,created_at TEXT NOT NULL)')
-                    c.execute('CREATE TABLE versions(id INTEGER PRIMARY KEY AUTOINCREMENT,series_id INTEGER NOT NULL REFERENCES series(id),title TEXT NOT NULL,details TEXT NOT NULL,anchor TEXT NOT NULL,kind TEXT NOT NULL,weekday INTEGER NOT NULL,valid_from TEXT NOT NULL,valid_until TEXT)')
+                    c.execute("CREATE TABLE versions(id INTEGER PRIMARY KEY AUTOINCREMENT,series_id INTEGER NOT NULL REFERENCES series(id),title TEXT NOT NULL,details TEXT NOT NULL,anchor TEXT NOT NULL,kind TEXT NOT NULL,weekday INTEGER NOT NULL,valid_from TEXT NOT NULL,valid_until TEXT,color_key TEXT NOT NULL DEFAULT 'blue' CHECK(color_key IN ('yellow','pink','blue','green','purple','orange','gray')))")
                     c.execute('CREATE INDEX versions_window ON versions(valid_from,valid_until)')
                     c.execute('CREATE TABLE completions(series_id INTEGER NOT NULL REFERENCES series(id),day TEXT NOT NULL,done INTEGER NOT NULL CHECK(done IN (0,1)),completed_at TEXT NOT NULL,updated_at TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(series_id,day))')
                     c.execute('CREATE INDEX completions_day ON completions(day)')
                     c.execute('CREATE TABLE changes(id INTEGER PRIMARY KEY AUTOINCREMENT,series_id INTEGER NOT NULL REFERENCES series(id),operation TEXT NOT NULL,changed_at TEXT NOT NULL,before_json TEXT NOT NULL,after_json TEXT NOT NULL)')
                     c.execute(f'PRAGMA application_id={APPLICATION_ID}');c.execute(f'PRAGMA user_version={FORMAT}')
-                elif app!=APPLICATION_ID or version!=FORMAT or names!=set(SCHEMA):
-                    raise CalendarError('달력 자료로 열 수 없는 파일입니다. 기존 파일은 변경하지 않았습니다.')
-                for table,columns in SCHEMA.items():
-                    if tuple(r[1] for r in c.execute('PRAGMA table_info('+table+')'))!=columns:
-                        raise CalendarError('달력 자료 구조를 확인할 수 없습니다. 기존 자료는 변경하지 않았습니다.')
+                elif app==APPLICATION_ID and version==1:
+                    from .migration import upgrade
+                    self.migration_backup=upgrade(c,self.path)
+                validate_schema(c)
         except (sqlite3.Error,OSError,CalendarError) as exc:
             self.close()
             if isinstance(exc,CalendarError):raise
@@ -95,8 +87,8 @@ class CalendarStore:
         except sqlite3.Error:raise CalendarError('달력 일정을 불러오지 못했습니다. 입력은 유지됩니다. 잠시 후 다시 시도해 주세요.') from None
 
     def _version(self,c,series,event,first):
-        return c.execute('INSERT INTO versions(series_id,title,details,anchor,kind,weekday,valid_from,valid_until) VALUES(?,?,?,?,?,?,?,NULL)',
-                         (series,event.title,event.details,event.anchor,event.kind,event.weekday,first)).lastrowid
+        return c.execute('INSERT INTO versions(series_id,title,details,anchor,kind,weekday,valid_from,valid_until,color_key) VALUES(?,?,?,?,?,?,?,NULL,?)',
+                         (series,event.title,event.details,event.anchor,event.kind,event.weekday,first,event.color_key)).lastrowid
 
     def _history(self,c,series,operation,before,after):
         c.execute('INSERT INTO changes(series_id,operation,changed_at,before_json,after_json) VALUES(?,?,?,?,?)',
@@ -118,7 +110,7 @@ class CalendarStore:
         states={(r['series_id'],r['day']):r for r in self._read('SELECT c.*,s.revision current_revision FROM completions c JOIN series s ON s.id=c.series_id WHERE c.day>=? AND c.day<=?',(first,last))}
         result={}
         for row in versions:
-            event=Event(row['title'],row['anchor'],row['details'],row['kind'],row['weekday']).validate()
+            event=Event(row['title'],row['anchor'],row['details'],row['kind'],row['weekday'],row['color_key']).validate()
             begin=max(first,row['valid_from']);end=min(last,row['valid_until'] or last)
             if begin>end:continue  # Retired versions remain stored, not projected.
             for value in dates(event,begin,end,missing_day=self.missing_day):
@@ -145,7 +137,7 @@ class CalendarStore:
         rows=c.execute('SELECT * FROM versions WHERE id=? AND series_id=?',(item.version,item.series)).fetchall()
         if not rows:raise CalendarError('선택한 일정을 다시 확인해 주세요.')
         version=dict(rows[0])
-        expected=Event(version['title'],version['anchor'],version['details'],version['kind'],version['weekday'])
+        expected=Event(version['title'],version['anchor'],version['details'],version['kind'],version['weekday'],version['color_key'])
         if expected!=item.event or not occurs(expected,item.date,missing_day=self.missing_day):
             raise CalendarError('선택한 일정의 내용이 변경되었습니다. 달력 목록에서 다시 선택해 주세요.')
         return version

@@ -4,6 +4,7 @@ from PySide6.QtGui import QColor,QTextCursor,QTextCharFormat,QTextBlockFormat
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPushButton,QLabel,QTextBrowser
 from ui_layout import ElidingLabel
 from .rules import description
+from .colors import COLORS,NAMES,TITLE_INK
 
 
 class OccurrenceDetail(QWidget):
@@ -78,7 +79,7 @@ class OccurrenceDetail(QWidget):
         if item is None:
             self.document.setPlainText('일정을 선택하면 원문 제목과 상세 내용을 확인할 수 있습니다.')
             self.document.setToolTip('')
-            if self.weekly:self.summary.setText('선택한 일정 없음');self.state.clear()
+            if self.weekly:self.summary.setText('선택한 일정 없음');self.summary.setStyleSheet('');self.state.clear()
             return
         state=('완료: '+item.completed_at.replace('T',' ')[:16] if item.done else '미완료')+(' · 완료 기록 보존' if item.archived else '')
         # Insert literal text, never parse a user title/body as HTML or rewrite the stored value.
@@ -86,11 +87,13 @@ class OccurrenceDetail(QWidget):
         def format_text(size,color,bold=False):
             value=QTextCharFormat();value.setFontFamilies(['Malgun Gothic']);value.setFontPointSize(size*72/96)
             value.setForeground(QColor(color));value.setFontWeight(600 if bold else 400);return value
-        title_format=format_text(18,theme.text,True);meta_format=format_text(12,theme.muted);body_format=format_text(14,theme.text)
+        title_format=format_text(18,TITLE_INK,True);title_format.setBackground(QColor(COLORS[item.event.color_key]));meta_format=format_text(12,theme.muted);body_format=format_text(14,theme.text)
         cursor.insertText(item.event.title,title_format)
         block=QTextBlockFormat();block.setTopMargin(10)
         cursor.insertBlock(block,meta_format);cursor.insertText(item.date+' · '+description(item.event),meta_format)
-        cursor.insertBlock(QTextBlockFormat(),meta_format);cursor.insertText(state,meta_format)
+        cursor.insertBlock(QTextBlockFormat(),meta_format);cursor.insertText(state+' · 표시 색상: '+NAMES[item.event.color_key],meta_format)
         cursor.insertBlock(QTextBlockFormat(),body_format);cursor.insertText('\n'+item.event.details,body_format)
         self.document.setToolTip(item.event.title);self.document.verticalScrollBar().setValue(position)
-        if self.weekly:self.summary.setText(item.event.title);self.summary.setToolTip(item.event.title);self.state.setText('완료' if item.done else '미완료')
+        if self.weekly:
+            self.summary.setText(item.event.title);self.summary.setToolTip(item.event.title);self.state.setText('완료' if item.done else '미완료')
+            self.summary.setStyleSheet(f'background:{COLORS[item.event.color_key]};color:{TITLE_INK};padding:2px 4px;border-radius:3px;')

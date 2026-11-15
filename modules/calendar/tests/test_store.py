@@ -120,7 +120,7 @@ def test_invalid_input_never_creates_records(store,values):
     assert store.occurrences('2026-11-01','2026-11-30')==[]
 
 
-@pytest.mark.parametrize('version,app',[(7,1234),(1,0x57444A52),(2,APPLICATION_ID)])
+@pytest.mark.parametrize('version,app',[(7,1234),(1,0x57444A52),(2,APPLICATION_ID),(FORMAT+1,APPLICATION_ID),(1,APPLICATION_ID)])
 def test_foreign_and_future_formats_are_refused_without_modification(tmp_path,version,app):
     path=tmp_path/'foreign.db'
     with sqlite3.connect(path) as c:

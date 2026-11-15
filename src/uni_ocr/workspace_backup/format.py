@@ -45,8 +45,11 @@ def validate(path, role, stop=None):
         if c.execute('PRAGMA quick_check').fetchall() != [('ok',)] or c.execute('PRAGMA foreign_key_check').fetchone():
             raise BackupError('보관 자료의 무결성을 확인하지 못했습니다.')
         if role == 'calendar':
-            from work_calendar.store import APPLICATION_ID, FORMAT, SCHEMA
-            expected = SCHEMA
+            from work_calendar.schema import validate_schema
+            from work_calendar.rules import CalendarError
+            try:validate_schema(c,allow_legacy=True)
+            except CalendarError as exc:raise BackupError(str(exc)) from None
+            return
         else:
             from work_journal.store import APPLICATION_ID, FORMAT
             expected = dict(todos=('id','text','done','created_at','updated_at'),
