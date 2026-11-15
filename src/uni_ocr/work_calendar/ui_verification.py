@@ -124,6 +124,8 @@ def verify(page,host,root,phase,check,capture,settle):
             if mode==1:
                 check(p.week.horizontalScrollBar().maximum()>0 and len({w.parentWidget().y() for w in p.week.columns})==1,'small week still horizontal seven columns')
                 p.week_detail.fold.click();settle();capture(host,'approved-'+theme+'-small-week-collapsed');p.week_detail.fold.click();settle()
+        from .density_verification import verify as verify_density
+        layout_samples.append(verify_density(p,host,theme,check,capture,settle))
     expected={'ids':{'done':ids['5'],'reopened':ids['6']},'states':{name:asdict(current(series)) for name,series in {'done':ids['5'],'reopened':ids['6']}.items()},'repeat_id':repeat_id,'past_stamp':past_stamp}
     (root/'approved-state.json').write_text(json.dumps(expected,ensure_ascii=False,indent=2),encoding='utf8')
     return layout_samples

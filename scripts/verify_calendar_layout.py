@@ -49,7 +49,7 @@ def main():
     if (args.surface == 'controlled') != (platform == 'offscreen'):
         raise ValueError('Requested surface and actual Qt platform differ.')
     ui_paths = ['src/uni_ocr/work_calendar/' + name + '.py'
-                for name in ('page', 'views', 'detail', 'editor', 'store', 'rules')]
+                for name in ('page', 'views', 'detail', 'editor', 'store', 'rules', 'density')]
     fingerprints = {p: hashlib.sha256((project / p).read_bytes()).hexdigest() for p in ui_paths}
     samples = []
 

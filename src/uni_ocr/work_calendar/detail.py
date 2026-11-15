@@ -16,7 +16,7 @@ class OccurrenceDetail(QWidget):
         self.setObjectName('calendarDetail');self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True)
         self.setMinimumSize(0,0)
         outer=QVBoxLayout(self);outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
-        heading=QHBoxLayout();heading.setSpacing(8)
+        heading=QHBoxLayout();heading.setSpacing(8);self.heading=heading;self.compact=False
         self.edit=QPushButton('수정');self.delete=QPushButton('삭제')
         self.edit.clicked.connect(self.edit_requested);self.delete.clicked.connect(self.delete_requested)
         if weekly:
@@ -26,7 +26,7 @@ class OccurrenceDetail(QWidget):
             heading.addWidget(self.fold);heading.addWidget(self.summary,1);heading.addWidget(self.state)
             heading.addWidget(self.edit);heading.addWidget(self.delete)
         else:
-            caption=QLabel('선택 일정 상세');caption.setObjectName('calendarSection')
+            caption=QLabel('선택 일정 상세');caption.setObjectName('calendarSection');self.caption=caption
             heading.addWidget(caption);heading.addStretch()
         outer.addLayout(heading)
         self.document=QTextBrowser();self.document.setOpenLinks(False);self.document.setOpenExternalLinks(False)
@@ -36,9 +36,30 @@ class OccurrenceDetail(QWidget):
             row=QHBoxLayout();row.setContentsMargins(0,0,0,0)
             row.addStretch();row.addWidget(self.document);row.addStretch();outer.addLayout(row,1)
         else:
-            outer.addWidget(self.document,1);actions=QHBoxLayout();actions.addStretch()
+            outer.addWidget(self.document,1);actions=QHBoxLayout();actions.addStretch();self.actions=actions
             actions.addWidget(self.edit);actions.addWidget(self.delete);outer.addLayout(actions)
         self.edit.setEnabled(False);self.delete.setEnabled(False)
+
+    def set_compact(self,compact):
+        if self.weekly or self.compact==compact:return
+        self.compact=compact;outer=self.layout()
+        if compact:
+            outer.removeItem(self.heading);self.heading.removeWidget(self.caption)
+            self.actions.insertWidget(0,self.caption)
+            outer.setContentsMargins(8,6,8,6);outer.setSpacing(4)
+        else:
+            self.actions.removeWidget(self.caption);self.heading.insertWidget(0,self.caption)
+            outer.insertLayout(0,self.heading)
+            outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
+
+    def sync_minimum(self):
+        if self.weekly:return
+        self.setMinimumHeight(0)
+        if self.compact:
+            # QSplitter's smart minimum can be a few pixels below its legal
+            # handle range after a style change. Keep the real content minimum.
+            self.ensurePolished();self.layout().activate()
+            self.setMinimumHeight(self.minimumSizeHint().height())
 
     def resizeEvent(self,event):
         super().resizeEvent(event)

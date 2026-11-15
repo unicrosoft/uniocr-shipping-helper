@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-15",
+  "version": "0.2.27",
+  "shipping_version": "3.50",
+  "baseline_commit": "999883814f94def830f9b66f1ad359b6faed93b9",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "business_database_used": false,
+  "personal_settings_used": false,
+  "original_documents_used": false,
+  "original_exe_zip_unchanged": true,
+  "release": "releases/Workdori-0.2.27-calendar-space-final",
+  "exe": "업무돌이-0.2.27.exe",
+  "exe_sha256": "4a17c780280975297b58f45ae106bfa13431fda5fe5f663746ef5b2f27bf68fe",
+  "source_manifest_files": 531,
+  "source_manifest_matches": true,
+  "strict_ratio": {
+    "lower_exclusive": 0.57,
+    "upper_exclusive": 0.63,
+    "initial_list_detail": [
+      60,
+      40
+    ]
+  },
+  "unit": [
+    {
+      "scale": 100,
+      "passed": 98,
+      "existing": 87,
+      "new_regressions": 11,
+      "report": ".local/calendar-density-test-100-release.xml",
+      "platform": "offscreen"
+    },
+    {
+      "scale": 200,
+      "passed": 98,
+      "existing": 87,
+      "new_regressions": 11,
+      "report": ".local/calendar-density-test-200-release.xml",
+      "platform": "offscreen"
+    }
+  ],
+  "layout_profiles": [
+    {
+      "profile": "controlled-1",
+      "actual_qt_scale": 1.0,
+      "available_logical_screen": [
+        0,
+        0,
+        800,
+        800
+      ],
+      "status_counts": {
+        "pass": 402,
+        "fail": 0,
+        "space_constraint": 6,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "all_applicable_passed": false,
+      "report": "verification/calendar-density-layout-release-20261115/controlled-1/result.json"
+    },
+    {
+      "profile": "controlled-2",
+      "actual_qt_scale": 2.0,
+      "available_logical_screen": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "status_counts": {
+        "pass": 402,
+        "fail": 0,
+        "space_constraint": 6,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "all_applicable_passed": false,
+      "report": "verification/calendar-density-layout-release-20261115/controlled-2/result.json"
+    },
+    {
+      "profile": "native-1",
+      "actual_qt_scale": 1.0,
+      "available_logical_screen": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "status_counts": {
+        "pass": 438,
+        "fail": 0,
+        "space_constraint": 6,
+        "not_applicable": 24,
+        "not_run": 0
+      },
+      "all_applicable_passed": false,
+      "report": "verification/calendar-density-layout-release-20261115/native-1/result.json"
+    },
+    {
+      "profile": "native-2",
+      "actual_qt_scale": 2.0,
+      "available_logical_screen": [
+        0,
+        0,
+        960,
+        516
+      ],
+      "status_counts": {
+        "pass": 70,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 8,
+        "not_run": 30
+      },
+      "all_applicable_passed": false,
+      "report": "verification/calendar-density-layout-release-20261115/native-2/result.json"
+    }
+  ],
+  "exe_runs": [
+    {
+      "scale": 1,
+      "kind": "calendar",
+      "phase": "create",
+      "passed": true,
+      "frozen": true,
+      "checks": 237,
+      "report": "verification/calendar-exe-20261115-181610-308/scale-1/create.json",
+      "month_layout_status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      }
+    },
+    {
+      "scale": 1,
+      "kind": "calendar",
+      "phase": "reopen",
+      "passed": true,
+      "frozen": true,
+      "checks": 19,
+      "report": "verification/calendar-exe-20261115-181610-308/scale-1/reopen.json",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      }
+    },
+    {
+      "scale": 1,
+      "kind": "workspace",
+      "passed": true,
+      "frozen": true,
+      "checks": 104,
+      "report": "verification/workspace-exe-20261115-181715-572/scale-1/result.json"
+    },
+    {
+      "scale": 2,
+      "kind": "calendar",
+      "phase": "create",
+      "passed": true,
+      "frozen": true,
+      "checks": 235,
+      "report": "verification/calendar-exe-20261115-181610-308/scale-2/create.json",
+      "month_layout_status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      }
+    },
+    {
+      "scale": 2,
+      "kind": "calendar",
+      "phase": "reopen",
+      "passed": true,
+      "frozen": true,
+      "checks": 19,
+      "report": "verification/calendar-exe-20261115-181610-308/scale-2/reopen.json",
+      "month_layout_status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      }
+    },
+    {
+      "scale": 2,
+      "kind": "workspace",
+      "passed": true,
+      "frozen": true,
+      "checks": 104,
+      "report": "verification/workspace-exe-20261115-181715-572/scale-2/result.json"
+    }
+  ],
+  "all_requested_layout_conditions_passed": false,
+  "native_200_wide_physical_display_verified": false,
+  "initial_failures_retained": [
+    ".local/calendar-density-test-100-initial.xml",
+    "verification/calendar-density-layout-20261115/summary.json",
+    ".local/calendar-density-minimum-fix.log"
+  ],
+  "intermediate_source_checks": {
+    "qt100_create": 233,
+    "qt200_create": 231,
+    "reopen_each": 19,
+    "final_exe_contains_later_size_fix": true
+  },
+  "screenshots": [
+    "verification/calendar-exe-20261115-181610-308/scale-1/density-dark-month.png",
+    "verification/calendar-exe-20261115-181610-308/scale-2/density-light-month.png"
+  ],
+  "unverified": [
+    "another physical PC or Python-uninstalled clean system",
+    "wide physical display at Qt200; Windows display setting changes/mixed DPI/multiple monitors",
+    "real business data or long-running workloads",
+    "full independent-library suites, full backup restore, physical print, capture drag or global tray hotkeys"
+  ],
+  "automatic_completion_added": false,
+  "new_database_format": false,
+  "new_zip_created": false,
+  "git_commit_push_requested": false
+}

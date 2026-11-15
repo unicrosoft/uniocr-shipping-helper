@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.26'
+MODULE_VERSION = '0.2.27'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,

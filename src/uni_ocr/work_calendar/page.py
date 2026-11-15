@@ -8,6 +8,7 @@ from .rules import CalendarError,description,first_date
 from .editor import EventEditor,ask
 from .views import MonthGrid,WeekBoard,OccurrenceList
 from .detail import OccurrenceDetail
+from .density import CalendarDensity,DEFAULT_STATUS
 
 
 class CalendarPage(QWidget):
@@ -18,23 +19,25 @@ class CalendarPage(QWidget):
         from uni_ui.workspace import THEMES
         self.theme=THEMES['dark']
         outer=QVBoxLayout(self);outer.setContentsMargins(16,12,16,8);outer.setSpacing(8)
-        top=QHBoxLayout();top.addWidget(self.label('달력','calendarTitle'));top.addStretch()
+        self.header=QWidget();self.header_layout=QVBoxLayout(self.header);self.header_layout.setContentsMargins(0,0,0,0);self.header_layout.setSpacing(8)
+        outer.addWidget(self.header)
+        top=QHBoxLayout();self.top_row=top;self.title_label=self.label('달력','calendarTitle');top.addWidget(self.title_label);top.addStretch()
         self.mode=QComboBox();self.mode.setAccessibleName('달력 보기')
         for text,value in [('월력','month'),('주력','week'),('일력','day')]:self.mode.addItem(text,value)
-        top.addWidget(self.mode);self.new_button=self.button('+ 일정 등록',self.new);self.new_button.setObjectName('workspacePrimary');top.addWidget(self.new_button);outer.addLayout(top)
-        nav=QHBoxLayout();self.previous=self.button('‹',lambda:self.move(-1));self.previous.setAccessibleName('이전 기간')
+        top.addWidget(self.mode);self.new_button=self.button('+ 일정 등록',self.new);self.new_button.setObjectName('workspacePrimary');top.addWidget(self.new_button);self.header_layout.addLayout(top)
+        nav=QHBoxLayout();self.nav_row=nav;self.previous=self.button('‹',lambda:self.move(-1));self.previous.setAccessibleName('이전 기간')
         self.next=self.button('›',lambda:self.move(1));self.next.setAccessibleName('다음 기간')
         self.date=QDateEdit(QDate.currentDate());self.date.setDateRange(QDate(1,1,1),QDate(9999,12,31))
         self.date.setCalendarPopup(True);self.date.setDisplayFormat('yyyy-MM-dd');self.date.setAccessibleName('달력 선택 날짜')
         self.today=self.button('오늘',lambda:self.date.setDate(QDate.currentDate()))
         for widget in (self.previous,self.date,self.next,self.today):nav.addWidget(widget)
-        self.period=ElidingLabel('');nav.addWidget(self.period,1);outer.addLayout(nav)
+        self.period=ElidingLabel('');nav.addWidget(self.period,1);self.header_layout.addLayout(nav)
         self.views=QStackedWidget();outer.addWidget(self.views,1)
         self.month_page=QSplitter(Qt.Orientation.Horizontal);self.month=MonthGrid()
         self.month_side=QSplitter(Qt.Orientation.Vertical)
         side=QWidget();side.setObjectName('calendarListPanel');side.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True)
-        side_layout=QVBoxLayout(side);side_layout.setContentsMargins(10,8,10,8);side_layout.setSpacing(6)
-        side_layout.addWidget(self.label('선택 날짜 일정','calendarSection'))
+        side_layout=QVBoxLayout(side);self.month_list_layout=side_layout;side_layout.setContentsMargins(10,8,10,8);side_layout.setSpacing(6)
+        self.month_list_caption=self.label('선택 날짜 일정','calendarSection');side_layout.addWidget(self.month_list_caption)
         self.day_heading=self.label('');side_layout.addWidget(self.day_heading)
         self.month_list=OccurrenceList();side_layout.addWidget(self.month_list,1)
         self.month_detail=OccurrenceDetail();self.month_side.addWidget(side);self.month_side.addWidget(self.month_detail)
@@ -53,12 +56,13 @@ class CalendarPage(QWidget):
         self.empty=self.label('');outer.addWidget(self.empty)
         for detail in self.detail_panels:
             detail.edit_requested.connect(self.edit);detail.delete_requested.connect(self.remove)
-        self.status=self.label('이 기기에 저장 · 회차별 완료 기록을 보존합니다.','calendarStatus');outer.addWidget(self.status)
+        self.status=self.label(DEFAULT_STATUS,'calendarStatus');outer.addWidget(self.status)
+        self.density=CalendarDensity(self)
         self.month.picked.connect(self.date.setDate);self.week.picked.connect(self.date.setDate)
         self.lists=(self.month_list,self.day_list,*self.week.columns)
         for listing in self.lists:listing.chosen.connect(self.choose);listing.toggled.connect(self.complete)
         self.mode.currentIndexChanged.connect(self.view_changed);self.date.dateChanged.connect(self.date_changed)
-        self.apply_workspace_theme(self.theme);self.relayout();self.refresh();QTimer.singleShot(0,self.seed_ratios)
+        self.apply_workspace_theme(self.theme);self.relayout();self.refresh();self.density.update();QTimer.singleShot(0,self.seed_ratios)
 
     @property
     def detail_panels(self):return (self.month_detail,self.week_detail,self.day_detail)
@@ -89,6 +93,13 @@ class CalendarPage(QWidget):
             self.month_side.setSizes([200,400] if month_small else [600,400])
             self.day_page.setSizes([120,200] if day_small else [350,650])
         self.size_week_detail()
+        self.sync_month_minimum()
+
+    def sync_month_minimum(self):
+        self.month_detail.sync_minimum()
+        self.month_side.setMinimumHeight(0)
+        if self.density.compact and self.month_side.orientation()==Qt.Orientation.Vertical:
+            self.month_side.setMinimumHeight(self.month_side.minimumSizeHint().height())
 
     def seed_ratios(self):
         self.relayout()
@@ -97,11 +108,17 @@ class CalendarPage(QWidget):
 
     def resizeEvent(self,event):
         super().resizeEvent(event)
+        if hasattr(self,'density'):self.density.update()
         if hasattr(self,'week_detail'):self.relayout();QTimer.singleShot(0,self.size_week_detail)
 
     def size_week_detail(self):
         available=max(220,self.views.height())
-        self.week_detail.setFixedHeight(min(300,max(118,int(available*.34))) if self.week_detail.expanded else 46)
+        height=min(300,max(118,int(available*.34))) if self.week_detail.expanded else 46
+        if self.views.currentWidget() is self.week_page:self.week_detail.setFixedHeight(height)
+        else:
+            # An inactive weekly detail must not impose its former large-window
+            # fixed height on month/day when the user makes the window smaller.
+            self.week_detail.setMinimumHeight(0);self.week_detail.setMaximumHeight(height)
 
     def scroll_snapshot(self):
         return ([w.verticalScrollBar().value() for w in self.lists],self.week.horizontalScrollBar().value())
@@ -167,9 +184,11 @@ class CalendarPage(QWidget):
         if mode=='month':self.month.fill(selected,by_day,self.theme);self.month_list.fill(by_day[value],self.theme,key)
         elif mode=='week':self.week.fill(selected,by_day,self.theme,key)
         else:self.day_list.fill(by_day[value],self.theme,key)
-        self.day_heading.setText(value+' · 미완료 '+str(sum(not r.done for r in by_day[value]))+' · 완료 '+str(sum(r.done for r in by_day[value])))
+        pending=sum(not r.done for r in by_day[value]);completed=len(by_day[value])-pending
+        self.day_heading.setText(value+' · 미완료 '+str(pending)+' · 완료 '+str(completed))
         self.day_caption.setText(self.day_heading.text())
         self.empty.setText('등록된 일정이 없습니다. + 일정 등록으로 추가하세요.' if not rows else ('주력은 월~일 7열입니다. 좁은 창에서는 가로로 스크롤하세요.' if mode=='week' else '체크하면 이 회차만 저장됩니다. 완료는 실제 입금 확인과 별개입니다.'))
+        self.density.set_summary(selected,pending,completed,bool(rows if mode=='week' else by_day[value]))
         visible=rows if mode=='week' else by_day[value]
         self.choose(next((r for r in visible if r.key==key),None))
         self.view_context=(mode,value)
@@ -191,9 +210,13 @@ class CalendarPage(QWidget):
                 listing.setCurrentItem(current,QItemSelectionModel.SelectionFlag.NoUpdate)
         for detail in self.detail_panels:detail.fill(item,self.theme)
 
-    def show_error(self,text):self.status.setText(text);self.status.setProperty('failed',True);self.status.style().unpolish(self.status);self.status.style().polish(self.status)
+    def show_error(self,text):
+        self.status.setText(text);self.status.setProperty('failed',True);self.status.style().unpolish(self.status);self.status.style().polish(self.status)
+        self.density.sync_status()
 
-    def message(self,text):self.status.setText(text);self.status.setProperty('failed',False);self.status.style().unpolish(self.status);self.status.style().polish(self.status)
+    def message(self,text):
+        self.status.setText(text);self.status.setProperty('failed',False);self.status.style().unpolish(self.status);self.status.style().polish(self.status)
+        self.density.sync_status()
 
     def complete(self,item,done):
         if item is None:return
@@ -248,6 +271,11 @@ class CalendarPage(QWidget):
 
     def apply_workspace_theme(self,theme):
         self.theme=theme;self.setPalette(theme.palette())
+        self.update_style()
+        if hasattr(self,'status'):self.refresh()
+
+    def update_style(self):
+        theme=self.theme
         self.setStyleSheet(theme.content_style()+f'''
 QWidget#workCalendar {{background:{theme.background};color:{theme.text};}}
 QLabel {{color:{theme.text};}}
@@ -269,5 +297,5 @@ QTableWidget::item:selected {{background:{theme.selection};color:{theme.text};bo
 QTextBrowser {{background:{theme.background};color:{theme.text};padding:8px;border:0;font-size:14px;}}
 QSplitter::handle {{background:{theme.background};}}
 QScrollArea {{border:0;}}
-''')
-        if hasattr(self,'status'):self.refresh()
+'''+self.density.style())
+        self.sync_month_minimum()
