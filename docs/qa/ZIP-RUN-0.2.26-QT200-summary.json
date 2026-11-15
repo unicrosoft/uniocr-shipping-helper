@@ -1,0 +1,272 @@
+{
+  "version": "0.2.26",
+  "shipping_version": "3.50",
+  "date": "2026-11-15",
+  "product_commit": "1707c515214b3d1865eff96bfa81d4b44faf1884",
+  "documentation_base_commit": "64c101c374bea9470e23920d167ef435336d5b04",
+  "passed_executed_scope": true,
+  "verification_kind": "same shipped ZIP freshly extracted; actual frozen EXE; Qt200; synthetic data only",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "archive": {
+    "filename": "Workdori-0.2.26-other-PC-20261115-164145.zip",
+    "bytes": 175226137,
+    "sha256": "427c874e47c77d9f8435b05b737f73c93958e3054b161e37ce373317876da256",
+    "file_count": 106,
+    "crc_verified": true,
+    "extracted_hashes_match": true
+  },
+  "exe": {
+    "filename": "업무돌이-0.2.26.exe",
+    "sha256": "2ca3d3a32d9a5609ce12e524bf45d638888b688a423d20006e103fafcecd5bfa",
+    "matches_original_release": true,
+    "source_files_matched": 524
+  },
+  "environment": {
+    "current_windows_pc": true,
+    "qt_scale_factor": 2,
+    "external_python_environment_removed": true,
+    "path_windows_system_folders_only": true,
+    "bundled_python_qt_models_used": true,
+    "orchestrator_uses_development_python": true,
+    "temporary_profile_and_explicit_test_paths": true,
+    "business_database_used": false,
+    "personal_settings_used": false,
+    "startup_settings_test_double": true,
+    "sqlite_access_limited_to_test_root": true,
+    "offline": true,
+    "windows_display_setting_changed": false
+  },
+  "results": [
+    {
+      "stage": "workspace",
+      "checks": 104,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "calendar-create",
+      "checks": 191,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "calendar-reopen",
+      "checks": 19,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "common-backup-create",
+      "checks": 30,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "common-backup-reopen",
+      "checks": 11,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "common-backup-returned",
+      "checks": 5,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "closing-create",
+      "checks": 30,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    },
+    {
+      "stage": "closing-reopen",
+      "checks": 33,
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "business_database_used": false,
+      "failed_checks": [],
+      "errors": [],
+      "reported_scale_factor": 2.0
+    }
+  ],
+  "results_are_independent_feature_count": false,
+  "new_failures_in_executed_checks": 0,
+  "not_executed": [
+    {
+      "test": "actual month list detail 60 40",
+      "theme": "dark",
+      "status": "미실행",
+      "included_in_pass_count": false,
+      "reason": "Existing verifier runs this exact 60:40 ratio assertion only when host.devicePixelRatioF()==1.",
+      "source": "src/uni_ocr/work_calendar/ui_verification.py:96"
+    },
+    {
+      "test": "actual month list detail 60 40",
+      "theme": "light",
+      "status": "미실행",
+      "included_in_pass_count": false,
+      "reason": "Existing verifier runs this exact 60:40 ratio assertion only when host.devicePixelRatioF()==1.",
+      "source": "src/uni_ocr/work_calendar/ui_verification.py:96"
+    }
+  ],
+  "not_executed_count": 2,
+  "calendar_count_comparison": {
+    "qt100": 193,
+    "qt200": 191,
+    "only_difference": {
+      "actual month list detail 60 40": 2
+    },
+    "test_conditions_changed": false
+  },
+  "screenshot_scale_measurements": [
+    {
+      "module": "출고도우미",
+      "logical_size": [
+        640,
+        480
+      ],
+      "pixel_size_100": [
+        640,
+        480
+      ],
+      "pixel_size_200": [
+        1280,
+        960
+      ],
+      "scale_2_verified": true
+    },
+    {
+      "module": "OCR",
+      "logical_size": [
+        640,
+        480
+      ],
+      "pixel_size_100": [
+        640,
+        480
+      ],
+      "pixel_size_200": [
+        1280,
+        960
+      ],
+      "scale_2_verified": true
+    },
+    {
+      "module": "업무일지",
+      "logical_size": [
+        640,
+        480
+      ],
+      "pixel_size_100": [
+        640,
+        480
+      ],
+      "pixel_size_200": [
+        1280,
+        960
+      ],
+      "scale_2_verified": true
+    },
+    {
+      "module": "달력",
+      "logical_size": [
+        640,
+        480
+      ],
+      "pixel_size_100": [
+        640,
+        480
+      ],
+      "pixel_size_200": [
+        1280,
+        960
+      ],
+      "scale_2_verified": true
+    },
+    {
+      "module": "마감 자료 라이트",
+      "logical_size": [
+        640,
+        480
+      ],
+      "pixel_size_100": [
+        640,
+        480
+      ],
+      "pixel_size_200": [
+        1280,
+        960
+      ],
+      "scale_2_verified": true
+    }
+  ],
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "archive_replaced": false,
+  "tests_rerun_in_documentation_step": false,
+  "scope_notes": [
+    "Only executed checks passed; two exact calendar ratio checks were not executed at Qt200 and are not reported as passed.",
+    "Journal screen/draft protection and persistence through common-backup DB comparison covered; not a full journal-specific CRUD UI run.",
+    "Small windows require body scrolling; no promise of all information visible without scrolling.",
+    "Qt scale factor2 is not a Windows display-setting or physical mixed-DPI test.",
+    "Internal preview only; actual print/export and company forms remain disconnected."
+  ],
+  "unverified": [
+    "another physical PC",
+    "clean PC with Python physically uninstalled",
+    "actual Windows display-setting changes, mixed-DPI and multiple-monitor setups",
+    "other security policies and keyboard/IME combinations",
+    "real business data, large datasets and long-running operation"
+  ],
+  "local_evidence_root": ".local/workdori-026-unpacked-200-run-20261115-170636",
+  "baseline_100_summary": "docs/qa/ZIP-RUN-0.2.26-summary.json",
+  "excluded_from_git": [
+    "business databases and originals",
+    "personal settings and credentials",
+    "EXE and ZIP",
+    "model weights",
+    "test databases, raw OCR, logs and captures",
+    "local full reports and absolute profile paths"
+  ]
+}
