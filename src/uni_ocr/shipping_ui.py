@@ -465,6 +465,7 @@ class ShippingWorkspace(QWidget):
                 ('refresh','새로고침',self.refresh),
                 ('dictionary','분류 사전',lambda:self.dictionary_requested.emit()),
                 ('trash','휴지통',self.open_trash),
+                ('closing','마감 자료 조회·출력 미리보기',self.open_closing),
                 ('storage','저장 위치',lambda:self.storage_requested.emit()),
                 ('backup','백업',self.backup),('restore','백업 복원',self.restore)):
             action=self.tools_menu.addAction(caption);action.triggered.connect(callback)
@@ -641,6 +642,7 @@ class ShippingWorkspace(QWidget):
         self.dispatch_timer.timeout.connect(self.refresh_dispatch_clock);self.dispatch_timer.start()
         self.detail.dispatch_copy_requested.connect(self.copy_dispatch_request)
         self.jl_dialog=None
+        self.closing_dialog=None
         self.detail.jl_requested.connect(lambda identifier:self.open_jl(identifier))
         self.detail.confirmation_requested.connect(lambda identifier:self.open_jl(identifier,confirmation=True))
         self.proof_dialog=None
@@ -676,6 +678,18 @@ class ShippingWorkspace(QWidget):
         except ShippingError as exc:self.notice.setText(str(exc))
         finally:
             if self.proof_dialog is not None:self.proof_dialog.deleteLater();self.proof_dialog=None
+
+    def open_closing(self):
+        if self.closing_dialog is not None:
+            self.closing_dialog.raise_();self.closing_dialog.activateWindow();return
+        if QApplication.activeModalWidget() is not None or self.editor is not None:
+            self.notice.setText('열려 있는 수정·검수 작업을 마친 뒤 출력 자료를 조회해 주세요. 입력은 유지합니다.');return
+        from closing_ui import ClosingDialog
+        self.closing_dialog=ClosingDialog(self.store,self,day=self.day.date())
+        try:
+            QTimer.singleShot(0,self.closing_dialog.reload)
+            self.closing_dialog.exec()
+        finally:self.closing_dialog.deleteLater();self.closing_dialog=None
 
     def open_jl(self,identifier,*,confirmation=False):
         if self.jl_dialog is not None:return

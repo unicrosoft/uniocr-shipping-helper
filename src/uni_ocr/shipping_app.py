@@ -158,6 +158,9 @@ class ShippingWindow(ShippingController, MainWindow):
             self.workspace.notice.setText(message)
 
     def request_exit(self):
+        if self.workspace is not None and getattr(self.workspace,'closing_dialog',None) is not None:
+            self.workspace.closing_dialog.reject()
+            if self.workspace.closing_dialog.isVisible():return
         if self.workspace is not None and getattr(self.workspace,'proof_dialog',None) is not None:
             self.workspace.proof_dialog.reject()
             if self.workspace.proof_dialog.isVisible():return
@@ -193,6 +196,9 @@ class ShippingWindow(ShippingController, MainWindow):
 
     def closeEvent(self, event):
         workspace=getattr(self,'workspace',None)
+        if workspace is not None and getattr(workspace,'closing_dialog',None) is not None:
+            workspace.closing_dialog.reject()
+            if workspace.closing_dialog.isVisible():event.ignore();return
         if workspace is not None and getattr(workspace,'proof_dialog',None) is not None:
             workspace.proof_dialog.reject()
             if workspace.proof_dialog.isVisible():event.ignore();return

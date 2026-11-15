@@ -114,7 +114,7 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
     def _dialogs(self):
         return (getattr(getattr(self,'backups',None),'dialog',None),self.request_dialog, self.archive_dialog, self.dictionary_dialog,
                 *(getattr(self.workspace, name, None) for name in
-                  ('proof_dialog', 'jl_dialog', 'rules_editor', 'task_confirmation',
+                  ('proof_dialog', 'jl_dialog', 'closing_dialog', 'rules_editor', 'task_confirmation',
                    'trash_dialog', 'dispatch_editor', 'editor')))
 
     def prepare_close(self):

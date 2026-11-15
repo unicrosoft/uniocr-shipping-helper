@@ -1,0 +1,160 @@
+{
+  "version": "0.2.26",
+  "shipping_version": "3.50",
+  "schema_versions": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 1
+  },
+  "business_database_used": false,
+  "automated": {
+    "passed": 351,
+    "profiles": [
+      {
+        "profile": "release",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": ".local/closing-026-release.xml"
+      },
+      {
+        "profile": "dashboard",
+        "tests": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": ".local/closing-026-dashboard.xml"
+      },
+      {
+        "profile": "runtime",
+        "tests": 70,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": ".local/closing-026-runtime.xml"
+      },
+      {
+        "profile": "business-normal",
+        "tests": 164,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": ".local/closing-026-business-normal.xml"
+      }
+    ],
+    "scope_exclusions": [
+      "runtime/test_actual_modules.py",
+      "runtime factory_failure case",
+      "independent library full suites"
+    ]
+  },
+  "actual_exe": [
+    {
+      "mode": "menu",
+      "scale": 1,
+      "phase": "create",
+      "checks": 30,
+      "report": "verification/closing-exe-20261115-162640-759/scale-1/create.json"
+    },
+    {
+      "mode": "menu",
+      "scale": 1,
+      "phase": "reopen",
+      "checks": 33,
+      "report": "verification/closing-exe-20261115-162640-759/scale-1/reopen.json"
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "phase": "create",
+      "checks": 30,
+      "report": "verification/closing-exe-20261115-162640-759/scale-2/create.json"
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "phase": "reopen",
+      "checks": 33,
+      "report": "verification/closing-exe-20261115-162640-759/scale-2/reopen.json"
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "phase": "create",
+      "checks": 30,
+      "report": "verification/closing-exe-20261115-162823-333/scale-1/create.json"
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "phase": "reopen",
+      "checks": 33,
+      "report": "verification/closing-exe-20261115-162823-333/scale-1/reopen.json"
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "phase": "create",
+      "checks": 30,
+      "report": "verification/closing-exe-20261115-162823-333/scale-2/create.json"
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "phase": "reopen",
+      "checks": 33,
+      "report": "verification/closing-exe-20261115-162823-333/scale-2/reopen.json"
+    }
+  ],
+  "workspace_exe": [
+    {
+      "scale": 1,
+      "checks": 104,
+      "report": "verification/workspace-exe-20261115-162721-683/scale-1/result.json"
+    },
+    {
+      "scale": 2,
+      "checks": 104,
+      "report": "verification/workspace-exe-20261115-162721-683/scale-2/result.json"
+    }
+  ],
+  "initial_failures_preserved": [
+    {
+      "report": ".local/closing-026-business-regression.xml",
+      "passed": 163,
+      "failed": 1,
+      "note": "original-copy test failed in restricted execution; same 164 cases and frozen native clipboard checks passed in normal Windows execution; no product clipboard change or exact OS denial attribution"
+    },
+    {
+      "report": ".local/closing-026-source-final/create-native.log",
+      "note": "owned QA modal timer nested QTest wait stalled; test driver switched to existing processEvents plus 10ms sleep with same 45s timeout; no product timing bypass"
+    },
+    {
+      "report": ".local/closing-026-source-menu-first",
+      "note": "initial restricted source process ended without result; exact cause unconfirmed"
+    }
+  ],
+  "limitations": [
+    "internal preview only; no actual printing or export",
+    "company form not finalized",
+    "no actual movement or payment settlement inferred",
+    "another physical PC not tested",
+    "Qt scale factor 1/2 tested; actual Windows multi-monitor DPI not tested",
+    "whole preview tested at 251 shipments; business-scale limits not measured"
+  ],
+  "artifacts": [
+    {
+      "mode": "menu",
+      "file": "releases/Workdori-0.2.26-closing-preview/업무돌이-0.2.26.exe",
+      "sha256": "2ca3d3a32d9a5609ce12e524bf45d638888b688a423d20006e103fafcecd5bfa",
+      "source_files_matched": 524
+    },
+    {
+      "mode": "shipping",
+      "file": "releases/ShippingHelper-3.50-closing-preview/출고도우미-3.50.exe",
+      "sha256": "25df9d3c5cfecd845624b57fb638a19c7521fa7d033ea1d0f96ff4542079d4eb",
+      "source_files_matched": 524
+    }
+  ]
+}
