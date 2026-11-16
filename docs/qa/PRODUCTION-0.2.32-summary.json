@@ -1,0 +1,58 @@
+{
+  "bytes": 175343155,
+  "sha256": "a8306ae928342a626b9f5ef1a932f848e0db689b5e4f7d12b52e869554403a40",
+  "files": 106,
+  "exe_sha256": "9eb49c7916dc10ad6cd4d613d692c4691a6565f4f43d8775cf972ecaa9e5d520",
+  "matches_previously_tested_032_EXE": true,
+  "crc_ok": true,
+  "fresh_extraction_matches": true,
+  "production_data_included": false,
+  "synthetic_data_included": false,
+  "personal_settings_included": false,
+  "trial_launcher_included": false,
+  "database_or_preferences_opened": false,
+  "normal_mode_run_this_task": false,
+  "new_build": false,
+  "source_manifest_unchanged": true,
+  "previous_releases_preserved": true,
+  "other_PC032_verified": false,
+  "python_uninstalled_clean_PC_verified": false,
+  "zip": "releases/Workdori-0.2.32-production-20261116-180054-746089.zip",
+  "package_contents": [
+    "업무돌이-0.2.32.exe",
+    "먼저 읽기.txt",
+    "LICENSE.txt",
+    "licenses/",
+    "SHA256SUMS.txt"
+  ],
+  "db_formats_preserved": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "audit_this_publication": {
+    "zip_hashes_and_CRC_match": true,
+    "all_106_payload_hashes_match": true,
+    "previous_extraction_matches": true,
+    "existing_EXE_and_previous_ZIPs_match": true,
+    "normal_mode_run": false,
+    "new_build": false,
+    "repack": false,
+    "business_data_used": false
+  },
+  "unverified": [
+    "normal-mode execution of production ZIP during packaging",
+    "0.2.32 other physical PC",
+    "physically Python-uninstalled clean PC",
+    "all actual company document formats",
+    "actual Korean IME",
+    "mixed monitor DPI",
+    "large datasets and long-term operation"
+  ],
+  "known_limitations": [
+    "Prior app-access approval timeout; user reported trial window close and launcher exit0 was observed only in separate previous verification",
+    "Past restore access-denied cause remains unconfirmed",
+    "Eleven existing additional regression failures remain outstanding",
+    "Previous-version other-PC user report is not full 0.2.32 validation"
+  ]
+}
