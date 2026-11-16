@@ -1,0 +1,94 @@
+{
+  "bytes": 175541508,
+  "sha256": "a917f9891d3308dec18b453a304dd02bf1eb57ac927171817187e2c9bc0fb2d7",
+  "files": 119,
+  "exe_sha256": "9eb49c7916dc10ad6cd4d613d692c4691a6565f4f43d8775cf972ecaa9e5d520",
+  "checklist_items": 35,
+  "seed_db_formats": [
+    7,
+    1,
+    2
+  ],
+  "synthetic_seed_DBs": 3,
+  "business_DB_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "product_code_changed": false,
+  "exe_rebuilt": false,
+  "original_zip_preserved": true,
+  "crc_ok": true,
+  "fresh_extracted_hashes_match": true,
+  "other_PC_verified": false,
+  "python_uninstalled_clean_PC_verified": false,
+  "browser_render_download_verified": false,
+  "actual_GUI_this_preparation": false,
+  "zip": "releases/Workdori-0.2.32-manual-check-kit-20261116-152324-440078.zip",
+  "launcher_checks": [
+    {
+      "case": "fresh",
+      "status": "passed",
+      "exit_code": 0,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "repeat",
+      "status": "passed",
+      "exit_code": 0,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "partial",
+      "status": "passed",
+      "exit_code": 1,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "bad-seed",
+      "status": "passed",
+      "exit_code": 1,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "bad-exe",
+      "status": "passed",
+      "exit_code": 1,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "wrong-marker",
+      "status": "passed",
+      "exit_code": 1,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "child-failure",
+      "status": "passed",
+      "exit_code": 1,
+      "existing_DBs_preserved": true,
+      "real_GUI_started": false
+    },
+    {
+      "case": "linked-profile",
+      "status": "not-run",
+      "reason": "junction creation denied"
+    }
+  ],
+  "launcher_method": "Windows PowerShell5.1; process boundary stub; actual GUI not launched this preparation",
+  "checklist_method": "Node DOM double; actual browser rendering/download not verified",
+  "prior_failure": "Launcher ancestor check rejected OneDrive parent ReparsePoint. Preparation helper now checks kit root and descendants; original failure retained. Product unchanged.",
+  "prior_032_gui_limitation": "Prior separate ZIP run: app access approval timed out. User reported closing trial window; launcher exit0 observed. Not a new manual GUI pass.",
+  "unverified": [
+    "other physical PC",
+    "physically Python-uninstalled clean PC",
+    "browser rendering/download",
+    "full manual 35-check GUI workflow this preparation",
+    "junction negative test: creation denied",
+    "company security policy/IME/mixed DPI/long-term business workloads"
+  ]
+}
