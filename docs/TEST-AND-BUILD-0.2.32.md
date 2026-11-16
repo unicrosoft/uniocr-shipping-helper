@@ -38,3 +38,18 @@ $trial=Join-Path (Get-Location) '.local/destination-menu100-new'
 100%·200%와 두 EXE는 별도 루트로 수행한다. create는 기존 모바일 OCR로 합성 요청서를 읽고, 기존 자동 접수·현재 출고 검수·원문 선택·명시 보정·하차지 적용·최종 저장을 확인한다. reopen은 별도 프로세스에서 출고 전체값·원본 bytes·OCR 좌표/신뢰도·선택 근거·보정값·다른 출고 보존을 대조한다. `result.json`, `reopen-result.json`, `frozen`, 종료 코드, Windows fatal 진단을 함께 확인한다.
 
 `--verify-module`은 기존 네 모듈 주요 기동 회귀에 사용한다. 실제 배포의 `build.json`, EXE SHA256, `source.json`, 환경 모델 지문을 확인한다. 다른 PC/Python 미설치 PC에서 확인했다고 간주하지 않는다.
+
+## 업무일지 자동검사 후속 보완
+
+[조사 보고서](JOURNAL-QA-0.2.32-INVESTIGATION.md)의수정은검증전용코드다. 일반업무로직/DB형식은변경하지않는다. 예외시현재스레드진단과정상지점전체스레드체크포인트를유지하며,RPC코드를필터하지않는다.
+
+```powershell
+$env:QT_QPA_PLATFORM='offscreen'
+.venv/Scripts/python.exe -m pytest src/uni_ocr/tests/test_probe_exit.py src/uni_ocr/tests/test_input_probe_ready.py -q --basetemp=.local/journal-unit-new
+.venv/Scripts/python.exe -m pytest -c modules/runtime/pytest.ini modules/runtime/tests/test_journal.py modules/runtime/tests/test_calendar.py modules/runtime/tests/test_common_backup.py -q --basetemp=.local/journal-runtime-new
+.venv/Scripts/python.exe -m pytest -c modules/journal/pytest.ini modules/journal/tests -q --basetemp=.local/journal-module-new
+./scripts/build-modules.ps1 -Name Workdori-0.2.32-journal-qa-new -Modules @('menu')
+./scripts/verify-journal.ps1 -Release ./releases/Workdori-0.2.32-journal-qa-new
+```
+
+통합EXE전용검사기는Qt100/200작성/재실행별프로필·DB경로를분리하고프로세스종료후native로그도읽는다. `passed`는기능단언/종료범위이며 `native_diagnostics_clean`과진단문구를함께확인한다. 해당값이false면Windows진단이사라졌다고보고하지않는다. 의도적실패대조는실패/종료1로남겨야하며자동통과로합산하지않는다. 실제물리혼합DPI/IME/다른PC검증과구분한다.

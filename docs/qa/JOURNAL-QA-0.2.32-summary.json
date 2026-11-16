@@ -1,0 +1,488 @@
+{
+  "version": "0.2.32",
+  "shipping_version": "3.54",
+  "business_logic_changed": false,
+  "storage_schema_changed": false,
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "offline_engine_and_models_preserved": true,
+  "previous_EXEs_and_ZIPs_preserved": true,
+  "new_build": true,
+  "new_EXE": "releases/Workdori-0.2.32-journal-qa-20261116/업무돌이-0.2.32.exe",
+  "new_EXE_sha256": "2a32c7ab1ee95c330a7d2b6a60725bdc803f30c65a360892947841344337e304",
+  "build_purpose": "Separate build to verify bundled opt-in QA changes; normal business paths unchanged; existing production ZIP retained",
+  "automated_tests": {
+    "qa_exit_and_readiness": 14,
+    "runtime_journal_calendar_backup": 24,
+    "journal_module": 54,
+    "total": 92
+  },
+  "source_final_runs": [
+    {
+      "mode": "final",
+      "scale": 1,
+      "phase": "create",
+      "exit_code": 0,
+      "functional_passed": true,
+      "checks": 156,
+      "failed_checks": [],
+      "errors": [],
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "business_database_used": false
+    },
+    {
+      "mode": "final",
+      "scale": 1,
+      "phase": "reopen",
+      "exit_code": 0,
+      "functional_passed": true,
+      "checks": 12,
+      "failed_checks": [],
+      "errors": [],
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "business_database_used": false
+    },
+    {
+      "mode": "final",
+      "scale": 2,
+      "phase": "create",
+      "exit_code": 0,
+      "functional_passed": true,
+      "checks": 156,
+      "failed_checks": [],
+      "errors": [],
+      "native_codes": [
+        "0x80010108",
+        "0x8001010d"
+      ],
+      "business_database_used": false
+    },
+    {
+      "mode": "final",
+      "scale": 2,
+      "phase": "reopen",
+      "exit_code": 0,
+      "functional_passed": true,
+      "checks": 12,
+      "failed_checks": [],
+      "errors": [],
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "business_database_used": false
+    }
+  ],
+  "source_additional_reopens": [
+    {
+      "repeat": 0,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    },
+    {
+      "repeat": 1,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    }
+  ],
+  "native_final_runs": [
+    {
+      "scale": 1,
+      "phase": "create",
+      "checks": 156,
+      "exit_code": 0,
+      "exit_code_verified_by_script": true,
+      "frozen": true,
+      "functional_passed": true,
+      "native_codes": [
+        "0x80010108",
+        "0x8001010d"
+      ],
+      "native_messages": [
+        "Windows fatal exception: code 0x80010108",
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    },
+    {
+      "scale": 1,
+      "phase": "reopen",
+      "checks": 12,
+      "exit_code": 0,
+      "exit_code_verified_by_script": true,
+      "frozen": true,
+      "functional_passed": true,
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "native_messages": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    },
+    {
+      "scale": 2,
+      "phase": "create",
+      "checks": 156,
+      "exit_code": 0,
+      "exit_code_verified_by_script": true,
+      "frozen": true,
+      "functional_passed": true,
+      "native_codes": [
+        "0x80010108",
+        "0x8001010d"
+      ],
+      "native_messages": [
+        "Windows fatal exception: code 0x80010108",
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    },
+    {
+      "scale": 2,
+      "phase": "reopen",
+      "checks": 12,
+      "exit_code": 0,
+      "exit_code_verified_by_script": true,
+      "frozen": true,
+      "functional_passed": true,
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "native_messages": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "all_thread_checkpoints_preserved": true
+    }
+  ],
+  "native_diagnostics_clean": false,
+  "baseline_outdated_tabs": {
+    "exit_code": 1,
+    "failed_checks": [
+      "four unique tabs; old shortcut positions retained"
+    ],
+    "observations": [
+      {
+        "stage": "exit-gate",
+        "elapsed": 4.468,
+        "capture": true,
+        "backup_busy": true,
+        "capture_before": true,
+        "allowed": false
+      },
+      {
+        "stage": "controlled-normal-retry",
+        "elapsed": 6.312,
+        "capture": false,
+        "backup_busy": false
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 6.312,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 6.312,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 6.312,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      }
+    ]
+  },
+  "controlled_failure_cleanup": {
+    "expected_failure_retained": true,
+    "exit_code": 1,
+    "observations": [
+      {
+        "stage": "injected-before-ready",
+        "elapsed": 1.672,
+        "capture": true,
+        "backup_busy": true
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 1.75,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 1.75,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      },
+      {
+        "stage": "exit-gate",
+        "elapsed": 1.765,
+        "capture": false,
+        "backup_busy": false,
+        "capture_before": false,
+        "allowed": true
+      }
+    ],
+    "native_diagnostic_text": [
+      "Windows fatal exception: code 0x8001010d",
+      "Windows fatal exception: code 0x80010108",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012",
+      "Windows fatal exception: code 0x80010012"
+    ]
+  },
+  "minimal_Qt_without_Workdori": [
+    {
+      "case": 0,
+      "exit_code": 0,
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "case": 1,
+      "exit_code": 0,
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "case": 2,
+      "exit_code": 0,
+      "native_codes": [
+        "0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    }
+  ],
+  "minimal_thread_controls": [
+    {
+      "mode": "all",
+      "case": 0,
+      "exit_code": 0,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "mode": "all",
+      "case": 1,
+      "exit_code": 0,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "mode": "all",
+      "case": 2,
+      "exit_code": 0,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "mode": "current",
+      "case": 0,
+      "exit_code": 0,
+      "native_diagnostics": [],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "mode": "current",
+      "case": 1,
+      "exit_code": 0,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    },
+    {
+      "mode": "current",
+      "case": 2,
+      "exit_code": 0,
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ],
+      "workdori_or_business_data_loaded": false
+    }
+  ],
+  "handler_reopen_comparison": [
+    {
+      "mode": "fixed-offscreen",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "errors": [],
+      "native_diagnostics": []
+    },
+    {
+      "mode": "fixed-current-thread",
+      "platform": "windows",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "errors": [],
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d",
+        "Windows fatal exception: code 0x80010108"
+      ]
+    },
+    {
+      "mode": "fixed-fresh-control",
+      "platform": "windows",
+      "exit_code": 3221226525,
+      "passed": false,
+      "checks": 0,
+      "errors": [
+        "missing report"
+      ],
+      "native_diagnostics": [
+        "Windows fatal exception: code 0x8001010d"
+      ]
+    }
+  ],
+  "first_actual_failure": {
+    "mode": "fixed",
+    "scale": 1,
+    "phase": "reopen",
+    "exit_code": 3221226525,
+    "report_missing": true,
+    "native_access_violation": true,
+    "failure_preserved_in": "reopen-first-failure",
+    "cause": "unconfirmed"
+  },
+  "diagnostic_mode": "Current exception thread; all-thread snapshots at ordinary Python checkpoints. No exception-code filters.",
+  "code_definitions": {
+    "0x8001010d": "RPC_E_CANTCALLOUT_ININPUTSYNCCALL",
+    "0x80010108": "RPC_E_DISCONNECTED",
+    "0x80010012": "RPC_E_SERVER_DIED_DNE",
+    "0xc000041d": "STATUS_FATAL_USER_CALLBACK_EXCEPTION"
+  },
+  "source_manifest_differences": [
+    "libraries/uni-data/tests/test_restore_file_access.py",
+    "scripts/verify-journal.ps1",
+    "src/uni_ocr/tests/test_probe_exit.py",
+    "src/uni_ocr/tests/test_review_navigation.py",
+    "src/uni_ocr/work_journal/probe.py"
+  ],
+  "synthetic_formats_checked": [
+    {
+      "scope": "source-1",
+      "file": "shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scope": "source-1",
+      "file": "notebook.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scope": "source-1",
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "scope": "source-2",
+      "file": "shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scope": "source-2",
+      "file": "notebook.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scope": "source-2",
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-1",
+      "file": "shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-1",
+      "file": "notebook.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-1",
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-2",
+      "file": "shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-2",
+      "file": "notebook.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scope": "exe-2",
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    }
+  ],
+  "remaining": [
+    "RPC object/server identity and underlying Windows cause remain unconfirmed.",
+    "Exact native internal faulting function/module not established; controlled all-thread versus current-thread comparison isolates the diagnostic boundary only.",
+    "Native RPC messages still present; functional pass is not clean-diagnostics or universal stability certification.",
+    "No different physical PC, physically Python-uninstalled clean PC, actual Korean IME, mixed physical DPI or long-term business-data verification.",
+    "Full original-document/destination/evidence/backup-restore/library suites not repeated for this QA-only build.",
+    "Previous restore denial cause, eleven other earlier regression failures and Ctrl+F2 warning remain separate records."
+  ]
+}

@@ -20,11 +20,20 @@ def run(app,output,phase):
     import faulthandler
     native_log=(root/(phase+'-native.log')).open('w',encoding='utf8')
     _native_logs.append(native_log)
-    faulthandler.enable(file=native_log,all_threads=True)
+    # This QA process reproduced a native diagnostic-handler failure while
+    # walking all thread frames during Windows RPC exception dispatch. Keep the
+    # current exception thread visible; collect all-thread context at ordinary
+    # Python checkpoints instead. Do not filter exception codes or alter Qt.
+    faulthandler.enable(file=native_log,all_threads=False)
+    def native_checkpoint(stage):
+        native_log.write('\nQA all-thread checkpoint: '+stage+'\n');native_log.flush()
+        faulthandler.dump_traceback(file=native_log,all_threads=True)
+    native_checkpoint('before launch')
     (root/(phase+'-progress.json')).write_text(json.dumps({'stage':'before launch'}),encoding='utf8')
     report={'tag':'work-journal-synthetic-qa-v1','phase':phase,'frozen':bool(getattr(sys,'frozen',False)),
         'scale':os.environ.get('QT_SCALE_FACTOR','1'),'passed':False,'checks':[],'errors':[],
-        'business_database_used':False,'file_picker':'test path supplied at picker boundary','ime_tested':False}
+        'business_database_used':False,'file_picker':'test path supplied at picker boundary','ime_tested':False,
+        'native_diagnostic_mode':'current exception thread plus all-thread normal checkpoints; exception codes unfiltered'}
     if phase=='reopen':
         original=json.loads((root/'create.json').read_text(encoding='utf8'))
         if original.get('tag')!=report['tag'] or not original.get('passed'):raise ValueError('Invalid synthetic run')
@@ -102,12 +111,17 @@ def run(app,output,phase):
     from hotkey_settings import HotkeySettings
     from windows_startup import WindowsStartup
     from shipping_store import Shipment
+    from input_probe import wait_startup_backup
+    from work_calendar.probe import finish_verification
     keep={}
     def observe(c,_):
         def drive():
             try:
+                native_checkpoint('drive')
                 host=c.host;keep['host']=host;check(c.journal is None,'notebook is lazy before opening')
-                check([s.key for s in host.menu.specs]==['home','shipping','ocr','journal'],'four unique tabs; old shortcut positions retained')
+                wait_startup_backup(app,c)
+                check([s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar'],
+                      'five unique tabs; existing four shortcut positions retained')
                 if phase=='create':
                     saved=c.store.save(Shipment(customer='업무일지 검증용 합성 출고',shipping_company='jiwoo',request_date='2026-11-12'))
                     c.shipping.workspace.focus_registered(saved)
@@ -164,7 +178,7 @@ def run(app,output,phase):
                     t.new_text.setText('탭 이동 중 보존한 할 일')
                     n.body.setPlainText(n.original+'\n임시 입력')
                     identity=id(p)
-                    for key in ('home','shipping','ocr','journal'):check(host.menu.select(key),'switch tab '+key)
+                    for key in ('home','shipping','ocr','calendar','journal'):check(host.menu.select(key),'switch tab '+key)
                     check(id(c.journal)==identity and t.new_text.text()=='탭 이동 중 보존한 할 일' and n.body.toPlainText().endswith('임시 입력'),'tab transitions preserve the same page and both drafts')
                     check(modal_answer('계속 작성',c.prepare_exit) is False and c.ocr.thread.isRunning(),'cancel final exit protects drafts and existing worker')
                     for theme,index in (('dark',0),('light',1)):
@@ -259,12 +273,13 @@ def run(app,output,phase):
                     t=c.journal.todo;t.new_text.clear()
                     if t.selected is not None:t.edit_text.setText(t.rows[t.selected]['text'])
                     c.journal.entries.body.setPlainText(c.journal.entries.original)
-                c.request_exit()
+                native_checkpoint('before owned exit')
+                finish_verification(app,c,report)
         QTimer.singleShot(150,drive)
     code=1
     try:
         code=launch(app,mode='menu',settings_store=HotkeySettings(root/'settings.ini'),database=root/'shipping.sqlite3',
-            journal_path=root/'notebook.sqlite3',enable_tray=False,guard_factory=Guard,observer=observe,
+            journal_path=root/'notebook.sqlite3',calendar_path=root/'calendar.sqlite3',enable_tray=False,guard_factory=Guard,observer=observe,
             show_errors=False,startup_manager=WindowsStartup(backend=Startup()))
     except Exception as exc:report['errors'].append(type(exc).__name__+': '+str(exc))
     report['passed']=report['passed'] and code==0 and not report['errors']

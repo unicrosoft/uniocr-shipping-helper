@@ -1,0 +1,429 @@
+{
+  "version": "0.2.32",
+  "shipping_version": "3.54",
+  "zip_name": "Workdori-0.2.32-production-20261116-180054-746089.zip",
+  "zip_bytes": 175343155,
+  "zip_sha256": "a8306ae928342a626b9f5ef1a932f848e0db689b5e4f7d12b52e869554403a40",
+  "exe_sha256": "9eb49c7916dc10ad6cd4d613d692c4691a6565f4f43d8775cf972ecaa9e5d520",
+  "package_files": 106,
+  "new_empty_extraction": true,
+  "crc_and_hashes_verified": true,
+  "archive_and_payload_unchanged": true,
+  "external_python_path_removed": true,
+  "bundled_runtime_used": true,
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "automation_suite_all_passed": false,
+  "automation_counts": {
+    "passed": 10,
+    "failed": 2,
+    "not_run": 2
+  },
+  "native_runs": [
+    {
+      "scale": 1,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 1,
+      "stage": "destination-create",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 36,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 1,
+      "stage": "destination-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 23,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 1,
+      "stage": "journal-create",
+      "exit_code": 1,
+      "passed": false,
+      "status": null,
+      "frozen": true,
+      "checks": 2,
+      "failed_checks": [
+        "four unique tabs; old shortcut positions retained"
+      ],
+      "errors": [
+        "AssertionError: four unique tabs; old shortcut positions retained"
+      ],
+      "fatal": true,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [
+        "0x80010012",
+        "0x80010108",
+        "0x8001010d"
+      ],
+      "native_diagnostic_files": [
+        "journal-1/create-native.log"
+      ]
+    },
+    {
+      "scale": 1,
+      "stage": "journal-reopen",
+      "exit_code": null,
+      "passed": false,
+      "status": "not_run",
+      "frozen": null,
+      "checks": null,
+      "failed_checks": null,
+      "errors": null,
+      "fatal": null,
+      "reason": "create phase failed",
+      "stdout_fatal": null,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 253,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 1,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "destination-create",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 36,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "destination-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 23,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "journal-create",
+      "exit_code": 1,
+      "passed": false,
+      "status": null,
+      "frozen": true,
+      "checks": 2,
+      "failed_checks": [
+        "four unique tabs; old shortcut positions retained"
+      ],
+      "errors": [
+        "AssertionError: four unique tabs; old shortcut positions retained"
+      ],
+      "fatal": true,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [
+        "0x80010012",
+        "0x80010108",
+        "0x8001010d"
+      ],
+      "native_diagnostic_files": [
+        "journal-2/create-native.log"
+      ]
+    },
+    {
+      "scale": 2,
+      "stage": "journal-reopen",
+      "exit_code": null,
+      "passed": false,
+      "status": "not_run",
+      "frozen": null,
+      "checks": null,
+      "failed_checks": null,
+      "errors": null,
+      "fatal": null,
+      "reason": "create phase failed",
+      "stdout_fatal": null,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-create",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 251,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    },
+    {
+      "scale": 2,
+      "stage": "calendar-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "status": null,
+      "frozen": true,
+      "checks": 19,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false,
+      "reason": null,
+      "stdout_fatal": false,
+      "native_diagnostic_codes": [],
+      "native_diagnostic_files": []
+    }
+  ],
+  "journal_failure_classification": "Outdated four-tab assertion in immutable bundled QA; failing tests retained. Failed probe shutdown stayed open until normal Alt+F4. Separate native logs contain Windows exception codes 0x8001010d, 0x80010108 and 0x80010012; direct cause unconfirmed. A diagnostic label alone is not proof of process termination.",
+  "ordinary_mode": {
+    "actual_normal_mode": true,
+    "synthetic_paths_explicit": true,
+    "tools": "Windows UI Automation/SendInput via approved app targeting",
+    "qt_scale": 1,
+    "opened_modules": [
+      "shipping",
+      "journal",
+      "calendar",
+      "ocr"
+    ],
+    "todo_created_by_GUI": true,
+    "todo_completion_saved_by_GUI": true,
+    "multiline_entry_saved_by_GUI": true,
+    "separate_process_reopen": true,
+    "todo_and_entry_observed_in_reopened_GUI": true,
+    "complete_rows_match_after_restart": true,
+    "exits": [
+      {
+        "exit_code": 0,
+        "phase": "create",
+        "synthetic_only": true
+      },
+      {
+        "exit_code": 0,
+        "phase": "reopen",
+        "synthetic_only": true
+      }
+    ],
+    "remaining_owned_windows": 0,
+    "app_access_approval_timeout_this_task": false,
+    "global_hotkey_warning_observed": true,
+    "global_hotkey_root_cause_investigated": false,
+    "screenshot_evidence": "Observed native windows via computer-use tool; full desktop interactions are in the conversation. Automated Qt captures stay under each synthetic run."
+  },
+  "calendar_layout": [
+    {
+      "scale": 1,
+      "counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      }
+    },
+    {
+      "scale": 2,
+      "counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      }
+    }
+  ],
+  "formats_verified": [
+    {
+      "relative": "workspace-1/synthetic.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "workspace-1/journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "relative": "workspace-1/calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "relative": "workspace-2/synthetic.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "workspace-2/journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "relative": "workspace-2/calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "relative": "destination-1/test.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "destination-2/test.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-1/shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-1/journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-1/calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-2/shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-2/journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "relative": "calendar-2/calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "relative": "normal-ui/shipping.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "relative": "normal-ui/journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "relative": "normal-ui/calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    }
+  ],
+  "requested_functional_flow_verified_with_manual_supplement": true,
+  "limitations": [
+    "Legacy journal automation: two failed creates and two dependent reopens not run; manual supplement is separate, not a repaired suite.",
+    "Failed journal native side logs contain 0x8001010d/0x80010108/0x80010012 diagnostics. Original stdout-only scan missed them; final report includes them. Cause unconfirmed, windows remained responsive and exited1 after normal close.",
+    "Ordinary GUI journal lifecycle supplement at Qt100 only; full journal CRUD, failure-path suite, and Qt200 journal lifecycle not verified.",
+    "Calendar wide vertical ratio: two Qt100 samples passed; two Qt100 compact and four Qt200 compact samples not applicable, never counted as passed ratio checks.",
+    "Calendar reopen sample set is empty; empty geometric summaries are not additional layout passes.",
+    "Exact company choice, missing-destination fixture and candidate correction are explicit synthetic input; not automatic OCR extraction success.",
+    "Normal GUI displayed Ctrl+F2 registration failure notice. Hotkey cause, full capture drag and global shortcut behavior were not investigated in this task.",
+    "Developer Python coordinates runs; not a physically Python-uninstalled clean PC or a different physical PC.",
+    "No full company document accuracy/real business data/IME/mixed physical DPI/large-data long-term operation certification.",
+    "Past restore denial cause and eleven earlier regression failures remain separate outstanding records."
+  ]
+}
