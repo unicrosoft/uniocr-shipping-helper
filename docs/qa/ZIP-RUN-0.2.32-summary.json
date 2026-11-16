@@ -1,0 +1,150 @@
+{
+  "version": "0.2.32",
+  "shipping_version": "3.54",
+  "source_commit": "cd1caf769eeffa99b3b5a84ba41a32ac89745faa",
+  "zip_name": "Workdori-0.2.32-other-PC-20261116-135244-030890.zip",
+  "zip_bytes": 175424657,
+  "zip_sha256": "509ec428556b2223f148e30cc01cf41456cd42b3795ba3333031aaa91c086aec",
+  "exe_sha256": "9eb49c7916dc10ad6cd4d613d692c4691a6565f4f43d8775cf972ecaa9e5d520",
+  "package_files": 111,
+  "crc_and_hashes_verified": true,
+  "fresh_folder_extracted": true,
+  "payload_hashes_unchanged": true,
+  "external_python_paths_removed": true,
+  "uses_bundled_runtime": true,
+  "python_uninstalled_clean_pc_verified": false,
+  "other_pc_verified": false,
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "original_zip_and_release_preserved": true,
+  "native_runs": [
+    {
+      "scale": 1,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    },
+    {
+      "scale": 1,
+      "stage": "destination-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 36,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    },
+    {
+      "scale": 1,
+      "stage": "destination-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 23,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    },
+    {
+      "scale": 2,
+      "stage": "workspace",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 104,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    },
+    {
+      "scale": 2,
+      "stage": "destination-create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 36,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    },
+    {
+      "scale": 2,
+      "stage": "destination-reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 23,
+      "failed_checks": [],
+      "errors": [],
+      "fatal": false
+    }
+  ],
+  "ordinary_launcher": {
+    "ordinary_cmd_launcher_executed": true,
+    "ordinary_launcher_exit_code": 0,
+    "ordinary_trial_marker_verified": true,
+    "ordinary_trial_database_empty": true,
+    "ordinary_window_seen_in_app_inventory": true,
+    "ordinary_gui_tool_action_verified": false,
+    "ordinary_gui_tool_limitation": "Computer Use app approval timed out before screenshot/control",
+    "ordinary_window_closed_by_user": true,
+    "ordinary_normal_shutdown_verified": true
+  },
+  "formats_verified": [
+    {
+      "scale": 1,
+      "file": "synthetic.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scale": 1,
+      "file": "journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scale": 1,
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    },
+    {
+      "scale": 2,
+      "file": "synthetic.sqlite3",
+      "format": 7,
+      "integrity": "ok"
+    },
+    {
+      "scale": 2,
+      "file": "journal.sqlite3",
+      "format": 1,
+      "integrity": "ok"
+    },
+    {
+      "scale": 2,
+      "file": "calendar.sqlite3",
+      "format": 2,
+      "integrity": "ok"
+    }
+  ],
+  "evidence_root": ".local\\workdori-032-unpacked-20261116-141834-259693",
+  "limitations": [
+    "Developer Python coordinates tests; the EXE does not use external Python paths. Not a physically Python-uninstalled PC test.",
+    "Clipboard content and source image/PDF recognition tested using synthetic fixtures; not all company documents.",
+    "Journal drafts and calendar page opening tested; full journal/calendar CRUD restart suite not repeated.",
+    "Destination company and candidate correction are explicit synthetic inputs, not automatic extraction successes.",
+    "Ordinary launcher screenshot/control unavailable due to app approval timeout; opening observed through window inventory and user-assisted close exited 0.",
+    "Physical mixed DPI, other PC, real company data, full native screen-drag/global hotkey regression and long duration remain unverified.",
+    "Prior intermittent restore denial cause and eleven legacy regression failures remain separate outstanding records."
+  ]
+}
