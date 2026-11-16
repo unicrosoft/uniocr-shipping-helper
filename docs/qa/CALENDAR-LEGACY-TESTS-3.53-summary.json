@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-16",
+  "product": {
+    "workdori": "0.2.31",
+    "shipping": "3.53"
+  },
+  "scope": "Repair three legacy tests against existing calendar membership and responsive UI; no product changes",
+  "unique_repaired_tests": 3,
+  "runs": [
+    {
+      "name": "baseline-targets",
+      "exit_code": 1,
+      "tests": 3,
+      "errors": 0,
+      "failures": 3,
+      "skipped": 0,
+      "seconds": 3.818,
+      "failed_cases": [
+        {
+          "class": "src.uni_ocr.tests.test_shipping_redesign",
+          "name": "test_daily_counts_records_once_and_completeness_is_independent_of_tasks"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_shipping_ui",
+          "name": "test_full_shipping_workflow_and_ocr_interoperation"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_shipping_ui",
+          "name": "test_checklist_rows_never_overlap_at_compact_size"
+        }
+      ]
+    },
+    {
+      "name": "first-adjustment",
+      "exit_code": 1,
+      "tests": 3,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 9.449,
+      "failed_cases": [
+        {
+          "class": "src.uni_ocr.tests.test_shipping_redesign",
+          "name": "test_daily_counts_records_once_and_completeness_is_independent_of_tasks"
+        }
+      ]
+    },
+    {
+      "name": "final-targets-offscreen",
+      "exit_code": 0,
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 6.739,
+      "failed_cases": []
+    },
+    {
+      "name": "related-offscreen",
+      "exit_code": 0,
+      "tests": 28,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 19.251,
+      "failed_cases": []
+    },
+    {
+      "name": "initial-native-with-diagnostic",
+      "exit_code": 0,
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 11.261,
+      "failed_cases": []
+    },
+    {
+      "name": "desktop-qt100",
+      "exit_code": 0,
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 9.013,
+      "failed_cases": []
+    },
+    {
+      "name": "desktop-qt200",
+      "exit_code": 0,
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 9.747,
+      "failed_cases": []
+    },
+    {
+      "name": "extended-offscreen",
+      "exit_code": 1,
+      "tests": 41,
+      "errors": 0,
+      "failures": 11,
+      "skipped": 0,
+      "seconds": 22.788,
+      "failed_cases": [
+        {
+          "class": "src.uni_ocr.tests.test_shipping_sort_ui",
+          "name": "test_daily_order_filter_selection_and_readonly_sort_switch"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_shipping_sort_ui",
+          "name": "test_dispatch_checkbox_refreshes_membership_and_keeps_history"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size0]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size1]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size2]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_checkbox_space_menu_na_and_completion_time_persist"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_card_height_ignores_secondary_metadata_and_work_is_limited_to_two"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_list_and_detail_scroll_independently_and_view_never_writes"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_tool_menu_contains_all_existing_utilities_and_native_refresh"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_failed_checkbox_save_keeps_data_and_restores_visible_state"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_current_state_menu_action_cannot_create_an_extra_history_entry"
+        }
+      ]
+    },
+    {
+      "name": "additional-independent",
+      "exit_code": 1,
+      "tests": 13,
+      "errors": 0,
+      "failures": 11,
+      "skipped": 0,
+      "seconds": 5.041,
+      "failed_cases": [
+        {
+          "class": "src.uni_ocr.tests.test_shipping_sort_ui",
+          "name": "test_daily_order_filter_selection_and_readonly_sort_switch"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_shipping_sort_ui",
+          "name": "test_dispatch_checkbox_refreshes_membership_and_keeps_history"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size0]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size1]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_compact_header_preserves_counts_and_gives_workspace_majority[size2]"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_checkbox_space_menu_na_and_completion_time_persist"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_card_height_ignores_secondary_metadata_and_work_is_limited_to_two"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_list_and_detail_scroll_independently_and_view_never_writes"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_tool_menu_contains_all_existing_utilities_and_native_refresh"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_failed_checkbox_save_keeps_data_and_restores_visible_state"
+        },
+        {
+          "class": "src.uni_ocr.tests.test_compact_shipping",
+          "name": "test_current_state_menu_action_cannot_create_an_extra_history_entry"
+        }
+      ]
+    }
+  ],
+  "classification": {
+    "target_failures": "Outdated synthetic schedules, selection expectations and scroll/navigation ownership",
+    "first_adjustment_failure": "Test incorrectly treated request-only record as undated; separated fixtures to preserve existing query rule",
+    "native_initial_diagnostic": {
+      "code": "0x8001010d",
+      "point": "window show during fixture setup",
+      "tests_passed": 3,
+      "exit_code": 0,
+      "root_cause": "not established",
+      "product_change": false
+    },
+    "desktop_rechecks": "Qt100 and Qt200 both exit 0 without Windows fatal diagnostic",
+    "additional_unresolved": {
+      "failures": 11,
+      "independent_reproduction": true,
+      "first_mismatches": {
+        "outdated_daily_sort_membership": 2,
+        "request_only_fixtures_missing_daily_selection": 8,
+        "outdated_exact_tools_menu_set": 1
+      },
+      "later_assertions_after_failure": "not verified",
+      "fixed_this_task": false
+    }
+  },
+  "preservation": {
+    "source_manifest_files": 550,
+    "changed_source_files": [
+      "src/uni_ocr/shipping_verification.py",
+      "src/uni_ocr/tests/test_shipping_redesign.py",
+      "src/uni_ocr/tests/test_shipping_ui.py"
+    ],
+    "changed_file_hashes": {
+      "src/uni_ocr/shipping_verification.py": {
+        "before": "0369959748c4fe0ffb136f9402a708b43e20a8c1e998e5d4f36fa28d5d5869bd",
+        "after": "93b9cbf6ab297ccdfe15fff7f8d0346ab01f329e6ba8e5b600f4ee12043f8f29"
+      },
+      "src/uni_ocr/tests/test_shipping_redesign.py": {
+        "before": "40164e7c3a386d5cacd2bb4a5458d93bbcdff7f78ba90624e2756ef4030293d4",
+        "after": "189a757e421ba6dade997e912240ffe595f2a6b3fab42caee57a86f27d663799"
+      },
+      "src/uni_ocr/tests/test_shipping_ui.py": {
+        "before": "02d11eb9635ce7273d4d56761197ad51a0dad2adcddd0f02675000871fe9c682",
+        "after": "8370359334a8929271362646a28b89012e1b3b730cc9ea3e790419e6b3231927"
+      }
+    },
+    "runtime_rule_ui_storage_model_changes": false,
+    "database_format_change": false,
+    "business_data_used": false,
+    "source_documents_used": "synthetic only",
+    "personal_preferences_used": false,
+    "desktop_profiles": "isolated LOCALAPPDATA APPDATA TEMP TMP",
+    "old_executables": [
+      {
+        "file": "업무돌이-0.2.31.exe",
+        "sha256": "a50177c7d84abe8ec8323b21f5ea44085ef5d5ce4a707cd9e830c34d7f7c6c9b",
+        "matches_existing_build": true
+      },
+      {
+        "file": "출고도우미-3.53.exe",
+        "sha256": "857d132e86503e61f6eb1a45529362f2aabd77c90808830f564a04d71f5e7b94",
+        "matches_existing_build": true
+      }
+    ],
+    "new_executable_built": false,
+    "previous_work_preserved": true
+  },
+  "not_verified": [
+    "Entire repository regression suite",
+    "New frozen EXE run",
+    "Other physical PC",
+    "Python-free clean PC",
+    "Windows display settings changes or mixed-monitor DPI",
+    "All real company forms",
+    "Long-duration operations",
+    "Native screen-drag capture"
+  ]
+}

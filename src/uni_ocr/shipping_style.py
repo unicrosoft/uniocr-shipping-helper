@@ -44,6 +44,12 @@ QCheckBox#taskCircle {padding:0;}
 QCheckBox#taskCircle::indicator {width:18px; height:18px;}
 QSplitter::handle {background:#f4f4f6; width:4px; height:4px;}'''
 
+_INQUIRY_STYLE='''
+QWidget#inquiryHeader QPushButton,QWidget#inquiryPager QPushButton,QWidget#inquiryActions QPushButton {
+    padding:3px 8px;min-height:20px;}
+QWidget#inquirySearchTools QLineEdit,QWidget#inquirySearchTools QComboBox {padding:3px 8px;}
+'''
+
 _WORKBENCH_STYLE='''
 QFrame#shippingWorkPanel {background:white;border:0;border-radius:7px;}
 QScrollArea#shippingWorkScroll {border:0;background:transparent;}
@@ -67,7 +73,7 @@ def shipping_style(theme=None):
             selected_border='#a6b8cf',disabled_text='#a2a9b2',disabled_surface='#30343b',
             input_border='#4a515b',input_text='#edf0f4',editor_surface='#282b30',editor_border='#454b55') if dark else DEFAULT_THEME
     dark=QColor(theme.surface).lightness()<128
-    feature = (_FEATURE_STYLE+_WORKBENCH_STYLE).replace('font-family:"Malgun Gothic"', 'font-family:"'+theme.font_family+'"')
+    feature = (_FEATURE_STYLE+_WORKBENCH_STYLE+_INQUIRY_STYLE).replace('font-family:"Malgun Gothic"', 'font-family:"'+theme.font_family+'"')
     feature = feature.replace('background:white', 'background:'+theme.surface)
     colors={'#fff':theme.surface,'#e4e6e9':theme.control_border,'#838b96':theme.selected_border,
         '#f4f5f6':theme.selected,'#8c939d':theme.selected_border,'#27292d':theme.control_text,

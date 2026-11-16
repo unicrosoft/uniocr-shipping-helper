@@ -58,20 +58,38 @@ def test_daily_counts_records_once_and_completeness_is_independent_of_tasks(wind
     w=window.workspace
     day=w.day.date().toString('yyyy-MM-dd')
     good=window.store.save(synthetic_company(complete_record(day,items=[Item('품목 A','3','개'),Item('품목 B','5','개')])))
-    missing=Shipment(customer='정보 미정',request_date=day)
+    # Calendar membership needs a confirmed schedule; missing time/delivery still
+    # tests completeness independently of the completed checklist.
+    missing=Shipment(customer='정보 미정',request_date=day,loading_date=day)
     for task in missing.tasks:task.state='done'
-    save_with_synthetic_proofs(window.store,missing)
-    window.store.save(synthetic_company(Shipment(customer='완료',request_date=day,status='completed')))
-    window.store.save(synthetic_company(Shipment(customer='취소',request_date=day,status='cancelled',cancel_reason='합성 취소')))
+    missing=save_with_synthetic_proofs(window.store,missing)
+    completed=window.store.save(synthetic_company(Shipment(customer='완료',request_date=day,loading_date=day,status='completed')))
+    cancelled=window.store.save(synthetic_company(Shipment(customer='취소',request_date=day,loading_date=day,status='cancelled',cancel_reason='합성 취소')))
+    request_only=window.store.save(synthetic_company(Shipment(customer='접수일만 있는 합성 건',request_date=day)))
+    undated=window.store.save(synthetic_company(Shipment(customer='모든 날짜 미정 합성 건')))
+    future=window.store.save(synthetic_company(Shipment(customer='미래 일정 합성 건',request_date=day,
+        loading_date=w.day.date().addDays(7).toString('yyyy-MM-dd'))))
+    scheduled={good.id,missing.id,completed.id,cancelled.id}
+    all_records={r.id:asdict(window.store.get(r.id)) for r in (good,missing,completed,cancelled,request_only,undated,future)}
     w.refresh()
     assert len(w.rows)==4 and w.total_card.value.text()=='4'
+    assert {r['id'] for r in w.rows}==scheduled
+    assert all(r['date_reasons'] for r in w.rows)
     assert w.pending_card.value.text()=='1' and w.active_card.value.text()=='2'
+    assert all(task.state=='done' for task in window.store.get(missing.id).tasks)
+    assert all(task.state=='pending' for task in window.store.get(good.id).tasks)
     assert window.store.get(good.id).unloading_time==''
     # Showing cards and opening detail never normalizes or writes back the records.
     before=[asdict(window.store.get(row['id'])) for row in w.rows]
     window.search_button.click()
+    assert {r['id'] for r in w.rows}==set(all_records)
+    w.scope.setCurrentIndex(w.scope.findData('undated'))
+    assert [r['id'] for r in w.rows]==[undated.id]
+    assert request_only.id not in {r['id'] for r in w.rows}  # Existing undated scope includes request date too.
+    w.scope.setCurrentIndex(w.scope.findData('all'))
     window.shipping_button.click()
     assert [asdict(window.store.get(row['id'])) for row in w.rows]==before
+    assert {identifier:asdict(window.store.get(identifier)) for identifier in all_records}==all_records
 
 
 def test_search_filters_expand_edit_task_and_restore_daily_context(window,qapp):

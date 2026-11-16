@@ -1,0 +1,211 @@
+{
+  "workdori": "0.2.30",
+  "shipping": "3.52",
+  "synthetic_only": true,
+  "unit_suites": [
+    {
+      "suite": "review-regression",
+      "passed": 224,
+      "skipped": 0
+    },
+    {
+      "suite": "input-module",
+      "passed": 32,
+      "skipped": 0
+    },
+    {
+      "suite": "runtime-module",
+      "passed": 19,
+      "skipped": 1
+    }
+  ],
+  "unit_passed": 275,
+  "unit_skipped": 1,
+  "frozen_real_ocr": [
+    {
+      "mode": "menu",
+      "scale": 1,
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 28,
+      "frozen": true,
+      "observations": {
+        "dark_source_height": 444,
+        "light_source_height": 454
+      }
+    },
+    {
+      "mode": "menu",
+      "scale": 1,
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "frozen": true,
+      "observations": {}
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 21,
+      "frozen": true,
+      "observations": {
+        "light_source_height": 465
+      }
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "frozen": true,
+      "observations": {}
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 28,
+      "frozen": true,
+      "observations": {
+        "dark_source_height": 239,
+        "light_source_height": 239
+      }
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "frozen": true,
+      "observations": {}
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 21,
+      "frozen": true,
+      "observations": {
+        "light_source_height": 265
+      }
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "frozen": true,
+      "observations": {}
+    }
+  ],
+  "frozen_input": [
+    {
+      "mode": "menu",
+      "scale": 1,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 44,
+      "frozen": true
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 44,
+      "frozen": true
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 44,
+      "frozen": true
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 44,
+      "frozen": true
+    }
+  ],
+  "runtime_source_matches_build": true,
+  "post_build_test_only_deltas": [
+    "modules/input/tests/conftest.py",
+    "src/uni_ocr/tests/conftest.py",
+    "src/uni_ocr/tests/test_review_workspace.py"
+  ],
+  "previous_executables_and_models_unchanged": true,
+  "database_integrity_checks": 4,
+  "production_business_database_used": false,
+  "persistent_formats": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "artifacts": [
+    {
+      "sha256": "500F896C5DE88F5CE7BAD67416C3AB10AF21234A74014581D800AAFE0668FF2C",
+      "file": "업무돌이-0.2.30.exe",
+      "verified": true,
+      "mode": "menu"
+    },
+    {
+      "sha256": "A8B76AF062C6A274501F8083365BA126F3DB6E7757EF43CD439F9D244F2DF6EE",
+      "file": "출고도우미-3.52.exe",
+      "verified": true,
+      "mode": "shipping"
+    }
+  ],
+  "unverified": [
+    "Other physical PC and Python-free clean PC",
+    "Windows display-scale changes and mixed-DPI monitors",
+    "Native capture drag skipped in offscreen runtime suite",
+    "Long-duration operation and forced-power-off recovery"
+  ],
+  "limitations": [
+    "OCR comparison uses synthetic pages; company, recipient edit and memo are explicit user input",
+    "C0000005 was isolated to test clipboard teardown and cleared after cleanup; exact native frame not captured",
+    "Initial frozen create probes attempted to change theme on an existing dialog; light-named images are not accepted as light-theme evidence. Recreated source dialogs explicitly verified actual presentation themes."
+  ],
+  "native_source_theme_validation": [
+    {
+      "scale": 1,
+      "passed": true,
+      "checks": 14,
+      "source_ui_only": true,
+      "actual_themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "scale": 2,
+      "passed": true,
+      "checks": 14,
+      "source_ui_only": true,
+      "actual_themes": [
+        "dark",
+        "light"
+      ]
+    }
+  ]
+}

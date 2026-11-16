@@ -20,7 +20,9 @@ class Owner(QMainWindow):
         self.copied=text
 
 @pytest.fixture
-def owner(qapp):
-    value=Owner();value.resize(1200,850);value.show();qapp.processEvents()
+def owner(qapp,tmp_path):
+    from hotkey_settings import HotkeySettings
+    value=Owner();value.settings_store=HotkeySettings(tmp_path/'settings.ini')
+    value.resize(1200,850);value.show();qapp.processEvents()
     yield value
     value.close();value.deleteLater();qapp.processEvents()

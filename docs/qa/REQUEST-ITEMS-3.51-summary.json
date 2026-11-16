@@ -1,0 +1,173 @@
+{
+  "versions": {
+    "workdori": "0.2.29",
+    "shipping": "3.51",
+    "shipping_db": 7,
+    "journal_db": 1,
+    "calendar_db": 2
+  },
+  "synthetic_only": true,
+  "business_database_used": false,
+  "user_originals_used": false,
+  "personal_settings_used": false,
+  "model_changed": false,
+  "product_libraries_changed": false,
+  "original_ocr_words_geometry_confidence_identical": true,
+  "synthetic_before_after": {
+    "base": {
+      "before": {
+        "items": {
+          "expected": 30,
+          "predicted": 13,
+          "matched": 13
+        },
+        "links": {
+          "expected": 30,
+          "predicted": 13,
+          "matched": 13
+        },
+        "dates": {
+          "expected": 36,
+          "predicted": 36,
+          "matched": 36
+        }
+      },
+      "after_fresh": {
+        "items": {
+          "expected": 30,
+          "predicted": 30,
+          "matched": 30
+        },
+        "links": {
+          "expected": 30,
+          "predicted": 30,
+          "matched": 30
+        },
+        "dates": {
+          "expected": 36,
+          "predicted": 36,
+          "matched": 36
+        }
+      }
+    },
+    "stress": {
+      "before": {
+        "items": {
+          "expected": 20,
+          "predicted": 3,
+          "matched": 3
+        },
+        "links": {
+          "expected": 20,
+          "predicted": 3,
+          "matched": 3
+        },
+        "dates": {
+          "expected": 24,
+          "predicted": 15,
+          "matched": 14
+        }
+      },
+      "after_fresh": {
+        "items": {
+          "expected": 20,
+          "predicted": 10,
+          "matched": 10
+        },
+        "links": {
+          "expected": 20,
+          "predicted": 10,
+          "matched": 10
+        },
+        "dates": {
+          "expected": 24,
+          "predicted": 15,
+          "matched": 14
+        }
+      }
+    }
+  },
+  "automated": {
+    "passed": 256,
+    "failed": 0,
+    "scope": "seven targeted request test files, including 33 new boundary cases"
+  },
+  "existing_split_regression": {
+    "passed": 24,
+    "failed": 2,
+    "failures_reproduced_with_before_source": true,
+    "tests_weakened": false
+  },
+  "native_input_legacy_probe": {
+    "status": "failed once at Alt+2; subsequent checks not run",
+    "root_cause": "unconfirmed"
+  },
+  "frozen_exe": {
+    "passed": true,
+    "checks_per_run": 19,
+    "runs": [
+      {
+        "mode": "menu",
+        "scale": 1,
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "frozen": true,
+        "business_database_used": false
+      },
+      {
+        "mode": "shipping",
+        "scale": 1,
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "frozen": true,
+        "business_database_used": false
+      },
+      {
+        "mode": "menu",
+        "scale": 2,
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "frozen": true,
+        "business_database_used": false
+      },
+      {
+        "mode": "shipping",
+        "scale": 2,
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "frozen": true,
+        "business_database_used": false
+      }
+    ],
+    "scope": "Actual mobile OCR table; joined-word fixture; explicit review save; original preservation; same-process database close/reopen"
+  },
+  "previous_release_unchanged": true,
+  "source_manifest_files": 543,
+  "source_manifest_matches": true,
+  "artifacts": [
+    {
+      "file": "업무돌이-0.2.29.exe",
+      "mode": "menu",
+      "sha256": "B7175290991323B9716A4E1CC8B4734A3CDBB81CF3D452FDBB94CE5737C7F5A1",
+      "verified": true
+    },
+    {
+      "file": "출고도우미-3.51.exe",
+      "mode": "shipping",
+      "sha256": "9C5D5C756BA75F7A5BAD31DBC7640547AE622C3801FFE57099965242687879CD",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "synthetic requests, not actual customer samples",
+    "480px damaged letters and wrong date remain unchanged",
+    "legacy split-list expectations fail before and after; legacy native Alt+2 failure unresolved",
+    "Qt200 preview is small and table needs vertical scrolling; existing UI unchanged",
+    "no full independent-library suite; no full dispatch/proof workflow; no other physical or Python-uninstalled PC",
+    "database reopen verified in same process, not a separate-process same-database reopen"
+  ]
+}

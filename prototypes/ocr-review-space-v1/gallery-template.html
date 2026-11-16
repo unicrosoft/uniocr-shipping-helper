@@ -1,0 +1,49 @@
+<div id="ocr-review-space-gallery" aria-label="OCR 검수 원본 공간 UI 시안">
+  <div class="text-small" data-caption aria-live="polite">Qt 200% · 다크 · 936×468 논리 픽셀 · 합성 자료 시안</div>
+  <div class="viz-carousel" aria-label="원본 보기 방식" data-previous-label="이전" data-next-label="다음">
+    <section data-variant="균형형 · 권장" aria-label="원본과 입력을 함께 보는 균형형">
+      <div class="shot-stage"><img data-mode="balanced" src="__INITIAL_BALANCED__" alt="원본과 품목 수량 입력을 함께 보는 Qt 200% 다크 시안"></div>
+    </section>
+    <section data-variant="원본 크게" aria-label="입력값을 유지하고 원본을 크게 보는 화면" hidden>
+      <div class="shot-stage"><img data-mode="focus" src="__INITIAL_FOCUS__" alt="원본 크게 보기와 입력 함께 보기 복귀 버튼"></div>
+    </section>
+  </div>
+  <details><summary>기존 200% 화면과 비교</summary><img class="before-shot" src="__BEFORE__" alt="기존 통합판 검수창. 원본 아래 보조 조작이 쌓여 미리보기 높이가 작다."></details>
+</div>
+<style>
+#ocr-review-space-gallery { display:grid; gap:calc(var(--font-size-base) * .5); }
+#ocr-review-space-gallery .shot-stage { width:100%; aspect-ratio:var(--shot-ratio, 2); display:flex; align-items:start; }
+#ocr-review-space-gallery .shot-stage img, #ocr-review-space-gallery .before-shot { display:block; width:100%; height:auto; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ocr-review-space-gallery');
+  const shots = __SHOTS__;
+  const state = { theme:'dark', viewport:'compact' };
+  const views = {compact:'Qt 200% · 936×468 논리 픽셀',wide:'Qt 100% · 1240×820 논리 픽셀',small:'Qt 100% · 640×480 논리 픽셀'};
+  const ratios = {compact:936/468,wide:1240/820,small:640/480};
+  function restore(saved) {
+    const value=saved?.privateContent;
+    if(value && ['dark','light'].includes(value.theme) && views[value.viewport]) Object.assign(state,value);
+  }
+  function render() {
+    root.style.setProperty('--shot-ratio',ratios[state.viewport]);
+    root.querySelectorAll('img[data-mode]').forEach(img=>{
+      img.src=shots[`${state.theme}-${state.viewport}-${img.dataset.mode}`];
+      img.alt=`${views[state.viewport]} ${state.theme==='dark'?'다크':'라이트'} · ${img.dataset.mode==='balanced'?'원본과 입력 함께 보기':'원본 크게'} 시안`;
+    });
+    root.querySelector('[data-caption]').textContent=`${views[state.viewport]} · ${state.theme==='dark'?'다크':'라이트'} · 합성 자료 시안`;
+  }
+  function changed() {
+    render();
+    if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{proposal:'원본 공간 균형형',theme:state.theme,viewport:state.viewport},privateContent:{...state}}).catch(()=>{});
+  }
+  restore(window.openai?.widgetState);render();
+  window.addEventListener('openai:set_globals',event=>{restore(event.detail?.globals?.widgetState);render();});
+  if(globalThis.Tweak) {
+    const tweak=new Tweak({container:root,onChange:changed});
+    tweak.addSelect(state,'theme',{label:'테마',options:[{label:'다크',value:'dark'},{label:'라이트',value:'light'}]});
+    tweak.addSelect(state,'viewport',{label:'화면 크기',options:[{label:'Qt 200% · 통합판 크기',value:'compact'},{label:'Qt 100% · 넓은 창',value:'wide'},{label:'Qt 100% · 작은 창',value:'small'}]});
+  }
+})();
+</script>

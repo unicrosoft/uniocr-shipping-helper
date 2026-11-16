@@ -29,7 +29,10 @@ def qapp():
     from PySide6.QtWidgets import QApplication
     application = QApplication.instance() or QApplication([])
     application.setQuitOnLastWindowClosed(False)
-    return application
+    yield application
+    # Test copies own QMimeData; release it while the QApplication is alive.
+    # Native/offscreen shutdown is not a clipboard-content assertion boundary.
+    application.clipboard().clear();application.processEvents()
 
 
 def wait(application, predicate, timeout=40):

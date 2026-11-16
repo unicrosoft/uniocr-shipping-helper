@@ -2,12 +2,41 @@
 from dataclasses import asdict
 from datetime import datetime
 import hashlib,json,sys
+import time
+from windows_startup import WindowsStartup
 from pathlib import Path
 from uuid import uuid4
 from PIL import Image,ImageDraw,ImageFont
 from PySide6.QtCore import QDate,QTime,QTimer,Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication,QDialog,QMessageBox
+
+
+def wait_startup_backup(app,composition,*,timeout=15):
+    """QA readiness only: let the real backup complete; never disable/cancel it."""
+    backup=composition.shipping.backups
+    end=time.monotonic()+timeout
+    while True:
+        app.processEvents()
+        if not backup.start_timer.isActive() and not backup.busy:
+            if getattr(backup,'last_failed',False) or not any(p.get('valid') for p in backup.points):
+                raise AssertionError('Startup backup failed; keyboard test was not started')
+            if QApplication.activeModalWidget() is not None:
+                raise AssertionError('A competing modal remains after startup backup')
+            return
+        if time.monotonic()>=end:raise AssertionError('Startup backup is not ready; keyboard test was not started')
+        time.sleep(.01)  # Release the GIL for the real Python backup worker.
+
+
+def send_ready_key(app,control,code,modifier,check,observations):
+    app.processEvents();dialog=control.window()
+    ready=(app.activeWindow() is dialog and app.focusWidget() is control
+           and app.activeModalWidget() in (None,dialog) and control.isVisible() and control.isEnabled())
+    observations.append(dict(key=int(code),ready=ready,active_editor=app.activeWindow() is dialog,
+        global_focus_matches=app.focusWidget() is control,competing_modal=app.activeModalWidget() not in (None,dialog)))
+    check(ready,'keyboard target active and unobstructed before '+str(code))
+    QTest.keyClick(control,code,modifier)
+    app.processEvents()
 
 
 def synthetic_packet():
@@ -39,7 +68,7 @@ def run(app,output,mode):
     root=Path(output).resolve();root.mkdir(parents=True,exist_ok=False)
     result={'passed':False,'frozen':bool(getattr(sys,'frozen',False)),'mode':mode,'checks':[],
             'business_database_used':False,'synthetic_only':True,'qt_scale':__import__('os').environ.get('QT_SCALE_FACTOR','1')}
-    failures=[];keep={};dialogs=[]
+    failures=[];keep={};dialogs=[];keyboard=[]
     def check(value,caption):
         result['checks'].append({'name':caption,'passed':bool(value)})
         if not value:raise AssertionError(caption)
@@ -59,16 +88,25 @@ def run(app,output,mode):
         def attach(self,*_):pass
         def stop_accepting(self):self.accepting=False
         def close(self):pass
+    class MemoryRun:
+        value=None
+        def read(self):return self.value
+        def write(self,value):self.value=value
+    def key(control,code,modifier=Qt.KeyboardModifier.NoModifier):
+        send_ready_key(app,control,code,modifier,check,keyboard)
     def active(d):
         d.show();d.raise_();d.activateWindow()
         check(QTest.qWaitForWindowActive(d,3000),'dialog ready for real keyboard input')
         app.processEvents()
+        check(app.activeWindow() is d and app.activeModalWidget() in (None,d),'editor remains active after event processing')
     def dispose(d):
         d.done(QDialog.DialogCode.Rejected);d.deleteLater();dialogs.remove(d);app.processEvents()
     def observe(composition,guard):
         def drive():
             try:
                 owner=composition.shipping;w=owner.workspace;store=composition.store
+                wait_startup_backup(app,composition)
+                check(True,'real startup backup completed before input test')
                 composition.reveal_shipping();w.clock=lambda:datetime(2034,6,21,10)
                 w.day.setDate(QDate(2034,6,21))
                 old=store.save(Shipment(customer='합성 기존 거래처',shipping_company='jiwoo',loading_place='충북 음성군 선택 주소',
@@ -78,18 +116,18 @@ def run(app,output,mode):
                 check(not d.inputs['customer'].text() and not d.loading.value(),'history does not auto-fill new shipment or unknown dates')
                 d.assistance.buttons['customer'].menu().actions()[0].trigger()
                 check(d.inputs['customer'].text()==old.customer and not d.inputs['loading_place'].text(),'explicit history choice affects one field only')
-                d.inputs['customer'].setFocus();QTest.keyClick(d.inputs['customer'],Qt.Key.Key_Tab)
-                check(d.focusWidget() is d.inputs['recipient'],'native customer to recipient Tab')
-                QTest.keyClick(d.focusWidget(),Qt.Key.Key_2,Qt.KeyboardModifier.AltModifier)
+                d.inputs['customer'].setFocus();key(d.inputs['customer'],Qt.Key.Key_Tab)
+                check(app.focusWidget() is d.inputs['recipient'],'native customer to recipient Tab')
+                key(d.focusWidget(),Qt.Key.Key_2,Qt.KeyboardModifier.AltModifier)
                 check(d.tabs.currentIndex()==1,'Alt+2 opens items without scrolling')
                 d.items.setCurrentCell(0,1);d.items.setFocus()
-                QTest.keyClick(d.items,Qt.Key.Key_Delete,Qt.KeyboardModifier.AltModifier)
+                key(d.items,Qt.Key.Key_Delete,Qt.KeyboardModifier.AltModifier)
                 check(d.items.rowCount()==0,'keyboard removes selected item')
                 d.undo_item_button.click();check(d.value().items==[Item('SyntheticA','2','박스')],'item undo restores all saved columns')
                 d.items.setCurrentCell(0,1);d.items.editItem(d.items.item(0,1));edit=d.focusWidget()
-                QTest.keyClick(edit,Qt.Key.Key_A,Qt.KeyboardModifier.ControlModifier);QTest.keyClicks(edit,'123')
+                key(edit,Qt.Key.Key_A,Qt.KeyboardModifier.ControlModifier);QTest.keyClicks(edit,'123')
                 check(store.connection.total_changes==before,'input actions do not write DB before Save')
-                QTest.keyClick(edit,Qt.Key.Key_S,Qt.KeyboardModifier.ControlModifier);app.processEvents()
+                key(edit,Qt.Key.Key_S,Qt.KeyboardModifier.ControlModifier);app.processEvents()
                 manual=d.saved
                 check(manual is not None and manual.items[0].quantity=='123','Ctrl+S commits active quantity and saves')
                 check(not manual.loading_date and not manual.loading_time and not manual.unloading_date,'unknown schedules stay unknown after save')
@@ -129,7 +167,7 @@ def run(app,output,mode):
                 while QApplication.clipboard().text()!='SyntheticB' and __import__('time').monotonic()<end:app.processEvents()
                 check(QApplication.clipboard().text()=='SyntheticB','source selection still copies raw OCR')
                 d.tabs.setCurrentIndex(0);d.inputs['customer'].setFocus();state=asdict(d.value())
-                QTest.keyClick(d.inputs['customer'],Qt.Key.Key_F6);app.processEvents()
+                key(d.inputs['customer'],Qt.Key.Key_F6);app.processEvents()
                 check(asdict(d.value())==state and not d.assignments,'F6 moves between checks without accepting or filling values')
                 check(store.connection.total_changes==before and d.packet==packet,'review navigation preserves original and DB')
                 nav.focus('recipient')
@@ -147,7 +185,8 @@ def run(app,output,mode):
                 dispose(d);w.focus_registered(saved);app.processEvents()
                 check(w.selected_id==saved.id and len(w.dashboard.cards)==6 and w.dashboard.cards['all'].value.text()=='2건','registered request returns to six-card calendar')
                 from PySide6.QtWidgets import QLabel
-                check(w.detail.findChild(QLabel,'detailCustomer') is not None and '46px' in w.styleSheet(),'large customer heading retained')
+                title=w.detail.findChild(QLabel,'detailCustomer')
+                check(title is not None and title.font().pixelSize()==56,'rendered approved 56px customer heading retained')
                 keep['id']=saved.id
             except Exception as exc:failures.append(type(exc).__name__+': '+str(exc))
             finally:
@@ -155,11 +194,13 @@ def run(app,output,mode):
                 composition.request_exit()
         QTimer.singleShot(0,drive)
     code=launch(app,mode=mode,settings_store=HotkeySettings(root/'settings.ini'),database=root/'test.sqlite3',
-        namespace='InputQA-'+uuid4().hex[:12],enable_tray=False,guard_factory=Guard,observer=observe,show_errors=False)
+        namespace='InputQA-'+uuid4().hex[:12],enable_tray=False,guard_factory=Guard,observer=observe,show_errors=False,
+        journal_path=root/'journal.sqlite3',calendar_path=root/'calendar.sqlite3',
+        startup_manager=WindowsStartup(backend=MemoryRun()))
     if keep:
         store=ShippingStore(root/'test.sqlite3')
         try:check(store.get(keep['id']).recipient=='검수 수정값' and store.has_request(keep['id']),'edited values and request accessible after reopen')
         finally:store.close()
-    result.update(passed=code==0 and not failures,errors=failures)
+    result.update(passed=code==0 and not failures,errors=failures,keyboard_observations=keyboard)
     (root/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     return 0 if result['passed'] else 1

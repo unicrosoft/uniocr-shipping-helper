@@ -59,14 +59,22 @@ def exercise(app,window,root,check):
     check(w.search.text()=='수신 합성' and w.selected_id==selected and s.get(selected).recipient=='검수 후 수정','existing editor saves and preserves inquiry conditions and selection')
     for size in ((1200,850),(800,650),(640,480)):
         from editor_verification import settle
+        from PySide6.QtCore import QPoint,QRect
         window.resize(*size);settle(app)
+        detail_height=w.detail.viewport().height()
+        w.inquiry.conditions_button.click();settle(app)
         check(w.inquiry.basis.width()>0 and w.search_list.width()>0,'resized inquiry controls and list remain usable '+str(size))
         window.grab().save(str(root/f'inquiry-{size[0]}.png'))
-        check(w.inquiry.filters.rect().contains(w.inquiry.sort.geometry()),'sort control fits wrapping filter area '+str(size))
+        check(w.inquiry.filters.rect().contains(QRect(w.inquiry.sort.mapTo(w.inquiry.filters,QPoint()),w.inquiry.sort.size())),
+              'sort control fits separate condition grid '+str(size))
         check(w.inquiry.filters.geometry().bottom()<w.inquiry.range_box.geometry().top(),'wrapped filters never overlap date inputs '+str(size))
         for control in (w.inquiry.start,w.inquiry.end):
             check(control.lineEdit().contentsRect().width()>=control.fontMetrics().horizontalAdvance('2026.11.09'),
                   'date text fits completely '+str(size))
+        check(w.detail.viewport().height()==detail_height,'condition dialog never shrinks existing detail '+str(size))
+        check(w.inquiry.dialog.rect().contains(QRect(w.inquiry.close_button.mapTo(w.inquiry.dialog,QPoint()),w.inquiry.close_button.size())),
+              'condition close remains reachable '+str(size))
+        w.inquiry.dialog.reject();settle(app)
     w.show_daily();app.processEvents();check(w.mode=='day','return to daily')
     w.show_search();app.processEvents();check(w.search.text()=='수신 합성','return retains search input')
     # Actual UI confirmation is driven through a native message box, not a direct storage call.

@@ -93,15 +93,22 @@ def exercise(root, application, window, check):
         dialog.tabs.setCurrentIndex(3)
         dialog.memo.setPlainText('두 번째 합성 메모')
     editor(workspace.edit_button, modify)
-    record = workspace.current
+    # Moving loading day removes this row from the original day's schedule.
+    # Verify the save and exclusion before following the existing next-day UI.
+    check(workspace.current is None and not workspace.rows,'changed loading date leaves original calendar day even though request date is unchanged')
+    record = window.store.get(identifier)
     check(record.loading_date == tomorrow and len(record.tasks) == 6, 'schedule and custom checklist saved')
     check(record.tasks[0].title == '요청서 공유 수정' and record.tasks[2].excluded, 'checklist edit and exclusion preserved')
     check(record.tasks[-2].completed_at == completed_at, 'editing preserves earlier task completion time')
-    check(selected in workspace.history.toPlainText() and tomorrow in workspace.history.toPlainText(), 'history shows both old and new schedule dates')
-    check('외부 전송 없는 합성 메모' in workspace.history.toPlainText(), 'previous memo available in history')
+    check(record.request_date==selected,'schedule edit never overwrites the original request date')
     workspace.next.click()
     check(len(workspace.rows) == 1 and workspace.current.id == identifier, 'same shipment discoverable by changed loading day')
+    check(selected in workspace.history.toPlainText() and tomorrow in workspace.history.toPlainText(), 'history shows both old and new schedule dates')
+    check('외부 전송 없는 합성 메모' in workspace.history.toPlainText(), 'previous memo available in history')
     workspace.previous.click()
+    check(not workspace.rows and workspace.current is None,'returning to request day does not restore a future scheduled shipment')
+    workspace.next.click()
+    check(workspace.current.id==identifier,'return to actual loading day before further edits')
 
     editor(workspace.edit_button, lambda dialog: dialog.status.setCurrentIndex(dialog.status.findData('completed')))
     check(workspace.current.status == 'completed', 'explicit completed shipment state saved')
@@ -142,18 +149,23 @@ def exercise(root, application, window, check):
     complete = window.store.save(synthetic_company(Shipment(customer='가상 일정 확정 출고',request_date=selected,
         loading_date=selected,loading_time='09:00',unloading_date=tomorrow,arrival_request='오전 중',
         items=[Item('합성 포장재','12','상자')],driver='가상 기사')))
-    incomplete = window.store.save(synthetic_company(Shipment(customer='가상 정보 확인 출고',request_date=selected,urgent=True,
+    incomplete = window.store.save(synthetic_company(Shipment(customer='가상 정보 확인 출고',request_date=selected,loading_date=selected,urgent=True,
         items=[Item('합성 자재','3','묶음')])))
     window.store.save(synthetic_company(Shipment(customer='가상 완료 출고',request_date='2026-09-14',status='completed',
         items=[Item('합성 완료 품목','2','상자')])))
     window.shipping_button.click()
+    workspace.day.setDate(workspace.day.date().addDays(-1))
+    check(workspace.day.date().toString('yyyy-MM-dd')==selected,'daily card checks use the original selected schedule date')
     check(workspace.pending_card.value.text()=='1','confirmation count uses missing information, excludes cancelled/completed')
     check(workspace.active_card.value.text()=='2','progress count remains independent from missing-information count')
-    check(workspace.rows[0]['id']==complete.id and workspace.rows[0]['morning_dispatch_on_date'],
-          'next-morning dispatch appears before other urgent work under the current calendar rule')
+    check(workspace.rows[0]['id']==complete.id,
+          'same loading day uses confirmed loading time before unspecified time without urgent override')
+    check(next(row for row in workspace.rows if row['id']==complete.id)['morning_dispatch_on_date'],
+          'next-morning dispatch advisory remains separate from loading-time display order')
     workspace.daily_list.setCurrentRow(next(i for i,row in enumerate(workspace.rows) if row['id']==incomplete.id))
+    workspace.show_section('tasks')
     application.processEvents()
-    check(workspace.detail.task_page.isVisible(),'checklist is visible directly without switching tabs')
+    check(workspace.detail.task_page.isVisible(),'existing task navigation reveals the checklist in the current responsive work panel')
     task=incomplete.tasks[0]
     toggle=workspace.detail.task_toggles[task.id]
     workspace.detail.ensureWidgetVisible(toggle)
@@ -245,14 +257,19 @@ def exercise(root, application, window, check):
     for width, height in (desktop_size, (640, 480)):
         window.resize(width, height)
         application.processEvents()
+        workspace.workbench.detail_tab.click()
+        application.processEvents()
         check(window.width() == width and window.height() == height, f'workspace fits logical {width}x{height}')
         for caption,card in (('출고',workspace.total_card),('확인 필요',workspace.pending_card),('진행',workspace.active_card)):
             check(card.isVisible() and card.height()<32,caption+' compact count remains readable')
         check(workspace.backup_action in workspace.tools_menu.actions(),'backup remains available in tools menu')
         check(workspace.new_action in workspace.request_button.menu().actions(),'manual registration remains in the registration menu')
         for control in (workspace.day, workspace.request_button, workspace.tools_button, workspace.total_card,
-                        workspace.list_widget, workspace.detail):
+                        workspace.compact_record if width<820 else workspace.list_widget, workspace.detail):
             check(control.isVisible() and control.width() > 0 and control.height() > 0, f'{control.metaObject().className()} usable at {width}x{height}')
+        if width<820:
+            check(not workspace.daily_list_panel.isVisible() and workspace.compact_record.count()==len(workspace.rows),
+                  'compact calendar selector preserves every scheduled record at narrow width')
         check(workspace.splitter.width() <= workspace.width(), f'panels stay within workspace at {width}x{height}')
         window.grab().save(str(root / f'shipping-{width}x{height}.png'))
         window.search_button.click()

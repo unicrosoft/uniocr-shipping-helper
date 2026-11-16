@@ -1,0 +1,179 @@
+{
+  "prototype_only": true,
+  "product_modified": false,
+  "new_build": false,
+  "production_database_used": false,
+  "personal_settings_used": false,
+  "product_source_files_unchanged": 547,
+  "existing_executables_unchanged": true,
+  "recommended": "separate-condition-dialog",
+  "alternative": "inline-collapsible-conditions",
+  "native_rendering": "Qt offscreen widget capture; not a native EXE screenshot",
+  "cases": [
+    {
+      "scale": 1,
+      "checks_passed": 70,
+      "constraints": [],
+      "captures": [
+        {
+          "file": "light-wide-default.png",
+          "theme": "light",
+          "size": "wide",
+          "logical_size": [
+            1880,
+            990
+          ],
+          "dpr": 1.0,
+          "detail_viewport_height": 690
+        },
+        {
+          "file": "light-small-default.png",
+          "theme": "light",
+          "size": "small",
+          "logical_size": [
+            960,
+            510
+          ],
+          "dpr": 1.0,
+          "detail_viewport_height": 210
+        },
+        {
+          "file": "dark-wide-default.png",
+          "theme": "dark",
+          "size": "wide",
+          "logical_size": [
+            1880,
+            990
+          ],
+          "dpr": 1.0,
+          "detail_viewport_height": 690
+        },
+        {
+          "file": "dark-small-default.png",
+          "theme": "dark",
+          "size": "small",
+          "logical_size": [
+            960,
+            510
+          ],
+          "dpr": 1.0,
+          "detail_viewport_height": 210
+        }
+      ],
+      "alternatives": [
+        {
+          "theme": "light",
+          "file": "light-wide-inline-open.png",
+          "before": 690,
+          "after": 536
+        },
+        {
+          "theme": "dark",
+          "file": "dark-wide-inline-open.png",
+          "before": 690,
+          "after": 536
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "checks_passed": 68,
+      "constraints": [
+        {
+          "theme": "light",
+          "size": "small",
+          "target_detail_height": 190,
+          "actual_detail_height": 160,
+          "status": "space_constrained",
+          "target_met": false
+        },
+        {
+          "theme": "dark",
+          "size": "small",
+          "target_detail_height": 190,
+          "actual_detail_height": 160,
+          "status": "space_constrained",
+          "target_met": false
+        }
+      ],
+      "captures": [
+        {
+          "file": "light-desktop-default.png",
+          "theme": "light",
+          "size": "desktop",
+          "logical_size": [
+            940,
+            495
+          ],
+          "dpr": 2.0,
+          "detail_viewport_height": 195
+        },
+        {
+          "file": "light-small-default.png",
+          "theme": "light",
+          "size": "small",
+          "logical_size": [
+            700,
+            460
+          ],
+          "dpr": 2.0,
+          "detail_viewport_height": 160
+        },
+        {
+          "file": "dark-desktop-default.png",
+          "theme": "dark",
+          "size": "desktop",
+          "logical_size": [
+            940,
+            495
+          ],
+          "dpr": 2.0,
+          "detail_viewport_height": 195
+        },
+        {
+          "file": "dark-small-default.png",
+          "theme": "dark",
+          "size": "small",
+          "logical_size": [
+            700,
+            460
+          ],
+          "dpr": 2.0,
+          "detail_viewport_height": 160
+        }
+      ],
+      "alternatives": [
+        {
+          "theme": "light",
+          "file": "light-desktop-inline-open.png",
+          "before": 195,
+          "after": 68
+        },
+        {
+          "theme": "dark",
+          "file": "dark-desktop-inline-open.png",
+          "before": 195,
+          "after": 68
+        }
+      ]
+    }
+  ],
+  "browser_preview": "unverified: localhost timed out; file URL policy rejected; no workaround attempted",
+  "html_syntax": "checked separately with node --check",
+  "original_business_query_engine_reused_in_design": true,
+  "product_query_and_persistence_verified": false,
+  "unverified": [
+    "Native EXE with proposed layout",
+    "Real Windows DPI and mixed monitor DPI",
+    "Other physical PC",
+    "Full browser mockup interactions",
+    "Query above 100 records and actual editor/OCR storage regression after implementation"
+  ],
+  "prototype_files": {
+    "capture.py": "b7159354c788c5c92e31c361239d134406e11b312d41435d727e757024b11f49",
+    "DESIGN.md": "5826a1247c14440bd25bb3d7e6c1eae546b07e9be33455efc2d16bb78c3d3389",
+    "preview.py": "085526a9762e1a8ac3d64d4585133bf4fbd2724fad069a15ebd5ff30d55947e2",
+    "README.md": "e1fe2ebad1919499fa649b205a1009a5110bdb9a7bde2b1ddc145e6e3fe46bcb"
+  },
+  "inline_fragment_sha256": "6e61dbec30df1da4e2646ed2c9be875c5521878b47945e18fe1aea3feac5f5c1"
+}

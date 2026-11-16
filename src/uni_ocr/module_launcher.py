@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.28'
+MODULE_VERSION = '0.2.32'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -156,6 +156,11 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-backup-flow',type=Path)
     parser.add_argument('--verify-dashboard',type=Path)
     parser.add_argument('--verify-input',type=Path)
+    parser.add_argument('--verify-request-items',type=Path)
+    parser.add_argument('--verify-review-workspace',type=Path)
+    parser.add_argument('--verify-inquiry-workspace',type=Path)
+    parser.add_argument('--verify-destination-picker',type=Path)
+    parser.add_argument('--review-phase',choices=('create','reopen'),default='create')
     parser.add_argument('--verify-proof-queue',type=Path)
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
@@ -175,6 +180,18 @@ def main(default_mode='menu', argv=None):
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_destination_picker is not None:
+        if args.module=='ocr':raise ValueError('Destination QA needs shipping or menu mode')
+        from destination_probe import run as verify_destination
+        return verify_destination(application,args.verify_destination_picker,args.module,args.review_phase)
+    if args.verify_inquiry_workspace is not None:
+        if args.module=='ocr':raise ValueError('Inquiry QA needs shipping or menu mode')
+        from inquiry_workspace_probe import run as verify_inquiry_workspace
+        return verify_inquiry_workspace(application,args.verify_inquiry_workspace,args.module,args.review_phase)
+    if args.verify_review_workspace is not None:
+        if args.module=='ocr':raise ValueError('Review QA needs shipping or menu mode')
+        from review_workspace_probe import run as verify_review_workspace
+        return verify_review_workspace(application,args.verify_review_workspace,args.module,args.review_phase)
     if args.verify_closing is not None:
         if args.module=='ocr':raise ValueError('Closing QA requires shipping or menu mode')
         from closing_probe import run as verify_closing
@@ -215,6 +232,10 @@ def main(default_mode='menu', argv=None):
         if args.module=='ocr':raise ValueError('Proof queue QA needs shipping')
         from proof_queue_probe import run as verify_proof_queue
         return verify_proof_queue(application,args.verify_proof_queue,args.module)
+    if args.verify_request_items is not None:
+        if args.module=='ocr':raise ValueError('Request item QA needs shipping')
+        from request_items_probe import run as verify_items
+        return verify_items(application,args.verify_request_items,args.module)
     if args.verify_input is not None:
         if args.module=='ocr':raise ValueError('Input QA needs shipping')
         from input_probe import run as verify_input

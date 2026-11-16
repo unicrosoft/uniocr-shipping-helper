@@ -9,7 +9,7 @@ from statistics import median
 from request_layout import FieldValue, bounds, clean, visual_rows
 
 
-NEUTRAL_HEADERS = {'내용','발주자','접수자','작업주문일','박스','비닐','파렛트적재수량','파렛트수','출고일','기타'}
+NEUTRAL_HEADERS = {'내용','비고','발주자','접수자','작업주문일','박스','비닐','파렛트적재수량','파렛트수','출고일','기타'}
 QUANTITY = re.compile(r'^(\d+(?:[.,]\d+)?)\s*(박스|상자|개|box|BOX|kg)?$')
 FOOTER = re.compile(r'^\s*\d+[.)]\s*(?:(?:배송일|[납남]품일|배송지|[납남]품지|도착지|차량|수작업|상차일|하차일)\s*[:：]|(?:자차|용차)\s*\d+(?:\.\d+)?\s*톤\s*$)')
 from request_schedule import CLOCK,RANGE,WINDOW
@@ -146,6 +146,11 @@ def extract_instructions(page,aliases,custom_aliases=()):
     return result,{i for i,_ in entries}
 
 
+def box_quantity_unit(caption):
+    caption=re.sub(r'\s','',caption).casefold()
+    return {'수량(box)':'box','수량(박스)':'박스'}.get(caption,'')
+
+
 def table_sections(page,aliases,excluded,builtin_aliases):
     """Read tables with at least three isolated captions including product and quantity.
 
@@ -158,9 +163,10 @@ def table_sections(page,aliases,excluded,builtin_aliases):
     headers=[]
     for group in groups:
         raw=text(group).strip(':：');caption=re.sub(r'\s','',raw)
-        if raw in literal or caption in captions or caption in NEUTRAL_HEADERS or caption.casefold()=='수량(box)':
+        if raw in literal or caption in captions or caption in NEUTRAL_HEADERS or box_quantity_unit(caption):
             alias=literal.get(raw,captions.get(caption,''));field=aliases.get(alias,'')
-            if caption.casefold()=='수량(box)':alias='수량';field=aliases.get(alias,'item_quantity')
+            if box_quantity_unit(caption) and raw not in literal and caption not in captions:
+                alias='수량';field=aliases.get(alias,'item_quantity')
             headers.append((group,alias,field))
     seen=set()
     for seed in headers:
@@ -178,13 +184,14 @@ def table_sections(page,aliases,excluded,builtin_aliases):
         # Keep outer-column limits finite so unrelated margins do not become cells.
         boundaries[0]=boxes[0][0]-h;boundaries[-1]=boxes[-1][2]+h
         columns=[[] for _ in band]
-        unit='box' if any(re.sub(r'\s','',text(hdr[0])).casefold()=='수량(box)' for hdr in band) else ''
+        unit=next((box_quantity_unit(text(hdr[0])) for hdr in band if hdr[2]=='item_quantity'),'')
         unit_entries=[]
         for group in groups:
             b=bounds(group);x=(b[0]+b[2])/2
             col=next((j for j in range(len(band)) if boundaries[j]<=x<boundaries[j+1]),None)
-            if col is not None and band[col][2]=='item_quantity' and text(group).lower()=='(box)' and abs(b[1]-bottom)<h:
-                unit='box';unit_entries=group;bottom=max(bottom,b[3])
+            explicit_unit={'(box)':'box','(박스)':'박스'}.get(re.sub(r'\s','',text(group)).casefold(),'')
+            if col is not None and band[col][2]=='item_quantity' and explicit_unit and abs(b[1]-bottom)<h:
+                unit=explicit_unit;unit_entries=group;bottom=max(bottom,b[3])
         eligible=[g for g in groups if (bounds(g)[1]+bounds(g)[3])/2>bottom and g!=unit_entries]
         # A separated next section is not part of this table.
         running=None;end=float('inf')

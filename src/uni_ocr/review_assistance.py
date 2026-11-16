@@ -216,6 +216,7 @@ class ReviewAssistance(QObject):
     def focus(self, key):
         if not key:return
         d = self.dialog
+        if hasattr(d,'review_workspace'):d.review_workspace.show_input()
         if key in ITEM_KEYS or key == 'items':
             d.tabs.setCurrentIndex(1)
             if d.items.rowCount():d.items.setCurrentCell(max(0, d.items.currentRow()), ITEM_KEYS.get(key, 0))

@@ -1,0 +1,393 @@
+{
+  "workdori": "0.2.31",
+  "shipping": "3.53",
+  "synthetic_only": true,
+  "production_database_used": false,
+  "personal_settings_used": false,
+  "offline": true,
+  "persistent_formats": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "unit_suites": [
+    {
+      "name": "inquiry-review-final",
+      "passed": 231,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "inquiry-runtime-final",
+      "passed": 22,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "inquiry-input-final",
+      "passed": 32,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "unit_passed": 285,
+  "unit_skipped": 1,
+  "frozen_runs": [
+    {
+      "mode": "menu",
+      "qt_scale": "1",
+      "processes": [
+        {
+          "phase": "create",
+          "pid": 13020,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 53,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "dark",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 692,
+              "dpr": 1.0
+            },
+            {
+              "theme": "light",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 692,
+              "dpr": 1.0
+            }
+          ],
+          "constraints": []
+        },
+        {
+          "phase": "reopen",
+          "pid": 21968,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 37,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "dark",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 692,
+              "dpr": 1.0
+            },
+            {
+              "theme": "light",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 692,
+              "dpr": 1.0
+            }
+          ],
+          "constraints": []
+        }
+      ],
+      "original_and_saved_record_preserved_after_restart": true,
+      "database_integrity": "ok",
+      "database_format": 7,
+      "local_evidence": ".local/inquiry-native-20261116-070240-menu-1/trial"
+    },
+    {
+      "mode": "menu",
+      "qt_scale": "2",
+      "processes": [
+        {
+          "phase": "create",
+          "pid": 25956,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 53,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "dark",
+              "logical_size": [
+                928,
+                480
+              ],
+              "detail_height": 145,
+              "dpr": 2.0
+            },
+            {
+              "theme": "light",
+              "logical_size": [
+                928,
+                480
+              ],
+              "detail_height": 145,
+              "dpr": 2.0
+            }
+          ],
+          "constraints": [
+            {
+              "theme": "dark",
+              "detail_height": 145,
+              "target": 190,
+              "status": "space_constrained"
+            },
+            {
+              "theme": "light",
+              "detail_height": 145,
+              "target": 190,
+              "status": "space_constrained"
+            }
+          ]
+        },
+        {
+          "phase": "reopen",
+          "pid": 39680,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 37,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "dark",
+              "logical_size": [
+                928,
+                480
+              ],
+              "detail_height": 145,
+              "dpr": 2.0
+            },
+            {
+              "theme": "light",
+              "logical_size": [
+                928,
+                480
+              ],
+              "detail_height": 145,
+              "dpr": 2.0
+            }
+          ],
+          "constraints": [
+            {
+              "theme": "dark",
+              "detail_height": 145,
+              "target": 190,
+              "status": "space_constrained"
+            },
+            {
+              "theme": "light",
+              "detail_height": 145,
+              "target": 190,
+              "status": "space_constrained"
+            }
+          ]
+        }
+      ],
+      "original_and_saved_record_preserved_after_restart": true,
+      "database_integrity": "ok",
+      "database_format": 7,
+      "local_evidence": ".local/inquiry-native-20261116-070351-menu-2/trial"
+    },
+    {
+      "mode": "shipping",
+      "qt_scale": "1",
+      "processes": [
+        {
+          "phase": "create",
+          "pid": 20612,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "default",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 769,
+              "dpr": 1.0
+            }
+          ],
+          "constraints": []
+        },
+        {
+          "phase": "reopen",
+          "pid": 36936,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 24,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "default",
+              "logical_size": [
+                1880,
+                984
+              ],
+              "detail_height": 769,
+              "dpr": 1.0
+            }
+          ],
+          "constraints": []
+        }
+      ],
+      "original_and_saved_record_preserved_after_restart": true,
+      "database_integrity": "ok",
+      "database_format": 7,
+      "local_evidence": ".local/inquiry-native-20261116-070410-shipping-1/trial"
+    },
+    {
+      "mode": "shipping",
+      "qt_scale": "2",
+      "processes": [
+        {
+          "phase": "create",
+          "pid": 24664,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "default",
+              "logical_size": [
+                928,
+                468
+              ],
+              "detail_height": 215,
+              "dpr": 2.0
+            }
+          ],
+          "constraints": []
+        },
+        {
+          "phase": "reopen",
+          "pid": 3456,
+          "exit_code": 0,
+          "passed": true,
+          "checks": 24,
+          "errors": [],
+          "frozen": true,
+          "observations": [
+            {
+              "theme": "default",
+              "logical_size": [
+                928,
+                468
+              ],
+              "detail_height": 215,
+              "dpr": 2.0
+            }
+          ],
+          "constraints": []
+        }
+      ],
+      "original_and_saved_record_preserved_after_restart": true,
+      "database_integrity": "ok",
+      "database_format": 7,
+      "local_evidence": ".local/inquiry-native-20261116-070426-shipping-2/trial"
+    }
+  ],
+  "frozen_processes": 8,
+  "frozen_assertions": 300,
+  "known_baseline_failures": [
+    {
+      "test": "test_daily_counts_records_once_and_completeness_is_independent_of_tasks",
+      "reason": "Old request-date-only daily fixtures; current confirmed schedule filter returns one record instead of four",
+      "reproduced_before_change": true
+    },
+    {
+      "test": "test_full_shipping_workflow_and_ocr_interoperation",
+      "reason": "Old workflow assumes a record remains selected on request day after loading date changes; current schedule filter removes it",
+      "reproduced_before_change": true
+    },
+    {
+      "test": "test_checklist_rows_never_overlap_at_compact_size",
+      "reason": "Fixture has only request date; no scheduled record is selected under current daily rule",
+      "reproduced_before_change": true
+    }
+  ],
+  "constraints": [
+    {
+      "mode": "menu",
+      "qt_scale": "2",
+      "theme": "dark",
+      "detail_height": 145,
+      "prototype_reference_target": 190,
+      "target_met": false
+    },
+    {
+      "mode": "menu",
+      "qt_scale": "2",
+      "theme": "light",
+      "detail_height": 145,
+      "prototype_reference_target": 190,
+      "target_met": false
+    }
+  ],
+  "runtime_source_matches_build": true,
+  "source_file_count": 550,
+  "previous_executables_unchanged": true,
+  "libraries_unchanged": true,
+  "changed_files": [
+    "src/uni_ocr/inquiry_ui.py",
+    "src/uni_ocr/inquiry_verification.py",
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/product_version.py",
+    "src/uni_ocr/shipping_page.py",
+    "src/uni_ocr/shipping_style.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/assets/Modules.version",
+    "src/uni_ocr/assets/ShippingHelper.version",
+    "src/uni_ocr/tests/test_classification_review.py",
+    "scripts/build-modules.ps1"
+  ],
+  "added_files": [
+    "src/uni_ocr/inquiry_workspace_probe.py",
+    "src/uni_ocr/tests/test_inquiry_workspace.py",
+    "modules/runtime/tests/test_inquiry_workspace.py"
+  ],
+  "artifacts": [
+    {
+      "file": "업무돌이-0.2.31.exe",
+      "verified": true,
+      "mode": "menu",
+      "sha256": "A50177C7D84ABE8EC8323B21F5EA44085EF5D5CE4A707CD9E830C34D7F7C6C9B",
+      "verification_scope": "inquiry layout, real OCR review, explicit save and separate process reopen at Qt100/200"
+    },
+    {
+      "file": "출고도우미-3.53.exe",
+      "verified": true,
+      "mode": "shipping",
+      "sha256": "857D132E86503E61F6EB1A45529362F2AABD77C90808830F564A04D71F5E7B94",
+      "verification_scope": "inquiry layout, real OCR review, explicit save and separate process reopen at Qt100/200"
+    }
+  ],
+  "unverified": [
+    "Other physical PC",
+    "Python-uninstalled clean PC",
+    "Windows display-scale changes and mixed-monitor DPI movement",
+    "Native screen capture drag skipped in offscreen regression",
+    "All real company document layouts and long-running operation",
+    "Legacy daily request-date fixture failures remain unresolved; not reported as passes"
+  ]
+}

@@ -1,0 +1,25 @@
+<div id="ogr-v2-gallery">
+  <style>
+    #ogr-v2-gallery{display:grid;gap:12px}
+    #ogr-v2-gallery figure{margin:0}
+    #ogr-v2-gallery img{display:block;width:100%;height:auto;border-radius:6px}
+    #ogr-v2-gallery figcaption{margin-top:8px}
+  </style>
+  <div class="viz-controls"><label class="form-label">검수 화면 <select class="form-select" id="ogr-v2-state" aria-label="확인할 검수 상태"></select></label></div>
+  <figure><img id="ogr-v2-image" alt="독립 Qt 시안의 원문과 배차 묶음 검수 화면"><figcaption class="text-small" id="ogr-v2-caption" aria-live="polite"></figcaption></figure>
+  <script>
+    (()=>{
+      const root=document.getElementById('ogr-v2-gallery');
+      const scenes=__OGR_CAPTURE_DATA__;
+      const picker=root.querySelector('#ogr-v2-state');
+      const picture=root.querySelector('#ogr-v2-image');
+      const caption=root.querySelector('#ogr-v2-caption');
+      scenes.forEach((scene,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=scene.label;picker.appendChild(option);});
+      function render(){const scene=scenes[Number(picker.value)]||scenes[0];picture.src=scene.image;picture.alt=scene.label;caption.textContent=scene.caption;}
+      function restore(state){const selected=state&&state.modelContent&&state.modelContent.ogrV2Scene;if(Number.isInteger(selected)&&selected>=0&&selected<scenes.length)picker.value=String(selected);render();}
+      picker.addEventListener('change',()=>{render();if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState({modelContent:{proposal:'다품목 배차 검수 보완',ogrV2Scene:Number(picker.value)},privateContent:null}).catch(()=>{});});
+      render();if(window.openai)restore(window.openai.widgetState);
+      window.addEventListener('openai:set_globals',event=>restore(event.detail&&event.detail.globals&&event.detail.globals.widgetState));
+    })();
+  </script>
+</div>

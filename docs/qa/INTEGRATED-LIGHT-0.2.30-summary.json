@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-16",
+  "workdori": "0.2.30",
+  "shipping": "3.52",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "qt_scale_factor": 1,
+      "theme": "light",
+      "actual_frozen_executable": true,
+      "normal_gui_import": true,
+      "real_ocr": true,
+      "item_rows": 2,
+      "quantities": [
+        "12",
+        "7"
+      ],
+      "unit": "박스",
+      "loading_date": "2034-06-21",
+      "loading_time": "11:00",
+      "unloading_date": "2034-06-22",
+      "unloading_time": "",
+      "arrival_request": "오전 중",
+      "company_manually_selected": true,
+      "recipient_manually_reviewed": true,
+      "explicit_save": true,
+      "separate_process_reopen": true,
+      "reopened_ui_value_observed": true,
+      "full_saved_record_equal_after_reopen": true,
+      "original_bytes_and_ocr_packet_preserved": true,
+      "initial_classification_preserved": true,
+      "checklist_unchanged": true,
+      "database_format": 7,
+      "integrity_check": "ok",
+      "local_evidence": ".local/light-flow-exe-20261116-003032-1/captures/light100-reopened.png",
+      "capture_sha256": "5c8e7cee4c14920d686163d280fd9a22bb7d9141e975a6a0b6026c3f54de0e0b"
+    },
+    {
+      "qt_scale_factor": 2,
+      "theme": "light",
+      "actual_frozen_executable": true,
+      "normal_gui_import": true,
+      "real_ocr": true,
+      "item_rows": 2,
+      "quantities": [
+        "12",
+        "7"
+      ],
+      "unit": "박스",
+      "loading_date": "2034-06-21",
+      "loading_time": "11:00",
+      "unloading_date": "2034-06-22",
+      "unloading_time": "",
+      "arrival_request": "오전 중",
+      "company_manually_selected": true,
+      "recipient_manually_reviewed": true,
+      "explicit_save": true,
+      "separate_process_reopen": true,
+      "reopened_ui_value_observed": true,
+      "full_saved_record_equal_after_reopen": true,
+      "original_bytes_and_ocr_packet_preserved": true,
+      "initial_classification_preserved": true,
+      "checklist_unchanged": true,
+      "database_format": 7,
+      "integrity_check": "ok",
+      "local_evidence": ".local/light-flow-exe-20261116-003950-2/captures/light200-reopened.png",
+      "capture_sha256": "be4ba607f50ce5d13a6d089d818f8eb49f82d749594629e187cc3e92fd02a502"
+    }
+  ],
+  "source_files_compared": 547,
+  "source_mismatches": [],
+  "executables_unchanged": true,
+  "product_code_modified": false,
+  "new_build": false,
+  "production_database_opened": false,
+  "production_originals_used": false,
+  "personal_settings_used": false,
+  "external_network_calls_used": false,
+  "source_manifest": "releases/Workdori-0.2.30-balanced-review-final/source.json",
+  "post_build_test_manifest": "releases/Workdori-0.2.30-balanced-review-final/post-build-test-source.json",
+  "artifacts": [
+    {
+      "sha256": "500F896C5DE88F5CE7BAD67416C3AB10AF21234A74014581D800AAFE0668FF2C",
+      "file": "업무돌이-0.2.30.exe",
+      "verified": true,
+      "mode": "menu"
+    },
+    {
+      "sha256": "A8B76AF062C6A274501F8083365BA126F3DB6E7757EF43CD439F9D244F2DF6EE",
+      "file": "출고도우미-3.52.exe",
+      "verified": true,
+      "mode": "shipping"
+    }
+  ],
+  "observations": [
+    "Theme is selected before opening review and selected again after restart; theme persistence is outside this test.",
+    "At 200%, stale input geometry and delayed window inventory caused inspection retries. Later live UI confirmed restart; no product crash was established.",
+    "Additional launches returned exit code 0 while a restarted window was present; do not count these as independent successful restart tests.",
+    "At 200%, global inquiry left little detail viewport space; review was reopened through the existing calendar delivery-confirmation path. No UI change was made."
+  ],
+  "unverified": [
+    "Other physical PC",
+    "Python-uninstalled clean PC",
+    "Windows display-scale changes and mixed-monitor DPI movement",
+    "All business document layouts and multi-page real documents",
+    "Long-duration operation and exhaustive startup reliability",
+    "Native capture drag and clipboard OLE regression in this follow-up"
+  ]
+}

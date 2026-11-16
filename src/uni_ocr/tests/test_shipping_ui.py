@@ -154,21 +154,28 @@ def test_invalid_database_kept_and_ocr_still_accessible(qapp, tmp_path,monkeypat
 def test_checklist_rows_never_overlap_at_compact_size(qapp, tmp_path):
     window = selected_window(ShippingWindow(database_path=tmp_path/'synthetic.sqlite3', enable_tray=False))
     try:
-        saved = window.store.save(synthetic_company(Shipment(customer='합성 거래처', request_date=window.workspace.day.date().toString('yyyy-MM-dd'))))
+        day=window.workspace.day.date().toString('yyyy-MM-dd')
+        saved = window.store.save(synthetic_company(Shipment(customer='합성 거래처', request_date=day,loading_date=day)))
         synthetic_proofs(window.store,saved)
         saved.tasks[-1].state = 'done'
         window.store.save(synthetic_company(saved))
+        before=asdict(window.store.get(saved.id))
         window.workspace.refresh()
         window.workspace.show_section('tasks')
         window.resize(640, 480)
         window.show()
         qapp.processEvents()
+        assert window.workspace.selected_id==saved.id
+        assert window.workspace.detail.task_page.isVisible()
         layout = window.workspace.task_layout
         widgets = [layout.itemAt(i).widget() for i in range(layout.count()) if layout.itemAt(i).widget()]
+        assert len(widgets)>=len(saved.tasks)  # No vacuous geometry pass on an empty task page.
         for left, right in zip(widgets, widgets[1:]):
             assert left.geometry().bottom() < right.geometry().top()
         for control in window.workspace.detail.task_menu_buttons.values():
             assert control.parentWidget().rect().contains(control.geometry())
-        area = window.workspace.detail
+        area = window.workspace.workbench.work_scroll
+        assert area.isVisible()
         assert area.verticalScrollBar().maximum() > 0
+        assert asdict(window.store.get(saved.id))==before
     finally: close(window, qapp)

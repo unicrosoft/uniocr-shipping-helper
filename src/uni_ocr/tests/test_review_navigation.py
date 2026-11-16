@@ -39,6 +39,9 @@ def window_with_words(qapp):
 def close(window,qapp):
     window.request_exit()
     pump(qapp,lambda:not window.thread.isRunning())
+    # These tests install protected synthetic QMimeData. Release it while Qt is
+    # alive, after the clipboard assertions, rather than in plugin destruction.
+    qapp.clipboard().clear();qapp.processEvents()
 
 
 @pytest.mark.parametrize('values',[[],[word('safe',0,0,0,.99)],[word('boundary',0,0,0,.85)]])

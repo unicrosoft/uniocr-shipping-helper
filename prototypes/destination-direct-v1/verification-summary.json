@@ -1,0 +1,66 @@
+{
+  "scope": "UI and interaction design only; independent synthetic Qt prototype",
+  "product_versions": {
+    "workdori": "0.2.31",
+    "shipping": "3.53"
+  },
+  "database_formats_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "unit_tests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native_windows_qt_runs": [
+    {
+      "scale": "1",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 104,
+      "windows_fatal_diagnostic": false
+    },
+    {
+      "scale": "2",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 102,
+      "windows_fatal_diagnostic": false
+    }
+  ],
+  "gallery": {
+    "scenes": 10,
+    "bytes": 367979,
+    "validation": "Node DOM double; scene selection and state restore; not browser GUI"
+  },
+  "preservation": {
+    "reviewed_runtime_files_unchanged": 550,
+    "release_exe_hashes_unchanged": {
+      "업무돌이-0.2.31.exe": "a50177c7d84abe8ec8323b21f5ea44085ef5d5ce4a707cd9e830c34d7f7c6c9b",
+      "출고도우미-3.53.exe": "857d132e86503e61f6eb1a45529362f2aabd77c90808830f564a04d71f5e7b94"
+    },
+    "production_db_or_originals_or_settings_used": false,
+    "new_exe_built": false
+  },
+  "reuse": "Real existing PageView selection and immutable Word geometry; no OCR engine instantiated",
+  "storage_review": "Core origin metadata already exists; explicit manual assignment, corrected value and group scope contract needs implementation-time compatibility validation; no schema migration performed",
+  "initial_checker_issue": "Offscreen modal helper used done(Yes) rather than standard button click. Helper corrected without weakening assertions.",
+  "unverified": [
+    "Real company document OCR accuracy",
+    "Actual OCR rerun",
+    "Actual Windows Korean IME",
+    "Actual clipboard",
+    "Product final save and restart",
+    "Metadata extension old-reader and backup round trip",
+    "Ordinary editor integration",
+    "Other PC, mixed DPI, long-duration operation"
+  ],
+  "public_fixture_revision": {
+    "synthetic_names_and_phrases": true,
+    "unit_tests_rerun_passed": 15,
+    "native_captures_rerun": false,
+    "private_originals_included": false
+  }
+}

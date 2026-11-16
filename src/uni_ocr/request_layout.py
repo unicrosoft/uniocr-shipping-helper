@@ -67,6 +67,34 @@ def split_joined_item_unit(values,aliases):
     return result
 
 
+def split_joined_item_fields(values,aliases):
+    """Split only a complete explicit item/quantity/unit chain, never source words."""
+    units=[v for v in values if v.field=='item_unit']
+    if (aliases.get('수량')!='item_quantity' or aliases.get('단위')!='item_unit'
+            or any(v.field=='item_quantity' for v in values) or len(units)>1):
+        return values
+    suffix='' if units else r'(단\s*위)\s*[:：]\s*([^:：|]+)'
+    result=[]
+    for value in values:
+        match=(re.fullmatch(r'(.+?)(수\s*량)\s*[:：]\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*'
+                           +suffix,value.value)
+               if value.field=='item_name' else None)
+        if not match:
+            result.append(value);continue
+        unit_caption,unit_value=(units[0].alias,units[0].value) if units else (match[4],match[5])
+        if (not match[1].strip() or not unit_value.strip() or re.search(r'[:：|]',unit_value)
+                or len(re.findall(r'수\s*량\s*[:：]',value.value))!=1
+                or len(re.findall(r'단\s*위\s*[:：]',value.value))!=(0 if units else 1)
+                or aliases.get(clean(match[2]),'item_quantity')!='item_quantity'
+                or aliases.get(clean(unit_caption),'item_unit')!='item_unit'):
+            result.append(value);continue
+        result.extend((FieldValue('item_name',clean(match[1]),value.alias,value.words,value.line,value.raw_line),
+                       FieldValue('item_quantity',match[3],clean(match[2]),value.words,value.line,value.raw_line)))
+        if not units:
+            result.append(FieldValue('item_unit',clean(unit_value),clean(unit_caption),value.words,value.line,value.raw_line))
+    return result
+
+
 def row_values(entries,pattern,names,aliases):
     chunks=[];spans=[];cursor=0
     for index,word in entries:
@@ -108,7 +136,7 @@ def row_values(entries,pattern,names,aliases):
         value=text[match.end():end].strip(' |')
         indices=tuple(index for start,stop,index,_ in spans if stop>match.start() and start<end)
         result.append(FieldValue(aliases[alias],value,alias,indices,line,raw))
-    return split_joined_item_unit(result,aliases)
+    return split_joined_item_unit(split_joined_item_fields(result,aliases),aliases)
 
 
 def extract_rows(page,aliases,builtin_aliases,excluded=()):

@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-16",
+  "versions": {
+    "workdori": "0.2.32",
+    "shipping": "3.54"
+  },
+  "scope": "approved direct destination assignment in existing request review; no new grouping creation screen",
+  "synthetic_only": true,
+  "production_database_used": false,
+  "personal_settings_used": false,
+  "offline": true,
+  "formats_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "schema_migration": false,
+  "storage": "existing unloading_place and assignments JSON; preserve core keys and add explicit manual selection, before/applied value and current scope metadata",
+  "final_tests": {
+    "related100": {
+      "passed": 128,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "focused200": {
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "runtime": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 1,
+      "exit_code": 0,
+      "skip_reason": "native capture requires Windows desktop; offscreen suite does not execute it"
+    }
+  },
+  "initial_failures": [
+    {
+      "kind": "test fixture",
+      "detail": "Copied synthetic shipment reused task identifiers; replaced with independent synthetic record"
+    },
+    {
+      "kind": "checker",
+      "detail": "JUnit summary duplicated name keyword; corrected summary writer"
+    },
+    {
+      "kind": "expected version update",
+      "detail": "Old hardcoded 3.53 expectation; now verifies 3.54 display/executable/resource together"
+    },
+    {
+      "kind": "offscreen test cleanup",
+      "detail": "45 assertions passed but process exited C0000005. New feature alone exit0; existing 28 tests reproduce. Protected synthetic QMimeData remains at Qt shutdown. Clearing test clipboard after assertions yields exit0; deferred-delete-only does not. Test helper corrected, no product clipboard/GC changes"
+    },
+    {
+      "kind": "unconfirmed intermittent file access",
+      "detail": "Existing restore os.replace had WinError5 once:127 passed/1 failed. Same restore test passed three fresh processes and full128 recheck passed. No product restore change; root cause unconfirmed"
+    }
+  ],
+  "native_exe_runs": [
+    {
+      "mode": "menu",
+      "scale": "1",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 36,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "menu",
+      "scale": "1",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 23,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "menu",
+      "scale": "2",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 36,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "menu",
+      "scale": "2",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 23,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "shipping",
+      "scale": "1",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 20,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "shipping",
+      "scale": "1",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 15,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "shipping",
+      "scale": "2",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 20,
+      "frozen": true,
+      "fatal": false
+    },
+    {
+      "mode": "shipping",
+      "scale": "2",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 15,
+      "frozen": true,
+      "fatal": false
+    }
+  ],
+  "native_exe_evidence": ".local\\destination-product-20261116-131802-204653",
+  "native_compact_source_runs": [
+    {
+      "scale": "1",
+      "exit_code": 0,
+      "passed": true,
+      "observations": [
+        {
+          "theme": "dark",
+          "logical_size": [
+            640,
+            480
+          ],
+          "dpr": 1.0,
+          "source_height": 208
+        },
+        {
+          "theme": "light",
+          "logical_size": [
+            640,
+            480
+          ],
+          "dpr": 1.0,
+          "source_height": 208
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scale": "2",
+      "exit_code": 0,
+      "passed": true,
+      "observations": [
+        {
+          "theme": "dark",
+          "logical_size": [
+            640,
+            468
+          ],
+          "dpr": 2.0,
+          "source_height": 191
+        },
+        {
+          "theme": "light",
+          "logical_size": [
+            640,
+            468
+          ],
+          "dpr": 2.0,
+          "source_height": 191
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "compact_evidence": ".local\\destination-compact-20261116-132035-421539",
+  "final_test_evidence": {
+    "related100": ".local\\destination-recheck-20261116-132146-417078",
+    "focused200_and_runtime": ".local\\destination-tests-20261116-131938-371564"
+  },
+  "changed_runtime_and_test_files": [
+    "scripts/build-modules.ps1",
+    "src/uni_ocr/assets/Modules.version",
+    "src/uni_ocr/assets/ShippingHelper.version",
+    "src/uni_ocr/destination_assignment.py",
+    "src/uni_ocr/destination_picker.py",
+    "src/uni_ocr/destination_probe.py",
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/product_version.py",
+    "src/uni_ocr/request_review.py",
+    "src/uni_ocr/review_workspace.py",
+    "src/uni_ocr/tests/test_classification_review.py",
+    "src/uni_ocr/tests/test_destination_picker.py",
+    "src/uni_ocr/tests/test_review_navigation.py"
+  ],
+  "build_source_difference": {
+    "file": "src/uni_ocr/tests/test_review_navigation.py",
+    "reason": "test clipboard teardown correction after build; packaged runtime unchanged"
+  },
+  "previous_release_hashes_preserved": {
+    "업무돌이-0.2.31.exe": "a50177c7d84abe8ec8323b21f5ea44085ef5d5ce4a707cd9e830c34d7f7c6c9b",
+    "출고도우미-3.53.exe": "857d132e86503e61f6eb1a45529362f2aabd77c90808830f564a04d71f5e7b94"
+  },
+  "model_hashes_preserved": {
+    "ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "korean_PP-OCRv5_rec_mobile.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b"
+  },
+  "release": "releases\\Workdori-0.2.32-destination-direct",
+  "executables": [
+    {
+      "file": "업무돌이-0.2.32.exe",
+      "sha256": "9EB49C7916DC10AD6CD4D613D692C4691A6565F4F43D8775CF972ECAA9E5D520",
+      "verified": true,
+      "mode": "menu",
+      "verification_scope": "destination assignment save/reopen, Qt100/200; not full native-capture suite"
+    },
+    {
+      "file": "출고도우미-3.54.exe",
+      "sha256": "0CF2C7D1687F22C80FF67D3BAC6AF8B2ED8F97EDCA7689398C282653230F11D9",
+      "verified": true,
+      "mode": "shipping",
+      "verification_scope": "destination assignment save/reopen, Qt100/200; not full native-capture suite"
+    }
+  ],
+  "unverified": [
+    "Other PC and Python-free clean PC",
+    "Physical mixed DPI changes",
+    "Actual Korean IME",
+    "Real company document accuracy",
+    "Region re-recognition round trip",
+    "Resaving extended assignment metadata in older EXE",
+    "Full native capture/global shortcut suite",
+    "Long-duration operation"
+  ],
+  "known_limitations": [
+    "Separate batch/group creation remains prototype; current shipment members only",
+    "Large originals and comparison require scrolling at high DPI",
+    "One intermittent legacy restore file replacement access failure has no confirmed root cause"
+  ]
+}

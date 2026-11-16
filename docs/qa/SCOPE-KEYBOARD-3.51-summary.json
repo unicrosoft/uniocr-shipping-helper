@@ -1,0 +1,112 @@
+{
+  "scope": "Readiness and current day/global inquiry tests only",
+  "product_behavior_changed": false,
+  "new_exe_built": false,
+  "existing_versions": {
+    "workdori": "0.2.29",
+    "shipping": "3.51"
+  },
+  "source_tests": {
+    "day-scope-recheck": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "input-module-recheck": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope-keyboard-clean-exit": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "source_native": [
+    {
+      "mode": "menu",
+      "scale": 1,
+      "code": 0,
+      "passed": true,
+      "checks": 44,
+      "failed": [],
+      "errors": [],
+      "all_keys_ready": true,
+      "frozen": false,
+      "business_database_used": false
+    },
+    {
+      "mode": "shipping",
+      "scale": 1,
+      "code": 0,
+      "passed": true,
+      "checks": 44,
+      "failed": [],
+      "errors": [],
+      "all_keys_ready": true,
+      "frozen": false,
+      "business_database_used": false
+    },
+    {
+      "mode": "menu",
+      "scale": 2,
+      "code": 1,
+      "passed": false,
+      "checks": 36,
+      "failed": [
+        {
+          "name": "readable source height and no horizontal form clipping at 1000: 88, 0",
+          "passed": false
+        }
+      ],
+      "errors": [
+        "AssertionError: readable source height and no horizontal form clipping at 1000: 88, 0"
+      ],
+      "all_keys_ready": true,
+      "frozen": false,
+      "business_database_used": false
+    },
+    {
+      "mode": "shipping",
+      "scale": 2,
+      "code": 0,
+      "passed": true,
+      "checks": 44,
+      "failed": [],
+      "errors": [],
+      "all_keys_ready": true,
+      "frozen": false,
+      "business_database_used": false
+    }
+  ],
+  "root_causes": {
+    "inquiry_2": "old request-date expectation conflicts with approved schedule-day filter; all 4 records retained",
+    "shortcut": "QA sends keys while real startup backup modal owns focus",
+    "backup_diagnostic": "QA omitted journal/calendar paths; audit guard blocked platform defaults before DB open",
+    "heading": "QA expected old 46px CSS literal; rendered approved heading is 56px",
+    "offscreen_exit": "Original-copy test passed but offscreen process exited 0xC0000005; excluding that test or native Windows gave exit0. Releasing QA clipboard data in finally gave 37-pass exit0. Product clipboard unchanged."
+  },
+  "limits": [
+    "integrated Qt200 source viewport 88px fails unchanged 120px minimum; subsequent checks in that run not executed",
+    "no new EXE; old EXE embedded verifier unchanged",
+    "other physical PC and real business data not tested",
+    "earlier clipboard/COM Windows cause not inferred from shortcut diagnosis",
+    "Exact native C++ memory fault location and causes of earlier unrelated crashes were not established"
+  ],
+  "model_changed": false,
+  "business_database_opened": false,
+  "offline_guard_unchanged": true,
+  "automatic_process_exit_codes": {
+    "day-scope-recheck": 0,
+    "input-module-recheck": 0,
+    "scope-keyboard-clean-exit": 0
+  },
+  "native_copy_after_cleanup": {
+    "passed": true,
+    "exit_code": 0
+  }
+}

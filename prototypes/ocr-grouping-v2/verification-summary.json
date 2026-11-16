@@ -1,0 +1,362 @@
+{
+  "date": "2026-11-16",
+  "stage": "UI and proposed rules only; no production implementation",
+  "versions": {
+    "workdori": "0.2.31",
+    "shipping": "3.53",
+    "shipping_db": 7,
+    "journal_db": 1,
+    "calendar_db": 2
+  },
+  "model_tests": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0
+  },
+  "native_qt_runs": [
+    {
+      "qt_scale": "1",
+      "exit_code": 0,
+      "checks": 182,
+      "captures": [
+        {
+          "file": "dark-initial.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "dark-hand-confirmed.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 1
+        },
+        {
+          "file": "dark-schedule-hand.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 1
+        },
+        {
+          "file": "dark-request.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 2
+        },
+        {
+          "file": "dark-small.png",
+          "logical_size": [
+            640,
+            480
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "light-initial.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "light",
+          "tab": 0
+        },
+        {
+          "file": "light-hand-confirmed.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "light",
+          "tab": 1
+        },
+        {
+          "file": "light-schedule-hand.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "light",
+          "tab": 1
+        },
+        {
+          "file": "light-request.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "light",
+          "tab": 2
+        },
+        {
+          "file": "light-small.png",
+          "logical_size": [
+            640,
+            480
+          ],
+          "dpr": 1.0,
+          "theme": "light",
+          "tab": 0
+        },
+        {
+          "file": "actual-difference.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "condition-conflict.png",
+          "logical_size": [
+            1460,
+            940
+          ],
+          "dpr": 1.0,
+          "theme": "dark",
+          "tab": 0
+        }
+      ],
+      "source_constraints": [
+        {
+          "theme": "dark",
+          "source_viewport_height": 632,
+          "source_viewport_width": 714,
+          "note": "Original width-fit view requires scrolling; this is not a full-page-at-once guarantee"
+        },
+        {
+          "theme": "light",
+          "source_viewport_height": 632,
+          "source_viewport_width": 714,
+          "note": "Original width-fit view requires scrolling; this is not a full-page-at-once guarantee"
+        }
+      ],
+      "audit": {
+        "database_attempts": 0,
+        "network_attempts": 0
+      },
+      "evidence": ".local/ogr-v2-native-20261116-120646-405202/scale-1/captures"
+    },
+    {
+      "qt_scale": "2",
+      "exit_code": 0,
+      "checks": 180,
+      "captures": [
+        {
+          "file": "dark-initial.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "dark-hand-confirmed.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 1
+        },
+        {
+          "file": "dark-schedule-hand.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 1
+        },
+        {
+          "file": "dark-request.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 2
+        },
+        {
+          "file": "dark-compact.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "light-initial.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "light",
+          "tab": 0
+        },
+        {
+          "file": "light-hand-confirmed.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "light",
+          "tab": 1
+        },
+        {
+          "file": "light-schedule-hand.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "light",
+          "tab": 1
+        },
+        {
+          "file": "light-request.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "light",
+          "tab": 2
+        },
+        {
+          "file": "light-compact.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "light",
+          "tab": 0
+        },
+        {
+          "file": "actual-difference.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 0
+        },
+        {
+          "file": "condition-conflict.png",
+          "logical_size": [
+            930,
+            456
+          ],
+          "dpr": 2.0,
+          "theme": "dark",
+          "tab": 0
+        }
+      ],
+      "source_constraints": [
+        {
+          "theme": "dark",
+          "source_viewport_height": 144,
+          "source_viewport_width": 444,
+          "note": "Original width-fit view requires scrolling; this is not a full-page-at-once guarantee"
+        },
+        {
+          "theme": "light",
+          "source_viewport_height": 144,
+          "source_viewport_width": 444,
+          "note": "Original width-fit view requires scrolling; this is not a full-page-at-once guarantee"
+        }
+      ],
+      "audit": {
+        "database_attempts": 0,
+        "network_attempts": 0
+      },
+      "evidence": ".local/ogr-v2-native-20261116-120646-405202/scale-2/captures"
+    }
+  ],
+  "gallery": {
+    "scenes": 7,
+    "bytes": 447495,
+    "dom_double_checks_passed": true
+  },
+  "protected": {
+    "runtime_manifest_files": 550,
+    "runtime_manifest_unchanged": true,
+    "existing_executables_unchanged": true,
+    "production_database_used": false,
+    "original_file_read_or_modified": false,
+    "personal_settings_used": false,
+    "product_business_rules_changed": false,
+    "new_executable_built": false,
+    "other_modules_changed": false
+  },
+  "failures_preserved": [
+    {
+      "attempt": "initial native Qt100",
+      "reason": "QCheckBox center landed on blank allocated space; indicator click target corrected and state change assertion added",
+      "qt200_same_attempt": "passed"
+    },
+    {
+      "attempt": "automatic compact toolbar relocation experiment",
+      "reason": "Qt layout event repetition at compact resize; native child timeout at 120 seconds and offscreen reproduction",
+      "removed": true,
+      "qt200_after_native_timeout": "not run in that attempt"
+    }
+  ],
+  "not_verified": [
+    "Production OCR of the supplied original",
+    "Production DB save/reopen and group provenance persistence",
+    "Real proof quantity confirmation integration",
+    "Production JL generation/copy and receipt/closing",
+    "Old EXE compatibility with future grouping metadata",
+    "Migration or backup/restore of new review data",
+    "Other physical PC for this prototype",
+    "Windows display settings changes or mixed-monitor DPI",
+    "Long-running operation"
+  ],
+  "approval_needed_before_implementation": [
+    "Pre-registration entry scope/timing versus existing automatic intake",
+    "Versioned provenance and approval storage contract, including old readers and backup round trip",
+    "Separate actual-pallet confirmation source and correction history"
+  ],
+  "public_fixture_revision": {
+    "synthetic_names_and_phrases": true,
+    "unit_tests_rerun_passed": 17,
+    "native_captures_rerun": false,
+    "private_originals_included": false
+  }
+}

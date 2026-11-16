@@ -20,6 +20,9 @@ def window(qapp):
     window.copy_text('기존 합성 클립보드')
     pump(qapp,lambda:qapp.clipboard().text()=='기존 합성 클립보드')
     yield window
+    # Release this test's protected QMimeData before the offscreen QApplication
+    # is destroyed. Assertions above still verify the real protected writer.
+    qapp.clipboard().clear();qapp.processEvents()
     close(window,qapp)
 
 

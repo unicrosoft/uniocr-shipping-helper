@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-16",
+  "baseline_versions": {
+    "workdori": "0.2.32",
+    "shipping": "3.54"
+  },
+  "scope": "Investigate historical restore WinError5; synthetic data only",
+  "historical_cause": "Unconfirmed. No original lock-owner or contemporaneous attribute evidence.",
+  "historical_failure_location": "ShippingStore.restore -> os.replace validated partial DB over current SQLite file",
+  "classification": {
+    "environment": "Same WinError5 reproduced with a controlled external process denying FILE_SHARE_DELETE and with read-only destination attribute; not proof about the historical actor",
+    "checker": "No false-failure evidence in original test. Added real Windows denial regression and observation-only replace diagnostics. Restart Manager lookup returned start error29 and remains unavailable",
+    "product": "Current data and backup preserved on tested denials. Explicit retry after releasing test-owned constraint restores all data and fresh-process verification. No confirmed product defect requiring change",
+    "raw_cursor_boundary": "Deliberately retained raw SQLite cursor can also retain a file handle after connection close. Diagnostic reference released only in probe; no product GC/retry policy change. Public Database API does not expose connection."
+  },
+  "production_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "formats_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "runtime_source_unchanged": true,
+  "test_source_added": [
+    "libraries/uni-data/tests/test_restore_file_access.py"
+  ],
+  "existing_executable_hashes_unchanged": {
+    "업무돌이-0.2.32.exe": "9EB49C7916DC10AD6CD4D613D692C4691A6565F4F43D8775CF972ECAA9E5D520",
+    "출고도우미-3.54.exe": "0CF2C7D1687F22C80FF67D3BAC6AF8B2ED8F97EDCA7689398C282653230F11D9"
+  },
+  "product_change": false,
+  "new_exe_built": false,
+  "arbitrary_retry_or_permission_relaxation": false,
+  "exact_original_test_repetitions": {
+    "workspace": 10,
+    "outside_sync_folder_control": 10,
+    "spontaneous_denials": 0,
+    "all_exit_codes": 0
+  },
+  "controlled_cases": [
+    {
+      "scenario": "baseline",
+      "controlled_lock_pid": null,
+      "owners": {
+        "error": 29,
+        "stage": "start"
+      },
+      "denial": null,
+      "failed_restore_preserves_current": false,
+      "retry_restores_all_tables": true,
+      "backup_preserved": true,
+      "reopen_exit_code": 0
+    },
+    {
+      "scenario": "external_handle",
+      "controlled_lock_pid": 24136,
+      "owners": {
+        "error": 29,
+        "stage": "start"
+      },
+      "denial": {
+        "kind": "PermissionError",
+        "winerror": 5,
+        "message": "백업을 복원하지 못했습니다. 현재 데이터는 보존했습니다. 백업 형식과 접근 권한을 확인해 주세요."
+      },
+      "failed_restore_preserves_current": true,
+      "retry_restores_all_tables": true,
+      "backup_preserved": true,
+      "reopen_exit_code": 0
+    },
+    {
+      "scenario": "readonly_attribute",
+      "controlled_lock_pid": null,
+      "owners": {
+        "error": 29,
+        "stage": "start"
+      },
+      "denial": {
+        "kind": "PermissionError",
+        "winerror": 5,
+        "message": "백업을 복원하지 못했습니다. 현재 데이터는 보존했습니다. 백업 형식과 접근 권한을 확인해 주세요."
+      },
+      "failed_restore_preserves_current": true,
+      "retry_restores_all_tables": true,
+      "backup_preserved": true,
+      "reopen_exit_code": 0
+    },
+    {
+      "scenario": "outstanding_cursor",
+      "controlled_lock_pid": null,
+      "owners": {
+        "error": 29,
+        "stage": "start"
+      },
+      "denial": {
+        "kind": "PermissionError",
+        "winerror": 5,
+        "message": "백업을 복원하지 못했습니다. 현재 데이터는 보존했습니다. 백업 형식과 접근 권한을 확인해 주세요."
+      },
+      "failed_restore_preserves_current": true,
+      "retry_restores_all_tables": true,
+      "backup_preserved": true,
+      "reopen_exit_code": 0
+    }
+  ],
+  "tests": {
+    "library_denial_restore_reopen": {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "common_backup_gui_regression": {
+      "tests": 11,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "original_related_suite": {
+      "tests": 128,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "native_existing_exe_runs": [
+    {
+      "scale": "1",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 30,
+      "errors": []
+    },
+    {
+      "scale": "1",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 11,
+      "errors": []
+    },
+    {
+      "scale": "1",
+      "phase": "returned",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 5,
+      "errors": []
+    },
+    {
+      "scale": "2",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 30,
+      "errors": []
+    },
+    {
+      "scale": "2",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 11,
+      "errors": []
+    },
+    {
+      "scale": "2",
+      "phase": "returned",
+      "exit_code": 0,
+      "passed": true,
+      "frozen": true,
+      "checks": 5,
+      "errors": []
+    }
+  ],
+  "native_restart_note": "Existing QA observes restart request; coordinator launches each phase as a fresh real EXE process. Automatic restart launcher itself not independently retested.",
+  "evidence": {
+    "repetitions": ".local\\restore-access-20261116-132951-564502",
+    "outside_control": "outside-sync-test/restore-control-20261116-132951-564502",
+    "controlled": ".local\\restore-controlled-20261116-133200-970293",
+    "native_exe": ".local\\restore-exe-20261116-133313-373883"
+  },
+  "unverified": [
+    "Historical locking process and original file attributes",
+    "Restart Manager ownership lookup unavailable (API error29)",
+    "Other PC",
+    "Real antivirus/OneDrive interference",
+    "Physical disk failure or full disk",
+    "Network drive",
+    "Power loss",
+    "Long duration operation"
+  ]
+}

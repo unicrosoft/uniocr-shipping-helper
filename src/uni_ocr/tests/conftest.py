@@ -9,9 +9,15 @@ sys.path.insert(0,str(Path(__file__).parents[1]))
 def isolated_preferences(tmp_path,monkeypatch):
     import app
     from hotkey_settings import HotkeySettings
+    from dispatch_rule_settings import RuleSettings
     from startup_verification import isolated_startup
     monkeypatch.setattr(app,'WindowsStartup',lambda executable=None:isolated_startup())
     monkeypatch.setattr(app,'HotkeySettings',lambda:HotkeySettings(tmp_path/'settings.ini'))
+    # Parentless legacy editor fixtures otherwise read the user's default rules.
+    rules_initialize=RuleSettings.__init__
+    def isolated_rules(self,path=None):
+        rules_initialize(self,tmp_path/'dispatch-rules.ini' if path is None else path)
+    monkeypatch.setattr(RuleSettings,'__init__',isolated_rules)
     initialize=app.MainWindow.__init__
     def foreground_window(self,*args,**kwargs):
         kwargs.setdefault('enable_tray',False)

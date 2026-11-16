@@ -131,10 +131,11 @@ class OriginalText(QPlainTextEdit):
 
 class EvidencePane(QWidget):
     page_loaded=Signal()
-    def __init__(self,packet,owner,parent=None,*,row_scope=None,dictionary=()):
+    def __init__(self,packet,owner,parent=None,*,row_scope=None,dictionary=(),fit_mode='page'):
         super().__init__(parent)
         self.packet,self.owner=packet,owner
         self.initial_fit=False
+        self.fit_mode=fit_mode
         self.row_focus=None
         self.page_refs=[(source,page) for source in packet.sources for page in source.pages]
         layout=QVBoxLayout(self)
@@ -186,7 +187,16 @@ class EvidencePane(QWidget):
 
     def initial_position(self):
         if self.row_focus and self.row_focus.location:self.row_focus.center()
-        else:self.view.fit_page()
+        else:self.fit_document()
+
+    def fit_document(self):
+        if self.fit_mode=='page':self.view.fit_page();return
+        rect=self.view.sceneRect()
+        if rect.isEmpty():return
+        scale=max(1,self.view.viewport().width()-20)/rect.width()
+        self.view.resetTransform();self.view.scale(scale,scale)
+        self.view.centerOn(rect.center().x(),self.view.mapToScene(self.view.viewport().rect().center()).y())
+        self.view.zoom_changed.emit(round(scale*100))
 
     def show_page(self):
         if self.row_focus:self.row_focus.before_page()
@@ -204,6 +214,7 @@ class EvidencePane(QWidget):
             return
         self.copy_button.setEnabled(True)
         self.view.set_page(qimage,list(words))
+        if self.fit_mode=='width':self.fit_document()
         self.text.setPlainText(selection_text(words))
         self.pages.setToolTip(source.name)
         if self.row_focus:self.row_focus.page_loaded()
@@ -239,8 +250,15 @@ class RequestReview(ShipmentEditor):
         from destination_review import prepare
         prepare(self)
         intake=store.intake(record.id) if record else None
-        self.assignments=json.loads(intake['assignments_json']) if intake else []
+        self.assignments=deepcopy(archive.get('assignments',[])) if archive else []
+        if intake:
+            latest=json.loads(intake['assignments_json'])
+            # New reviews carry the registration prefix; older reviews stored
+            # only subsequent assignments. Preserve repeated explicit actions.
+            self.assignments=(latest if latest[:len(self.assignments)]==self.assignments
+                              else self.assignments+latest)
         self.dictionary_dialog=None
+        self.destination_dialog=None
         super().__init__(store,self.classification.record,owner,grouped=False)
         proposed=self.classification_source.get('proposed',{})
         filled=sum(bool(proposed.get(key)) and not (key=='transport' and proposed.get(key)=='unknown') for key in LABELS if not key.startswith('item_'))
@@ -268,7 +286,7 @@ class RequestReview(ShipmentEditor):
         self.autofill_button.setToolTip('현재 규칙과 승인한 사전으로 빈칸만 채웁니다. 기존 입력과 원문은 유지하며 저장 버튼을 눌러야 반영합니다.')
         form_layout.insertWidget(1,self.autofill_button)
         self.save_button.setText('검토 완료 · 일력으로' if self.existing else '검수 완료 · 출고 등록')
-        self.evidence=EvidencePane(packet,owner,self,row_scope=self.classification.row_scope,dictionary=self.classification.dictionary)
+        self.evidence=EvidencePane(packet,owner,self,row_scope=self.classification.row_scope,dictionary=self.classification.dictionary,fit_mode='width')
         self.evidence.layout().setContentsMargins(0,0,0,0);self.evidence.layout().setSpacing(3)
         # Compact this editable review only; archive/standalone OCR layouts stay unchanged.
         from PySide6.QtWidgets import QSizePolicy
@@ -354,7 +372,17 @@ class RequestReview(ShipmentEditor):
         self.install_assistance()
         from review_assistance import ReviewAssistance
         self.review_assistance=ReviewAssistance(self)
+        from review_workspace import ReviewWorkspace
+        self.review_workspace=ReviewWorkspace(self)
         self.initial=asdict(self.value())
+        self.initial_assignments=deepcopy(self.assignments)
+
+    def choose_destination(self):
+        from destination_picker import DestinationPicker
+        dialog=DestinationPicker(self)
+        self.destination_dialog=dialog
+        try:dialog.exec()
+        finally:self.destination_dialog=None;dialog.deleteLater()
 
     def fill_empty_fields(self):
         try:
@@ -474,9 +502,18 @@ class RequestReview(ShipmentEditor):
         self.evidence.notice.setText('자동 분류는 다음 요청서부터 반영합니다. 기존·승인 값 선택 목록은 갱신했으며 현재 입력과 OCR 원문은 유지합니다.')
 
     def reject(self):
+        if self.destination_dialog is not None:
+            self.destination_dialog.reject()
+            if self.destination_dialog.isVisible():return
         if self.dictionary_dialog is not None:
             self.dictionary_dialog.reject()
             if self.dictionary_dialog.isVisible():return
+        if (hasattr(self,'initial_assignments') and self.assignments!=self.initial_assignments
+                and self.initial==asdict(self.value())):
+            from PySide6.QtWidgets import QMessageBox
+            choice=QMessageBox.question(self,'원문 지정 근거 보관','아직 저장하지 않은 원문 지정 근거가 있습니다. 저장하지 않고 닫을까요?',
+                QMessageBox.StandardButton.Discard|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)
+            if choice!=QMessageBox.StandardButton.Discard:return
         super().reject()
 
     def assign_selection(self):

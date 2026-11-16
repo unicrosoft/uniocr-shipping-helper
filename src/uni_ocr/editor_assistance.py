@@ -113,6 +113,7 @@ class EditorAssistance(QObject):
         control.setFocus()
 
     def tab(self, index, control):
+        if hasattr(self.dialog,'review_workspace'):self.dialog.review_workspace.show_input()
         self.dialog.tabs.setCurrentIndex(index)
         control.setFocus()
 

@@ -9,13 +9,14 @@ from shipping_widgets import FoldSection
 class ColumnPair(QWidget):
     """Keep related columns together, stacking them when the form becomes narrow."""
     def __init__(self,left,right,minimum=600):
-        super().__init__();self.left,self.right=left,right;self.two_columns=None;self.minimum=minimum
+        super().__init__();self.left,self.right=left,right;self.two_columns=None;self.minimum=minimum;self.width_limit=None
         self.grid=QGridLayout(self);self.grid.setContentsMargins(0,0,0,0)
         self.grid.setHorizontalSpacing(16);self.grid.setVerticalSpacing(8)
         self.reflow()
 
     def reflow(self):
-        two=self.width()>=self.minimum
+        available=self.width() if self.width_limit is None else min(self.width(),self.width_limit)
+        two=available>=self.minimum
         if two==self.two_columns:return
         self.two_columns=two
         for widget in (self.left,self.right):self.grid.removeWidget(widget)

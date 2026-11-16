@@ -112,7 +112,7 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         return not any(dialog is not None for dialog in self._dialogs())
 
     def _dialogs(self):
-        return (getattr(getattr(self,'backups',None),'dialog',None),self.request_dialog, self.archive_dialog, self.dictionary_dialog,
+        return (self.workspace.inquiry.active_dialog,getattr(getattr(self,'backups',None),'dialog',None),self.request_dialog, self.archive_dialog, self.dictionary_dialog,
                 *(getattr(self.workspace, name, None) for name in
                   ('proof_dialog', 'jl_dialog', 'closing_dialog', 'rules_editor', 'task_confirmation',
                    'trash_dialog', 'dispatch_editor', 'editor')))

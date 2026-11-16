@@ -401,7 +401,8 @@ class ShippingWorkspace(QWidget):
         self.dashboard_heading=plain_label('출고도우미')
         self.dashboard_heading.setToolTip(DISPLAY_NAME+' · 업무 현황')
         self.dashboard_heading.setStyleSheet('font-size:16px;font-weight:700;')
-        from inquiry_ui import InquiryControls,navigation,WrappingPanel
+        from inquiry_ui import InquiryControls,navigation,WrappingPanel,WorkspaceNotice
+        from ui_layout import ElidingLabel
         self.inquiry=InquiryControls(self)
         self.inquiry_navigation=navigation(self)
         for control in (self.dashboard_heading,self.inquiry_navigation):control.setFixedHeight(32)
@@ -556,12 +557,20 @@ class ShippingWorkspace(QWidget):
         self.detail.dispatch_requested.connect(self.open_dispatch_editor)
         self.detail.work_requested.connect(self.navigate_work)
         self.detail_panel=QWidget();detail_layout=QVBoxLayout(self.detail_panel);detail_layout.setContentsMargins(0,0,0,0)
-        heading=QHBoxLayout();heading.addStretch()
+        self.search_detail_actions=QWidget();self.search_detail_actions.setObjectName('inquiryActions')
+        heading=QHBoxLayout(self.search_detail_actions);heading.setContentsMargins(0,0,0,0)
+        self.search_notice=ElidingLabel();self.search_notice.setObjectName('muted');heading.addWidget(self.search_notice,1)
+        self.search_edit_button=button('수정',self.edit_button.click)
+        self.search_edit_button.setAccessibleName('통합 조회 선택 출고 수정')
+        self.search_review_button=button('원본·요청서 검수',self.review_button.click)
+        self.search_review_button.setAccessibleName('통합 조회 선택 요청서 검토·수정')
+        self.search_review_button.setEnabled(False)
+        heading.addWidget(self.search_edit_button);heading.addWidget(self.search_review_button)
         self.close_detail = button('상세 닫기',self.collapse_search)
         self.close_detail.hide()
         heading.addWidget(self.close_detail)
-        detail_layout.addLayout(heading)
-        detail_layout.addWidget(self.workbench)
+        detail_layout.addWidget(self.workbench,1)
+        detail_layout.addWidget(self.search_detail_actions);self.search_detail_actions.hide()
         self.splitter.addWidget(list_panel)
         self.splitter.addWidget(self.detail_panel)
         self.splitter.setCollapsible(0,False)
@@ -575,10 +584,9 @@ class ShippingWorkspace(QWidget):
         self.compact_record.currentIndexChanged.connect(self.select_compact_record)
         day_layout.addWidget(self.compact_bar)
         day_layout.addWidget(self.splitter,1)
-        search_heading=QHBoxLayout();search_heading.addWidget(self.section_label('출고 이력 검색'));search_heading.addStretch()
         self.search_proof_review_queue_button=button('증빙 연속 검수',self.open_proof_queue)
         self.search_proof_review_queue_button.setAccessibleName('현재 통합 조회 전체 증빙 연속 검수')
-        search_heading.addWidget(self.search_proof_review_queue_button);search_layout.addLayout(search_heading)
+        self.inquiry.summary_row.addWidget(self.search_proof_review_queue_button)
         search_layout.addWidget(self.inquiry)
         search_row = QHBoxLayout()
         self.search = ShippingLineEdit()
@@ -588,9 +596,13 @@ class ShippingWorkspace(QWidget):
         self.scope = combo({'all':'모든 일정','day':'일력 선택일','undated':'일정 미정'},'all')
         self.scope.setToolTip('보조 일정 필터입니다. 일력 선택일은 기존 요청일·상하차일·방문일·접수일·배차 준비일 표시 기준을 사용합니다. 위 기간·날짜 기준과 함께 적용됩니다.')
         search_row.addWidget(self.search,1)
+        self.status_choice=combo({'':'상태 전체',**STATUSES},'')
+        self.status_choice.setAccessibleName('통합 조회 진행 상태')
+        self.status_choice.currentIndexChanged.connect(lambda:self.set_status(self.status_choice.currentData()))
+        search_row.addWidget(self.status_choice)
         search_row.addWidget(self.scope)
-        search_layout.addLayout(search_row)
-        filters = QHBoxLayout()
+        self.search_tools=QWidget();self.search_tools.setObjectName('inquirySearchTools');self.search_tools.setLayout(search_row)
+        search_layout.addWidget(self.search_tools)
         self.filter_buttons = {}
         self.filter_group = QButtonGroup(self)
         self.filter_group.setExclusive(True)
@@ -601,15 +613,18 @@ class ShippingWorkspace(QWidget):
             self.filter_group.addButton(control)
             self.filter_buttons[key] = control
             control.setChecked(key=='')
-            filters.addWidget(control,1)
-        search_layout.addLayout(filters)
+            control.setParent(self);control.hide()
+        self.filter_group.buttonToggled.connect(lambda control,checked:self.sync_status_choice() if checked else None)
         self.unreviewed_only=QCheckBox('미검토 요청서만 보기')
-        filters.addWidget(self.unreviewed_only)
+        self.inquiry.add_unreviewed(self.unreviewed_only)
         self.search_count = plain_label()
         self.search_count.setObjectName('muted')
         self.search_count.hide()  # The pager already shows total, range, and date basis.
         self.search_splitter = QSplitter(Qt.Orientation.Horizontal)
-        self.search_splitter.addWidget(self.search_list)
+        self.search_list_panel=QWidget();search_results=QVBoxLayout(self.search_list_panel);search_results.setContentsMargins(0,0,0,0);search_results.setSpacing(4)
+        search_results.addWidget(self.inquiry.pager);search_results.addWidget(self.search_list,1)
+        self.search_list_panel.setMinimumWidth(200)
+        self.search_splitter.addWidget(self.search_list_panel)
         self.search_splitter.setCollapsible(0,False)
         search_layout.addWidget(self.search_splitter,1)
         # Shared compact controls remain available from daily work and integrated search.
@@ -618,7 +633,8 @@ class ShippingWorkspace(QWidget):
         self.empty_hint = plain_label()
         self.empty_hint.setObjectName('muted')
         outer.addWidget(self.empty_hint)
-        self.notice = plain_label('변경 내용은 이 PC에 저장됩니다.')
+        self.notice = WorkspaceNotice('변경 내용은 이 PC에 저장됩니다.')
+        self.notice.text_changed.connect(self.search_notice.setText);self.search_notice.setText(self.notice.text())
         self.notice.setObjectName('muted')
         self.notice.setMinimumWidth(0)
         self.notice.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
@@ -865,6 +881,8 @@ class ShippingWorkspace(QWidget):
         self.pages.setCurrentIndex(0 if mode=='day' else 1)
         for key,control in self.inquiry_buttons.items():control.setChecked(key==('day' if mode=='day' else self.inquiry.view))
         self.close_detail.setVisible(mode=='search')
+        self.search_detail_actions.setVisible(mode=='search')
+        self.notice.setVisible(mode!='search')
         self.detail_panel.setVisible(True)
         refreshed=self.refresh()
         if mode=='day' and changed:self.splitter.setSizes(self.daily_sizes or [380,1520])
@@ -969,8 +987,9 @@ class ShippingWorkspace(QWidget):
         if self.set_mode('day') is False:
             self.day.blockSignals(True);self.day.setDate(self.applied_day);self.day.blockSignals(False)
     def refresh_search(self):
+        modal=QApplication.activeModalWidget()
         if (self.editor is not None or getattr(self,'jl_dialog',None) is not None or getattr(self,'proof_dialog',None) is not None
-                or QApplication.activeModalWidget() is not None):
+                or (modal is not None and modal is not self.inquiry.active_dialog)):
             self.search_timer.start()
             return
         if self.mode!='search':self.set_mode('search')
@@ -978,8 +997,15 @@ class ShippingWorkspace(QWidget):
 
     def set_status(self, value):
         self.status_value=value
+        self.filter_buttons[value].setChecked(True)
+        self.sync_status_choice()
         self.inquiry.page=0
         self.refresh_search()
+
+    def sync_status_choice(self):
+        self.status_choice.blockSignals(True)
+        self.status_choice.setCurrentIndex(self.status_choice.findData(self.status_value))
+        self.status_choice.blockSignals(False)
 
     def show_unreviewed(self):
         for control in (self.inquiry.company,self.inquiry.method,self.inquiry.kind,self.inquiry.period):
@@ -1076,6 +1102,7 @@ class ShippingWorkspace(QWidget):
             proof_count=warning_count(self.store)
         except ShippingError as exc:
             self.notice.setText(str(exc))
+            if self.mode=='search':self.notice.show()
             return False
         preparation_only=self.mode=='day' and self.dashboard_filter=='dispatch'
         if self.mode=='search' and self.unreviewed_only.isChecked():
@@ -1177,6 +1204,7 @@ class ShippingWorkspace(QWidget):
             elif self.selected_id!=self.expanded_id:
                 self.expanded_id=self.selected_id
             self.detail_panel.setVisible(bool(rows))
+            self.notice.setVisible(not bool(rows))
             self.search_list.itemDelegate().expanded_id=self.expanded_id
             self.search_list.viewport().update()
         from proof_queue_data import ReviewScope
@@ -1190,6 +1218,7 @@ class ShippingWorkspace(QWidget):
         else:
             caption=self.day_scope_caption
         self.review_scope=ReviewScope(self.mode,self.day.date().toString('yyyy-MM-dd'),self.sort_mode,self.dashboard_filter,policy,applied_spec,caption)
+        if self.mode=='search':self.inquiry.summary.setText(caption.removeprefix('통합 조회 · '))
         self.proof_review_queue_button.setEnabled(bool(rows));self.search_proof_review_queue_button.setEnabled(bool(total))
         if self.mode=='day':self.applied_day=self.day.date()
         return True
@@ -1205,6 +1234,8 @@ class ShippingWorkspace(QWidget):
             self.source_button.setEnabled(bool(self.selected_id and self.store.has_request(self.selected_id)))
             intake=self.store.intake(self.selected_id) if self.selected_id else None
             self.review_button.setEnabled(intake is not None)
+            self.search_edit_button.setEnabled(self.selected_id is not None)
+            self.search_review_button.setEnabled(self.review_button.isEnabled())
             self.current=self.store.get(self.selected_id) if self.selected_id else None
             record=self.current
             if record:
@@ -1261,6 +1292,7 @@ class ShippingWorkspace(QWidget):
             self.edit_button.setEnabled(False)
             self.source_button.setEnabled(False)
             self.review_button.setEnabled(False)
+            self.search_edit_button.setEnabled(False);self.search_review_button.setEnabled(False)
             self.detail.load(None)
             self.notice.setText(str(exc))
 
@@ -1268,12 +1300,14 @@ class ShippingWorkspace(QWidget):
         identity=item.data(Qt.ItemDataRole.UserRole)
         self.expanded_id=None if self.expanded_id==identity else identity
         self.detail_panel.setVisible(self.expanded_id is not None)
+        self.notice.setVisible(self.expanded_id is None)
         self.search_list.itemDelegate().expanded_id=self.expanded_id
         self.search_list.viewport().update()
 
     def collapse_search(self):
         self.expanded_id=None
         self.detail_panel.hide()
+        self.notice.show()
         self.search_list.itemDelegate().expanded_id=None
         self.search_list.viewport().update()
 
@@ -1281,6 +1315,7 @@ class ShippingWorkspace(QWidget):
         if self.mode=='search' and self.selected_id:
             self.expanded_id=self.selected_id
             self.detail_panel.show()
+            self.notice.hide()
         self.detail.show_section(key)
 
     def on_task_change(self, shipment_id, task_id, state):

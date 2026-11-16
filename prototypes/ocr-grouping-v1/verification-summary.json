@@ -1,0 +1,51 @@
+{
+  "scope": "UI prototype only",
+  "source_manifest_files": 550,
+  "source_manifest_unchanged": true,
+  "existing_executables_unchanged": true,
+  "original_file_read_or_copied": false,
+  "business_database_or_settings_used": false,
+  "actual_ocr_tested": false,
+  "actual_qt_or_frozen_app_tested": false,
+  "runs": [
+    {
+      "name": "dark",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 20,
+      "css_width": 1084,
+      "browser_dpr": 1
+    },
+    {
+      "name": "light",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 20,
+      "css_width": 1084,
+      "browser_dpr": 1
+    },
+    {
+      "name": "narrow",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 20,
+      "css_width": 624,
+      "browser_dpr": 1
+    },
+    {
+      "name": "small-200",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 20,
+      "css_width": 492,
+      "browser_dpr": 2
+    }
+  ],
+  "limitations": [
+    "Chrome imposed minimum viewport: requested 360, observed 492 CSS px",
+    "320 CSS px not rendered in this run",
+    "Browser DPR 2 is not Windows Qt 200 percent validation",
+    "Bundled render helper could not spawn python3 in the restricted environment; direct node syntax and Chrome rendering used instead"
+  ],
+  "initial_browser_attempt": "Restricted Edge launch returned no DOM; isolated Chrome recheck passed"
+}

@@ -4,6 +4,7 @@ from dataclasses import replace,asdict
 from io import BytesIO
 import hashlib,sqlite3
 import pytest
+from PySide6.QtCore import QDate
 from PIL import Image,ImageDraw
 from core import Word
 from request_document import png_bytes,RequestError
@@ -39,6 +40,26 @@ def dispatch_form(*,year=True,grid=True,product_dividers=False,merged=True):
 
 
 def pairs(data):return tuple((d.record,registration_evidence(data,d)) for d in classify_many(data))
+
+
+def assert_batch_views(window,records,qapp):
+    """A batch spans three schedule days; global inquiry must retain all four rows."""
+    w=window.workspace
+    snapshot=[asdict(window.store.get(r.id)) for r in records]
+    before=window.store.connection.total_changes
+    assert w.mode=='day' and w.selected_id==records[0].id
+    assert w.day.date().toString('yyyy-MM-dd')==records[0].loading_date
+    for day in dict.fromkeys(r.loading_date for r in records):
+        w.day.setDate(QDate.fromString(day,'yyyy-MM-dd'));qapp.processEvents()
+        expected={r.id for r in records if r.loading_date==day}
+        assert {row['id'] for row in w.rows}==expected and len(w.rows)==len(expected)
+        assert all(row['date_reasons']==('loading',) for row in w.rows)
+    w.show_inquiry('all');qapp.processEvents()
+    assert w.mode=='search' and w.inquiry.view=='all'
+    assert {row['id'] for row in w.rows}=={r.id for r in records} and len(w.rows)==4
+    assert w.inquiry.count==4
+    assert window.store.connection.total_changes==before
+    assert [asdict(window.store.get(r.id)) for r in records]==snapshot
 
 
 def test_explicit_dispatch_table_splits_rows_without_total_and_preserves_ocr():
@@ -110,7 +131,8 @@ def test_cross_cell_ocr_block_can_split_at_numeric_product_size_without_changing
 
 def test_batch_archive_intakes_independent_checklists_and_reopen(window,qapp):
     data=dispatch_form();saved=window.store.register_requests(synthetic_companies(pairs(data)));window.reveal_intakes(saved)
-    assert len(window.workspace.rows)==4 and '4건' in window.workspace.notice.text()
+    assert '4건' in window.workspace.notice.text()
+    assert_batch_views(window,saved,qapp)
     first=window.store.get(saved[0].id);first.tasks[0].state='done';window.store.save(synthetic_company(first))
     assert all(t.state=='pending' for t in window.store.get(saved[1].id).tasks)
     archives=[window.store.request_evidence(r.id) for r in saved]
@@ -159,7 +181,12 @@ def test_gui_import_automatically_registers_all_rows_and_can_edit_each(window,qa
     data=dispatch_form();accept_packet(monkeypatch,data)
     from request_document import SourceInput
     window.import_requests((SourceInput(name='가상.png'),))
-    assert window.request_dialog is None and len(window.workspace.rows)==4
+    assert window.request_dialog is None
+    registered=window.store.list();assert len(registered)==4
+    saved=[window.store.get(row['id']) for row in registered]
+    focused=window.workspace.selected_id
+    saved.sort(key=lambda r:r.id!=focused)
+    assert_batch_views(window,saved,qapp)
     assert window.workspace.current and all(window.store.has_request(r['id']) for r in window.workspace.rows)
     for row in window.workspace.rows:
         saved=window.store.get(row['id']);saved.memo='행별 합성 수정';window.store.save(synthetic_company(saved))
@@ -220,7 +247,11 @@ def test_row_original_copy_and_missing_scope_never_fall_back_to_other_row(window
         invalid={**scope,'quantity_words':[99999]}
         with pytest.raises(RequestError,match='표 행'):classify_for_review(archive['packet'],(),invalid)
         assert window.store.request_evidence(r.id)==archive
-    finally:dialog.done(0);dialog.deleteLater()
+    finally:
+        # Release the QA-owned QMimeData before offscreen QApplication teardown.
+        # Keep the actual copy/body and archive assertions above unchanged.
+        qapp.clipboard().clear();qapp.processEvents()
+        dialog.done(0);dialog.deleteLater()
 
 
 def test_row_titles_are_display_only_and_records_stay_original(window):

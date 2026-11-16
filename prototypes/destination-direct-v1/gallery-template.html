@@ -1,0 +1,23 @@
+<div id="destination-direct-gallery">
+  <style>
+    #destination-direct-gallery{display:grid;gap:12px}
+    #destination-direct-gallery figure{margin:0}
+    #destination-direct-gallery img{display:block;width:100%;height:auto;border-radius:6px}
+    #destination-direct-gallery figcaption{margin-top:8px}
+  </style>
+  <div class="viz-controls"><label class="form-label">하차지 지정 화면 <select class="form-select" id="dd-scene" aria-label="검토할 하차지 지정 상태"></select></label></div>
+  <figure><img id="dd-picture" alt="원문 선택과 하차지 후보 비교를 표시한 독립 Qt 시안"><figcaption class="text-small" id="dd-caption" aria-live="polite"></figcaption></figure>
+  <script>
+    (()=>{
+      const root=document.getElementById('destination-direct-gallery');
+      const scenes=__DESTINATION_SCENES__;
+      const picker=root.querySelector('#dd-scene'),picture=root.querySelector('#dd-picture'),caption=root.querySelector('#dd-caption');
+      scenes.forEach((scene,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=scene.label;picker.appendChild(option);});
+      function render(){const scene=scenes[Number(picker.value)]||scenes[0];picture.src=scene.image;picture.alt=scene.label;caption.textContent=scene.caption;}
+      function restore(state){const value=state&&state.modelContent&&state.modelContent.destinationScene;if(Number.isInteger(value)&&value>=0&&value<scenes.length)picker.value=String(value);render();}
+      picker.addEventListener('change',()=>{render();if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState({modelContent:{proposal:'OCR 원본에서 하차지 직접 지정 설계',destinationScene:Number(picker.value)},privateContent:null}).catch(()=>{});});
+      render();if(window.openai)restore(window.openai.widgetState);
+      window.addEventListener('openai:set_globals',event=>restore(event.detail&&event.detail.globals&&event.detail.globals.widgetState));
+    })();
+  </script>
+</div>

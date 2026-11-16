@@ -214,9 +214,11 @@ def test_source_link_layout_has_native_parent_before_controls(store,owner,qapp):
     d=review(store,owner)
     try:
         nav=d.review_assistance
-        row=next(d.evidence.layout().itemAt(i).layout() for i in range(d.evidence.layout().count())
-                 if d.evidence.layout().itemAt(i).layout() is not None and
-                 d.evidence.layout().itemAt(i).layout().indexOf(nav.related)>=0)
+        tools=d.review_workspace.tools_page
+        row=next(tools.layout().itemAt(i).layout() for i in range(tools.layout().count())
+                 if tools.layout().itemAt(i).layout() is not None and
+                 tools.layout().itemAt(i).layout().indexOf(nav.related)>=0)
+        assert row.parentWidget() is tools
         assert not any(isinstance(ref,QWidget) for ref in gc.get_referents(row))
     finally:close(d,qapp)
 
