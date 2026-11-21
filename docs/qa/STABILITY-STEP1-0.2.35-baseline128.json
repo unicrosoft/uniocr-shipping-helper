@@ -1,0 +1,1043 @@
+{
+  "original_failed_nodes": 128,
+  "rows": 128,
+  "categories": {
+    "Windows 실행만으로 비재현": 48,
+    "네이티브 화면 마커": 1,
+    "현재 조회·화면 경로와 합성 자료": 78,
+    "검사기 시험 등록키 보호": 1
+  },
+  "final_states": {
+    "passed": 128
+  },
+  "final_run": "run-221816-255187",
+  "rows_preserve_original_ids": true,
+  "classification_note": "범주는 최종 결함 개수 아님. 48개 실행 조건 비재현 및 화면 마커 원인의 개별 확정은 보류.",
+  "rows_detail": [
+    {
+      "node": "src/uni_ocr/tests/test_app.py::test_real_window_flow",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture.py::test_hotkey_conflict_is_visible_and_cleanup_allows_registration",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture.py::test_actual_capture_monitors_seam_foreign_global_hotkey",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "네이티브 화면 마커",
+      "reason": "첫 Windows 실행에서 마커 대조 실패. 이후 단독/전수에서 비재현; 정확한 환경 원인 미확정."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture.py::test_native_screen_identity_matches_windows_at_each_qt_scale[1]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture.py::test_native_screen_identity_matches_windows_at_each_qt_scale[2]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture_clipboard.py::test_ocr_failure_keeps_previous_document_but_capture_image_still_copies",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_capture_clipboard.py::test_capture_image_exposes_standard_windows_bitmap_format",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_row_label_gap_and_circle_complete_once_with_immediate_save[name]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_row_label_gap_and_circle_complete_once_with_immediate_save[gap]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_row_label_gap_and_circle_complete_once_with_immediate_save[circle]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_cancel_escape_enter_and_close_keep_completed_timestamp_history_and_visible_check[None]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_cancel_escape_enter_and_close_keep_completed_timestamp_history_and_visible_check[escape]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_cancel_escape_enter_and_close_keep_completed_timestamp_history_and_visible_check[enter]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_cancel_escape_enter_and_close_keep_completed_timestamp_history_and_visible_check[close]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_completed_reopen_requires_accept_and_retains_previous_completion_in_history[name]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_completed_reopen_requires_accept_and_retains_previous_completion_in_history[gap]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_completed_reopen_requires_accept_and_retains_previous_completion_in_history[circle]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_completed_reopen_requires_accept_and_retains_previous_completion_in_history[keyboard]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_completed_reopen_requires_accept_and_retains_previous_completion_in_history[menu]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_done_to_na_menu_confirms_and_menu_open_alone_does_not_toggle",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_right_click_and_drag_on_row_do_not_change_data",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_row_save_failure_preserves_data_history_and_indicator[False]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_row_save_failure_preserves_data_history_and_indicator[True]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_changes_while_confirming_cannot_overwrite_newer_record[False]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_changes_while_confirming_cannot_overwrite_newer_record[True]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_checklist_click.py::test_complete_exit_during_confirmation_cancels_reopen_and_preserves_saved_state",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_compact_header_preserves_counts_and_gives_workspace_majority[size0]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_compact_header_preserves_counts_and_gives_workspace_majority[size1]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_compact_header_preserves_counts_and_gives_workspace_majority[size2]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_checkbox_space_menu_na_and_completion_time_persist",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_card_height_ignores_secondary_metadata_and_work_is_limited_to_two",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_list_and_detail_scroll_independently_and_view_never_writes",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_tool_menu_contains_all_existing_utilities_and_native_refresh",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_failed_checkbox_save_keeps_data_and_restores_visible_state",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_compact_shipping.py::test_current_state_menu_action_cannot_create_an_extra_history_entry",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_daily_intake.py::test_missing_customer_dates_and_items_still_intake_without_guessing[lines0]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_daily_intake.py::test_missing_customer_dates_and_items_still_intake_without_guessing[lines1]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_recommendation_only_case_is_visible_with_reason_and_unique_summary_count",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_all_four_matching_dates_do_not_duplicate_rows_or_counts",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_gui_edit_moves_preparation_only_case_and_reset_returns_to_recommended_day",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_loading_change_keeps_manual_calendar_day_and_shows_recheck_note",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_selected_day_search_uses_same_membership_and_preserves_day_round_trip",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_closed_case_leaves_preparation_day_but_keeps_original_date_history[completed]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_closed_case_leaves_preparation_day_but_keeps_original_date_history[cancelled]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_calendar_ui.py::test_narrow_card_keeps_preparation_details_and_viewing_dates_never_changes_record",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_ui.py::test_detail_displays_suggestion_and_opens_edit_then_saves_without_closing_work",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_ui.py::test_loading_schedule_change_keeps_override_and_explicit_save_acknowledges_new_context",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_ui.py::test_reset_to_advisory_keeps_previous_manual_time_in_history",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_ui.py::test_cancelled_case_preserves_manual_plan_and_never_marks_checklist_done",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_dispatch_ui.py::test_dispatch_detail_remains_scrollable_at_narrow_window_without_horizontal_clipping",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_settings_gui_cancel_save_reload_and_default",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_actual_key_entry_in_settings",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_conflict_and_empty_input_leave_original_registered",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_save_failure_releases_candidate_and_preserves_original",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_startup_conflict_can_be_resolved_in_settings",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_deferred_activation_is_ignored_after_unregister",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl+C]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl+O]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl+0]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl++]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl+-]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Esc]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_existing_app_shortcuts_cannot_be_overridden[Ctrl+Shift+=]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_hotkey_settings.py::test_saved_shortcut_cannot_hijack_existing_copy_at_startup",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_editor_item_details_save_reopen_and_checklist_preservation",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_empty_and_long_information_has_no_guesses_and_keeps_original_text",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[\\ud14c\\uc2a4\\ud2b8\\uc0c1\\uc0ac-640]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[\\ud14c\\uc2a4\\ud2b8\\uc0c1\\uc0ac-1120]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[\\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 -640]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[\\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 \\uae34 \\uac70\\ub798\\ucc98\\uba85 -1120]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[<b>\\uc6d0\\ubb38 \\uac70\\ub798\\ucc98</b>-640]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_information_ui.py::test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable[<b>\\uc6d0\\ubb38 \\uac70\\ub798\\ucc98</b>-1120]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_correction.py::test_comparison_does_not_change_words_engine_or_original_copy",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_correction.py::test_mixed_region_boundary_empty_and_mode_cancellation",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_v16.py::test_v16_comparison_copy_selection_original_and_engine_unchanged",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_v17.py::test_new_mapping_gui_copy_is_separate_and_original_shortcuts_remain",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_v18.py::test_lowercase_comparison_original_shortcuts_and_engine_preserved[s12b-5128]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_v18.py::test_lowercase_comparison_original_shortcuts_and_engine_preserved[z234-2234]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_numeric_v18.py::test_lowercase_comparison_original_shortcuts_and_engine_preserved[S1bZ-5182]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_default_off_and_filter_uses_effective_day_once_and_updates_visible_counts",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_toggle_off_restores_ordinary_rows_and_keeps_visible_selection",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_filter_keeps_selection_valid_when_current_ordinary_row_is_hidden",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_failed_filter_query_reverts_checkbox_and_retains_previous_display_and_data",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_manual_registration_hidden_by_filter_is_saved_and_explained",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_automatic_ocr_intake_reveals_saved_case_and_clears_hiding_filter",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지.",
+      "product_notice_fix": "일정 미정 전체 조회는 일력 필터를 유지함. 해제했다고 잘못 안내하던 문구만 수정."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_preparation_filter.py::test_relaunch_starts_unfiltered_without_changing_saved_shipments",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_region_comparison.py::test_adopt_only_region_preserve_first_ocr_copy_candidates_and_undo",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_preview.py::test_checklist_save_survives_partial_copy_navigation_and_database_reopen",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size0-1]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size0-10]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size0-20]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size1-1]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size1-10]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size1-20]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size2-1]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size2-10]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_record_density_resize_controls_and_original_values[size2-20]",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_readability.py::test_receipt_day_can_show_far_delivery_without_changing_any_date",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_sort_ui.py::test_daily_order_filter_selection_and_readonly_sort_switch",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_shipping_sort_ui.py::test_dispatch_checkbox_refreshes_membership_and_keeps_history",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_single_instance.py::test_real_process_duplicate_restore_startup_burst_and_crash",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_single_instance.py::test_activation_preserves_in_flight_ocr",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_single_instance.py::test_observer_failure_cleans_up_before_releasing_lock",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_gui_cancel_enable_disable_and_reopen",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_registry_write_failure_keeps_shortcut_and_preference",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_settings_file_failure_rolls_back_startup_registration[False]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_settings_file_failure_rolls_back_startup_registration[True]",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_foreign_entry_disables_only_startup_setting",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_controlled_notice_once_per_run_five_seconds_and_exit_cleanup",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_native_registry_startup_processes_and_disable",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "검사기 시험 등록키 보호",
+      "reason": "QA 보호가 자신이 만든 임시 등록키 정리를 차단. 소유 메타데이터 검증으로 정리 허용; 실제 Run 키는 계속 차단."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_capture_dismisses_notice_before_screen_snapshot",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_startup.py::test_startup_hotkey_conflict_notice_explains_recovery",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_close_reopen_double_click_preserves_work",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_minimized_tray_reopen_and_hidden_capture_cancel",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_close_during_ocr_keeps_job_running_and_result_available",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_full_exit_during_ocr_waits_safely_and_discards_candidate",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_full_exit_during_pending_capture",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_close_cancels_unsaved_settings_without_changing_shortcut",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_standalone_real_event_loop_tray_and_native_capture",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_windows_session_close_does_not_hide_to_tray",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_tray.py::test_background_region_review_is_deferred_and_original_preserved",
+      "original": "failure",
+      "first_windows": "passed",
+      "final": "passed",
+      "category": "Windows 실행만으로 비재현",
+      "reason": "같은 소스의 Windows 실행에서 통과. 각 항목의 정확한 원인을 모두 환경 문제로 확정하지 않음."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_visual_refresh.py::test_registration_arrow_opens_manual_editor_without_starting_ocr",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_visual_refresh.py::test_verification_waits_for_registration_menu_before_filling_actual_editor",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_visual_refresh.py::test_filter_menu_keeps_original_day_rules_and_does_not_write",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_visual_refresh.py::test_single_extra_fold_preserves_inner_state_and_stays_closed_on_save",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_workflow_focus.py::test_card_exposes_action_names_arrival_and_independent_flags",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_workflow_focus.py::test_context_cancel_then_trash_restore_updates_all_counts_and_keeps_data",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    },
+    {
+      "node": "src/uni_ocr/tests/test_workflow_focus.py::test_compact_window_preserves_counts_information_first_and_scrolls_to_checklist",
+      "original": "failure",
+      "first_windows": "failure",
+      "final": "passed",
+      "category": "현재 조회·화면 경로와 합성 자료",
+      "reason": "승인된 일정 중심 조회·카드·패널 경로에 맞게 fixture/조작/기대 수정. 제품 날짜·정렬·완료 규칙은 유지."
+    }
+  ]
+}

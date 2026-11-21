@@ -145,6 +145,9 @@ def run(app,output,phase):
                     select_oneoff()
                     def answer(accept):
                         box=QApplication.activeModalWidget()
+                        from uni_ui.design import Prompt
+                        if isinstance(box,Prompt):
+                            box.buttons['confirm' if accept else 'cancel'].click();return
                         if not isinstance(box,QMessageBox):failures.append('Missing delete confirmation');return
                         role=QMessageBox.ButtonRole.AcceptRole if accept else QMessageBox.ButtonRole.RejectRole
                         next(b for b in box.buttons() if box.buttonRole(b)==role).click()
@@ -192,7 +195,9 @@ def run(app,output,phase):
                                 check(isinstance(editor,EventEditor),'themed real form '+theme)
                                 capture(editor,theme+'-form')
                                 form=editor.findChild(QWidget,'ownedDialogForm')
-                                check(form is not None and form.grab().toImage().pixelColor(2,2)==QColor(host.workspace_theme.background),'form background matches theme '+theme)
+                                from uni_ui.design.theme import COLORS
+                                expected=COLORS['canvas'] if editor.property('commonCalendarDesign') else host.workspace_theme.background
+                                check(form is not None and form.grab().toImage().pixelColor(2,2)==QColor(expected),'form background follows explicit common light' if editor.property('commonCalendarDesign') else 'form background matches theme '+theme)
                                 area=editor.screen().availableGeometry()
                                 check(editor.frameGeometry().height()<=area.height() and editor.rect().contains(QRect(editor.save_button.mapTo(editor,QPoint()),editor.save_button.size())),'form save within available screen '+theme)
                             except Exception as exc:report['errors'].append(str(exc))

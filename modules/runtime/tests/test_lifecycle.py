@@ -140,7 +140,7 @@ def test_menu_factory_failure_keeps_real_ocr_and_retries_shipping(qapp, tmp_path
 
 
 @pytest.mark.menu_integration
-def test_one_shared_font_property_reaches_all_composed_consumers(tmp_path):
+def test_shared_font_property_respects_explicit_shipping_design(tmp_path):
     import os
     from pathlib import Path
     import subprocess
@@ -164,7 +164,8 @@ try:
     assert module.host.font().family()=='Arial'
     assert module.ocr.tray.font_family=='Arial'
     assert 'Arial' in module.ocr.ocr_page.styleSheet()
-    assert all(widget.font().family()=='Arial' for widget in module.shipping.workspace.findChildren(QListWidget))
+    assert all(widget.font().family()=='Pretendard' for widget in module.shipping.workspace.findChildren(QListWidget))
+    assert module.shipping.workspace.property('shippingDesignEnabled')
 finally:
     module.request_exit()
     until=time.monotonic()+5

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uni-ui-local"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared desktop UI components; independent of Workdori, OCR and storage"
 requires-python = ">=3.12"
 license = "MIT"
@@ -15,6 +15,9 @@ test = ["pytest==9.1.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"uni_ui.design" = ["resources/*.rcc", "resources/*.json", "resources/*.txt", "resources/licenses/*.txt", "resources/legacy/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

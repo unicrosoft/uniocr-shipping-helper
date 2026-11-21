@@ -1,0 +1,159 @@
+{
+  "pretendard": {
+    "version": "1.3.9",
+    "release": "https://github.com/orioncactus/pretendard/releases/tag/v1.3.9",
+    "license": "SIL Open Font License 1.1",
+    "font_files_unmodified": true
+  },
+  "lucide": {
+    "version": "1.75.0",
+    "commit": "149eba0aea48178a5ab1efe2c701de1da94f4be8",
+    "release": "https://github.com/lucide-icons/lucide/releases/tag/1.75.0",
+    "package_tarball": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.75.0.tgz",
+    "package_integrity": "sha512-vtAnJzxoH8jp0++Ydf22CPAAL3WfQQjmDG+OuRlG+CXouLCrlfTz7zWuDvHkTtj61czkhJAISChHDXkxLLqKRw==",
+    "license": "ISC; Feather-derived icons include MIT notice",
+    "svg_files_unmodified": true
+  },
+  "files": {
+    "fonts/Pretendard-Bold.ttf": {
+      "bytes": 2661752,
+      "sha256": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985"
+    },
+    "fonts/Pretendard-Regular.ttf": {
+      "bytes": 2725828,
+      "sha256": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324"
+    },
+    "fonts/Pretendard-SemiBold.ttf": {
+      "bytes": 2671468,
+      "sha256": "5e1c548732af70873103066c16e1369b9a8a871f0b38c321a1d5bc73e43cea2d"
+    },
+    "lucide/arrow-left.svg": {
+      "bytes": 343,
+      "sha256": "23d67a32c1345611f6219a66ce73f1ba0c706e37ef03e2b15dbe4f6c4b427536"
+    },
+    "lucide/arrow-right.svg": {
+      "bytes": 343,
+      "sha256": "725e15f128b8bb46d73761a23127f80c58a4074f4e2b7a877a4c6503404cb1f2"
+    },
+    "lucide/calendar-days.svg": {
+      "bytes": 567,
+      "sha256": "5c0babd5fc93ae2a78e6898e3b6afbab1bb2dd012e66aa99eeda693273320c74"
+    },
+    "lucide/check.svg": {
+      "bytes": 315,
+      "sha256": "cdf8335422cc31f8f153f6439848e4ee9620b38b415203cfd91fdf8a1f457a46"
+    },
+    "lucide/chevron-down.svg": {
+      "bytes": 319,
+      "sha256": "572f10dece0e03b513ee1045c0b80627f2cc535d5f3fa367a739f93b309b4af8"
+    },
+    "lucide/chevron-left.svg": {
+      "bytes": 321,
+      "sha256": "a90780b1da787028b14143aecf71f1c15a4c6c5cf7ce9c4952c1825218ac7d21"
+    },
+    "lucide/chevron-right.svg": {
+      "bytes": 321,
+      "sha256": "c4e62641ccd9ec0eb1a3f7bbbf4a2c6ea4509d396aa7c9c253d6718ed3eed3c3"
+    },
+    "lucide/circle-check.svg": {
+      "bytes": 361,
+      "sha256": "752bcb5fd45a0b5bad5d186f82aa7b638a668522c5ab69c60836e77e652816eb"
+    },
+    "lucide/circle-help.svg": {
+      "bytes": 402,
+      "sha256": "7e6c1900659e79d982d69f942416a901a46bb3a8e18cee09d4382874d2e0c3c0"
+    },
+    "lucide/clipboard-check.svg": {
+      "bytes": 469,
+      "sha256": "fcadee9d809459cf6c3a832a13b47842eb4aa144c33192e7158d07a0da0ba10b"
+    },
+    "lucide/database.svg": {
+      "bytes": 408,
+      "sha256": "49b94736d5a031fc5f77e3144cfd49707dc35fefce67cf299e8bef1cb6e0d8f2"
+    },
+    "lucide/eye.svg": {
+      "bytes": 434,
+      "sha256": "4d345763867dbe6d15984c8675831a2080ca2279c4f636fc7047e01501dcb961"
+    },
+    "lucide/file-text.svg": {
+      "bytes": 524,
+      "sha256": "a41c3379449a7da100d96726be82fb93f6ce9f6b1088ceee34b65f2ed30730ad"
+    },
+    "lucide/history.svg": {
+      "bytes": 402,
+      "sha256": "0dbe875557b0dd78417c2b057917c244a97915b482a59f6f605557e2ddd03914"
+    },
+    "lucide/house.svg": {
+      "bytes": 459,
+      "sha256": "a299ffea6df82e994461e23e2cff4834ba110c2c9cf64b142b73a94fd70a068d"
+    },
+    "lucide/info.svg": {
+      "bytes": 369,
+      "sha256": "f11db60d04e80c429421884c753e7e051afb0150e633ee41ba085b609ca01899"
+    },
+    "lucide/list-filter.svg": {
+      "bytes": 360,
+      "sha256": "458226901956b2f397c10ff2cac037ed7d4891a7e8e608914fcd4b70562eedb1"
+    },
+    "lucide/package.svg": {
+      "bytes": 524,
+      "sha256": "9ce9f1eed4f2d66815056013ed3e2a9f2850c9017453af36d1f5ccb3cd15f3c5"
+    },
+    "lucide/pencil.svg": {
+      "bytes": 454,
+      "sha256": "5bdeb53de0c13d0e032688c605ac30eb47f7721ae266fe89a7991e407494ff46"
+    },
+    "lucide/plus.svg": {
+      "bytes": 331,
+      "sha256": "6ab1ca6063b79411162f2b5f6b9b91db0821d82d1898cf67c32c41fdea385396"
+    },
+    "lucide/receipt-text.svg": {
+      "bytes": 815,
+      "sha256": "2315b1da6ae780015d075287b09c8e1f475e031b4bf1a9a2a6ff6b50f3592482"
+    },
+    "lucide/rotate-ccw.svg": {
+      "bytes": 378,
+      "sha256": "2970a4b2d9dd549c5ce13bd505866a9fe3958697f39323def784c7234bb0f677"
+    },
+    "lucide/save.svg": {
+      "bytes": 492,
+      "sha256": "6160e6712ff42b0c2c1a8f0d44330e6f7efcb85ead096c63bf33b47b4b73d90b"
+    },
+    "lucide/scan-line.svg": {
+      "bytes": 470,
+      "sha256": "a8f3f20e50c07cf44565014e81a8b5e52f2c9f1772d6d3d47185d2d20c22d2e1"
+    },
+    "lucide/search.svg": {
+      "bytes": 352,
+      "sha256": "08c9a29b6368c8d46e3a8a072925a9922c6e763a581a64422f85413c1b2847b1"
+    },
+    "lucide/settings.svg": {
+      "bytes": 665,
+      "sha256": "85f0343982572c812fcde912201dab272917487e64d2b68ab6cbdcc1e813733f"
+    },
+    "lucide/trash-2.svg": {
+      "bytes": 467,
+      "sha256": "03cd5cd5cb0a9ae63715b1e7d38be440abdd4d1426e6f87c1b84d381a46f56cb"
+    },
+    "lucide/triangle-alert.svg": {
+      "bytes": 430,
+      "sha256": "6e24a4e71b7a19287eea346694aa10f7cd4a62c9add4eb667a2dcbb399464647"
+    },
+    "lucide/truck.svg": {
+      "bytes": 545,
+      "sha256": "b6c61af48d7d1949a960593ad3ff21fd66e84e4db56851de031b4fd012d433a6"
+    },
+    "lucide/x.svg": {
+      "bytes": 332,
+      "sha256": "80f3e02c7b1a9aafa0f53d0c63b02f77736b03d9ac2e28f777b0d2dc049bf3e4"
+    },
+    "licenses/Lucide-ISC-and-Feather-MIT.txt": {
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    "licenses/Pretendard-OFL-1.1.txt": {
+      "bytes": 4418,
+      "sha256": "d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04"
+    }
+  }
+}

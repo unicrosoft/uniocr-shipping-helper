@@ -1,0 +1,770 @@
+{
+  "date": "2026-11-18",
+  "version": "0.2.32",
+  "package": "Workdori-0.2.32-production-journal-qa-20261117-065015-585433.zip",
+  "zip_sha256": "b9394808e1cc8061e96537d0b25f106e648fefb8cd6d99cce28f495687317e3f",
+  "exe_sha256": "2a32c7ab1ee95c330a7d2b6a60725bdc803f30c65a360892947841344337e304",
+  "files_verified": 106,
+  "functional_runs": [
+    {
+      "scale": 1,
+      "kind": "workspace",
+      "phase": "single",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 104,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "destination",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 36,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "destination",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 23,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "journal",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 156,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "journal",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 12,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "calendar",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 253,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 1,
+      "kind": "calendar",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 19,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "workspace",
+      "phase": "single",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 104,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "destination",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 36,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "destination",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 23,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "journal",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 156,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "journal",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 12,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "calendar",
+      "phase": "create",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 251,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    },
+    {
+      "scale": 2,
+      "kind": "calendar",
+      "phase": "reopen",
+      "exit_code": 0,
+      "frozen": true,
+      "functional_passed": true,
+      "checks": 19,
+      "errors": [],
+      "failed_checks": [],
+      "native_messages": [],
+      "native_codes": [],
+      "native_diagnostics_clean": true,
+      "critical_native_diagnostic": false,
+      "reported_business_database_used": false,
+      "status": "executed"
+    }
+  ],
+  "functional_processes_passed": 14,
+  "functional_processes_total": 14,
+  "assertions_total": 1204,
+  "ordinary_runs": [
+    {
+      "phase": "open",
+      "exit_code": 1
+    },
+    {
+      "phase": "corrected-open",
+      "exit_code": 0
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0
+    }
+  ],
+  "ordinary_first_failure": "Test launcher passed an invalid namespace (over 48 characters); corrected only the ignored launcher to use 26 valid ASCII characters. Product validation retained.",
+  "ordinary_verified": [
+    "four module tabs open",
+    "persisted todo checked and unchecked states visible",
+    "persisted current-day journal body visible before and after restart",
+    "normal close exits 0 twice",
+    "owned remaining windows 0"
+  ],
+  "ordinary_scope": "Qt 100%; shipping/calendar empty fixtures from journal case; native probes separately cover populated fixtures at both scales",
+  "rpc": {
+    "native_diagnostics_clean_this_run": true,
+    "critical_diagnostic_present": false,
+    "instrumented_checkpoints": [
+      {
+        "path": "journal-1/create-native.log",
+        "all_checkpoints_present": true
+      },
+      {
+        "path": "journal-1/reopen-native.log",
+        "all_checkpoints_present": true
+      },
+      {
+        "path": "journal-2/create-native.log",
+        "all_checkpoints_present": true
+      },
+      {
+        "path": "journal-2/reopen-native.log",
+        "all_checkpoints_present": true
+      }
+    ],
+    "historical_root_cause_resolved": false,
+    "scope": "14 child stdout logs plus four journal native sidecar logs inspected after exit; ordinary mode has no equivalent exception instrumentation"
+  },
+  "calendar_geometry": [
+    {
+      "scale": 1,
+      "phase": "create",
+      "status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "sample_count": 4
+    },
+    {
+      "scale": 1,
+      "phase": "reopen",
+      "status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "sample_count": 0
+    },
+    {
+      "scale": 2,
+      "phase": "create",
+      "status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      },
+      "sample_count": 4
+    },
+    {
+      "scale": 2,
+      "phase": "reopen",
+      "status_counts": {
+        "pass": 0,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 0,
+        "not_run": 0
+      },
+      "sample_count": 0
+    }
+  ],
+  "sqlite_checks": [
+    {
+      "path": "workspace-1/synthetic.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "workspace-1/journal.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "workspace-1/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    },
+    {
+      "path": "destination-1/test.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "request_archive_meta",
+        "request_bundles",
+        "request_intake_meta",
+        "request_intakes",
+        "request_pages",
+        "request_sources",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "journal-1/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "journal-1/notebook.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "journal-1/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    },
+    {
+      "path": "calendar-1/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "calendar-1/journal.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "calendar-1/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    },
+    {
+      "path": "workspace-2/synthetic.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "workspace-2/journal.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "workspace-2/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    },
+    {
+      "path": "destination-2/test.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "request_archive_meta",
+        "request_bundles",
+        "request_intake_meta",
+        "request_intakes",
+        "request_pages",
+        "request_sources",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "journal-2/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "journal-2/notebook.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "journal-2/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    },
+    {
+      "path": "calendar-2/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "delivery_events",
+        "delivery_meta",
+        "delivery_state",
+        "history",
+        "items",
+        "jl_confirmations",
+        "jl_drafts",
+        "jl_events",
+        "jl_meta",
+        "proof_events",
+        "proof_files",
+        "proof_meta",
+        "proof_ocr_runs",
+        "proof_pallets",
+        "proof_review_events",
+        "proof_review_heads",
+        "proof_review_meta",
+        "proof_tasks",
+        "shipments",
+        "tasks"
+      ]
+    },
+    {
+      "path": "calendar-2/journal.sqlite3",
+      "format": 1,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "entries",
+        "sqlite_sequence",
+        "todos"
+      ]
+    },
+    {
+      "path": "calendar-2/calendar.sqlite3",
+      "format": 2,
+      "integrity": [
+        "ok"
+      ],
+      "tables": [
+        "changes",
+        "completions",
+        "series",
+        "sqlite_sequence",
+        "versions"
+      ]
+    }
+  ],
+  "zip_and_payload_unchanged": true,
+  "product_changed": false,
+  "exe_rebuilt": false,
+  "repacked": false,
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_used": false,
+  "external_python_paths_removed": true,
+  "bundled_runtime_used": true,
+  "known_observation": "Ctrl+F2 global hotkey registration failure message in ordinary OCR page; capture/global shortcut behavior not certified",
+  "unverified": [
+    "other physical PC",
+    "physically Python-uninstalled clean PC",
+    "real IME",
+    "mixed physical DPI",
+    "all company document accuracy",
+    "large data or long-duration operation",
+    "full backup restore and library suite not repeated",
+    "historical restore denial / additional legacy regressions / hotkey root causes"
+  ]
+}

@@ -113,10 +113,15 @@ class CalendarPage(QWidget):
         super().resizeEvent(event)
         if hasattr(self,'density'):self.density.update()
         if hasattr(self,'week_detail'):self.relayout();QTimer.singleShot(0,self.size_week_detail)
+        if self.property('commonCalendarDesign'):
+            from .design import fit_page
+            fit_page(self)
 
     def size_week_detail(self):
         available=max(220,self.views.height())
         height=min(300,max(118,int(available*.34))) if self.week_detail.expanded else 46
+        if self.property('commonCalendarDesign'):
+            height=min(320,max(128,int(available*.34))) if self.week_detail.expanded else 72
         if self.views.currentWidget() is self.week_page:self.week_detail.setFixedHeight(height)
         else:
             # An inactive weekly detail must not impose its former large-window
@@ -273,11 +278,18 @@ class CalendarPage(QWidget):
         self.editor.done(0);return True
 
     def apply_workspace_theme(self,theme):
+        if self.property('commonCalendarDesign'):
+            self.apply_common_design()
+            if hasattr(self,'status'):self.refresh()
+            return
         self.theme=theme;self.setPalette(theme.palette())
         self.update_style()
         if hasattr(self,'status'):self.refresh()
 
     def update_style(self):
+        if self.property('commonCalendarDesign'):
+            from .design import style_page
+            style_page(self);return
         theme=self.theme
         self.setStyleSheet(theme.content_style()+f'''
 QWidget#workCalendar {{background:{theme.background};color:{theme.text};}}
@@ -302,3 +314,7 @@ QSplitter::handle {{background:{theme.background};}}
 QScrollArea {{border:0;}}
 '''+self.density.style())
         self.sync_month_minimum()
+
+    def apply_common_design(self):
+        from .design import apply_calendar_design
+        apply_calendar_design(self)

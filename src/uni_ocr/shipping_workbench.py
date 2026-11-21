@@ -62,6 +62,8 @@ class DetailWorkbench(QWidget):
         self.choose(0);return self.detail
 
     def reflow(self):
+        large=bool(self.property('highVisibility'))
+        if large:self.work_layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
         width=self.owner.width() if self.owner is not None else self.width()+300
         compact=width<1220
         if compact!=self.compact:
@@ -74,24 +76,37 @@ class DetailWorkbench(QWidget):
         self.tabs.setVisible(compact);self.stack.setVisible(compact);self.splitter.setVisible(not compact)
         if compact:self.choose(max(0,self.stack.currentIndex()))
         self.work_layout.setContentsMargins(12 if compact else 16,10 if compact else 12,12 if compact else 16,10 if compact else 12)
-        self.work_layout.setSpacing(2 if compact else 6)
+        self.work_layout.setSpacing(8 if large else 2 if compact else 6)
         d=self.detail
         if d.record is not None and getattr(d,'checklist_bar',None) is not None:
             d.checklist_bar.setVisible(not compact)
             self.work_tab.setText('업무 처리 · '+d.task_progress.text() if compact and getattr(d,'task_progress',None) is not None else '업무 처리')
         for button in getattr(d,'proof_buttons',{}).values():
-            button.setFixedHeight(30 if compact else 32)
-            button.setStyleSheet('QToolButton { font-size:13px; padding:3px 7px; min-height:0; }')
+            button.setFixedHeight(48 if large else 30 if compact else 32)
+            button.setStyleSheet('QToolButton {font-size:18px;padding:8px;min-height:30px;}' if large else 'QToolButton { font-size:13px; padding:3px 7px; min-height:0; }')
         for row in getattr(d,'task_rows',{}).values():
             row.layout().setSizeConstraint(QLayout.SizeConstraint.SetDefaultConstraint)
-            row.setMinimumHeight(34 if compact else 40)
-        for button in (*getattr(d,'task_menu_buttons',{}).values(),):button.setFixedSize(28 if compact else 36,28 if compact else 36)
+            row.setMinimumHeight(56 if large else 34 if compact else 40)
+        for button in (*getattr(d,'task_menu_buttons',{}).values(),):button.setFixedSize(48 if large else 28 if compact else 36,48 if large else 28 if compact else 36)
+        if large:
+            for toggle in getattr(d,'task_toggles',{}).values():toggle.setFixedSize(32,32)
+            for state in self.work_card.findChildren(QLabel,'shippingTaskState'):state.setMaximumWidth(88)
         for button in (getattr(d,'delivery_button',None),getattr(d,'jl_button',None),getattr(d,'confirmation_button',None)):
-            if button is not None:button.setMinimumHeight(32 if compact else 38)
+            if button is not None:button.setMinimumHeight(48 if large else 32 if compact else 38)
         if getattr(self,'delivery_heading',None) is not None:self.delivery_heading.setVisible(not compact)
         if getattr(self,'delivery_row',None) is not None:
-            self.delivery_row.layout().setDirection(QBoxLayout.Direction.LeftToRight if compact else QBoxLayout.Direction.TopToBottom)
-            self.delivery_row.setFixedHeight(36 if compact else 70)
+            layout=self.delivery_row.layout()
+            available=max(1,self.work_scroll.viewport().width()-self.work_layout.contentsMargins().left()-self.work_layout.contentsMargins().right())
+            required=self.delivery_state.sizeHint().width()+d.delivery_button.sizeHint().width()+layout.spacing()
+            horizontal=compact and (not large or available>=required)
+            layout.setDirection(QBoxLayout.Direction.LeftToRight if horizontal else QBoxLayout.Direction.TopToBottom)
+            height=(56 if horizontal else 104) if large else (36 if compact else 70)
+            if large and not horizontal:
+                height=max(height,self.delivery_state.heightForWidth(available)+max(48,d.delivery_button.sizeHint().height())+layout.spacing())
+            self.delivery_row.setFixedHeight(height)
+        if large and getattr(d,'task_layout',None) is not None:
+            d.task_layout.invalidate();d.task_layout.activate()
+            self.work_layout.invalidate();self.work_layout.activate()
 
     def compose(self,record,context,same,opened):
         from shipping_widgets import FoldSection,label
@@ -128,7 +143,7 @@ class DetailWorkbench(QWidget):
         item_index=d.layout.indexOf(d.item_table) if d.item_table is not None else -1
         if item_index>=0:
             title=d.layout.itemAt(item_index-1).widget()
-            if isinstance(title,QLabel) and title.text()=='품목 및 수량':d.layout.removeWidget(title);title.deleteLater();item_index-=1
+            if isinstance(title,QLabel) and title.text()=='품목 및 수량':d.layout.removeWidget(title);title.hide();title.deleteLater();item_index-=1
             detach(d.item_table)
             d.items_section=FoldSection('세부 품목·규격 · '+str(len(record.items))+'개',d.item_table)
             d.layout.insertWidget(item_index,d.cargo_label);d.layout.insertWidget(item_index+1,d.items_section)

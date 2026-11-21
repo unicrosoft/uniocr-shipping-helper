@@ -61,6 +61,8 @@ class RecognitionDialog(QDialog):
         self.worker.failed.connect(self.failed)
         self.thread.finished.connect(self.finished_work)
         self.thread.finished.connect(self.worker.deleteLater)
+        from ocr_review_design import common_owner,apply_auxiliary
+        if common_owner(parent) is not None:apply_auxiliary(self)
         self.thread.start()
 
     def exec(self):
@@ -238,6 +240,10 @@ class EvidencePane(QWidget):
 
 
 class RequestReview(ShipmentEditor):
+    def create_tabs(self):
+        from ocr_review_design import ReviewTabs
+        return ReviewTabs()
+
     def __init__(self,store,packet,owner, *, record=None, archive=None,automatic=False):
         self.packet=packet
         self.automatic=automatic
@@ -376,6 +382,8 @@ class RequestReview(ShipmentEditor):
         self.review_workspace=ReviewWorkspace(self)
         self.initial=asdict(self.value())
         self.initial_assignments=deepcopy(self.assignments)
+        from ocr_review_design import common_owner,apply_review
+        if common_owner(owner) is not None:apply_review(self)
 
     def choose_destination(self):
         from destination_picker import DestinationPicker
@@ -584,6 +592,8 @@ class AttachmentPreview(QDialog):
         layout.addWidget(plain_label('거래명세서만으로 출고를 만들지 않았습니다. 출고요청서와 함께 파일을 선택하면 원본 증빙으로 보관됩니다. 지금 이 창을 닫으면 별도로 저장하지 않습니다.'))
         self.evidence=EvidencePane(packet,owner,self);layout.addWidget(self.evidence,1)
         layout.addWidget(button('닫기',self.reject))
+        from ocr_review_design import common_owner,apply_auxiliary
+        if common_owner(owner) is not None:apply_auxiliary(self)
 
 
 class ArchiveViewer(QDialog):
@@ -630,6 +640,9 @@ class ArchiveViewer(QDialog):
         buttons.addWidget(button('원본 파일 내보내기',self.export))
         buttons.addStretch();buttons.addWidget(button('닫기',self.accept))
         layout.addLayout(buttons)
+
+        from ocr_review_design import common_owner,apply_auxiliary
+        if common_owner(owner) is not None:apply_auxiliary(self)
 
     def export(self):
         source,_=self.evidence.page_refs[self.evidence.pages.currentIndex()]

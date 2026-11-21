@@ -81,7 +81,19 @@ def verify(page,host,root,phase,check,capture,settle):
     check(p.selected.series==repeat_id and p.selected.event.title=='이후 수정 · 합성','edited occurrence stays selected')
     def accept_delete():
         box=QApplication.activeModalWidget()
-        if not isinstance(box,QMessageBox):errors.append('Missing deletion confirmation');return
+        from uni_ui.design import Prompt
+        if isinstance(box,Prompt):
+            try:
+                check(list(box.buttons)==['confirm','cancel'] and box.buttons['confirm'].text()=='삭제' and
+                      box.buttons['cancel'].text()=='취소' and box.buttons['cancel'].isDefault(),
+                      'following deletion keeps explicit delete cancel and safe default')
+                QTest.mouseClick(box.buttons['confirm'],Qt.MouseButton.LeftButton)
+            except Exception as exc:errors.append(str(exc));box.reject()
+            return
+        if not isinstance(box,QMessageBox):
+            errors.append('Missing deletion confirmation')
+            if box is not None:box.reject()
+            return
         next(b for b in box.buttons() if box.buttonRole(b)==QMessageBox.ButtonRole.AcceptRole).click()
     QTimer.singleShot(80,accept_delete);p.delete_button.click();settle();check(not errors,'following delete explicit confirmation')
     check(p.selected is None and not p.delete_button.isEnabled(),'deleted selection becomes valid none')

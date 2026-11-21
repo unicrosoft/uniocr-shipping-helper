@@ -1,0 +1,256 @@
+{
+  "date": "2026-11-21",
+  "stage": "5 - existing settings and common backup design",
+  "source_only": true,
+  "source_audit": {
+    "changed_sources": [
+      "modules/runtime/tests/test_unified_presentation.py",
+      "src/uni_ocr/ocr_runtime.py",
+      "src/uni_ocr/workspace_backup/probe.py",
+      "src/uni_ocr/workspace_backup/ui.py"
+    ],
+    "new_sources": [
+      "modules/runtime/tests/test_settings_backup_design.py",
+      "src/uni_ocr/settings_backup_design.py"
+    ],
+    "removed_sources": [],
+    "files_checked": 594,
+    "all_other_reviewed_source_hashes_unchanged": true,
+    "existing_business_method_asts_unchanged": true,
+    "unchanged_prototype_text_files": 255,
+    "unchanged_existing_release_exes": 2,
+    "schema_versions": {
+      "shipping": 7,
+      "journal": 1,
+      "calendar": 2
+    },
+    "real_business_data_used": false,
+    "syntax": "pass",
+    "trailing_whitespace": "pass"
+  },
+  "tests": {
+    "backup": {
+      "exit_code": 0,
+      "scope": "backup",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_offscreen": {
+      "exit_code": 0,
+      "scope": "design",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_windows": {
+      "exit_code": 0,
+      "scope": "design",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "boundary_offscreen": {
+      "exit_code": 0,
+      "scope": "boundary",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "boundary_windows": {
+      "exit_code": 0,
+      "scope": "boundary",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "presentation_offscreen": {
+      "exit_code": 0,
+      "scope": "presentation",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "presentation_windows": {
+      "exit_code": 0,
+      "scope": "presentation",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "run_folders": {
+    "backup": "backup-085348-925525",
+    "design_offscreen": "design-085330-149421",
+    "design_windows": "design-085456-394344",
+    "boundary_offscreen": "boundary-085849-320778",
+    "boundary_windows": "boundary-085516-427577",
+    "presentation_offscreen": "presentation-085242-930134",
+    "presentation_windows": "presentation-085547-014478"
+  },
+  "baseline": {
+    "backup": {
+      "exit_code": 0,
+      "scope": "backup",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "boundary": {
+      "exit_code": 0,
+      "scope": "boundary",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_source_backup_lifecycle": [
+    {
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 33,
+      "errors": []
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "errors": []
+    },
+    {
+      "phase": "returned",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "errors": []
+    }
+  ],
+  "native_source_settings_lifecycle": [
+    {
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 13,
+      "errors": []
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 9,
+      "errors": []
+    }
+  ],
+  "lifecycle_folders": {
+    "backup": "lifecycle-085302",
+    "settings": "settings-lifecycle-085704"
+  },
+  "monitor_pixels": [
+    1920,
+    1080
+  ],
+  "qt_scale": "1",
+  "small_dialog": [
+    640,
+    480
+  ],
+  "screenshots": "Qt client widget grabs; not full desktop or frozen EXE",
+  "windows_registration": "Mock/file-backed fake Run slot and mock hotkey; no actual Windows registry writes or registration assertion",
+  "real_business_database_used": false,
+  "user_originals_used": false,
+  "personal_settings_used": false,
+  "network_used": false,
+  "original_confirm_actions_preserved": true,
+  "original_saving_and_restore_methods_unchanged": true,
+  "original_legacy_shipping_backup_compatibility": true,
+  "new_backup_schedule": false,
+  "full_integration_executed": false,
+  "whole_library_suite_executed": false,
+  "new_exe_built": false,
+  "release_version_bumped": false,
+  "git_commit_or_push": false,
+  "intermediate_findings": [
+    {
+      "kind": "product presentation argument",
+      "evidence": "preview-after-084726",
+      "reason": "Non-hex white icon argument rejected; corrected to #FFFFFF"
+    },
+    {
+      "kind": "QA cleanup/uncertain native termination",
+      "evidence": "preview-after-084726",
+      "exit_code": "0xC0000409",
+      "reason": "Uncaught Python presentation error before cleanup; finally added; exact native termination mechanism not claimed"
+    },
+    {
+      "kind": "related pre-fix regressions",
+      "evidence": "boundary-084734-908276",
+      "tests": 16,
+      "passed": 10,
+      "failed": 6,
+      "reason": "Same invalid icon argument"
+    },
+    {
+      "kind": "product palette",
+      "evidence": "preview-after-084819",
+      "reason": "Retained previous dark stylesheet in backup body; cleared only this explicit common style"
+    },
+    {
+      "kind": "product long-message layout",
+      "evidence": "design-085126-159351",
+      "actual_height": 21,
+      "required_height": 399,
+      "reason": "Label wrap fit added inside scroll; same label/message/input retained"
+    },
+    {
+      "kind": "QA assumptions",
+      "evidence": [
+        "design-085030-183694",
+        "design-085126-159351",
+        "design-085224-452193"
+      ],
+      "reason": "Wrong source page for navigation guard; transparent widget image and scrollbar coordinate sampling. Actual OCR entry and composited layout-relative background checks used; failures retained"
+    }
+  ],
+  "not_verified": [
+    "Full final integration and full product core suite",
+    "New integrated EXE",
+    "Other PC",
+    "Python-uninstalled clean PC",
+    "Qt 125/150/200 percent",
+    "Actual Windows login/registry or global hotkey conflict",
+    "Windows-native file picker",
+    "Manual Korean IME",
+    "Long production workload"
+  ],
+  "previous_rpc_diagnostic_cause": "Unresolved; no claim this step fixes it",
+  "report": "docs/UI-CONNECTION-STEP5-SETTINGS-BACKUP.md"
+}

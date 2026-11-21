@@ -2,10 +2,10 @@
 from PySide6.QtCore import Qt, QDate, QSignalBlocker
 from PySide6.QtGui import QColor, QShortcut, QKeySequence, QPalette
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton,
-    QListWidgetItem, QPlainTextEdit, QDateEdit, QTabWidget, QSplitter, QMessageBox)
+    QListWidgetItem, QDateEdit, QTabWidget, QSplitter, QMessageBox)
 from uni_ui.widgets import plain_label
 from .store import JournalError
-from .views import TodoList, TodoDelegate, EntryDelegate, EntryList
+from .views import TodoList, TodoDelegate, EntryDelegate, EntryList, JournalTextEdit
 
 
 def control(text, callback):
@@ -40,6 +40,9 @@ def question(parent, title, detail):
 
 
 def discard_input(parent, detail):
+    from .design import common_owner, confirm
+    if common_owner(parent) is not None:
+        return confirm(parent, '입력 내용 보관', detail, '입력 버리기', '계속 작성')
     box = question(parent, '입력 내용 보관', detail)
     discard = box.addButton('입력 버리기', QMessageBox.ButtonRole.DestructiveRole)
     cancel = box.addButton('계속 작성', QMessageBox.ButtonRole.RejectRole)
@@ -49,6 +52,9 @@ def discard_input(parent, detail):
 
 
 def delete_confirm(parent, subject):
+    from .design import common_owner, confirm
+    if common_owner(parent) is not None:
+        return confirm(parent, '삭제 확인', subject+'을(를) 삭제할까요? 이 항목만 삭제하며 되돌릴 수 없습니다.', '삭제', '취소')
     box = question(parent, '삭제 확인', subject+'을(를) 삭제할까요? 이 항목만 삭제하며 되돌릴 수 없습니다.')
     yes = box.addButton('삭제', QMessageBox.ButtonRole.DestructiveRole)
     cancel = box.addButton('취소', QMessageBox.ButtonRole.RejectRole)
@@ -209,7 +215,7 @@ class EntriesPane(QWidget):
         self.day.setAccessibleName('업무일지 날짜'); dates.addWidget(self.day)
         self.new_button=control('새 기록',self.new); dates.addWidget(self.new_button)
         self.split=QSplitter(Qt.Orientation.Horizontal); self.split.setHandleWidth(16)
-        self.list_panel=QWidget(); self.list_panel.setMinimumWidth(170)
+        self.list_panel=QWidget()
         list_layout=QVBoxLayout(self.list_panel); list_layout.setContentsMargins(0,0,0,0); list_layout.setSpacing(8)
         self.list_heading=plain_label('기록 목록 · 0개','journalCaption'); list_layout.addWidget(self.list_heading)
         self.list=EntryList(); self.list.setAccessibleName('선택 날짜의 기록 목록')
@@ -218,13 +224,16 @@ class EntriesPane(QWidget):
         list_layout.addWidget(self.list,1)
         self.empty=plain_label('이 날짜의 기록이\n아직 없습니다.','journalCaption')
         self.empty.setAlignment(Qt.AlignmentFlag.AlignCenter); list_layout.addWidget(self.empty,1)
-        self.body=QPlainTextEdit(); self.body.setPlaceholderText('처리한 업무를 자유롭게 적어 주세요. 같은 날짜에 여러 기록을 저장할 수 있습니다.')
+        self.body=JournalTextEdit(); self.body.setPlaceholderText('처리한 업무를 자유롭게 적어 주세요. 같은 날짜에 여러 기록을 저장할 수 있습니다.')
         self.body.setAccessibleName('업무일지 내용'); self.body.setMinimumWidth(0)
-        self.editor=QWidget(); self.editor.setMinimumWidth(330)
+        self.editor=QWidget()
         editor_layout=QVBoxLayout(self.editor); editor_layout.setContentsMargins(0,0,0,0); editor_layout.setSpacing(8)
         heading=QHBoxLayout()
         self.mode=plain_label('새 기록 작성 중','journalCaption'); self.changed=plain_label('변경 없음','journalChanged')
-        self.mode.setWordWrap(False); self.changed.setWordWrap(False)
+        # Respect the real pane width after the common sidebar is present.
+        # Content-derived minimums keep both columns and the save/delete row
+        # reachable; the heading may wrap while the saved-state label stays whole.
+        self.mode.setWordWrap(True); self.changed.setWordWrap(False)
         heading.addWidget(self.mode,1); heading.addWidget(self.changed); editor_layout.addLayout(heading)
         editor_layout.addWidget(self.body,1)
         self.status=plain_label('','journalStatus'); self.status.setWordWrap(True); self.status.setMinimumWidth(0)
@@ -333,6 +342,7 @@ class JournalPage(QWidget):
         self.tabs.addTab(self.todo,'할 일'); self.tabs.addTab(self.entries,'업무일지')
         self.tabs.setCornerWidget(self.entries.date_controls,Qt.Corner.TopRightCorner)
         self.tabs.currentChanged.connect(lambda index:self.entries.date_controls.setVisible(index==1))
+        self.tabs.currentChanged.connect(self.fit_common_design)
         self.entries.date_controls.hide(); outer.addWidget(self.tabs,1)
         notice=plain_label('이 기기에 저장 · 출고 백업과 별도 보관','workspaceMuted')
         notice.setToolTip('업무일지와 할 일은 출고 자료의 백업·복원에 포함되지 않습니다.')
@@ -343,11 +353,18 @@ class JournalPage(QWidget):
 
     def resizeEvent(self,event):
         super().resizeEvent(event)
+        if self.property('commonJournalDesign'):
+            from .design import fit_spacing
+            fit_spacing(self)
+            return
         compact=self.width()<800 or self.height()<560
         self.layout().setContentsMargins(24,10 if compact else 18,24,8 if compact else 12)
         self.layout().setSpacing(8 if compact else 12)
 
     def apply_workspace_theme(self,theme):
+        if self.property('commonJournalDesign'):
+            self.apply_common_design()
+            return
         self._journal_palette = theme.palette()
         self.setPalette(self._journal_palette)
         selected=theme.selection
@@ -387,6 +404,15 @@ class JournalPage(QWidget):
         with QSignalBlocker(self.todo.list):
             for i in range(self.todo.list.count()):
                 item=self.todo.list.item(i); self.todo.paint(item,self.todo.rows[item.data(Qt.ItemDataRole.UserRole)])
+
+    def apply_common_design(self):
+        from .design import apply_journal_design
+        apply_journal_design(self)
+
+    def fit_common_design(self, *_):
+        if self.property('commonJournalDesign'):
+            from .design import fit_spacing
+            fit_spacing(self)
 
     def prepare_close(self):
         if not (self.todo.has_input() or self.entries.dirty()):return True

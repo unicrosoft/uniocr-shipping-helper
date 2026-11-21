@@ -100,7 +100,7 @@ class ShipmentEditor(QDialog):
         if record.version and store.has_request(record.id):
             self.intro.setText('요청서에서 읽지 못한 정보는 미정으로 두어도 됩니다. 원문은 별도로 보관됩니다.')
         outer.addWidget(self.intro)
-        self.tabs = QTabWidget()
+        self.tabs = self.create_tabs()
         outer.addWidget(self.tabs, 1)
         form_widget = QWidget()
         form = QFormLayout(form_widget)
@@ -211,6 +211,12 @@ class ShipmentEditor(QDialog):
             from shipment_editor_layout import EditorLayout
             self.editor_layout=EditorLayout(self)
             self.install_assistance()
+        if parent is not None and parent.property('shippingDesignEnabled'):
+            from shipping_design import style_editor
+            style_editor(self)
+
+    def create_tabs(self):
+        return QTabWidget()
 
     def install_assistance(self):
         from editor_assistance import EditorAssistance

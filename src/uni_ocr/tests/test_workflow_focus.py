@@ -22,7 +22,10 @@ def test_card_exposes_action_names_arrival_and_independent_flags(window,qapp):
     assert r.tasks[0].title in text and '11시전 도착' in text
     assert work_signals(row)==('★ 긴급','배차 확인 필요','일정 미확인')
     assert w.total_card.value.text()=='1' and w.pending_card.value.text()=='1' and '미처리 1건' in w.counts.text()
-    assert w.detail.task_page.isVisible() and not w.detail.dispatch_edit.isVisible()
+    assert not w.detail.dispatch_edit.isVisible()
+    w.detail.show_section('tasks');qapp.processEvents()
+    assert w.detail.task_page.isVisible()
+    w.workbench.detail_tab.click();qapp.processEvents()
     w.detail.sections['dispatch'].toggle.click();assert w.detail.dispatch_edit.isVisible()
     w.change_task(r.tasks[0].id,'done')
     assert r.tasks[0].title not in next_work(w.rows[0]) and r.tasks[1].title in next_work(w.rows[0])
@@ -30,7 +33,7 @@ def test_card_exposes_action_names_arrival_and_independent_flags(window,qapp):
 
 def test_context_cancel_then_trash_restore_updates_all_counts_and_keeps_data(window,qapp):
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    r=window.store.save(synthetic_company(Shipment(customer='합성 휴지통',request_date=day,items=[Item('가상품','2')])))
+    r=window.store.save(synthetic_company(Shipment(customer='합성 휴지통',request_date=day,loading_date=day,items=[Item('가상품','2')])))
     w.refresh();qapp.processEvents();row=w.rows[0];before=asdict(window.store.get(r.id))
     from classification_verification import context_move
     context_move(qapp,w,False);assert asdict(window.store.get(r.id))==before and len(w.rows)==1
@@ -109,12 +112,13 @@ def test_password_echo_never_uses_plaintext_copy_recovery(window,qapp,monkeypatc
 def test_compact_window_preserves_counts_information_first_and_scrolls_to_checklist(window,qapp):
     from PySide6.QtCore import QRect,QPoint
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    window.store.save(synthetic_company(Shipment(customer='합성 확인 출고',request_date=day)));w.refresh()
+    window.store.save(synthetic_company(Shipment(customer='합성 확인 출고',request_date=day,loading_date=day)));w.refresh()
     window.resize(640,480);qapp.processEvents()
     assert w.detail.basic_info.isVisible() and w.detail.special_text.isVisible()
     w.detail.show_section('tasks');qapp.processEvents()
     first=next(iter(w.detail.task_toggles.values()))
-    assert w.detail.viewport().rect().contains(QRect(first.mapTo(w.detail.viewport(),QPoint()),first.size()))
+    viewport=w.workbench.work_scroll.viewport()
+    assert viewport.isAncestorOf(first) and viewport.rect().contains(QRect(first.mapTo(viewport,QPoint()),first.size()))
     assert w.dashboard.cards['all'].isVisible() and w.dashboard.cards['schedule'].isVisible()
     assert w.total_card.value.text()==w.pending_card.value.text()=='1'
     assert w.dashboard.cards['all'].value.text()=='1건' and w.dashboard.cards['all'].height()<=56

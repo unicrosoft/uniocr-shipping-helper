@@ -34,6 +34,9 @@ class ProofViewer(QDialog):
             if self.document is not None:self.document.close();self.document=None
             raise
 
+        from auxiliary_design import common_owner,apply
+        if common_owner(parent)is not None:apply(self)
+
     def render(self,*_):
         try:
             image=self.document.render(self.page.value()-1).convert('RGB');data=image.tobytes()
@@ -90,6 +93,8 @@ class ProofDialog(QDialog):
         self.ocr=(ocr_factory or ProofOCR)(store,record.id,self)
         self.ocr.changed.connect(self.ocr_changed);self.ocr.progress.connect(self.status.setText)
         self.ocr.idle.connect(self.refresh)
+        from auxiliary_design import common_owner,manager
+        if common_owner(parent)is not None:manager(self)
         self.refresh()
 
     def changed(self):

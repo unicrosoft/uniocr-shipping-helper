@@ -15,10 +15,11 @@ from test_daily_intake import window
 
 def sample(window,done=False):
     w=window.workspace
-    r=window.store.save(synthetic_company(Shipment(customer='합성 행 클릭',request_date=w.day.date().toString('yyyy-MM-dd'))))
+    day=w.day.date().toString('yyyy-MM-dd')
+    r=window.store.save(synthetic_company(Shipment(customer='합성 행 클릭',request_date=day,loading_date=day)))
     if done:
         r.tasks[0].state='done';r=window.store.save(synthetic_company(r))
-    w.refresh();return r
+    w.refresh();w.detail.show_section('tasks');return r
 
 
 def click(window,identity,area='name',button=Qt.MouseButton.LeftButton):

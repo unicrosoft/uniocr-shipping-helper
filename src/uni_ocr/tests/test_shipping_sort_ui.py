@@ -24,13 +24,14 @@ def fixture_records(window):
 
 def test_daily_order_filter_selection_and_readonly_sort_switch(window,qapp):
     records=fixture_records(window);w=window.workspace;w.day.setDate(QDate.fromString(DAY,'yyyy-MM-dd'));w.refresh()
-    expected=[records[i].id for i in (5,0,1,2,3,4)]
+    expected=[records[i].id for i in (5,3,4)]
     assert [r['id'] for r in w.rows]==expected
+    assert not {records[i].id for i in (0,1,2)}&{r['id'] for r in w.rows}
     for index,r in enumerate(w.rows):assert r['priority_reason'] and r['priority_reason'] in w.daily_list.item(index).toolTip()
     w.daily_list.setCurrentRow(2);selected=w.current.id
     before={r.id:asdict(window.store.get(r.id)) for r in records};dump='\n'.join(window.store.connection.iterdump())
     w.set_list_sort('registered')
-    assert [r['id'] for r in w.rows]==[r.id for r in records] and w.current.id==selected
+    assert [r['id'] for r in w.rows]==[records[i].id for i in (3,4,5)] and w.current.id==selected
     assert SortSettings(window.settings_store.path).load()==('registered','')
     w.set_list_sort('arrival')
     assert w.current.id==selected and w.rows[0]['id']==records[-1].id
@@ -45,7 +46,7 @@ def test_daily_order_filter_selection_and_readonly_sort_switch(window,qapp):
 
 def test_dispatch_checkbox_refreshes_membership_and_keeps_history(window,qapp):
     r=window.store.save(synthetic_company(Shipment(customer='합성 익일 오전',unloading_date='2026-11-11',arrival_request='오전 중')))
-    w=window.workspace;w.day.setDate(QDate.fromString(DAY,'yyyy-MM-dd'));w.refresh()
+    w=window.workspace;w.day.setDate(QDate.fromString(DAY,'yyyy-MM-dd'));w.set_dashboard_filter('dispatch')
     assert len(w.rows)==1 and w.rows[0]['priority_label']=='오늘 배차 필요'
     task=next(t for t in w.current.tasks if t.title=='배차 접수')
     w.change_task(task.id,'done');qapp.processEvents()
@@ -53,7 +54,7 @@ def test_dispatch_checkbox_refreshes_membership_and_keeps_history(window,qapp):
     changed=window.store.get(r.id)
     assert changed.unloading_date=='2026-11-11' and changed.arrival_request=='오전 중'
     assert next(t for t in changed.tasks if t.id==task.id).completed_at and len(window.store.history(r.id))==2
-    w.day.setDate(QDate(2026,11,11));assert w.current.id==r.id and w.rows[0]['priority_label']=='배차 접수 완료'
+    w.set_dashboard_filter('all');w.day.setDate(QDate(2026,11,11));assert w.current.id==r.id and w.rows[0]['priority_label']=='배차 접수 완료'
 
 
 def test_failed_sort_save_keeps_display_selection_and_saved_setting(window,qapp,monkeypatch):

@@ -59,7 +59,7 @@ def test_shipping_memo_keeps_its_own_copy_and_save_semantics(window,qapp):
 
 
 def test_checklist_save_survives_partial_copy_navigation_and_database_reopen(window,qapp):
-    record=window.store.save(synthetic_company(Shipment(customer='체크리스트 합성 출고',request_date=date.today().isoformat())))
+    record=window.store.save(synthetic_company(Shipment(customer='체크리스트 합성 출고',request_date=date.today().isoformat(),loading_date=date.today().isoformat())))
     window.workspace.refresh();qapp.processEvents()
     toggle=window.workspace.detail.task_toggles[record.tasks[0].id]
     QTest.mouseClick(toggle,Qt.MouseButton.LeftButton)

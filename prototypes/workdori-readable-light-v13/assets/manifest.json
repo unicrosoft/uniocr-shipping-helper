@@ -1,0 +1,11 @@
+{
+  "version": "1.75.0",
+  "commit": "149eba0aea48178a5ab1efe2c701de1da94f4be8",
+  "official_tarball": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.75.0.tgz",
+  "integrity": "sha512-vtAnJzxoH8jp0++Ydf22CPAAL3WfQQjmDG+OuRlG+CXouLCrlfTz7zWuDvHkTtj61czkhJAISChHDXkxLLqKRw==",
+  "files": {
+    "LICENSE-Lucide.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "icons/ellipsis.svg": "535410d1a3b90611b2ef46b353357f30da7f28b49a00033b6c9126411b619faf",
+    "icons/printer.svg": "bc5032baa12e491a9567faf423174f5a5ee585d0d0fffd0724701fd84913ad8d"
+  }
+}

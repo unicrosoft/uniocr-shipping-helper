@@ -66,6 +66,8 @@ class ProofReviewPanel(TextClipboardMixin,QWidget):
         file=proof_review.original(store,shipment_id,identifier)
         self.document=BytesDocument(file.data,file.name)
         self.page.setRange(1,self.document.count);self.page.valueChanged.connect(self.render)
+        from auxiliary_design import common_owner,review_panel
+        if common_owner(parent)is not None:review_panel(self)
         self.reload()
 
     def copy_selection(self):
@@ -185,6 +187,8 @@ class ProofReviewDialog(QDialog):
         self.panel=ProofReviewPanel(store,shipment_id,identifier,self);layout.addWidget(self.panel,1)
         actions=QHBoxLayout();actions.addStretch();actions.addWidget(self.panel.confirm_button)
         actions.addWidget(button('닫기',self.reject));layout.addLayout(actions)
+        from auxiliary_design import common_owner,review_dialog
+        if common_owner(parent)is not None:review_dialog(self)
 
     def __getattr__(self,name):
         panel=self.__dict__.get('panel')

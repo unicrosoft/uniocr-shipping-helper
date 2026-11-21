@@ -132,8 +132,12 @@ class ShippingController:
         self.show_page(0)
         try:
             filtered=self.workspace.focus_registered(record)
+            if self.workspace.mode=='search':
+                scope=' 확정 일정이 없어 전체 출고에서 등록 건을 표시합니다. 원본 일정은 변경하지 않았습니다.'
+                if filtered:scope+=' 일력의 배차 준비 필터는 유지됩니다.'
+            else:scope=' 등록 건을 표시하려고 배차 준비 필터를 해제했습니다.' if filtered else ''
             self.workspace.notice.setText('요청서와 OCR을 저장했습니다. 미검토 항목은 나중에 수정하고 체크리스트는 지금 관리할 수 있습니다.'+
-                (' 등록 건을 표시하려고 배차 준비 필터를 해제했습니다.' if filtered else ''))
+                scope)
         except ShippingError as exc:self.workspace.notice.setText(str(exc)+' 저장한 출고는 통합 검색의 전체 기간에서 찾을 수 있습니다.')
 
     def review_registered_request(self,identifier):

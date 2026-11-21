@@ -65,7 +65,10 @@ def test_registration_arrow_opens_manual_editor_without_starting_ocr(window,qapp
             if w.editor:w.editor.done(0)
     QTimer.singleShot(80,fill)
     choose_action(qapp,w.request_button,w.new_action)
+    assert not errors and w.current is None and '조건 밖' in w.notice.text()
+    window.search_button.click()
     assert not errors and not picker and w.current.customer=='가상 수동 등록'
+    assert w.current.loading_date==w.current.unloading_date==''
     assert len(w.current.tasks)==5 and window.worker.ocr is None
 
 
@@ -84,6 +87,8 @@ def test_verification_waits_for_registration_menu_before_filling_actual_editor(w
     def fill(dialog):
         filled.append(True);dialog.inputs['customer'].setText('가상 지연 메뉴')
     drive_editor(qapp,w,delayed_menu,fill)
+    assert w.current is None and '조건 밖' in w.notice.text()
+    window.search_button.click()
     assert filled==[True] and w.editor is None and w.current.customer=='가상 지연 메뉴'
     assert len(window.store.list())==1
 
@@ -102,13 +107,14 @@ def test_filter_menu_keeps_original_day_rules_and_does_not_write(window,qapp):
     choose_action(qapp,w.filter_button,w.preparation_only)
     assert w.preparation_only.isChecked() and [r['id'] for r in w.rows]==[a.id] and '준비' in w.filter_button.text()
     choose_action(qapp,w.filter_button,w.preparation_only)
-    assert not w.preparation_only.isChecked() and len(w.rows)==2 and w.filter_button.text()=='필터'
+    assert not w.preparation_only.isChecked() and [r['id'] for r in w.rows]==[b.id] and w.filter_button.text()=='필터'
+    window.search_button.click();assert {r['id'] for r in w.rows}=={a.id,b.id}
     assert {r.id:asdict(window.store.get(r.id)) for r in (a,b)}==before
 
 
 def test_single_extra_fold_preserves_inner_state_and_stays_closed_on_save(window,qapp):
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    r=window.store.save(synthetic_company(Shipment(customer='가상 접기',request_date=day,memo='가상 메모')));w.refresh();qapp.processEvents()
+    r=window.store.save(synthetic_company(Shipment(customer='가상 접기',request_date=day,loading_date=day,memo='가상 메모')));w.refresh();qapp.processEvents()
     assert not w.detail.extra_section.toggle.isChecked() and not w.review_button.isVisible()
     w.detail.show_section('memo');assert w.memo.isVisible() and w.detail.extra_section.toggle.isChecked()
     w.change_task(r.tasks[0].id,'done');qapp.processEvents()

@@ -61,11 +61,20 @@ def run(app,output,mode,phase='create'):
     elif phase!='reopen' or not (root/'expected.json').is_file():raise ValueError('Closing reopen requires a completed synthetic create run')
     import faulthandler
     native=(root/(phase+'-native.log')).open('w',encoding='utf-8');_native_logs.append(native)
-    faulthandler.enable(file=native,all_threads=True)
+    # Keep raw exception codes/current-thread frames. Walking other live Python
+    # frames during native RPC dispatch can itself fail in the diagnostic path;
+    # collect those frames at ordinary Python checkpoints, as the journal probe
+    # already does. No exception-code filter, timing delay or product change.
+    faulthandler.enable(file=native,all_threads=False)
+    def native_checkpoint(stage):
+        native.write('\nQA all-thread checkpoint: '+stage+'\n');native.flush()
+        faulthandler.dump_traceback(file=native,all_threads=True)
+    native_checkpoint('before launch')
     faulthandler.dump_traceback_later(30,repeat=True,file=native)
     print('Closing QA: isolated synthetic workspace prepared',flush=True)
     report={'passed':False,'frozen':bool(getattr(sys,'frozen',False)),'mode':mode,'phase':phase,'scale':os.environ.get('QT_SCALE_FACTOR','1'),
             'business_database_used':False,'checks':[],'errors':[]}
+    report['native_diagnostic_mode']='current exception thread plus all-thread Python checkpoints; no code filtering'
     def audit(event,args):
         if event=='sqlite3.connect' and str(args[0])!=':memory:':
             value=str(args[0])
@@ -101,6 +110,7 @@ def run(app,output,mode,phase='create'):
     def observe(c,_):
         def drive():
             w=c.shipping.workspace;dialog=None
+            native_checkpoint('drive')
             try:
                 wait(lambda:c.backups is None or (not c.backups.busy and not c.backups.start_timer.isActive()))
                 if phase=='create':values=seed(c.store)
@@ -135,7 +145,12 @@ def run(app,output,mode,phase='create'):
                         check('출고 조건 변경' in dialog.detail.toPlainText(),'changed conditions shown without overwriting confirmation')
                         from uni_ui.workspace import THEMES
                         for name in ('dark','light'):
-                            theme=THEMES[name];dialog.setPalette(theme.palette());dialog.setStyleSheet(theme.dialog_style())
+                            if dialog.property('commonAuxDesign'):
+                                c.host.theme_choice.setCurrentIndex(c.host.theme_choice.findData(name))
+                                from uni_ui.design import COLORS
+                                check(dialog.palette().color(dialog.backgroundRole()).name()==COLORS['canvas'].lower(),'common light under '+name+' host')
+                            else:
+                                theme=THEMES[name];dialog.setPalette(theme.palette());dialog.setStyleSheet(theme.dialog_style())
                             dialog.render();dialog.select_row();wait(lambda:not dialog.busy)
                             for size in ((1200,800),(640,480)):
                                 dialog.resize(*size);app.processEvents()
@@ -155,6 +170,7 @@ def run(app,output,mode,phase='create'):
                 check(w.closing_dialog is None,'owned closing dialog cleaned up')
             except Exception as exc:report['errors'].append(type(exc).__name__+': '+str(exc))
             finally:
+                native_checkpoint('before owned exit')
                 from work_calendar.probe import finish_verification
                 finish_verification(app,c,report)
         QTimer.singleShot(150,drive)

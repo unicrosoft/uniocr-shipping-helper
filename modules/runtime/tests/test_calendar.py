@@ -12,6 +12,7 @@ def test_calendar_lazy_single_tab_completion_theme_and_old_data_unchanged(assemb
     m.journal_store.add_todo('기존 합성 할 일');m.journal_store.add_entry('2020-02-29','이전 기록')
     shipping=m.store.connection.serialize();journal=m.journal_store.connection.serialize()
     assert h.menu.select('calendar');page=m.calendar
+    assert page.property('commonCalendarDesign') and page.new_button.font().pixelSize()==18
     page.store.add(Event('정기 점검','2026-01-15',kind='monthly'));page.date.setDate(QDate(2026,11,15));page.mode.setCurrentIndex(2)
     page.day_list.item(0).setCheckState(Qt.CheckState.Checked)
     completed=page.store.occurrences('2026-11-15','2026-11-15')[0].completed_at

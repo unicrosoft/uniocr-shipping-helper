@@ -47,7 +47,7 @@ class Dashboard(QWidget):
         if columns==self.columns:return
         self.columns=columns
         for index,card in enumerate(self.cards.values()):
-            card.setFixedHeight(56 if columns==6 else 48)
+            card.setFixedHeight(88 if self.property('highVisibility') else 56 if columns==6 else 48)
             self.grid.removeWidget(card);self.grid.addWidget(card,index//columns,index%columns)
         for index in range(6):self.grid.setColumnStretch(index,1 if index<columns else 0)
 

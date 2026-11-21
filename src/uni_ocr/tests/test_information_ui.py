@@ -172,7 +172,7 @@ def test_information_first_layout_literal_details_and_independent_scroll(window,
 
 def test_editor_item_details_save_reopen_and_checklist_preservation(window,qapp):
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    old=window.store.save(synthetic_company(Shipment(customer='가상 기존',request_date=day,tasks=[Task(t) for t in LEGACY_DEFAULT_TASKS])))
+    old=window.store.save(synthetic_company(Shipment(customer='가상 기존',request_date=day,loading_date=day,tasks=[Task(t) for t in LEGACY_DEFAULT_TASKS])))
     old.tasks[6].state='done';old=window.store.save(synthetic_company(old));old_tasks=asdict(old)['tasks']
     editor=selected_review(ShipmentEditor(window.store,old,w))
     editor.add_item(Item('이름 그대로','720','박스','6.5온스','적재 확인'))
@@ -193,7 +193,7 @@ def test_editor_item_details_save_reopen_and_checklist_preservation(window,qapp)
 
 def test_empty_and_long_information_has_no_guesses_and_keeps_original_text(window,qapp):
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    r=window.store.save(synthetic_company(Shipment(customer='가상',request_date=day)));w.refresh()
+    r=window.store.save(synthetic_company(Shipment(customer='가상',request_date=day,unloading_date=day)));w.refresh()
     assert w.detail.item_table is None and w.detail.special_text.text()=='특이사항 없음'
     assert w.detail.basic_values['상차 예정'].text()=='일정 미정'
     assert '기사' not in w.detail.basic_values
@@ -211,7 +211,7 @@ def test_empty_and_long_information_has_no_guesses_and_keeps_original_text(windo
 def test_larger_detail_customer_keeps_plain_text_and_edit_control_reachable(window,qapp,width,customer):
     from PySide6.QtWidgets import QLabel
     w=window.workspace
-    window.store.save(synthetic_company(Shipment(customer=customer,request_date=w.day.date().toString('yyyy-MM-dd'))))
+    window.store.save(synthetic_company(Shipment(customer=customer,request_date=w.day.date().toString('yyyy-MM-dd'),loading_date=w.day.date().toString('yyyy-MM-dd'))))
     window.resize(width,700);window.show();w.refresh();QTest.qWait(40)
     title=w.detail.findChild(QLabel,'detailCustomer')
     assert title.text()==customer and title.textFormat()==Qt.TextFormat.PlainText

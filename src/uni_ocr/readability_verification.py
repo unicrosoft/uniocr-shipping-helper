@@ -11,7 +11,7 @@ from shipping_store import Shipment,Task,Item
 
 def sample(index,day):
     record=Shipment(customer=f'가상 거래처 {index+1:02}',request_date=day,
-        loading_date='2034-07-19',loading_time='14:00',unloading_date='2034-07-20',
+        loading_date='2034-07-19',loading_time='14:00',unloading_date=day,
         arrival_request='11:00 도착 요청',items=[Item('합성 품목','3','박스')])
     kind=index%7
     if kind==0:record.urgent=True;record.loading_date=record.loading_time=''

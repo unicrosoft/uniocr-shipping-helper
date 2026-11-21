@@ -81,7 +81,11 @@ def test_missing_customer_dates_and_items_still_intake_without_guessing(window,l
     assert proposed.get('year_estimates',{})==({'loading_date':'2026-11-07'} if record.loading_date else {})
     assert not record.items and record.transport=='unknown'
     assert w.current.id==record.id and w.total_card.value.text()=='1'
-    assert '거래처 미확인' in w.daily_list.item(0).text() and '요청서 미검토' in w.daily_list.item(0).text()
+    # Confirmed schedules use the day view; otherwise registration reveals the
+    # actual all-period inquiry without inventing a schedule from received_day.
+    listing=w.daily_list if w.mode=='day' else w.search_list
+    assert '거래처 미확인' in listing.item(0).text() and '요청서 미검토' in listing.item(0).text()
+    assert w.mode==('day' if record.loading_date else 'search')
     assert window.store.request_evidence(record.id)['packet']==source
     assert window.store.intake(record.id)['received_day']==record.created_at[:10]
 

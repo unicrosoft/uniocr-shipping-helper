@@ -33,7 +33,7 @@ def data(window):
     overlap=store.save(synthetic_company(Shipment(customer='날짜 겹침 준비',request_date=DAY,loading_date=DAY,loading_time='09:00',
         unloading_date=DAY,arrival_request='오전 중',items=[Item('합성A','2','개'),Item('합성B','3','개')])))
     store.save_dispatch_plan(overlap.id,DAY,'14:00',shipment_version=overlap.version)
-    ordinary=store.save(synthetic_company(Shipment(customer='요청일만 해당',request_date=DAY)))
+    ordinary=store.save(synthetic_company(Shipment(customer='방문 일정만 해당',request_date=DAY,shipment_type='visit',visit_date=DAY)))
     other_manual=store.save(synthetic_company(Shipment(customer='다른 날 직접 지정',request_date=DAY,loading_date='2026-10-30',loading_time='09:00')))
     store.save_dispatch_plan(other_manual.id,'2026-11-04','15:20',shipment_version=other_manual.version)
     window.workspace.refresh()
@@ -45,7 +45,7 @@ def shown(window):return {row['id'] for row in window.workspace.rows}
 
 def test_default_off_and_filter_uses_effective_day_once_and_updates_visible_counts(window,qapp):
     rec,manual_case,overlap,ordinary,other=data(window);w=window.workspace
-    assert not w.preparation_only.isChecked() and len(w.rows)==5 and w.total_card.value.text()=='5'
+    assert not w.preparation_only.isChecked() and shown(window)=={overlap.id,ordinary.id} and w.total_card.value.text()=='2'
     choose_action(qapp,w.filter_button,w.preparation_only)
     assert w.preparation_only.isChecked() and shown(window)=={rec.id,manual_case.id,overlap.id}
     assert w.daily_list.count()==3 and w.total_card.value.text()=='3' and w.active_card.value.text()=='3'
@@ -57,17 +57,17 @@ def test_default_off_and_filter_uses_effective_day_once_and_updates_visible_coun
 
 def test_toggle_off_restores_ordinary_rows_and_keeps_visible_selection(window,qapp):
     rec,manual_case,overlap,ordinary,other=data(window);w=window.workspace
-    w.selected_id=rec.id;w.refresh();w.preparation_only.trigger()
+    w.selected_id=overlap.id;w.refresh();w.preparation_only.trigger()
     qapp.processEvents()
-    assert w.current.id==rec.id
+    assert w.current.id==overlap.id
     assert not w.detail.dispatch_edit.isVisible()
     w.detail.sections['dispatch'].toggle.click()
-    assert w.detail.record.id==rec.id and w.detail.dispatch_edit.isVisible()
+    assert w.detail.record.id==overlap.id and w.detail.dispatch_edit.isVisible()
     w.detail.show_section("tasks");qapp.processEvents()
     assert w.detail.task_page.isVisible()
     w.preparation_only.trigger()
-    assert shown(window)=={rec.id,manual_case.id,overlap.id,ordinary.id,other.id} and w.current.id==rec.id
-    assert w.total_card.value.text()=='5' and ' · 배차 준비 건만 보기' not in w.counts.text()
+    assert shown(window)=={overlap.id,ordinary.id} and w.current.id==overlap.id
+    assert w.total_card.value.text()=='2' and ' · 배차 준비 건만 보기' not in w.counts.text()
 
 
 def test_filter_keeps_selection_valid_when_current_ordinary_row_is_hidden(window,qapp):
@@ -94,7 +94,7 @@ def test_search_is_independent_and_returning_to_daily_retains_filter_and_date(wi
     assert w.preparation_only.isChecked() and not w.filter_button.isVisible() and len(w.rows)==5
     w.scope.setCurrentIndex(w.scope.findData('day'))
     assert len(w.rows)==5 and ordinary.id in shown(window)
-    w.search.setText('요청일만');w.refresh_search();assert shown(window)=={ordinary.id}
+    w.search.setText('방문 일정만');w.refresh_search();assert shown(window)=={ordinary.id}
     window.shipping_button.click()
     assert w.day.date()==QDate.fromString(DAY,'yyyy-MM-dd') and w.preparation_only.isChecked()
     assert shown(window)=={rec.id,manual_case.id,overlap.id}
@@ -147,7 +147,7 @@ def test_failed_filter_query_reverts_checkbox_and_retains_previous_display_and_d
     before=shown(window);original=window.store.list
     monkeypatch.setattr(window.store,'list',lambda **kwargs:(_ for _ in ()).throw(ShippingError('합성 조회 실패')))
     w.preparation_only.trigger()
-    assert not w.preparation_only.isChecked() and shown(window)==before and w.total_card.value.text()=='5'
+    assert not w.preparation_only.isChecked() and shown(window)==before and w.total_card.value.text()=='2'
     assert '합성 조회 실패' in w.notice.text()
     monkeypatch.setattr(window.store,'list',original)
     w.preparation_only.trigger();assert w.preparation_only.isChecked() and len(w.rows)==3 and '합성 조회 실패' not in w.notice.text()
@@ -170,7 +170,8 @@ def test_manual_registration_hidden_by_filter_is_saved_and_explained(window,qapp
     if failures:raise failures[0]
     saved=next(row for row in window.store.list() if row['customer']=='필터 밖 수동 등록')
     assert saved['id'] not in shown(window) and len(w.rows)==3 and '필터 해제' in w.notice.text()
-    w.preparation_only.trigger();assert saved['id'] in shown(window) and len(w.rows)==6
+    w.preparation_only.trigger();assert saved['id'] not in shown(window) and len(w.rows)==2
+    window.search_button.click();assert saved['id'] in shown(window) and len(w.rows)==6
 
 
 def test_automatic_ocr_intake_reveals_saved_case_and_clears_hiding_filter(window,qapp,monkeypatch):
@@ -196,10 +197,13 @@ def test_automatic_ocr_intake_reveals_saved_case_and_clears_hiding_filter(window
     finally:timer.stop()
     if failures:raise failures[0]
     saved=next(row for row in window.store.list() if row['customer']=='필터 밖 OCR 등록')
-    # Intentional new requirement: automatic intake returns to the daily checklist immediately.
-    assert not w.preparation_only.isChecked() and len(w.rows)==6 and saved['id'] in shown(window)
+    # No confirmed schedule: reveal it in all-period inquiry, while retaining
+    # the independent day-view preparation filter for a later return.
+    assert w.mode=='search' and w.preparation_only.isChecked() and len(w.rows)==6 and saved['id'] in shown(window)
     assert w.current.id==saved['id'] and window.store.intake(saved['id'])['state']=='unreviewed'
-    assert window.store.request_evidence(saved['id'])['packet']==source and '필터를 해제' in w.notice.text()
+    assert window.store.request_evidence(saved['id'])['packet']==source and '전체 출고' in w.notice.text()
+    assert '필터를 해제' not in w.notice.text() and '필터는 유지' in w.notice.text()
+    assert w.current.loading_date==w.current.unloading_date==''
 
 
 def test_relaunch_starts_unfiltered_without_changing_saved_shipments(window,qapp,tmp_path):
@@ -210,6 +214,6 @@ def test_relaunch_starts_unfiltered_without_changing_saved_shipments(window,qapp
     other=selected_window(ShippingWindow(HotkeySettings(tmp_path/'preferences.ini'),database_path=path,enable_tray=False,startup_manager=isolated_startup()))
     try:
         other.show();other.workspace.day.setDate(QDate.fromString(DAY,'yyyy-MM-dd'));qapp.processEvents()
-        assert not other.workspace.preparation_only.isChecked() and len(other.workspace.rows)==5
+        assert not other.workspace.preparation_only.isChecked() and len(other.workspace.rows)==2
         assert all(other.store.get(record.id).customer==record.customer for record in records)
     finally:other.request_exit();pump(qapp,lambda:not other.thread.isRunning());qapp.processEvents()

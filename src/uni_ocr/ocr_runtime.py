@@ -18,7 +18,7 @@ from numeric_correction import propose_numeric_correction
 from screen_capture import MemoryDocument, CaptureSession, GlobalCaptureHotkey
 from hotkey_settings import HotkeySettings, SettingsError, hotkey_spec, DEFAULT_CAPTURE_SHORTCUT
 from tray_controller import SystemTrayController, application_icon
-from windows_startup import WindowsStartup, StartupError, STARTUP_FLAG
+from windows_startup import WindowsStartup, StartupError, STARTUP_FLAG, command_arguments
 from single_instance import SingleInstance, InstanceError
 from clipboard_image import image_from_clipboard, ClipboardImageError
 from clipboard_output import protected_mime, capture_qimage, TextClipboardMixin
@@ -372,10 +372,14 @@ class OCRBehavior(TextClipboardMixin):
         layout.addWidget(self.shortcut_default_button)
         self.startup_checkbox=QCheckBox('Windows 시작 시 자동 실행 (로그인 시)')
         self.startup_state=None
+        self.startup_registered_executable=None
         startup_warning=''
         try:
             self.startup_state=self.startup_manager.load()
             self.startup_checkbox.setChecked(self.startup_state.enabled)
+            if self.startup_state.value is not None:
+                args=command_arguments(self.startup_state.value.data)
+                self.startup_registered_executable=Path(args[0])
         except StartupError as exc:
             self.startup_checkbox.setEnabled(False)
             startup_warning=str(exc)
@@ -383,9 +387,17 @@ class OCRBehavior(TextClipboardMixin):
             self.startup_checkbox.setEnabled(False)
             startup_warning='자동 실행은 배포 EXE에서 설정할 수 있습니다.'
         layout.addWidget(self.startup_checkbox)
-        startup_help=QLabel('켜면 Windows 로그인 시 창 없이 트레이에서 시작합니다. EXE를 옮긴 경우 여기서 다시 저장해 주세요.')
-        startup_help.setWordWrap(True)
-        layout.addWidget(startup_help)
+        registered=self.startup_registered_executable
+        self.startup_registered_label=QLabel('현재 등록: '+(registered.name if registered else ('확인 불가' if self.startup_state is None else '없음')))
+        self.startup_registered_label.setToolTip(str(registered) if registered else '')
+        self.startup_target_label=QLabel()
+        self.startup_help=QLabel()
+        for label in (self.startup_registered_label,self.startup_target_label,self.startup_help):
+            label.setTextFormat(Qt.TextFormat.PlainText)
+            label.setWordWrap(True)
+            layout.addWidget(label)
+        self.startup_checkbox.toggled.connect(self.update_startup_preview)
+        self.update_startup_preview()
         self.shortcut_notice=QLabel(self.settings_warning or ('현재 단축키가 다른 프로그램에서 사용 중일 수 있습니다. 다른 조합을 선택하세요.' if not self.capture_hotkey.registered else ''))
         if startup_warning:
             self.shortcut_notice.setText(startup_warning)
@@ -402,8 +414,31 @@ class OCRBehavior(TextClipboardMixin):
             self.update_controls()
             dialog.deleteLater()
         dialog.finished.connect(finished)
+        if hasattr(self.host,'presentation'):
+            from settings_backup_design import apply_settings_design
+            apply_settings_design(self)
         dialog.open()
         self.update_controls()
+
+    def update_startup_preview(self):
+        """Preview the shared logon slot; opening settings never changes it."""
+        target=self.startup_manager.executable
+        product=getattr(self,'product_name','유니 OCR')
+        if not self.startup_checkbox.isEnabled():
+            self.startup_target_label.setText('저장 후: 현재 자동 실행 등록 유지')
+            self.startup_target_label.setToolTip('')
+            self.startup_help.setText('자동 실행 등록은 변경하지 않습니다.')
+        elif not self.startup_checkbox.isChecked():
+            self.startup_target_label.setText('저장 후: 자동 실행 안 함')
+            self.startup_target_label.setToolTip('')
+            self.startup_help.setText('저장하면 기존 자동 실행 등록을 해제합니다. 취소하면 유지합니다.')
+        else:
+            self.startup_target_label.setText(f'저장 후 실행: {product} · {target.name}')
+            self.startup_target_label.setToolTip(str(target))
+            if self.startup_registered_executable is not None and self.startup_registered_executable!=target:
+                self.startup_help.setText(f'현재는 다른 실행 파일이 등록되어 있습니다. 켠 상태로 저장하면 {product}로 전환합니다. 앱 실행이나 설정 취소만으로는 바뀌지 않습니다.')
+            else:
+                self.startup_help.setText('켜고 저장하면 Windows 로그인 시 창 없이 트레이에서 시작합니다. EXE를 옮긴 경우 여기서 다시 저장해 주세요.')
 
     def save_capture_shortcut(self):
         if self.settings_dialog is None:
@@ -415,11 +450,17 @@ class OCRBehavior(TextClipboardMixin):
             previous=self.capture_hotkey
             # Keep the original binding live until BOTH registration and saving
             # succeed. Equivalent native chords reuse the current registration.
-            reuse=previous.registered and previous.spec.signature==spec.signature
+            same_binding=previous.spec.signature==spec.signature
+            reuse=previous.registered and same_binding
             if not reuse:
                 candidate=GlobalCaptureHotkey(self.begin_capture,spec.sequence)
                 if not candidate.registered:
-                    raise ValueError('이 단축키를 등록하지 못했습니다. 다른 프로그램에서 사용 중이거나 Windows가 예약한 조합일 수 있습니다. 다른 조합을 선택해 주세요. 기존 단축키는 유지됩니다.')
+                    if not same_binding:
+                        raise ValueError('이 단축키를 등록하지 못했습니다. 다른 프로그램에서 사용 중이거나 Windows가 예약한 조합일 수 있습니다. 다른 조합을 선택해 주세요. 기존 단축키는 유지됩니다.')
+                    # Preserve an unchanged, unavailable shortcut while allowing
+                    # independent logon settings to save. Never claim it works.
+                    candidate.close()
+                    candidate=None
             if self.startup_checkbox.isEnabled():
                 startup_change=self.startup_manager.apply(self.startup_checkbox.isChecked(),self.startup_state)
             self.settings_store.save(spec.sequence)
@@ -440,8 +481,10 @@ class OCRBehavior(TextClipboardMixin):
         self.capture_sequence=spec.sequence
         self.settings_warning=''
         self.update_capture_shortcut_hint()
+        startup_result=self.startup_target_label.text() if self.startup_checkbox.isEnabled() else ''
         self.settings_dialog.accept()
-        self.status.setText(f'설정을 저장했습니다. 화면 캡처 단축키: {self.capture_sequence} · 다음 실행에도 유지됩니다.')
+        shortcut_result=f'화면 캡처 단축키: {self.capture_sequence}' if self.capture_hotkey.registered else '화면 캡처 단축키 등록 실패 · 설정에서 다른 조합을 선택해 주세요.'
+        self.status.setText(f'설정을 저장했습니다. 다음 로그인 · {startup_result} · {shortcut_result}')
 
     def begin_capture(self):
         if self.region_dialog is not None and not self.host.isVisible() and not self.closing:

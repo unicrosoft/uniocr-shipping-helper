@@ -1,6 +1,6 @@
 """Presentation only for dialogs belonging to one opted-in workspace window."""
 from PySide6.QtCore import QObject,QEvent
-from PySide6.QtWidgets import QApplication,QDialog,QFileDialog,QLabel,QAbstractItemView
+from PySide6.QtWidgets import QApplication,QDialog,QFileDialog,QMessageBox,QLabel,QAbstractItemView
 
 
 class WorkspacePresentation(QObject):
@@ -12,8 +12,13 @@ class WorkspacePresentation(QObject):
     def eventFilter(self,watched,event):
         if event.type()!=QEvent.Type.Show or not isinstance(watched,QDialog) or isinstance(watched,QFileDialog):
             return False
+        # Respect a dialog's explicit design boundary, including its nested
+        # confirmations. Business dialogs without opt-in keep existing themes.
+        if watched.property('uniDesignDialogRoot'):return False
         owner=watched.parentWidget()
-        while owner is not None and owner is not self.host:owner=owner.parentWidget()
+        while owner is not None and owner is not self.host:
+            if owner.property('uniDesignDialogRoot') or (isinstance(watched,QMessageBox) and owner.property('shippingDesignEnabled')):return False
+            owner=owner.parentWidget()
         if owner is None:return False
         theme=self.host.workspace_theme
         # Keep feature-specific styles and semantic error colors. Reopening a

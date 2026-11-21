@@ -122,7 +122,16 @@ def run(app, output, mode):
                 for width,height in ((1100,740),(640,480)):
                     area=dialog.screen().availableGeometry();dialog.resize(min(width,area.width()-24),min(height,area.height()-48));app.processEvents()
                     check(dialog.rect().contains(dialog.copy_button.mapTo(dialog,dialog.copy_button.rect().center())),'copy remains accessible at '+str(width))
+                    compact=dialog.compact_button.isVisible()
+                    if compact and dialog.compact_page!='input':
+                        QTest.mouseClick(dialog.compact_button,Qt.MouseButton.LeftButton)
+                        wait(lambda:dialog.input_pane.isVisible() and dialog.input_pane.width()==dialog.splitter.width())
+                    check(dialog.input_pane.isVisible(),'actual input form visible before measuring at '+str(width))
                     check(dialog.input_pane.horizontalScrollBar().maximum()==0,'form has no horizontal clipping at '+str(width))
+                    if compact:
+                        dialog.grab().save(str(root/f'input-{width}.png'))
+                        QTest.mouseClick(dialog.compact_button,Qt.MouseButton.LeftButton)
+                        wait(lambda:dialog.preview_pane.isVisible())
                     dialog.grab().save(str(root/f'request-{width}.png'))
                 expected=dialog.body.toPlainText()
                 dialog.copy();wait(lambda:not dialog.pending)

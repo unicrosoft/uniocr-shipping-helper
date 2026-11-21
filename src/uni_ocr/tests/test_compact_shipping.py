@@ -13,6 +13,7 @@ from test_app import qapp
 
 def record(window,**values):
     w=window.workspace
+    values.setdefault('loading_date',w.day.date().toString('yyyy-MM-dd'))
     result=window.store.save(synthetic_company(Shipment(customer='가상 업무',request_date=w.day.date().toString('yyyy-MM-dd'),**values)))
     w.refresh();return result
 
@@ -59,6 +60,8 @@ def test_approved_split_and_user_drag_survives_search(window,qapp):
 
 def test_checkbox_space_menu_na_and_completion_time_persist(window,qapp):
     r=record(window);w=window.workspace;identity=r.tasks[0].id
+    w.detail.show_section('tasks');qapp.processEvents()
+    assert w.detail.task_menu_buttons[identity].isVisible()
     assert not w.detail.task_page.findChildren(QComboBox)
     QTest.mouseClick(w.detail.task_toggles[identity],Qt.MouseButton.LeftButton)
     done=window.store.get(r.id).tasks[0];assert done.state=='done' and done.completed_at
@@ -92,7 +95,7 @@ def test_card_height_ignores_secondary_metadata_and_work_is_limited_to_two(windo
 
 def test_list_and_detail_scroll_independently_and_view_never_writes(window,qapp):
     w=window.workspace;day=w.day.date().toString('yyyy-MM-dd')
-    for i in range(14):window.store.save(synthetic_company(Shipment(customer=f'가상 {i}',request_date=day,
+    for i in range(14):window.store.save(synthetic_company(Shipment(customer=f'가상 {i}',request_date=day,loading_date=day,
         tasks=[Task('긴 확인 업무 '+('가상 내용 '*12)) for _ in range(20)],memo='보존 메모',special='보존 특이사항')))
     w.refresh();window.resize(720,500);qapp.processEvents()
     before={row['id']:asdict(window.store.get(row['id'])) for row in w.rows}
@@ -109,7 +112,7 @@ def test_list_and_detail_scroll_independently_and_view_never_writes(window,qapp)
 
 def test_tool_menu_contains_all_existing_utilities_and_native_refresh(window,qapp):
     record(window);w=window.workspace
-    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원','목록 요약 표시'}
+    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원','목록 요약 표시','마감 자료 조회·출력 미리보기'}
     before=asdict(w.current)
     choose_action(qapp,w.tools_button,w.refresh_action)
     assert asdict(w.current)==before

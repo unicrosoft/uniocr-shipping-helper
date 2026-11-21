@@ -101,6 +101,10 @@ class InquiryControls(QWidget):
         inherit_workspace_palette(self.dialog,workspace)
         area=workspace.screen().availableGeometry()
         self.dialog.resize(min(680,area.width()-32),min(480,area.height()-48))
+        if workspace.property('shippingDesignEnabled'):
+            from shipping_design import style_dialog
+            style_dialog(self.dialog)
+            self.dialog.resize(min(840,area.width()-48),min(700,area.height()-48))
         self.dialog.open()
     def reset(self,*_):self.page=0;self.changed.emit()
     def turn(self,delta):self.page=max(0,self.page+delta);self.page_changed.emit()

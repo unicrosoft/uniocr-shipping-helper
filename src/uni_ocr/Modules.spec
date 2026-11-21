@@ -18,6 +18,10 @@ datas = [(str(app/'assets/uniocr.ico'), 'assets'),
          (str(app/'THIRD_PARTY'), 'THIRD_PARTY')]
 if mode=='menu':
     datas.append((str(app/'assets/workdori.ico'),'assets'))
+    # The design package is resolved from current source, not an older installed
+    # wheel. Fonts, SVGs and their redistribution notices travel together.
+    datas.append((str(app.parents[1]/'libraries/uni-ui/src/uni_ui/design/resources'),
+                  'uni_ui/design/resources'))
 datas += collect_data_files('rapidocr')
 pdf = collect_all('pypdfium2_raw')
 datas += pdf[0]

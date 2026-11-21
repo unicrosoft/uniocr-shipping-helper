@@ -10,6 +10,7 @@ def test_journal_lazy_single_page_tab_drafts_and_theme_preserve_shipping(qapp,as
     before=deepcopy(module.store.list())
     assert [s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar']
     assert host.menu.select('journal');page=module.journal
+    assert page.property('commonJournalDesign') and page.todo.add_button.font().pixelSize()==18
     page.todo.new_text.setText('미저장 할 일')
     page.entries.body.setPlainText('미저장 여러 줄\n합성 업무일지')
     for key in ('home','shipping','ocr','journal'):

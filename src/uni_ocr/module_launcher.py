@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.32'
+MODULE_VERSION = '0.2.36'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -152,6 +152,8 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--no-tray', action='store_true')
     parser.add_argument(STARTUP_FLAG, action='store_true', dest='startup')
     parser.add_argument('--verify-module', type=Path)
+    parser.add_argument('--verify-startup-target', type=Path)
+    parser.add_argument('--startup-phase', choices=('create','reopen'), default='create')
     parser.add_argument('--verify-proof-flow',type=Path)
     parser.add_argument('--verify-backup-flow',type=Path)
     parser.add_argument('--verify-dashboard',type=Path)
@@ -180,6 +182,10 @@ def main(default_mode='menu', argv=None):
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_startup_target is not None:
+        if args.module!='menu':raise ValueError('Startup target QA needs the integrated workspace')
+        from startup_target_probe import run as verify_startup_target
+        return verify_startup_target(application,args.verify_startup_target,args.startup_phase,args.startup)
     if args.verify_destination_picker is not None:
         if args.module=='ocr':raise ValueError('Destination QA needs shipping or menu mode')
         from destination_probe import run as verify_destination

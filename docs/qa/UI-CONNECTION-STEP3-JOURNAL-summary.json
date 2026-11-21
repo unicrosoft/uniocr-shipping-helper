@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-21",
+  "stage": "3 - real todo/manual journal common design",
+  "scope": "source module application only",
+  "changed_sources": [
+    "modules/runtime/tests/test_journal.py",
+    "modules/runtime/tests/test_unified_presentation.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/work_journal/page.py",
+    "src/uni_ocr/work_journal/probe.py",
+    "src/uni_ocr/work_journal/views.py"
+  ],
+  "new_sources": [
+    "modules/journal/tests/test_common_design.py",
+    "src/uni_ocr/work_journal/design.py"
+  ],
+  "deleted_sources": [],
+  "total_source_files_checked": 589,
+  "journal_store_sha_unchanged": true,
+  "existing_business_method_asts_unchanged": true,
+  "prototype_text_files_unchanged": 255,
+  "old_release_exes_unchanged": 2,
+  "actual_business_database_used": false,
+  "actual_originals_used": false,
+  "user_settings_used": false,
+  "network_connections_blocked": true,
+  "registry_writes_blocked": true,
+  "schemas_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "automatic_logs_added": false,
+  "comment_storage_added": false,
+  "final_offscreen_journal_tests": {
+    "exit_code": 0,
+    "scope": "modules/journal/tests only",
+    "platform": "offscreen",
+    "real_business_data_used": false,
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_windows_journal_tests": {
+    "exit_code": 0,
+    "scope": "modules/journal/tests only",
+    "platform": "windows",
+    "real_business_data_used": false,
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "journal_boundary_tests": {
+    "exit_code": 0,
+    "scope": "journal assembly boundary only",
+    "platform": "offscreen",
+    "real_business_data_used": false,
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "boundary_deselected_unrelated_tests": 21,
+  "source_gui_lifecycle": [
+    {
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 19,
+      "errors": []
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 9,
+      "errors": []
+    }
+  ],
+  "source_gui_metadata": {
+    "platform": "windows",
+    "scale": "1",
+    "client_pixels": [
+      1920,
+      1009
+    ],
+    "screen_pixels": [
+      1920,
+      1080
+    ],
+    "device_pixel_ratio": 1.0,
+    "db_sha256": "8ff9eaee2ffd43eede994f1547e1cb0d040f041bf63b7298878dc14402229deb"
+  },
+  "prior_failures": [
+    {
+      "run": "tests-061357-909647",
+      "failed": 1,
+      "reason": "CSS HEX case versus QColor.name case in test"
+    },
+    {
+      "run": "tests-061709-485000",
+      "failed": 3,
+      "reason": "Native client height incorrectly required to equal monitor height"
+    },
+    {
+      "run": "tests-061943-417853",
+      "failed": 6,
+      "passed": 2,
+      "reason": "QA SQLite file URI rejected by path guard; startup backup wait timed out"
+    }
+  ],
+  "gui_interaction": "automated QTest and rendered-image inspection, not manual IME testing",
+  "full_integration_executed": false,
+  "full_core_suite_executed": false,
+  "libraries_whole_suite_executed": false,
+  "new_exe_built": false,
+  "release_version_bumped": false,
+  "git_commit_or_push": false,
+  "new_zip": false,
+  "not_verified": [
+    "Other PCs",
+    "Python-uninstalled clean PC",
+    "Long production usage",
+    "Manual IME composition",
+    "Qt 125/150/200 percent",
+    "New integrated EXE"
+  ],
+  "report": "docs/UI-CONNECTION-STEP3-JOURNAL.md",
+  "screenshots_folder": "output/qa/journal-design-step3-20261121/lifecycle-062701"
+}

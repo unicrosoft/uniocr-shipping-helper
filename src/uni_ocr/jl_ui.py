@@ -26,6 +26,8 @@ class CompanySelection(QDialog):
         actions=QDialogButtonBox(QDialogButtonBox.StandardButton.Ok|QDialogButtonBox.StandardButton.Cancel)
         actions.button(QDialogButtonBox.StandardButton.Ok).setText('선택 완료 · 접수');actions.button(QDialogButtonBox.StandardButton.Cancel).setText('취소')
         actions.accepted.connect(self.save);actions.rejected.connect(self.reject);layout.addWidget(actions)
+        from auxiliary_design import common_owner,apply
+        if common_owner(parent)is not None:apply(self)
 
     def save(self):
         missing=[str(i+1) for i,c in enumerate(self.choices) if not c.currentData()]
@@ -219,6 +221,8 @@ class ConfirmationDialog(SavedDialog):
         area=QScrollArea();area.setWidgetResizable(True);area.setWidget(form_widget);self.outer.addWidget(area,1)
         self.outer.addWidget(self.error);actions=QHBoxLayout();actions.addStretch();self.save_button=button('배차 완료 저장',self.save)
         actions.addWidget(self.save_button);actions.addWidget(button('취소',self.reject));self.outer.addLayout(actions);self.initial=self.state()
+        from auxiliary_design import common_owner,apply
+        if common_owner(parent)is not None:apply(self,primary=self.save_button)
 
     def value(self):return Confirmation(**{k:c.text() for k,c in self.inputs.items()})
     def state(self):return asdict(self.value())

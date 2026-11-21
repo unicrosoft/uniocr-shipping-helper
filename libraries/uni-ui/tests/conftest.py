@@ -9,6 +9,8 @@ class FeatureImportGuard(importlib.abc.MetaPathFinder):
         if fullname.split('.')[0] in {
             'app', 'shipping_app', 'shipping_ui', 'shipping_store', 'workdori_app',
             'uniocr', 'uni_data', 'rapidocr', 'onnxruntime', 'sqlite3',
+            'workdori_ui', 'workdori_ui_v14', 'workdori_prompt_compact',
+            'work_journal', 'work_calendar',
         }:
             raise AssertionError('Shared UI depends on feature: ' + fullname)
 

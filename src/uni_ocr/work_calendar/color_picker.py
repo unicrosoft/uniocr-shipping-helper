@@ -9,7 +9,8 @@ class Swatch(QPushButton):
         super().paintEvent(event)
         if self.isChecked():
             p=QPainter(self);p.setRenderHint(QPainter.RenderHint.Antialiasing)
-            p.setPen(QPen(QColor(TITLE_INK),2.5));p.drawLine(9,16,14,21);p.drawLine(14,21,23,11);p.end()
+            offset=(self.width()-32)//2
+            p.setPen(QPen(QColor(TITLE_INK),2.5));p.drawLine(9+offset,16+offset,14+offset,21+offset);p.drawLine(14+offset,21+offset,23+offset,11+offset);p.end()
 
 class ColorPicker(QWidget):
     changed=Signal(str)
@@ -33,4 +34,5 @@ class ColorPicker(QWidget):
             b.setStyleSheet(f'QPushButton{{background:{color};color:{TITLE_INK};border:3px solid {self.theme.accent if key==self.key else color};border-radius:4px;padding:0;}} QPushButton:focus{{border:3px solid {self.theme.accent};}}')
         self.name.setText(NAMES[self.key]+(' · 기본색' if self.key==DEFAULT_COLOR else '')+' / 중요도·완료와 무관')
         self.preview.setText(('완료 · ' if self.done else '')+(self.title or '일정 제목 미리보기'))
-        self.preview.setStyleSheet(f'background:{COLORS[self.key]};color:{TITLE_INK};border-radius:4px;font-size:14px;')
+        size=18 if self.property('commonCalendarDesign') else 14
+        self.preview.setStyleSheet(f'background:{COLORS[self.key]};color:{TITLE_INK};border-radius:4px;font-size:{size}px;')

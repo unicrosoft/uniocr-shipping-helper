@@ -46,14 +46,8 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
 
     def apply_workspace_theme(self, theme):
         """An opt-in page palette; never refresh/query/save business data."""
-        from shipping_style import shipping_style
-        self.setPalette(theme.palette())
-        self.workspace.setPalette(theme.palette())
-        self.workspace.setStyleSheet(shipping_style(theme.controls)+theme.content_style())
-        for view in (self.workspace.daily_list,self.workspace.search_list):
-            view.itemDelegate().setProperty('workspaceSelection',theme.selection)
-            view.viewport().update()
-        self.workspace.update()
+        from shipping_design import apply_shipping_design
+        apply_shipping_design(self.workspace)
 
     @property
     def closing(self):

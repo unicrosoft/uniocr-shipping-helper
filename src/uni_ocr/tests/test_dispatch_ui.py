@@ -23,7 +23,7 @@ def window(qapp,tmp_path):
 def record(window):
     saved=window.store.save(synthetic_company(Shipment(customer='합성 배차',request_date=QDate.currentDate().toString('yyyy-MM-dd'),
         loading_date='2026-10-29',loading_time='09:00',transport='own')))
-    window.workspace.selected_id=saved.id;window.workspace.refresh()
+    window.workspace.focus_registered(saved)
     return saved
 
 
@@ -98,7 +98,7 @@ def test_loading_schedule_change_keeps_override_and_explicit_save_acknowledges_n
     saved=record(window)
     plan=window.store.save_dispatch_plan(saved.id,'2026-10-28','14:30',shipment_version=saved.version)
     saved.loading_date='2026-11-02';changed=window.store.save(synthetic_company(saved))
-    window.workspace.refresh();text=window.workspace.detail.dispatch_summary.text()
+    window.workspace.focus_registered(changed);text=window.workspace.detail.dispatch_summary.text()
     assert '2026-11-01 시각 확인 필요' in text and '2026-10-28 14:30' in text and '다시 확인' in text
     assert window.store.dispatch_plan(saved.id)==plan
     dialog=DispatchEditor(window.store,changed,window)

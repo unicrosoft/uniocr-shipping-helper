@@ -41,29 +41,42 @@ def drive_editor(application,workspace,action,fill,*,timeout_ms=5000):
     application.processEvents()
 
 
-def choose_action(application,button,action):
+def choose_action(application,button,action,*,timeout_ms=5000):
+    window=button.window();window.raise_();window.activateWindow();application.processEvents()
+    assert button.isVisible() and button.isEnabled(),'menu button is not available to the user'
+    assert QTest.qWaitForWindowExposed(window,timeout_ms),'menu window was not exposed within verification timeout'
     errors=[];selected=[]
     def triggered(*_):selected.append(True)
     action.triggered.connect(triggered)
+    timer=QTimer();timer.setInterval(20)
+    watchdog=QTimer();watchdog.setSingleShot(True)
     def select():
         menu=button.menu()
+        if not menu.isVisible():return
+        timer.stop()
         try:
-            assert menu.isVisible() and action in menu.actions() and action.isEnabled()
+            assert action in menu.actions() and action.isEnabled()
             menu.setActiveAction(action)
             QTest.keyClick(menu,Qt.Key.Key_Return)
         except Exception as exc:
             errors.append(exc);menu.close()
+    def expired():
+        if selected:return
+        errors.append(AssertionError('native menu did not complete within verification timeout'))
+        menu=button.menu()
+        if menu.isVisible():menu.close()
+    timer.timeout.connect(select);watchdog.timeout.connect(expired)
     position=QPoint(button.width()-5,button.height()//2) if button.popupMode()==QToolButton.ToolButtonPopupMode.MenuButtonPopup else button.rect().center()
-    QTest.mouseMove(button,position)
-    QTimer.singleShot(20,select)
-    QTest.mouseClick(button,Qt.MouseButton.LeftButton,pos=position)
-    deadline=time.monotonic()+5
-    while not selected and not errors and time.monotonic()<deadline:QTest.qWait(10)
     try:
+        QTest.mouseMove(button,position)
+        timer.start();watchdog.start(timeout_ms)
+        QTest.mouseClick(button,Qt.MouseButton.LeftButton,pos=position)
+        while not selected and not errors:QTest.qWait(10)
         if errors:raise errors[0]
         assert selected,'native menu action did not run'
         application.processEvents()
     finally:
+        timer.stop();watchdog.stop()
         try:action.triggered.disconnect(triggered)
         except RuntimeError:pass  # Updating the detail panel can delete the old menu.
 

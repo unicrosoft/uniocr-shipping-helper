@@ -122,7 +122,11 @@ def run(app,output,mode,*,scope_checks=False):
                             if dialog:dialog.reject()
                     QTimer.singleShot(120,dismiss);control.click();settle()
                 host.showNormal();host.resize(640,480);settle();check(host.width()==640 and host.height()==480,'minimum 640x480')
-                check(w.compact_record.isVisible(),'narrow record selector');b.choose(1);b.work_scroll.ensureWidgetVisible(d.delivery_button,4,4);settle();check(visible(d.delivery_button),'narrow delivery action fully reachable');shot(host,'narrow-work')
+                check(w.compact_record.isVisible(),'narrow record selector');b.choose(1);b.work_scroll.ensureWidgetVisible(d.delivery_button,4,4);settle()
+                if hasattr(w,'high_visibility_design'):
+                    outer=w.high_visibility_design.scroll;outer.ensureWidgetVisible(d.delivery_button,4,4);settle()
+                    check(outer.viewport().rect().contains(d.delivery_button.rect().translated(d.delivery_button.mapTo(outer.viewport(),QPoint()))),'narrow delivery action visible inside workspace viewport')
+                check(visible(d.delivery_button),'narrow delivery action fully reachable');shot(host,'narrow-work')
                 # Same repository/objects after module navigation. Never manufacture a completed action.
                 original=composition.shipping
                 composition.reveal_ocr();composition.reveal_shipping();settle()

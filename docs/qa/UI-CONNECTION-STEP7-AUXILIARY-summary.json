@@ -1,0 +1,305 @@
+{
+  "date": "2026-11-21",
+  "stage": "7 - actual closing/JL/proof auxiliary design",
+  "source_only": true,
+  "tests": {
+    "closing": {
+      "evidence": "closing-144833-423384",
+      "scope": "closing",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "proofs": {
+      "evidence": "proofs-144819-472378",
+      "scope": "proofs",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "jl_queue": {
+      "evidence": "jl-queue-144847-904170",
+      "scope": "jl-queue",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_offscreen": {
+      "evidence": "design-144809-349945",
+      "scope": "design",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "owned_offscreen": {
+      "evidence": "owned-144410-828607",
+      "scope": "owned",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_windows": {
+      "evidence": "design-144933-875652",
+      "scope": "design",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "owned_windows": {
+      "evidence": "owned-144956-845633",
+      "scope": "owned",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unique_tests": 146,
+  "repeated_native_design_tests": 18,
+  "native_source_gui": {
+    "closing": {
+      "evidence": "closing-native-144758",
+      "phases": [
+        {
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 32,
+          "errors": []
+        },
+        {
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 35,
+          "errors": []
+        }
+      ]
+    },
+    "proof_queue": {
+      "evidence": "queue-native-144805",
+      "phases": [
+        {
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 50,
+          "errors": []
+        }
+      ]
+    },
+    "jl": {
+      "evidence": "jl-native-145206",
+      "phases": [
+        {
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": [
+            {
+              "name": "actual integrated parent uses common design",
+              "passed": true
+            },
+            {
+              "name": "manual explicitly saved separate from generated",
+              "passed": true
+            },
+            {
+              "name": "save does not receive dispatch",
+              "passed": true
+            },
+            {
+              "name": "regeneration preserves manual",
+              "passed": true
+            },
+            {
+              "name": "native protected writer copies exact selected body",
+              "passed": true
+            },
+            {
+              "name": "copy success records existing dispatch receipt only",
+              "passed": true
+            },
+            {
+              "name": "explicit driver save keeps fare meanings separate",
+              "passed": true
+            },
+            {
+              "name": "shipment original fields unchanged",
+              "passed": true
+            }
+          ],
+          "errors": [],
+          "frozen": false,
+          "platform": "windows"
+        },
+        {
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": [
+            {
+              "name": "actual integrated parent uses common design",
+              "passed": true
+            },
+            {
+              "name": "fresh process restores manual body",
+              "passed": true
+            },
+            {
+              "name": "generated retained independently",
+              "passed": true
+            },
+            {
+              "name": "fresh process restores driver and distinct fare",
+              "passed": true
+            },
+            {
+              "name": "receipt persists",
+              "passed": true
+            },
+            {
+              "name": "reading/switching versions does not write DB",
+              "passed": true
+            },
+            {
+              "name": "shipment original fields unchanged",
+              "passed": true
+            }
+          ],
+          "errors": [],
+          "frozen": false,
+          "platform": "windows"
+        }
+      ]
+    }
+  },
+  "scope_audit": {
+    "passed": true,
+    "reviewed_before": 596,
+    "reviewed_after": 598,
+    "changed": [
+      "src/uni_ocr/closing_probe.py",
+      "src/uni_ocr/closing_ui.py",
+      "src/uni_ocr/jl_request_review.py",
+      "src/uni_ocr/jl_ui.py",
+      "src/uni_ocr/proof_queue_ui.py",
+      "src/uni_ocr/proof_review_ui.py",
+      "src/uni_ocr/proof_ui.py"
+    ],
+    "added": [
+      "modules/runtime/tests/test_auxiliary_design.py",
+      "src/uni_ocr/auxiliary_design.py"
+    ],
+    "deleted": [],
+    "business_methods": {
+      "src/uni_ocr/closing_ui.py": {
+        "unchanged_non_constructor_functions": 19
+      },
+      "src/uni_ocr/jl_request_review.py": {
+        "unchanged_non_constructor_functions": 21
+      },
+      "src/uni_ocr/jl_ui.py": {
+        "unchanged_non_constructor_functions": 22
+      },
+      "src/uni_ocr/proof_queue_ui.py": {
+        "unchanged_non_constructor_functions": 28
+      },
+      "src/uni_ocr/proof_review_ui.py": {
+        "unchanged_non_constructor_functions": 15
+      },
+      "src/uni_ocr/proof_ui.py": {
+        "unchanged_non_constructor_functions": 21
+      }
+    },
+    "protected_unchanged": {
+      "prototypes": 255,
+      "releases": 2
+    },
+    "real_business_data_accessed": false
+  },
+  "final_capture": "output/qa/auxiliary-design-step7-20261121/preview-final-145223",
+  "original_failures": [
+    {
+      "type": "product presentation",
+      "issue": "scroll content overlap from layout-only ownership transfer",
+      "fix": "reparent real widgets and child layouts",
+      "retained": "preview-after-144320"
+    },
+    {
+      "type": "test harness",
+      "issue": "wrong reload entry/confirmation response for single proof dialog",
+      "initial": "design-144630-436648",
+      "passed": 14,
+      "failed": 1,
+      "fix": "existing dialog.reload preserves note for retry"
+    },
+    {
+      "type": "test harness",
+      "issue": "scope audit default cp949 reads UTF8 JSON",
+      "fix": "explicit UTF8"
+    }
+  ],
+  "preserved": {
+    "real_business_db_opened": false,
+    "real_originals_used": false,
+    "personal_settings_used": false,
+    "offline": true,
+    "shipping_schema": 7,
+    "journal_schema": 1,
+    "calendar_schema": 2,
+    "query_storage_copy_review_business_rules": true,
+    "unsaved_input_protection": true,
+    "content_confirmation_task_completion_navigation_separate": true,
+    "standalone_opt_in_boundary": true,
+    "prior_dirty_tree": true
+  },
+  "deferred": {
+    "full_integration": true,
+    "full_core": true,
+    "whole_library_suite": true,
+    "new_exe": true,
+    "new_version": true,
+    "zip": true,
+    "git_commit_push": true
+  },
+  "unverified": [
+    "Other PC",
+    "Clean PC without Python",
+    "Qt125/150/200percent",
+    "Physical keyboard and IME",
+    "Native OS file picker",
+    "Global shortcut",
+    "Long term real business use",
+    "Actual carrier send/company print form",
+    "New EXE"
+  ],
+  "known_unresolved": "Earlier RPC root cause remains unconfirmed"
+}

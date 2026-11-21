@@ -1,5 +1,6 @@
 """Opt-in native density checks, using the calendar probe's synthetic store."""
 from PySide6.QtCore import QTimer, Qt
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QMessageBox
 from .editor import EventEditor
 from .layout_verification import stable_assessment
@@ -50,9 +51,20 @@ def verify(page, host, theme, check, capture, settle):
             prompts=[]
             def keep_input():
                 box=QApplication.activeModalWidget()
+                from uni_ui.design import Prompt
+                if isinstance(box,Prompt):
+                    try:
+                        prompts.append(list(box.buttons)==['confirm','cancel'] and
+                                       box.buttons['confirm'].text()=='입력 버리기' and
+                                       box.buttons['cancel'].text()=='취소' and box.buttons['cancel'].isDefault())
+                        QTest.mouseClick(box.buttons['cancel'],Qt.MouseButton.LeftButton)
+                    except Exception as exc:
+                        failures.append(type(exc).__name__+': '+str(exc));prompts.append(False);box.reject()
+                    return
                 prompts.append(isinstance(box,QMessageBox))
                 if isinstance(box,QMessageBox):
                     next(b for b in box.buttons() if box.buttonRole(b)==QMessageBox.ButtonRole.RejectRole).click()
+                elif box is not None:box.reject()
             QTimer.singleShot(80,keep_input)
             editor.reject()
             check(prompts==[True] and editor.isVisible() and editor.dirty(),'cancel discard keeps unsaved input '+theme)

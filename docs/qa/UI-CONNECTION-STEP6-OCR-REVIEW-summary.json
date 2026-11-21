@@ -1,0 +1,407 @@
+{
+  "date": "2026-11-21",
+  "stage": "6 - actual OCR and request review common design",
+  "source_only": true,
+  "tests": {
+    "input": {
+      "exit_code": 0,
+      "scope": "input",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "review": {
+      "exit_code": 0,
+      "scope": "review",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_offscreen": {
+      "exit_code": 0,
+      "scope": "design",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "design_windows": {
+      "exit_code": 0,
+      "scope": "design",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ocr_offscreen": {
+      "exit_code": 0,
+      "scope": "ocr",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ocr_windows": {
+      "exit_code": 0,
+      "scope": "ocr",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "presentation_offscreen": {
+      "exit_code": 0,
+      "scope": "presentation",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "presentation_windows": {
+      "exit_code": 0,
+      "scope": "presentation",
+      "platform": "windows",
+      "real_business_data_used": false,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "run_folders": {
+    "input": "input-143149-079930",
+    "review": "review-143200-581243",
+    "design_offscreen": "design-143321-474723",
+    "design_windows": "design-143335-441463",
+    "ocr_offscreen": "ocr-143042-385855",
+    "ocr_windows": "ocr-143058-779614",
+    "presentation_offscreen": "presentation-142332-654818",
+    "presentation_windows": "presentation-143107-239172"
+  },
+  "baseline": {
+    "input": {
+      "exit_code": 0,
+      "scope": "input",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "review": {
+      "exit_code": 0,
+      "scope": "review",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "actual_ocr": {
+      "exit_code": 0,
+      "scope": "ocr",
+      "platform": "offscreen",
+      "real_business_data_used": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "source_audit": {
+    "files_checked": 596,
+    "changed_sources": [
+      "modules/runtime/tests/test_unified_presentation.py",
+      "modules/runtime/tests/test_workspace_tabs.py",
+      "src/uni_ocr/desktop_composition.py",
+      "src/uni_ocr/ocr_page.py",
+      "src/uni_ocr/request_review.py",
+      "src/uni_ocr/shipping_ui.py"
+    ],
+    "new_sources": [
+      "modules/runtime/tests/test_ocr_review_design.py",
+      "src/uni_ocr/ocr_review_design.py"
+    ],
+    "removed_sources": [],
+    "all_other_reviewed_sources_unchanged": true,
+    "original_business_methods_asts_unchanged": true,
+    "shipping_editor_ctor_only_tabs_factory_changed": true,
+    "original_ocr_scene_and_workers_unchanged": true,
+    "models_match_existing_manifest": true,
+    "unchanged_prototype_text_files": 255,
+    "unchanged_existing_release_exes": 2,
+    "formats": {
+      "shipping": 7,
+      "journal": 1,
+      "calendar": 2
+    },
+    "real_business_data_used": false,
+    "syntax": "pass",
+    "whitespace": "pass"
+  },
+  "actual_ocr_lifecycles": {
+    "before": [
+      {
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 28,
+        "errors": []
+      },
+      {
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 7,
+        "errors": []
+      }
+    ],
+    "after": [
+      {
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 28,
+        "errors": []
+      },
+      {
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 7,
+        "errors": []
+      }
+    ]
+  },
+  "recognition_comparison": {
+    "identical": true,
+    "sources": 1,
+    "pages": 1,
+    "words": 23,
+    "compared": "All recognized and initial text, coordinates, line/order, confidence, page dimensions/rotation/enhancement, image and source SHA256",
+    "excluded": "Random source identity only; no immutable source contents excluded",
+    "before": "lifecycle-before-142813",
+    "after": "lifecycle-after-143143"
+  },
+  "review_viewport": [
+    936,
+    468,
+    483,
+    203
+  ],
+  "preview": {
+    "review_large": [
+      1240,
+      820,
+      650,
+      559
+    ],
+    "review_compact": [
+      936,
+      468,
+      483,
+      203
+    ],
+    "review_minima": {
+      "dialog": [
+        440,
+        445,
+        1121
+      ],
+      "form": [
+        0,
+        293,
+        670
+      ],
+      "stack": [
+        0,
+        293,
+        670
+      ],
+      "split": [
+        0,
+        312,
+        988
+      ],
+      "tabs": [
+        0,
+        185,
+        562
+      ],
+      "source": [
+        0,
+        254,
+        930
+      ],
+      "출고 정보": [
+        0,
+        84,
+        504
+      ],
+      "품목·수량": [
+        0,
+        185,
+        312
+      ],
+      "체크리스트": [
+        0,
+        185,
+        312
+      ],
+      "특이사항·메모": [
+        0,
+        152,
+        99
+      ]
+    },
+    "form_geometry": {
+      "form": [
+        0,
+        0,
+        410,
+        335
+      ],
+      "stack": [
+        506,
+        0,
+        410,
+        335
+      ],
+      "tabs": [
+        0,
+        108,
+        410,
+        227
+      ],
+      "0": [
+        0,
+        0,
+        410,
+        48
+      ],
+      "1": [
+        0,
+        54,
+        410,
+        48
+      ],
+      "2": [
+        0,
+        108,
+        410,
+        227
+      ]
+    },
+    "ocr_small": [
+      640,
+      480,
+      510,
+      103,
+      30
+    ],
+    "platform": "windows",
+    "monitor": [
+      1920,
+      1080
+    ],
+    "fixture": "synthetic recognized packet; display-only, not actual OCR execution"
+  },
+  "manual_actions": [
+    "Explicit company selection",
+    "Recipient text edit",
+    "Memo text edit",
+    "Save button"
+  ],
+  "no_manual_completion_used_for": [
+    "OCR item name/quantity/unit assertions",
+    "OCR explicit date and loading time assertions"
+  ],
+  "preserved": [
+    "ReviewWorkspace layout/objects/order/margins",
+    "Same OCR scene and overlays",
+    "Uncertain selection and original evidence",
+    "User edits and unsaved veto",
+    "Existing classification/automatic intake policy",
+    "Separate explicit Save",
+    "DB7/journal1/calendar2",
+    "Original mobile models matching manifest"
+  ],
+  "intermediate_findings": [
+    {
+      "kind": "product presentation size",
+      "evidence": "preview-after-141844",
+      "reason": "Large controls raised compact review to625px. Display-only tab minima/one readable notes line/compact source chrome corrected; final936x468 canvas203px."
+    },
+    {
+      "kind": "QA display density premise",
+      "evidence": "presentation-142119-851044",
+      "tests": 3,
+      "failed": 2,
+      "reason": "Virtual default screen selects compact density; normal density now tested at explicit1920 width. Separate compact assertions retained."
+    },
+    {
+      "kind": "QA time accessor",
+      "evidence": "design-142545-239668",
+      "tests": 14,
+      "failed": 2,
+      "reason": "Read second character of date instead of time_value; corrected without changing date rules."
+    },
+    {
+      "kind": "QA Windows geometry premise",
+      "evidence": [
+        "design-142641-142722",
+        "design-142916-126628"
+      ],
+      "failed_per_run": 1,
+      "reason": "Monitor size vs client area and maximized shadow frame; actual maximized client/work area now checked."
+    },
+    {
+      "kind": "QA extra collection failure",
+      "evidence": "lifecycle-before-142750",
+      "probe_checks_passed": 28,
+      "process_exit": 1,
+      "reason": "Wrong SourceEvidence media_type attribute in post-probe extraction; initial error retained and all phases rerun in fresh folders."
+    }
+  ],
+  "real_business_data_used": false,
+  "user_originals_used": false,
+  "personal_settings_used": false,
+  "network_used": false,
+  "full_integration_executed": false,
+  "full_core_executed": false,
+  "whole_library_suite_executed": false,
+  "new_exe_built": false,
+  "version_bumped": false,
+  "git_commit_or_push": false,
+  "not_verified": [
+    "Different PC",
+    "Python-uninstalled clean PC",
+    "Qt125/150/200 percent",
+    "Manual Korean IME",
+    "Native capture drag/global hotkey",
+    "Windows-native picker",
+    "Long production workload",
+    "New EXE"
+  ],
+  "previous_rpc_cause": "Unresolved; no new resolution claim",
+  "report": "docs/UI-CONNECTION-STEP6-OCR-REVIEW.md",
+  "screenshots": "Source Qt client widget grabs; not full desktop or frozen executable"
+}

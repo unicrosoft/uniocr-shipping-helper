@@ -1,10 +1,17 @@
 """Read-only occurrence documents with actions outside the scrolling area."""
-from PySide6.QtCore import Qt,Signal
+from PySide6.QtCore import Qt,Signal,QSize
 from PySide6.QtGui import QColor,QTextCursor,QTextCharFormat,QTextBlockFormat
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPushButton,QLabel,QTextBrowser
 from ui_layout import ElidingLabel
 from .rules import description
 from .colors import COLORS,NAMES,TITLE_INK
+
+
+class DetailDocument(QTextBrowser):
+    def minimumSizeHint(self):
+        if self.property('commonCalendarDesign'):
+            return QSize(0,self.fontMetrics().lineSpacing()+2*self.frameWidth())
+        return super().minimumSizeHint()
 
 
 class OccurrenceDetail(QWidget):
@@ -30,7 +37,7 @@ class OccurrenceDetail(QWidget):
             caption=QLabel('선택 일정 상세');caption.setObjectName('calendarSection');self.caption=caption
             heading.addWidget(caption);heading.addStretch()
         outer.addLayout(heading)
-        self.document=QTextBrowser();self.document.setOpenLinks(False);self.document.setOpenExternalLinks(False)
+        self.document=DetailDocument();self.document.setOpenLinks(False);self.document.setOpenExternalLinks(False)
         self.document.setMinimumSize(0,0);self.document.setAccessibleName('선택 일정 원문과 완료 시각')
         self.document.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         if weekly:
@@ -64,14 +71,18 @@ class OccurrenceDetail(QWidget):
 
     def resizeEvent(self,event):
         super().resizeEvent(event)
-        if self.weekly:self.document.setFixedWidth(max(80,min(860,self.width()-24)))
+        if self.weekly:
+            if self.property('commonCalendarDesign'):
+                self.document.setMinimumWidth(0);self.document.setMaximumWidth(860)
+            else:self.document.setFixedWidth(max(80,min(860,self.width()-24)))
 
     def toggle(self):
         self.expanded=not self.expanded;self.document.setVisible(self.expanded)
         self.fold.setText('▾ 상세 접기' if self.expanded else '▸ 상세 펼치기');self.folded.emit()
 
     def fill(self,item,theme):
-        signature=(theme,item)
+        modern=bool(self.property('commonCalendarDesign'))
+        signature=(theme,item,modern)
         if self.signature==signature:return
         position=self.document.verticalScrollBar().value() if item and self.item and item.key==self.item.key else 0
         self.signature=signature;self.item=item
@@ -85,9 +96,9 @@ class OccurrenceDetail(QWidget):
         # Insert literal text, never parse a user title/body as HTML or rewrite the stored value.
         self.document.clear();cursor=QTextCursor(self.document.document())
         def format_text(size,color,bold=False):
-            value=QTextCharFormat();value.setFontFamilies(['Malgun Gothic']);value.setFontPointSize(size*72/96)
+            value=QTextCharFormat();value.setFontFamilies(['Pretendard' if modern else 'Malgun Gothic']);value.setFontPointSize(size*72/96)
             value.setForeground(QColor(color));value.setFontWeight(600 if bold else 400);return value
-        title_format=format_text(18,TITLE_INK,True);title_format.setBackground(QColor(COLORS[item.event.color_key]));meta_format=format_text(12,theme.muted);body_format=format_text(14,theme.text)
+        title_format=format_text(22 if modern else 18,TITLE_INK,True);title_format.setBackground(QColor(COLORS[item.event.color_key]));meta_format=format_text(16 if modern else 12,theme.muted);body_format=format_text(18 if modern else 14,theme.text)
         cursor.insertText(item.event.title,title_format)
         block=QTextBlockFormat();block.setTopMargin(10)
         cursor.insertBlock(block,meta_format);cursor.insertText(item.date+' · '+description(item.event),meta_format)

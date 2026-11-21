@@ -80,6 +80,8 @@ class ProofQueueDialog(QDialog):
         self.list.currentRowChanged.connect(self.go);self.file_choice.currentIndexChanged.connect(self.choose_file)
         self.category.currentIndexChanged.connect(self.choose_category)
         for control in self.findChildren(QPushButton):control.setAutoDefault(False)
+        from auxiliary_design import common_owner,queue
+        if common_owner(parent)is not None:queue(self)
         self.refresh_list()
         if self.identities:self.show_record(self.identities.index(selected_id) if selected_id in self.identities else 0)
         else:

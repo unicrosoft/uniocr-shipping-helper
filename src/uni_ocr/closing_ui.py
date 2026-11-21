@@ -131,6 +131,8 @@ class ClosingDialog(QDialog):
         self.basis.currentIndexChanged.connect(self.conditions_changed);self.company.currentIndexChanged.connect(self.conditions_changed)
         self.start.dateChanged.connect(self.conditions_changed);self.end.dateChanged.connect(self.conditions_changed)
         self.table.itemSelectionChanged.connect(self.select_row)
+        from auxiliary_design import common_owner,closing
+        if common_owner(parent)is not None:closing(self)
         self.reflow();self.buttons()
 
     @property

@@ -70,7 +70,7 @@ def test_record_density_resize_controls_and_original_values(window,qapp,count,si
     for i in range(count):
         item=w.daily_list.item(i);data=item.data(Qt.ItemDataRole.UserRole+1)
         assert data['customer'] in item.toolTip()
-        assert '요청일' in item.toolTip()
+        assert '하차일' in item.toolTip()
         assert w.daily_list.itemWidget(item) is None
     assert {r.id:asdict(window.store.get(r.id)) for r in saved}==before
 
@@ -94,9 +94,11 @@ def test_receipt_day_can_show_far_delivery_without_changing_any_date(window,qapp
     record=intake(window.store,source);before=asdict(record)
     received=window.store.intake(record.id)['received_day'];w=window.workspace
     w.day.setDate(QDate.fromString(received,'yyyy-MM-dd'));w.refresh();qapp.processEvents()
-    assert len(w.rows)==1 and 'received' in w.rows[0]['date_reasons']
-    assert '요청서 접수일' in w.detail.calendar_reason.text()
-    assert '요청서 접수일' in w.daily_list.item(0).toolTip()
+    assert not w.rows and w.daily_list.count()==0 and w.current is None
+    assert w.total_card.value.text()=='0'
+    window.search_button.click()
+    assert len(w.rows)==1 and w.current.id==record.id
+    assert w.current.unloading_date=='2034-07-20'
     assert window.store.get(record.id).unloading_date=='2034-07-20' and asdict(window.store.get(record.id))==before
 
 

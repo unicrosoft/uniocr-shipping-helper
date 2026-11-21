@@ -193,6 +193,8 @@ class OCRPage(QWidget):
 
     def apply_workspace_theme(self, theme):
         """Optional presentation only; no image/word/selection rebuild."""
+        if self.property('commonOCRDesign'):
+            self.apply_common_design();return
         from PySide6.QtGui import QColor
         from uni_ui.theme import ocr_window_style, controls_style
         self.setPalette(theme.palette())
@@ -215,6 +217,16 @@ class OCRPage(QWidget):
         self.title_label.setStyleSheet(f'font-size:25px;font-weight:700;color:{theme.text};')
         self.privacy_label.setStyleSheet('color:#84D7B1;' if theme.name == 'dark' else 'color:#147d55;')
         self.view.setBackgroundBrush(QColor(theme.bar))
+
+    def apply_common_design(self):
+        from ocr_review_design import apply_page
+        apply_page(self)
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if self.property('commonOCRDesign'):
+            from ocr_review_design import fit_page
+            fit_page(self)
 
     def expose_legacy_controls(self, controller):
         """Compatibility bridge for existing controllers/tests, not another UI copy."""

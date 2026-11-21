@@ -19,7 +19,10 @@ def qapp():
     from PySide6.QtWidgets import QApplication
     application=QApplication.instance() or QApplication([])
     application.setQuitOnLastWindowClosed(False)
-    return application
+    yield application
+    # Release the suite's synthetic QMimeData while Qt and Python are alive.
+    # Clipboard assertions happen inside tests, before this teardown boundary.
+    application.clipboard().clear();application.processEvents()
 
 
 def wait(qapp,predicate,timeout=40):

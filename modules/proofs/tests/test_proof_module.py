@@ -219,7 +219,10 @@ def test_attachment_queues_ocr_original_view_no_legacy_window(qapp,store,tmp_pat
 def test_main_count_click_filter_highlight_and_reopen_state(qapp,store,tmp_path):
     from shipping_ui import ShippingWorkspace
     from PySide6.QtCore import QDate
-    record,identifier=attached(store,document(tmp_path));ready(store,record,identifier)
+    record,identifier=attached(store,document(tmp_path))
+    # Current daily lists use a confirmed schedule, not request receipt alone.
+    record.loading_date='2026-11-10';record=store.save(record)
+    ready(store,record,identifier)
     delivery_storage.set_completed(store,record,True,0);proof_storage.set_pallet(store,record,'no',0)
     workspace=ShippingWorkspace(store);workspace.show();workspace.day.setDate(QDate(2026,11,10));workspace.refresh()
     try:
@@ -236,7 +239,11 @@ def test_main_count_click_filter_highlight_and_reopen_state(qapp,store,tmp_path)
         workspace.proof_queue_button.click();assert workspace.inquiry.proof_only.isChecked()
         qapp.processEvents()
         assert len(workspace.rows)==1 and workspace.rows[0]['id']==record.id
-        assert workspace.detail.isVisible() and workspace.detail.proof_attention.isVisible()
+        assert workspace.detail.isVisible()
+        # In the approved compact layout, evidence warnings belong to the
+        # separately selectable work pane rather than the detail pane.
+        workspace.workbench.choose(1);qapp.processEvents()
+        assert workspace.detail.proof_attention.isVisible()
         data=proof_review.read(store,record.id,identifier)
         proof_review.confirm(store,record,identifier,expected=data['expected_key'],run=data['run_id'],revision=data['file_revision'])
         workspace.refresh();assert workspace.proof_queue_button.text()=='증빙 확인 필요 0건' and not workspace.rows

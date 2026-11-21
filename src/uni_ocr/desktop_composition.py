@@ -118,6 +118,7 @@ class DesktopComposition:
     def ocr_page(self):
         if self.mode == 'menu':
             self.ocr.ocr_page.apply_workspace_theme(self.host.workspace_theme)
+            self.ocr.ocr_page.apply_common_design()
         return Page(self.ocr.ocr_page, self.ocr.may_leave)
 
     def shipping_page(self):
@@ -148,6 +149,7 @@ class DesktopComposition:
             try:
                 page = JournalPage(store)
                 page.apply_workspace_theme(self.host.workspace_theme)
+                page.apply_common_design()
             except Exception:
                 store.close()
                 raise
@@ -168,6 +170,7 @@ class DesktopComposition:
             try:
                 page = CalendarPage(store)
                 page.apply_workspace_theme(self.host.workspace_theme)
+                page.apply_common_design()
             except Exception:
                 store.close()
                 raise

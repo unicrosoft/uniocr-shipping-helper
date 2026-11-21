@@ -46,6 +46,8 @@ class ShipmentCardDelegate(QStyledItemDelegate):
     def sizeHint(self, option, index):
         row=index.data(Qt.ItemDataRole.UserRole+1) or {}
         warning=row.get('proof_status',{}).get('warning',False)
+        if self.property('highVisibility'):
+            return QSize(0,(168 if self.search else 112)+(28 if warning else 0)+(28 if not self.search and row.get('delivery_scope_caption') else 0))
         return QSize(0, (108 if self.search else self.HEIGHT)+(20 if warning else 0)+(18 if not self.search and row.get('delivery_scope_caption') else 0))
 
     def paint(self, painter, option, index):
@@ -82,6 +84,10 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         state,kind=(STATUSES[row['status']],row['status']) if self.search else card_status(row)
         if warning:state,kind='증빙 확인 필요','attention'
         elif complete:state,kind='업무 완료','completed'
+        if self.property('highVisibility'):
+            from shipping_design_cards import paint_card
+            paint_card(painter,option,self,row,title,state,kind,selected,warning,complete)
+            painter.restore();return
         badge_width=painter.fontMetrics().horizontalAdvance(state)+16
         painter.drawText(x, y+16, painter.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, max(30,width-badge_width-8)))
         badge = QRectF(rect.right()-badge_width-10, rect.top()+7, badge_width, 20)
@@ -96,15 +102,7 @@ class ShipmentCardDelegate(QStyledItemDelegate):
         painter.setFont(font)
         painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, state)
         if self.search:
-            lines = [(row.get('item_names') or '품목 미입력', '#454950'),
-                     ((row['unloading_date'] or row['loading_date'] or row['request_date'] or '일정 미정')
-                      + ' · ' + (row['driver'] or '기사 미정'), '#777b82'),
-                     (('▲ 상세 닫기' if self.expanded_id == row['id'] else '⌄ 상세 보기'), '#777b82')]
-            if row.get('inquiry'):
-                schedule=('방문 '+(row['visit_day'] or '날짜 확인 필요')+' '+row['visit_start'] if is_visit(row) else
-                    '상차 '+(row['loading_day'] or '날짜 확인 필요')+' '+row['loading_time']+' / 하차 '+(row['unloading_day'] or '미정')+' '+(row['arrival_request'] or row['unloading_time']))
-                lines=[(schedule,'#777b82'),(row.get('item_names') or '품목 미입력','#454950'),
-                       (row['confirmation_warning'] or row['inquiry_status'],'#777b82')]
+            lines = self.search_lines(row)
         else:
             caption=card_hints(row)
             preferred_date=min(painter.fontMetrics().horizontalAdvance(card_arrival(row)),int(width*.6))
@@ -129,6 +127,16 @@ class ShipmentCardDelegate(QStyledItemDelegate):
             painter.setPen(QColor(warning_fg))
             painter.drawText(x,y+92,painter.fontMetrics().elidedText(' · '.join(proof['reasons']),Qt.TextElideMode.ElideRight,width))
         painter.restore()
+
+    def search_lines(self,row):
+        lines=[(row.get('item_names') or '품목 미입력','#454950'),
+               ((row['unloading_date'] or row['loading_date'] or row['request_date'] or '일정 미정')+' · '+(row['driver'] or '기사 미정'),'#777b82'),
+               (('▲ 상세 닫기' if self.expanded_id==row['id'] else '⌄ 상세 보기'),'#777b82')]
+        if row.get('inquiry'):
+            schedule=('방문 '+(row['visit_day'] or '날짜 확인 필요')+' '+row['visit_start'] if is_visit(row) else
+                '상차 '+(row['loading_day'] or '날짜 확인 필요')+' '+row['loading_time']+' / 하차 '+(row['unloading_day'] or '미정')+' '+(row['arrival_request'] or row['unloading_time']))
+            lines=[(schedule,'#777b82'),(row.get('item_names') or '품목 미입력','#454950'),(row['confirmation_warning'] or row['inquiry_status'],'#777b82')]
+        return lines
 
 
 class FoldSection(QWidget):
@@ -256,6 +264,7 @@ class DetailHeading(QWidget):
 
 
 class ShipmentDetails(QScrollArea):
+    rendered = Signal()
     task_changed = Signal(str, str, str)  # shipment identity, task identity, desired state
     dispatch_requested = Signal(str)
     dispatch_copy_requested = Signal(str)
@@ -339,6 +348,7 @@ class ShipmentDetails(QScrollArea):
             self.layout.addWidget(label('출고를 선택하면 상세 정보와 업무 체크리스트를 확인할 수 있습니다.', 'muted'))
             self.layout.addStretch()
             self.workbench.compose(None,{},same,opened)
+            self.rendered.emit()
             return
         from ui_layout import ElidingLabel
         title = ElidingLabel(('★ ' if record.urgent else '') + shipment_title({**(summary_context or {}),**vars(record)}))
@@ -567,6 +577,7 @@ class ShipmentDetails(QScrollArea):
         self.workbench.compose(record,summary_context or {},same,opened)
         if same:self.verticalScrollBar().setValue(scroll)
         else:self.verticalScrollBar().setValue(0)
+        self.rendered.emit()
 
     def ensureWidgetVisible(self,widget,xmargin=50,ymargin=50):
         area=self.workbench.reveal(widget)

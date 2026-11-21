@@ -15,6 +15,7 @@ def window(qapp,tmp_path):
     result=selected_window(ShippingWindow(database_path=tmp_path/'synthetic.sqlite3',enable_tray=False))
     result.show();qapp.processEvents()
     result.workspace.day.setDate(QDate(2026,10,29))
+    result.workspace.set_dashboard_filter('dispatch')
     yield result
     if result.thread.isRunning():result.request_exit();pump(qapp,lambda:not result.thread.isRunning())
     qapp.processEvents()
@@ -74,10 +75,10 @@ def test_all_four_matching_dates_do_not_duplicate_rows_or_counts(window,qapp):
 def test_gui_edit_moves_preparation_only_case_and_reset_returns_to_recommended_day(window,qapp):
     record=morning(window);w=window.workspace
     edit_plan(window,lambda dialog:manual(dialog))
-    assert not w.rows and w.total_card.value.text()=='0' and '밖으로 이동' in w.notice.text() and '2026-10-29' in w.notice.text()
+    assert not w.rows and w.total_card.value.text()=='0' and '준비 필터에서 제외' in w.notice.text() and '2026-10-29' in w.notice.text()
     w.day.setDate(QDate(2026,10,27));assert w.current.id==record.id and '직접 지정 14:30' in w.daily_list.item(0).text()
     edit_plan(window,lambda dialog:dialog.mode.setCurrentIndex(dialog.mode.findData('suggested')))
-    assert not w.rows and '밖으로 이동' in w.notice.text() and '2026-10-27' in w.notice.text()
+    assert not w.rows and '준비 필터에서 제외' in w.notice.text() and '2026-10-27' in w.notice.text()
     w.day.setDate(QDate(2026,10,29));assert w.current.id==record.id and '권장 시각 확인 필요' in w.daily_list.item(0).text()
     assert len(window.store.dispatch_history(record.id))==2
 
@@ -110,7 +111,9 @@ def test_closed_case_leaves_preparation_day_but_keeps_original_date_history(wind
     record.status=status;record.cancel_reason='합성 취소' if status=='cancelled' else ''
     closed=window.store.save(synthetic_company(record));window.workspace.refresh();w=window.workspace
     assert not w.rows and w.total_card.value.text()=='0'
-    w.day.setDate(QDate(2026,10,26));assert w.current.id==record.id and w.total_card.value.text()=='1'
+    w.set_dashboard_filter('all');w.day.setDate(QDate(2026,10,26))
+    assert not w.rows  # The request day alone is not a scheduled loading day.
+    w.day.setDate(QDate(2026,10,30));assert w.current.id==record.id and w.total_card.value.text()=='1'
     assert w.active_card.value.text()=='0' and w.pending_card.value.text()=='0' and window.store.get(record.id)==closed
 
 

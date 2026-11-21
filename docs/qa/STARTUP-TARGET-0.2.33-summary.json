@@ -1,0 +1,338 @@
+{
+  "version": "0.2.33",
+  "shipping_version_unchanged": "3.54",
+  "date": "2026-11-18",
+  "release": "releases/Workdori-0.2.33-startup-target-20261118",
+  "exe": "업무돌이-0.2.33.exe",
+  "sha256": "7463f29267654f170b22a65bdaf9403a16b9576f93e184e1a4b9bc924d9153e9",
+  "approved_behavior": "replace the shared logon executable only on settings Save; never on opening the app or Cancel",
+  "product_changes": [
+    "show current and next startup executables",
+    "allow startup Save with unchanged unavailable capture shortcut; preserve failure notice",
+    "continue blocking new unavailable shortcuts"
+  ],
+  "schemas_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "business_database_used": false,
+  "business_originals_used": false,
+  "personal_settings_modified": false,
+  "actual_Run_key_modified": false,
+  "source_native": {
+    "source": true,
+    "results": [
+      {
+        "scale": 1,
+        "phase": "create",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 12,
+        "errors": [],
+        "geometry": {
+          "dpr": 1.0,
+          "dialog": [
+            520,
+            341
+          ],
+          "available": [
+            1920,
+            1032
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 1,
+        "phase": "reopen",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 9,
+        "errors": [],
+        "geometry": {
+          "dpr": 1.0,
+          "dialog": [
+            520,
+            341
+          ],
+          "available": [
+            1920,
+            1032
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 2,
+        "phase": "create",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 12,
+        "errors": [],
+        "geometry": {
+          "dpr": 2.0,
+          "dialog": [
+            520,
+            348
+          ],
+          "available": [
+            960,
+            516
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 2,
+        "phase": "reopen",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 9,
+        "errors": [],
+        "geometry": {
+          "dpr": 2.0,
+          "dialog": [
+            520,
+            348
+          ],
+          "available": [
+            960,
+            516
+          ]
+        },
+        "native_messages": []
+      }
+    ],
+    "business_database_used": false,
+    "real_Run_key_written": false,
+    "physical_reboot_tested": false,
+    "frozen_expected": false,
+    "all_functional_runs_passed": true,
+    "native_messages_observed": false
+  },
+  "exe_native": {
+    "source": false,
+    "results": [
+      {
+        "scale": 1,
+        "phase": "create",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 12,
+        "errors": [],
+        "geometry": {
+          "dpr": 1.0,
+          "dialog": [
+            520,
+            341
+          ],
+          "available": [
+            1920,
+            1032
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 1,
+        "phase": "reopen",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 9,
+        "errors": [],
+        "geometry": {
+          "dpr": 1.0,
+          "dialog": [
+            520,
+            341
+          ],
+          "available": [
+            1920,
+            1032
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 2,
+        "phase": "create",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 12,
+        "errors": [],
+        "geometry": {
+          "dpr": 2.0,
+          "dialog": [
+            520,
+            348
+          ],
+          "available": [
+            960,
+            516
+          ]
+        },
+        "native_messages": []
+      },
+      {
+        "scale": 2,
+        "phase": "reopen",
+        "status": "executed",
+        "exit_code": 0,
+        "report_present": true,
+        "functional_passed": true,
+        "checks": 9,
+        "errors": [],
+        "geometry": {
+          "dpr": 2.0,
+          "dialog": [
+            520,
+            348
+          ],
+          "available": [
+            960,
+            516
+          ]
+        },
+        "native_messages": []
+      }
+    ],
+    "business_database_used": false,
+    "real_Run_key_written": false,
+    "physical_reboot_tested": false,
+    "frozen_expected": true,
+    "all_functional_runs_passed": true,
+    "exe_sha256": "7463f29267654f170b22a65bdaf9403a16b9576f93e184e1a4b9bc924d9153e9",
+    "native_messages_observed": false
+  },
+  "test_registry_cleanup": {
+    "real_slots_present": {
+      "UniOCR": false,
+      "Workdori": false,
+      "업무돌이": false,
+      "ShippingHelper": false
+    },
+    "owned_leaves": [
+      {
+        "case": "verification/startup-target-source-fixed-20261118/scale-1",
+        "remains": false
+      },
+      {
+        "case": "verification/startup-target-source-fixed-20261118/scale-2",
+        "remains": false
+      },
+      {
+        "case": "verification/startup-target-exe-fixed-20261118/scale-1",
+        "remains": false
+      },
+      {
+        "case": "verification/startup-target-exe-fixed-20261118/scale-2",
+        "remains": false
+      }
+    ]
+  },
+  "regressions": {
+    "new_controlled_100": {
+      "passed": 5
+    },
+    "new_controlled_200": {
+      "passed": 5
+    },
+    "runtime_including_new": {
+      "passed": 30,
+      "skipped_native_capture": 1
+    },
+    "legacy_startup_with_Windows_access": {
+      "passed": 17,
+      "deselected": 4
+    },
+    "legacy_hotkey_settings_with_Windows_access": {
+      "passed": 35
+    },
+    "desktop_adapters": {
+      "passed": 12
+    }
+  },
+  "earlier_failures": [
+    {
+      "kind": "prepatch controlled reproduction",
+      "failed": 4,
+      "passed": 1
+    },
+    {
+      "kind": "restricted desktop API environment",
+      "failed": 5,
+      "passed": 12,
+      "repeat": "17 passed with Windows access; unchanged code/tests"
+    },
+    {
+      "kind": "new QA probe syntax error before build",
+      "create_failed": 2,
+      "reopen_not_run": 2,
+      "corrected_before_build": true
+    },
+    {
+      "kind": "external EXE driver SystemRoot case handling",
+      "before_EXE_launch": true,
+      "corrected_in_external_test_script": true
+    }
+  ],
+  "normal_startup_entry": {
+    "exit_code": 0,
+    "ordinary_entry": true,
+    "startup": true,
+    "closure_confirmation": "user closed the owned trial window; child process exit code 0 observed"
+  },
+  "normal_startup_window_title_observed": "업무돌이 · 로컬 업무",
+  "normal_startup_screenshot_inspection": false,
+  "computer_use_issue": "state capture twice failed with unknown or expired node_repl continuation; window inventory succeeded; user closed trial window and process exit code 0 was observed",
+  "source_files_changed_after_build": [
+    "scripts/verify_startup_target.py"
+  ],
+  "product_sources_match_build": true,
+  "previous_032_ZIP_unchanged": true,
+  "sqlite_checks": [
+    {
+      "path": "verification/startup-target-exe-fixed-20261118/scale-1/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ]
+    },
+    {
+      "path": "verification/startup-target-exe-fixed-20261118/scale-2/shipping.sqlite3",
+      "format": 7,
+      "integrity": [
+        "ok"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "native_stdout_exception_messages_observed": false,
+    "all_RPC_exceptions_instrumented": false,
+    "RPC_root_cause_resolved": false
+  },
+  "unverified": [
+    "physical reboot or Windows logon",
+    "other physical PC",
+    "company startup policies",
+    "physical mixed DPI and real IME",
+    "full capture/tray/time-dependent startup tests excluded",
+    "long-duration use",
+    "historical RPC/restore root causes and additional legacy regressions"
+  ]
+}

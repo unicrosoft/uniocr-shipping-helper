@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-21",
+  "stage": "4 - actual calendar common design",
+  "scope": "source module application only",
+  "changed_sources": [
+    "modules/runtime/tests/test_calendar.py",
+    "modules/runtime/tests/test_unified_presentation.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/work_calendar/color_picker.py",
+    "src/uni_ocr/work_calendar/density.py",
+    "src/uni_ocr/work_calendar/detail.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_calendar/page.py",
+    "src/uni_ocr/work_calendar/probe.py",
+    "src/uni_ocr/work_calendar/views.py"
+  ],
+  "new_sources": [
+    "modules/calendar/tests/test_common_design.py",
+    "src/uni_ocr/work_calendar/design.py",
+    "src/uni_ocr/work_calendar/design_views.py"
+  ],
+  "removed_sources": [],
+  "source_files_checked": 592,
+  "storage_rules_schema_color_definition_hashes_unchanged": true,
+  "existing_page_business_methods_and_editor_save_asts_unchanged": true,
+  "prototype_text_files_unchanged": 255,
+  "existing_release_exes_unchanged": 2,
+  "schemas_unchanged": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "actual_business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "final_module_offscreen": {
+    "exit_code": 0,
+    "scope": "modules/calendar/tests only",
+    "platform": "offscreen",
+    "real_business_data_used": false,
+    "tests": 144,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_module_windows": {
+    "exit_code": 0,
+    "scope": "modules/calendar/tests only",
+    "platform": "windows",
+    "real_business_data_used": false,
+    "tests": 144,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "calendar_boundary": {
+    "exit_code": 0,
+    "scope": "calendar assembly boundary only",
+    "platform": "offscreen",
+    "real_business_data_used": false,
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "boundary_unrelated_deselected": 22,
+  "source_gui_lifecycle": [
+    {
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 25,
+      "errors": []
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "errors": []
+    }
+  ],
+  "source_gui_metadata": {
+    "platform": "windows",
+    "scale": "1",
+    "client_pixels": [
+      1920,
+      1009
+    ],
+    "screen_pixels": [
+      1920,
+      1080
+    ],
+    "device_pixel_ratio": 1.0,
+    "db_sha256": "a4bac42ef15ef315c4bbe705191762864219cc0b1720ac807d9310523e84ae41"
+  },
+  "layouts": {
+    "wide_ratio_finding": {
+      "name": "actual month list detail 60 40",
+      "status": "pass",
+      "reason": "Original strict 57%-63% bounds; no DPI-dependent tolerance.",
+      "ratio": 0.5997286295793759,
+      "legal_first_range": [
+        160,
+        599
+      ],
+      "strict_ratio_first_range": [
+        421,
+        464
+      ]
+    },
+    "small_ratio_finding": {
+      "name": "actual month list detail 60 40",
+      "status": "not_applicable",
+      "reason": "Compact layout has side-by-side panes; vertical 60:40 does not apply."
+    },
+    "small_calendar_requires_internal_vertical_scroll": true,
+    "week_always_seven_horizontal_columns": true
+  },
+  "preserved": [
+    "Recurrence/phase/clamp rules",
+    "Per-occurrence completions and timestamps",
+    "Past version/color history",
+    "All seven pastel values",
+    "Unsaved-input guards",
+    "Explicit save/delete",
+    "Display selection independent from completion"
+  ],
+  "display_changes": [
+    "Common high-visibility light only for opted-in actual page",
+    "Pretendard/Lucide reused",
+    "18px main/16px helper/48px controls",
+    "Flexible detail width and responsive minimum sizes",
+    "Same existing theme-triggered requery contract"
+  ],
+  "initial_ui_findings": [
+    "Legacy large-to-small path kept 916px width; first common prototype 940x597; common-only fix verified 640x480",
+    "Two intermediate font-boundary data-generation failures (StopIteration) retained; identical i widths and overly long Korean prefix. Final mixed Latin and Korean boundary cases passed; no assertions removed.",
+    "Regular and Semibold wrapping reserve common row height; no geometry shift",
+    "No existing tests removed or relaxed",
+    "No final suite test failures"
+  ],
+  "full_integration_executed": false,
+  "full_core_suite_executed": false,
+  "whole_library_tests_executed": false,
+  "new_exe_built": false,
+  "release_version_bumped": false,
+  "new_zip": false,
+  "git_commit_or_push": false,
+  "not_verified": [
+    "Different PC",
+    "Python-uninstalled clean PC",
+    "Manual IME input",
+    "Long production workload",
+    "Qt 125/150/200 percent",
+    "New integrated EXE"
+  ],
+  "report": "docs/UI-CONNECTION-STEP4-CALENDAR.md",
+  "screenshots": "output/qa/calendar-design-step4-20261121/lifecycle-065629",
+  "final_run_folders": {
+    "windows": "tests-065531-462577",
+    "offscreen": "tests-065542-135175",
+    "boundary": "tests-065638-569611",
+    "lifecycle": "lifecycle-065629"
+  },
+  "new_common_design_test_cases": 28
+}

@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-20",
+  "stage": "1 - stability investigation only",
+  "workdori_version": "0.2.35",
+  "shipping_version": "3.54",
+  "schemas": {
+    "shipping": 7,
+    "journal": 1,
+    "calendar": 2
+  },
+  "actual_business_data_used": false,
+  "source_core_suite": {
+    "path": "src/uni_ocr/tests",
+    "tests": 1830,
+    "passed": 1830,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "seconds": 479.35,
+    "platform": "windows",
+    "qt_scale": 1,
+    "extra_hotkey_trace": false,
+    "source_unchanged": true
+  },
+  "original128": {
+    "all_same_nodes_preserved": true,
+    "final_passed": 128,
+    "categories": {
+      "Windows 실행만으로 비재현": 48,
+      "네이티브 화면 마커": 1,
+      "현재 조회·화면 경로와 합성 자료": 78,
+      "검사기 시험 등록키 보호": 1
+    }
+  },
+  "intermediate_results": [
+    {
+      "scope": "first Windows baseline128",
+      "passed": 48,
+      "failed": 80
+    },
+    {
+      "scope": "first adjusted baseline128",
+      "passed": 120,
+      "failed": 8
+    },
+    {
+      "scope": "overlapping native runs",
+      "valid_for_product_verdict": false,
+      "overlap_seconds": 95.975233
+    },
+    {
+      "scope": "first full core",
+      "passed": 1827,
+      "failed": 3,
+      "reason": "hidden task-menu test paths"
+    },
+    {
+      "scope": "task menu paths after fix",
+      "passed": 31,
+      "failed": 0
+    }
+  ],
+  "frozen_probes": [
+    {
+      "name": "workspace",
+      "checks": 114,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true
+    },
+    {
+      "name": "jl-review",
+      "checks": 29,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true
+    }
+  ],
+  "closing_reopen": {
+    "old_0234": {
+      "processes": 5,
+      "checks_each": 33,
+      "all_passed": true,
+      "raw_db_sha_unchanged": true
+    },
+    "new_0235": {
+      "processes": 5,
+      "checks_each": 33,
+      "all_passed": true,
+      "raw_db_sha_unchanged": true,
+      "all_thread_checkpoints_each": 3
+    },
+    "initial_rpc_trigger_resolved": false,
+    "precise_private_symbol_confirmed": false,
+    "narrowing": "Faulting python312.dll RVA and File/line/in references support a stack-diagnostic code path; initial RPC origin remains unknown."
+  },
+  "preservation": {
+    "models_unchanged": true,
+    "design_resources_unchanged": true,
+    "storage_rules_unchanged": true,
+    "old_releases_overwritten": false,
+    "actual_Run_key_written": false,
+    "owned_test_registry_keys_remaining": 0,
+    "new_exe_processes_remaining": 0
+  },
+  "artifact": {
+    "exe": "releases\\Workdori-0.2.35-stability-step1\\업무돌이-0.2.35.exe",
+    "bytes": 179408365,
+    "sha256": "f81961b48f159c1369c269cf36c9853d3e1d76f4351c253af22ec1cf6065117d",
+    "build_source_matches_current": true,
+    "changed_existing_sources": 19,
+    "new_sources": 1,
+    "deleted_sources": 0,
+    "db_or_personal_ini_bundled": false
+  },
+  "screenshots": {
+    "shipping": "output/qa/stability-step1-20261120/exe-222640/workspace/probe/shipping-maximized.png",
+    "shipping_client_pixels": [
+      1920,
+      1010
+    ],
+    "jl": "output/qa/stability-step1-20261120/exe-222640/jl-review/probe/request-1100.png"
+  },
+  "not_verified": [
+    "Different PC",
+    "Python-uninstalled clean PC",
+    "Real business DB compatibility using actual data",
+    "Long-running production workload",
+    "Fresh per-DPI manual review",
+    "Ordinary trial CMD launch and manual X close this step"
+  ],
+  "deferred": [
+    "Step 2 UI function connection inventory",
+    "New UI business feature connections",
+    "Git commit/push",
+    "ZIP packaging"
+  ]
+}

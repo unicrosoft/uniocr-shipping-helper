@@ -91,6 +91,7 @@ class CalendarDensity(QObject):
         p.month_detail.set_compact(compact)
         p.status.setVisible(not compact)
         self.footer.setVisible(compact)
+        if p.property('commonCalendarDesign'):p._calendar_common_header_state=None
         p.update_style()
         self.sync_status()
         # Moving the same widgets never recreates the date editor or its input.
@@ -136,6 +137,10 @@ class CalendarDensity(QObject):
         box.setText(p.empty.text()+'\n\n'+p.status.text())
         box.setPalette(p.theme.palette())
         box.setStyleSheet(p.theme.dialog_style())
+        if p.property('commonCalendarDesign'):
+            from uni_ui.design import apply_design
+            box.setProperty('uniDesignDialogRoot',True);box.setStyleSheet('');apply_design(box)
+            box.setStyleSheet(box.styleSheet()+'\nQMessageBox QLabel {font-size:20px;} QMessageBox QPushButton {min-height:30px;}')
         box.exec()
 
     def style(self):

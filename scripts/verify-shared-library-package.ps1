@@ -1,7 +1,13 @@
-param([Parameter(Mandatory=$true)][string]$Bundle)
+param([Parameter(Mandatory=$true)][string]$Bundle,[string]$UIVersion='')
 . (Join-Path $PSScriptRoot 'common.ps1')
 $python = Get-ProjectPython
 $bundleRoot = (Resolve-Path -LiteralPath $Bundle).Path
+if(-not $UIVersion) {
+    $uiWheels=@(Get-ChildItem -LiteralPath (Join-Path $bundleRoot 'wheelhouse') -Filter 'uni_ui_local-*-py3-none-any.whl' -File)
+    if($uiWheels.Count -ne 1 -or $uiWheels[0].Name -notmatch '^uni_ui_local-([0-9]+\.[0-9]+\.[0-9]+)-py3-none-any.whl$') { throw 'Choose exactly one UI wheel, or pass UIVersion explicitly.' }
+    $UIVersion=$Matches[1]
+}
+if($UIVersion -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid UI version.' }
 $run = New-VerificationRun 'shared-library-package'
 $clean = Join-Path $ProjectRoot ('.local/shared-library-package/' + $run.Id)
 New-Item -ItemType Directory -Path $clean | Out-Null
@@ -16,7 +22,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Clean environment creation failed.' }
     $isolated = Join-Path $clean 'venv/Scripts/python.exe'
     & $isolated -m pip install --disable-pip-version-check --no-index --no-cache-dir `
-        --find-links (Join-Path $bundleRoot 'wheelhouse') 'uni-ui-local==0.1.0' 'uni-desktop-local==0.1.0' 'pytest==9.1.1'
+        --find-links (Join-Path $bundleRoot 'wheelhouse') ('uni-ui-local=='+$UIVersion) 'uni-desktop-local==0.1.0' 'pytest==9.1.1'
     if ($LASTEXITCODE -ne 0) { throw 'Offline shared library installation failed.' }
     & $isolated -m pip check
     if ($LASTEXITCODE -ne 0) { throw 'Installed dependencies are inconsistent.' }

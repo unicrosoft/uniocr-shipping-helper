@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QHBoxLayout, 
 from backup_ui import BackupSettings
 from daily_backup import DailyBackups, BackupError, Cancelled
 from hotkey_settings import SettingsError
-from work_calendar.editor import ask
+from settings_backup_design import ask
 from ui_layout import FlowLayout
 from .format import targets, ROLES
 from .service import WorkspaceBackups
@@ -165,7 +165,10 @@ class CommonBackups(QObject):
             self.capture_dialog.setWindowTitle('전체 백업 준비');self.capture_dialog.setWindowModality(Qt.WindowModality.ApplicationModal)
             self.capture_dialog.setMinimumDuration(0);self.capture_dialog.canceled.connect(self.stop.set)
             self.capture_dialog.setPalette(self.composition.host.workspace_theme.palette())
-            self.capture_dialog.setStyleSheet(self.composition.host.workspace_theme.dialog_style());self.capture_dialog.show()
+            self.capture_dialog.setStyleSheet(self.composition.host.workspace_theme.dialog_style())
+            from settings_backup_design import apply_progress_design
+            apply_progress_design(self.capture_dialog)
+            self.capture_dialog.show()
             worker.fresh_settings=self.settings.snapshot()
         except Exception:
             self.stop.set()
@@ -272,6 +275,8 @@ class CommonDialog(QDialog):
         self.retry.clicked.connect(lambda:controller.start());self.refresh.clicked.connect(lambda:controller.start(scan=True))
         self.recovery.clicked.connect(lambda:controller.start(kind='recovery'));self.restore.clicked.connect(self.restore_selected)
         self.list.itemSelectionChanged.connect(self.render);self.close_button.clicked.connect(self.reject);controller.changed.connect(self.render)
+        from settings_backup_design import apply_backup_design
+        apply_backup_design(self)
         self.render()
 
     def dirty(self):
@@ -341,6 +346,8 @@ class CommonDialog(QDialog):
         self.verify.setEnabled(not c.busy and bool(point))
         for w in (self.path,self.days,self.save,self.browse,self.manual,self.refresh,self.retry,self.recovery,self.open_archive):w.setEnabled(not c.busy)
         self.message.setText(c.status)
+        from settings_backup_design import paint_backup_states
+        paint_backup_states(self)
 
     def resizeEvent(self,event):
         super().resizeEvent(event)

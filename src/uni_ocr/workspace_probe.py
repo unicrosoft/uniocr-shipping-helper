@@ -46,6 +46,15 @@ def run(app, output):
         report['checks'].append(dict(name=name, passed=bool(ok)))
         if not ok: raise AssertionError(name)
 
+    def text_contrast(widget):
+        def luminance(color):
+            channels=[color.redF(),color.greenF(),color.blueF()]
+            values=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in channels]
+            return sum(v*w for v,w in zip(values,(.2126,.7152,.0722)))
+        palette=widget.palette()
+        low,high=sorted(luminance(palette.color(role)) for role in (QPalette.ColorRole.Text,QPalette.ColorRole.Base))
+        return (high+.05)/(low+.05)
+
     def wait(predicate, name='operation', seconds=60):
         end = time.monotonic()+seconds
         while time.monotonic() < end:
@@ -188,7 +197,11 @@ def run(app, output):
                 shot(host,'ocr-light')
                 host.menu.select('shipping');shot(host,'shipping-light')
                 host.theme_choice.setCurrentIndex(0)
-                check(ocr.preview.palette().color(QPalette.ColorRole.Text).lightness()>128,'dark OCR preview uses readable foreground')
+                from uni_ui.design import COLORS
+                check(bool(ocr.ocr_page.property('commonOCRDesign')) and
+                      ocr.preview.palette().color(QPalette.ColorRole.Text).name().lower()==COLORS['text'].lower() and
+                      ocr.preview.font().pixelSize()==18 and text_contrast(ocr.preview)>=4.5,
+                      'approved common-light OCR preview retains 18px foreground and contrast after dark host selection')
                 host.menu.select('ocr')
                 ocr.open_settings();settle()
                 ocr.shortcut_editor.setKeySequence(QKeySequence('Ctrl+F3'))
@@ -205,9 +218,18 @@ def run(app, output):
                 check((tuple(ocr.view.words),set(ocr.view.selected),ocr.view.transform())==pdf,'PDF page and selection persist across tabs')
                 host.menu.select('shipping');host.showMaximized();settle();shot(host,'shipping-maximized')
                 check(host.isMaximized(),'real maximize state')
+                check(all(w.dashboard.rect().contains(card.geometry()) and
+                          all(label.height()>=label.sizeHint().height() for label in (card.caption,card.value,card.hint) if label.isVisible())
+                          for card in w.dashboard.cards.values()),'maximized dashboard captions counts and delivery hint remain unclipped after theme repolish')
                 host.showNormal();host.resize(640,480);settle()
                 check(host.width()==640 and host.height()==480,'640x480 minimum remains usable')
-                check(all(host.menu.navigation.rect().contains(host.menu.navigation.tabRect(i)) for i in range(len(host.menu.specs))),'all tabs remain visible in narrow window')
+                for i,spec in enumerate(host.menu.specs):
+                    QTest.mouseClick(host.menu.compact_button,Qt.MouseButton.LeftButton);settle()
+                    menu=host.menu.compact_menu;action=host.menu.compact_actions[spec.key]
+                    check(menu.isVisible() and menu.rect().contains(menu.actionGeometry(action)),'compact menu action reachable '+spec.key)
+                    QTest.mouseClick(menu,Qt.MouseButton.LeftButton,pos=menu.actionGeometry(action).center());settle()
+                    check(host.menu.current_key==spec.key,'compact menu actual click selects '+spec.key)
+                host.menu.select('shipping')
                 check(host.rect().contains(host.footer.geometry()),'footer remains visible in narrow window')
                 shot(host,'shipping-narrow')
                 host.menu.select('ocr');settle();shot(host,'ocr-narrow')
@@ -238,9 +260,15 @@ def run(app, output):
                     for name,create in dialogs:
                         dialog=create();dialog.show();settle()
                         try:
-                            check(dialog.property('workspacePresentationTheme')==theme_name,'owned '+name+' uses '+theme_name)
                             if name=='editor':
-                                check(dialog.request_date.known.palette().color(QPalette.ColorRole.WindowText).name().lower()==host.workspace_theme.text.lower(),'editor checkbox readable '+theme_name)
+                                check(bool(dialog.property('uniDesignDialogRoot')),'editor keeps explicit high-visibility design')
+                            else:
+                                check(bool(dialog.property('commonAuxDesign')) and
+                                      dialog.palette().color(QPalette.ColorRole.Window).name().lower()==COLORS['canvas'].lower(),
+                                      'owned '+name+' keeps explicit common-light surface in '+theme_name)
+                            if name=='editor':
+                                from uni_ui.design import COLORS
+                                check(dialog.request_date.known.palette().color(QPalette.ColorRole.WindowText).name().lower()==COLORS['text'].lower(),'editor checkbox readable high-visibility light in '+theme_name)
                             shot(dialog,'unified-'+name+'-'+theme_name)
                         finally:dialog.reject();dialog.deleteLater();settle()
                 check(journal.store.connection.serialize()==journal_before,'presentation never saves journal drafts')

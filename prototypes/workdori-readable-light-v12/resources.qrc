@@ -1,0 +1,41 @@
+<RCC>
+  <qresource prefix="/workdori-v12">
+    <file alias="fonts/Pretendard-Bold.ttf">assets/fonts/Pretendard-Bold.ttf</file>
+    <file alias="fonts/Pretendard-Regular.ttf">assets/fonts/Pretendard-Regular.ttf</file>
+    <file alias="fonts/Pretendard-SemiBold.ttf">assets/fonts/Pretendard-SemiBold.ttf</file>
+    <file alias="lucide/arrow-left.svg">assets/lucide/arrow-left.svg</file>
+    <file alias="lucide/arrow-right.svg">assets/lucide/arrow-right.svg</file>
+    <file alias="lucide/calendar-days.svg">assets/lucide/calendar-days.svg</file>
+    <file alias="lucide/check.svg">assets/lucide/check.svg</file>
+    <file alias="lucide/chevron-down.svg">assets/lucide/chevron-down.svg</file>
+    <file alias="lucide/chevron-left.svg">assets/lucide/chevron-left.svg</file>
+    <file alias="lucide/chevron-right.svg">assets/lucide/chevron-right.svg</file>
+    <file alias="lucide/circle-check.svg">assets/lucide/circle-check.svg</file>
+    <file alias="lucide/circle-help.svg">assets/lucide/circle-help.svg</file>
+    <file alias="lucide/clipboard-check.svg">assets/lucide/clipboard-check.svg</file>
+    <file alias="lucide/database.svg">assets/lucide/database.svg</file>
+    <file alias="lucide/eye.svg">assets/lucide/eye.svg</file>
+    <file alias="lucide/file-text.svg">assets/lucide/file-text.svg</file>
+    <file alias="lucide/history.svg">assets/lucide/history.svg</file>
+    <file alias="lucide/house.svg">assets/lucide/house.svg</file>
+    <file alias="lucide/info.svg">assets/lucide/info.svg</file>
+    <file alias="lucide/list-filter.svg">assets/lucide/list-filter.svg</file>
+    <file alias="lucide/package.svg">assets/lucide/package.svg</file>
+    <file alias="lucide/pencil.svg">assets/lucide/pencil.svg</file>
+    <file alias="lucide/plus.svg">assets/lucide/plus.svg</file>
+    <file alias="lucide/receipt-text.svg">assets/lucide/receipt-text.svg</file>
+    <file alias="lucide/rotate-ccw.svg">assets/lucide/rotate-ccw.svg</file>
+    <file alias="lucide/save.svg">assets/lucide/save.svg</file>
+    <file alias="lucide/scan-line.svg">assets/lucide/scan-line.svg</file>
+    <file alias="lucide/search.svg">assets/lucide/search.svg</file>
+    <file alias="lucide/settings.svg">assets/lucide/settings.svg</file>
+    <file alias="lucide/trash-2.svg">assets/lucide/trash-2.svg</file>
+    <file alias="lucide/triangle-alert.svg">assets/lucide/triangle-alert.svg</file>
+    <file alias="lucide/truck.svg">assets/lucide/truck.svg</file>
+    <file alias="lucide/x.svg">assets/lucide/x.svg</file>
+    <file alias="rendered/check.svg">assets/rendered/check.svg</file>
+    <file alias="rendered/chevron-down.svg">assets/rendered/chevron-down.svg</file>
+    <file alias="licenses/Lucide-ISC-and-Feather-MIT.txt">assets/licenses/Lucide-ISC-and-Feather-MIT.txt</file>
+    <file alias="licenses/Pretendard-OFL-1.1.txt">assets/licenses/Pretendard-OFL-1.1.txt</file>
+  </qresource>
+</RCC>

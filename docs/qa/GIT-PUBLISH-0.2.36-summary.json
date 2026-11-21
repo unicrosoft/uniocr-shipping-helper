@@ -1,0 +1,68 @@
+{
+  "scope": "0.2.36 common UI and integration evidence - pre-commit audit",
+  "repository": "unicrosoft/uniocr-shipping-helper",
+  "visibility_verified": "private",
+  "branch": "codex/uniocr-3-phase1",
+  "parent_commit": "f0872703077a36e8afd870ac501fcb786032c616",
+  "reviewed_file_count_before_this_audit_record": 456,
+  "excluded": [
+    "business databases",
+    "original OCR/proof files",
+    "personal settings",
+    "EXE",
+    "ZIP",
+    "OCR model weights",
+    "raw QA logs/captures/crash dumps",
+    "output/",
+    ".local/",
+    "releases/",
+    "verification/"
+  ],
+  "included_binary_source_assets": "Pinned, licensed Pretendard fonts and Lucide/UI resource bundles only; manifest hashes checked",
+  "credentials_scan_flags": 0,
+  "source_preservation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "reject-scope",
+        "passed": true,
+        "exit_code": 1
+      },
+      {
+        "name": "reject-exe",
+        "passed": true,
+        "exit_code": 1
+      },
+      {
+        "name": "preserve-release",
+        "passed": true,
+        "exit_code": 1
+      }
+    ],
+    "original_598_build_source_entries_unchanged": true,
+    "added_qa_only": [
+      "scripts/build_integration_release.py",
+      "scripts/qa_integration.py",
+      "scripts/qa_native_lock.py",
+      "scripts/verify_integration_exe.py"
+    ],
+    "new_exe_built_this_publish": false,
+    "full_regression_repeated_this_publish": false,
+    "actual_business_data_used": false,
+    "portable_auxiliary_smoke": {
+      "passed": 15,
+      "failures": 0,
+      "platform": "offscreen",
+      "evidence": ".local/integration-qa/run-155159-901048/result.json"
+    }
+  },
+  "whitespace_review": {
+    "result": "nonfunctional warnings preserved; not reported as a zero-warning check",
+    "upstream_license_trailing_whitespace_copies": 3,
+    "preexisting_new_file_blank_eof_warnings": 4,
+    "reason": "Preserve exact licensed notices, verified runtime source and approved prototype hashes; no source or asset rewriting for publication."
+  },
+  "test_scope_note": "No new EXE or whole-suite rerun in this publication turn. Existing 1830/141 and later 146/15/frozen16-stage882/normal2 evidence is retained with original timing/limitations.",
+  "known_unresolved": "Earlier RPC origin remains unconfirmed. Other PC/clean PC/high DPI/manual IME/long-term business/actual carrier send and company form remain unverified.",
+  "commit_and_push_result": "Verify local HEAD and remote branch after commit; report actual SHA in final response."
+}

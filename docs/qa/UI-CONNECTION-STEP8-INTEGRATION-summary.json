@@ -1,0 +1,720 @@
+{
+  "date": "2026-11-21",
+  "stage": "8 - full integration and new EXE",
+  "version": "0.2.36",
+  "tests": {
+    "core": {
+      "evidence": "run-145733-375222",
+      "selection": "core",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 1830,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "runtime": {
+      "evidence": "run-150629-960928",
+      "selection": "module:runtime",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "evidence": "run-153716-217210",
+      "selection": "module:calendar",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 146,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "auxiliary": {
+      "evidence": "run-153820-583854",
+      "selection": "auxiliary",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "regression_scope_note": "Core1830 and runtime141 baseline preceded the calendar background-only fix. Final unchanged business methods plus current Windows calendar146/auxiliary15 and all final frozen flows verify the narrow fix. Counts are separate test scopes, not a unique feature count.",
+  "frozen_flows": {
+    "evidence": "exe-flows-153959",
+    "phases": [
+      {
+        "name": "workspace",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 114,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\workspace\\probe\\result.json",
+        "screenshots": [
+          "brand-tray.png",
+          "brand-window.png",
+          "home-dark.png",
+          "ocr-light.png",
+          "ocr-narrow.png",
+          "shipping-dark.png",
+          "shipping-light.png",
+          "shipping-maximized.png",
+          "shipping-narrow.png",
+          "unified-calendar-dark-narrow.png",
+          "unified-calendar-dark.png",
+          "unified-calendar-light-narrow.png",
+          "unified-calendar-light.png",
+          "unified-editor-dark.png",
+          "unified-editor-light.png",
+          "unified-home-dark-narrow.png",
+          "unified-home-dark.png",
+          "unified-home-light-narrow.png",
+          "unified-home-light.png",
+          "unified-jl-dark.png",
+          "unified-jl-light.png",
+          "unified-journal-dark-narrow.png",
+          "unified-journal-dark.png",
+          "unified-journal-light-narrow.png",
+          "unified-journal-light.png",
+          "unified-ocr-dark-narrow.png",
+          "unified-ocr-dark.png",
+          "unified-ocr-light-narrow.png",
+          "unified-ocr-light.png",
+          "unified-proof-review-dark.png",
+          "unified-proof-review-light.png",
+          "unified-proofs-dark.png",
+          "unified-proofs-light.png",
+          "unified-shipping-dark-narrow.png",
+          "unified-shipping-dark.png",
+          "unified-shipping-light-narrow.png",
+          "unified-shipping-light.png"
+        ]
+      },
+      {
+        "name": "jl",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 31,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\jl\\probe\\result.json",
+        "screenshots": [
+          "fare-comparison.png",
+          "input-640.png",
+          "request-1100.png",
+          "request-640.png"
+        ]
+      },
+      {
+        "name": "request",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\request\\probe\\result.json",
+        "screenshots": [
+          "joined-review.png",
+          "table-review.png"
+        ]
+      },
+      {
+        "name": "destination",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 36,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\destination\\probe\\result.json",
+        "screenshots": [
+          "create-dark-destination.png",
+          "create-light-destination.png",
+          "synthetic-request.png"
+        ]
+      },
+      {
+        "name": "destination",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 23,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\destination\\probe\\reopen-result.json",
+        "screenshots": [
+          "create-dark-destination.png",
+          "create-light-destination.png",
+          "reopen-dark-destination.png",
+          "reopen-light-destination.png",
+          "synthetic-request.png"
+        ]
+      },
+      {
+        "name": "proof-queue",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 50,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\proof-queue\\probe\\result.json",
+        "screenshots": [
+          "missing-proof.png",
+          "queue-1100.png",
+          "queue-700.png",
+          "recheck-changed.png",
+          "recheck-current-1100.png",
+          "recheck-current-700.png",
+          "three-reasons.png"
+        ]
+      },
+      {
+        "name": "journal",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 157,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\journal\\probe\\create.json",
+        "screenshots": [
+          "confirmation-delete-dark.png",
+          "confirmation-delete-light.png",
+          "confirmation-discard-dark.png",
+          "confirmation-discard-light.png",
+          "existing-ocr.png",
+          "existing-shipping.png",
+          "layout-dirty-640-dark.png",
+          "layout-dirty-640-light.png",
+          "layout-empty-640-dark.png",
+          "layout-empty-640-light.png",
+          "layout-failure-640-dark.png",
+          "layout-failure-640-light.png",
+          "layout-many-long-dark.png",
+          "layout-many-long-light.png",
+          "notes-dark.png",
+          "notes-light.png",
+          "notes-small.png",
+          "synthetic-ocr.png",
+          "todos-dark.png",
+          "todos-light.png",
+          "todos-small-edit.png"
+        ]
+      },
+      {
+        "name": "journal",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 13,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\journal\\probe\\reopen.json",
+        "screenshots": [
+          "confirmation-delete-dark.png",
+          "confirmation-delete-light.png",
+          "confirmation-discard-dark.png",
+          "confirmation-discard-light.png",
+          "existing-ocr.png",
+          "existing-shipping.png",
+          "layout-dirty-640-dark.png",
+          "layout-dirty-640-light.png",
+          "layout-empty-640-dark.png",
+          "layout-empty-640-light.png",
+          "layout-failure-640-dark.png",
+          "layout-failure-640-light.png",
+          "layout-many-long-dark.png",
+          "layout-many-long-light.png",
+          "notes-dark.png",
+          "notes-light.png",
+          "notes-small.png",
+          "reopen-past-records.png",
+          "synthetic-ocr.png",
+          "todos-dark.png",
+          "todos-light.png",
+          "todos-small-edit.png"
+        ]
+      },
+      {
+        "name": "calendar",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 254,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\calendar\\probe\\create.json",
+        "screenshots": [
+          "approved-dark-day.png",
+          "approved-dark-month-body.png",
+          "approved-dark-month.png",
+          "approved-dark-small-day.png",
+          "approved-dark-small-month.png",
+          "approved-dark-small-week-collapsed.png",
+          "approved-dark-small-week.png",
+          "approved-dark-week-collapsed.png",
+          "approved-dark-week-expanded.png",
+          "approved-date-reset.png",
+          "approved-light-day.png",
+          "approved-light-month-body.png",
+          "approved-light-month.png",
+          "approved-light-small-day.png",
+          "approved-light-small-month.png",
+          "approved-light-small-week-collapsed.png",
+          "approved-light-small-week.png",
+          "approved-light-week-collapsed.png",
+          "approved-light-week-expanded.png",
+          "approved-scroll-after.png",
+          "approved-scroll-before.png",
+          "color-following-edit.png",
+          "dark-day.png",
+          "dark-form.png",
+          "dark-maximized.png",
+          "dark-month.png",
+          "dark-small-day.png",
+          "dark-small-month.png",
+          "dark-small-week.png",
+          "dark-week.png",
+          "density-dark-month.png",
+          "density-light-month.png",
+          "empty-day.png",
+          "light-day.png",
+          "light-form.png",
+          "light-maximized.png",
+          "light-month.png",
+          "light-small-day.png",
+          "light-small-month.png",
+          "light-small-week.png",
+          "light-week.png",
+          "registration.png"
+        ]
+      },
+      {
+        "name": "calendar",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 19,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\calendar\\probe\\reopen.json",
+        "screenshots": [
+          "approved-dark-day.png",
+          "approved-dark-month-body.png",
+          "approved-dark-month.png",
+          "approved-dark-small-day.png",
+          "approved-dark-small-month.png",
+          "approved-dark-small-week-collapsed.png",
+          "approved-dark-small-week.png",
+          "approved-dark-week-collapsed.png",
+          "approved-dark-week-expanded.png",
+          "approved-date-reset.png",
+          "approved-light-day.png",
+          "approved-light-month-body.png",
+          "approved-light-month.png",
+          "approved-light-small-day.png",
+          "approved-light-small-month.png",
+          "approved-light-small-week-collapsed.png",
+          "approved-light-small-week.png",
+          "approved-light-week-collapsed.png",
+          "approved-light-week-expanded.png",
+          "approved-scroll-after.png",
+          "approved-scroll-before.png",
+          "color-following-edit.png",
+          "dark-day.png",
+          "dark-form.png",
+          "dark-maximized.png",
+          "dark-month.png",
+          "dark-small-day.png",
+          "dark-small-month.png",
+          "dark-small-week.png",
+          "dark-week.png",
+          "density-dark-month.png",
+          "density-light-month.png",
+          "empty-day.png",
+          "light-day.png",
+          "light-form.png",
+          "light-maximized.png",
+          "light-month.png",
+          "light-small-day.png",
+          "light-small-month.png",
+          "light-small-week.png",
+          "light-week.png",
+          "registration.png"
+        ]
+      },
+      {
+        "name": "backup",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 33,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\backup\\probe\\create.json",
+        "screenshots": [
+          "damaged.png",
+          "dark-full.png",
+          "dark-small.png",
+          "legacy.png",
+          "light-full.png",
+          "light-small.png",
+          "restore-confirmation-create.png"
+        ]
+      },
+      {
+        "name": "backup",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 12,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\backup\\probe\\reopen.json",
+        "screenshots": [
+          "before-restore-choice.png",
+          "damaged.png",
+          "dark-full.png",
+          "dark-small.png",
+          "legacy.png",
+          "light-full.png",
+          "light-small.png",
+          "restore-confirmation-create.png",
+          "restore-confirmation-reopen.png"
+        ]
+      },
+      {
+        "name": "backup",
+        "phase": "returned",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 5,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\backup\\probe\\returned.json",
+        "screenshots": [
+          "before-restore-choice.png",
+          "damaged.png",
+          "dark-full.png",
+          "dark-small.png",
+          "legacy.png",
+          "light-full.png",
+          "light-small.png",
+          "restore-confirmation-create.png",
+          "restore-confirmation-reopen.png"
+        ]
+      },
+      {
+        "name": "closing",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 32,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\closing\\probe\\create.json",
+        "screenshots": [
+          "create-dark-1200.png",
+          "create-dark-640.png",
+          "create-gosok.png",
+          "create-light-1200.png",
+          "create-light-640.png",
+          "create-pallet-preview.png"
+        ]
+      },
+      {
+        "name": "closing",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 35,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\closing\\probe\\reopen.json",
+        "screenshots": [
+          "create-dark-1200.png",
+          "create-dark-640.png",
+          "create-gosok.png",
+          "create-light-1200.png",
+          "create-light-640.png",
+          "create-pallet-preview.png",
+          "reopen-dark-1200.png",
+          "reopen-dark-640.png",
+          "reopen-gosok.png",
+          "reopen-light-1200.png",
+          "reopen-light-640.png",
+          "reopen-pallet-preview.png"
+        ]
+      },
+      {
+        "name": "module",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 49,
+        "errors": [],
+        "frozen": true,
+        "report": "output\\qa\\ui-connection-step8-20261121\\exe-flows-153959\\module\\probe\\result.json",
+        "screenshots": [
+          "assembled.png",
+          "proof-manager.png",
+          "proof-review.png",
+          "proof-warning.png",
+          "synthetic-proof.png",
+          "synthetic-request.png"
+        ]
+      }
+    ],
+    "check_count": 882
+  },
+  "normal_entry": {
+    "evidence": "normal-154456",
+    "phases": [
+      {
+        "phase": "create",
+        "exit_code": 0,
+        "owned_main_window": "업무돌이 · 로컬 업무",
+        "normal_entry": true,
+        "via_trial_cmd": true,
+        "seed": "closed synthetic EXE workspace copies",
+        "logical_data_unchanged": true,
+        "close": "WM_CLOSE to owned enabled main window; no forced shutdown on success",
+        "close_requests": 2,
+        "formats": {
+          "shipping": 7,
+          "journal": 1,
+          "calendar": 2
+        },
+        "passed": true,
+        "real_business_data_used": false
+      },
+      {
+        "phase": "reopen",
+        "exit_code": 0,
+        "owned_main_window": "업무돌이 · 로컬 업무",
+        "normal_entry": true,
+        "via_trial_cmd": true,
+        "seed": "closed synthetic EXE workspace copies",
+        "logical_data_unchanged": true,
+        "close": "WM_CLOSE to owned enabled main window; no forced shutdown on success",
+        "close_requests": 1,
+        "formats": {
+          "shipping": 7,
+          "journal": 1,
+          "calendar": 2
+        },
+        "passed": true,
+        "real_business_data_used": false
+      }
+    ]
+  },
+  "native_capture": [
+    {
+      "name": "test_menu_capture_cancel_and_native_pixels_keep_shipping_data",
+      "properties": {
+        "qt_platform": "windows",
+        "actual_dpr": "1.0"
+      }
+    }
+  ],
+  "calendar_layout": {
+    "status_counts": {
+      "pass": 22,
+      "fail": 0,
+      "space_constraint": 0,
+      "not_applicable": 2,
+      "not_run": 0
+    },
+    "failures": 0,
+    "all_applicable_passed": true,
+    "scope": "Calendar page geometry only; not a new physical display or whole-EXE certification."
+  },
+  "artifact": {
+    "exe": "releases\\Workdori-0.2.36-common-design-step8-final\\업무돌이-0.2.36.exe",
+    "bytes": 179459793,
+    "sha256": "4f45a226cfb5a502cea0731e31716806c2e1c33009085f5efeabc4a7f2778537",
+    "source_files_checked": 598,
+    "build_source_matches_current": true,
+    "protected_unchanged": {
+      "prototypes": 255,
+      "releases": 2
+    },
+    "models": {
+      "unchanged": true,
+      "files": {
+        "models/ch_pp-ocrv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "models/korean_pp-ocrv5_rec_mobile.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "rapidocr/models/pp-ocrv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "rapidocr/models/pp-ocrv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      }
+    },
+    "design_resources": {
+      "unchanged": true,
+      "files": {
+        "uni_ui/design/resources/third-party-notices.txt": "ca253519e09f59ff7ac3578d27abd319e60bc59c690d3025ac9581c2c426b815",
+        "uni_ui/design/resources/bundle-manifest.json": "31fd9afee1d7845736add8bdc8a58505c276f8354d38def41affa68443684420",
+        "uni_ui/design/resources/design-system.rcc": "0aa1ffbaee77889d5130051d13aac9df8a015801a4eb1c468c2678889b02d011",
+        "uni_ui/design/resources/legacy/check.svg": "4b0e476d28f21c19b62c9cec52ede100a5e15436b0871fd8e6eed5ad5c63e387",
+        "uni_ui/design/resources/legacy/chevron.svg": "431f86cad4b4ba0f04dd8ac0ed2c528c0ebde745e7fe61aac6e7e8c5f49a60b2",
+        "uni_ui/design/resources/licenses/lucide-isc-and-feather-mit.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+        "uni_ui/design/resources/licenses/pretendard-ofl-1.1.txt": "d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04",
+        "uni_ui/design/resources/manifest.json": "59ea173288370d6adcd33c79a834ac261637f10a7d10c569caf5f0dff3b1917a"
+      }
+    },
+    "required_design_modules": [
+      "auxiliary_design",
+      "ocr_review_design",
+      "settings_backup_design",
+      "shipping_design",
+      "work_calendar.design",
+      "work_journal.design"
+    ],
+    "bundled_user_db_ini_zip": [],
+    "conflicting_icu": [],
+    "python_standard_library_zip": true,
+    "real_business_data_accessed": false,
+    "changed_since_step8": [
+      "modules/calendar/tests/test_common_design.py",
+      "modules/runtime/tests/test_auxiliary_design.py",
+      "scripts/build-modules.ps1",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/jl_review_probe.py",
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/module_verification.py",
+      "src/uni_ocr/work_calendar/density_verification.py",
+      "src/uni_ocr/work_calendar/design.py",
+      "src/uni_ocr/work_calendar/ui_verification.py",
+      "src/uni_ocr/workspace_probe.py"
+    ],
+    "added_since_step8": []
+  },
+  "source_audit": {
+    "passed": true,
+    "reviewed_files": 598,
+    "changed": [
+      "modules/calendar/tests/test_common_design.py",
+      "modules/runtime/tests/test_auxiliary_design.py",
+      "scripts/build-modules.ps1",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/jl_review_probe.py",
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/module_verification.py",
+      "src/uni_ocr/work_calendar/density_verification.py",
+      "src/uni_ocr/work_calendar/design.py",
+      "src/uni_ocr/work_calendar/ui_verification.py",
+      "src/uni_ocr/workspace_probe.py"
+    ],
+    "added": [],
+    "deleted": [],
+    "protected_unchanged": {
+      "prototypes": 255,
+      "releases": 2
+    },
+    "product_change": "calendar editor body presentation only; launcher version constant; build metadata",
+    "business_storage_schema_rule_sources_unchanged": true,
+    "real_business_data_accessed": false
+  },
+  "initial_failures_and_limitations": [
+    {
+      "kind": "test harness",
+      "issue": "workspace probe expected old dark foreground",
+      "fix": "approved common light +18px+actual contrast>=4.5",
+      "evidence": "source-flows-151147; source-flows-151231"
+    },
+    {
+      "kind": "test harness",
+      "issue": "JL measured a hidden compact input form",
+      "fix": "actual Input view click; same zero-horizontal-overflow criterion; check visible input",
+      "evidence": "exe-flows-151633; source-flows-151822"
+    },
+    {
+      "kind": "test harness",
+      "issue": "destination collector expected the wrong result filename",
+      "fix": "existing result.json/reopen-result.json contract",
+      "evidence": "exe-flows-151845; exe-flows-151932"
+    },
+    {
+      "kind": "test invocation",
+      "issue": "legacy --verify-proof-flow requires sample-config JSON, not an output directory",
+      "fix": "not counted as executed; equivalent existing real proof flow in --verify-module plus --verify-proof-queue is verified",
+      "evidence": "exe-flows-151932/proof-flow; owned error dialog closed normally before any DB opened"
+    },
+    {
+      "kind": "product presentation",
+      "issue": "calendar editor body retained Qt default background",
+      "fix": "explicit approved canvas on actual form widget; no storage logic change",
+      "evidence": "exe-flows-152117/calendar; run-152600-794456:144 passed/2 new regression failures; final calendar146 passed"
+    },
+    {
+      "kind": "test harness",
+      "issue": "calendar delete/unsaved tests expected QMessageBox rather than the existing common Prompt",
+      "fix": "same action names/count/order/default, actual delete/cancel button clicks; preserve legacy branch",
+      "evidence": "exe-flows-152117; source-flows-152917"
+    },
+    {
+      "kind": "test harness",
+      "issue": "new density callback omitted QTest import",
+      "fix": "import; retain error and fail safely; aborted only recorded QA process; new clean run",
+      "evidence": "source-flows-153243: owned abort4294967295; source-flows-153606 passes254/19"
+    },
+    {
+      "kind": "test harness",
+      "issue": "proof manager checked offscreen scroll-body buttons without scrolling",
+      "fix": "ensure each actual button visible; retain dialog bounds and add complete viewport bounds; DB unchanged",
+      "evidence": "exe-flows-152614/module; source-flows-153606/module49 passed"
+    },
+    {
+      "kind": "environment/build",
+      "issue": "PowerShell script execution disabled",
+      "fix": "same dependency check/manifest/PyInstaller recipe via direct Python; policy unchanged"
+    }
+  ],
+  "final_windows_fatal_diagnostic_logs": [],
+  "data_protection": {
+    "real_business_db_opened": false,
+    "real_originals_used": false,
+    "personal_settings_changed": false,
+    "shipping_format": 7,
+    "journal_format": 1,
+    "calendar_format": 2,
+    "business_rules_unchanged": true,
+    "models_unchanged": true,
+    "offline": true
+  },
+  "unverified": [
+    "Other PC",
+    "Clean PC without Python",
+    "125/150/200percent",
+    "Manual IME",
+    "Long-term real business operation",
+    "Actual carrier messaging/company print form",
+    "Real Windows logon startup transition",
+    "Independent library full-suite rerun",
+    "Legacy private-sample proof-flow diagnostic configuration"
+  ],
+  "known_unresolved": "Earlier RPC diagnostic origin remains unconfirmed",
+  "git_or_zip_created": false
+}

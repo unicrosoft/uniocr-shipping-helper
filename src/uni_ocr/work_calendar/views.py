@@ -74,7 +74,7 @@ class OccurrenceList(QListWidget):
 
     def check_at(self,point):
         item=self.itemAt(point)
-        return item if item and OccurrenceDelegate.check_rect(self.visualItemRect(item)).adjusted(-4,-4,4,4).contains(point) else None
+        return item if item and self.itemDelegate().check_rect(self.visualItemRect(item)).adjusted(-4,-4,4,4).contains(point) else None
 
     def focusInEvent(self,event):
         # Restoring focus after a modal is not a request to select the first row.
@@ -109,6 +109,7 @@ class OccurrenceList(QListWidget):
 
     def resizeEvent(self,event):
         super().resizeEvent(event)
+        if hasattr(self.itemDelegate(),'set_width'):self.itemDelegate().set_width(self.viewport().width())
         if self.two_lines:self.scheduleDelayedItemsLayout()
 
     def fill(self,rows,theme,selected=None):
@@ -202,7 +203,8 @@ class MonthGrid(QTableWidget):
         self.fit_rows()
 
     def fit_rows(self):
-        for row in range(6):self.setRowHeight(row,max(88,self.viewport().height()//6))
+        minimum=getattr(self.itemDelegate(),'minimum_row_height',88)
+        for row in range(6):self.setRowHeight(row,max(minimum,self.viewport().height()//6))
 
     def resizeEvent(self,event):
         super().resizeEvent(event)

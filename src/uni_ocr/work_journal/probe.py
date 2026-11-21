@@ -70,17 +70,23 @@ def run(app,output,phase):
         seen=[];problems=[];timer=QTimer();timer.setInterval(15)
         def tick():
             box=QApplication.activeModalWidget()
-            if not isinstance(box,QMessageBox):return
-            button=next((b for b in box.buttons() if b.text()==answer),None)
+            from uni_ui.design import Prompt
+            from uni_ui.design.theme import COLORS
+            common=isinstance(box,Prompt)
+            if not common and not isinstance(box,QMessageBox):return
+            choices=box.buttons.values() if common else box.buttons()
+            button=next((b for b in choices if b.text()==answer),None)
             if button is None:return
             timer.stop();seen.append(answer)
             try:
                 theme=keep['host'].workspace_theme
-                label=box.findChild(QLabel,'qt_msgbox_label')
+                label=box.message if common else box.findChild(QLabel,'qt_msgbox_label')
                 check(label is not None and label.isVisible() and bool(label.text()),'confirmation text is present and visible')
                 rendered=box.grab().toImage()
-                check(rendered.pixelColor(10,10).name().lower()==theme.background.lower(),'rendered confirmation background follows '+theme.name)
-                check(label.palette().color(QPalette.ColorRole.WindowText).name().lower()==theme.text.lower(),'confirmation text color follows '+theme.name)
+                check(rendered.pixelColor(10,10).name().lower()==(COLORS['surface'] if common else theme.background).lower(),
+                      'rendered confirmation follows explicit common light' if common else 'rendered confirmation background follows '+theme.name)
+                check(label.palette().color(QPalette.ColorRole.WindowText).name().lower()==(COLORS['text'] if common else theme.text).lower(),
+                      'common confirmation text color' if common else 'confirmation text color follows '+theme.name)
                 kind='delete' if box.windowTitle()=='삭제 확인' else 'discard'
                 check(box.grab().save(str(root/('confirmation-'+kind+'-'+theme.name+'.png'))),'confirmation screenshot '+kind+' '+theme.name)
             except Exception as exc:problems.append(exc)
@@ -129,8 +135,11 @@ def run(app,output,phase):
                 else:keep['shipping']=original['shipping']
                 before=hashlib.sha256(c.store.connection.serialize()).hexdigest()
                 index=next(i for i,s in enumerate(host.menu.specs) if s.key=='journal')
-                QTest.mouseClick(host.menu.navigation,Qt.MouseButton.LeftButton,pos=host.menu.navigation.tabRect(index).center());settle()
-                check(host.menu.current_key=='journal','open notebook by actual tab click')
+                control=host.menu.navigation.button(index)
+                host.menu.sidebar_area.ensureWidgetVisible(control);settle()
+                check(control.isVisible() and not control.visibleRegion().isEmpty(),'journal sidebar button reachable')
+                QTest.mouseClick(control,Qt.MouseButton.LeftButton);settle()
+                check(host.menu.current_key=='journal','open notebook by actual sidebar click')
                 p=c.journal;t=p.todo;n=p.entries
                 check(p.store.path==root/'notebook.sqlite3','explicit separate notebook path')
                 if phase=='reopen':

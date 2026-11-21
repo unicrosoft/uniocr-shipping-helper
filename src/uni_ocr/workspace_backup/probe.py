@@ -172,10 +172,10 @@ def run(app, output, phase):
                     d.verify.click();wait(lambda:not c.busy)
                     check(d.list.currentItem().data(Qt.ItemDataRole.UserRole)['valid'],'picked file explicit reinspection succeeds')
                     check(m.journal.entries.body.toPlainText()=='백업 중에도 보존할 미저장 메모','file picker and inspection preserve draft')
-                    from uni_ui.workspace import THEMES
+                    from uni_ui.design import COLORS
                     for name in ('dark','light'):
-                        d.theme=THEMES[name];d.setPalette(d.theme.palette());d.setStyleSheet(d.theme.dialog_style())
-                        d.list.setStyleSheet('QListWidget::item {padding:8px;} QListWidget::item:selected {background:'+d.theme.selection+';color:'+d.theme.text+';border-left:3px solid '+d.theme.accent+';}')
+                        m.host.theme_choice.setCurrentIndex(m.host.theme_choice.findData(name))
+                        check(d.property('settingsBackupDesign') and d.palette().color(d.backgroundRole()).name()==COLORS['canvas'].lower(),'explicit common light remains under '+name+' host')
                         area=d.screen().availableGeometry()
                         d.resize(min(940,area.width()-32),min(700,area.height()-48));capture(d,name+'-full')
                         d.resize(640,min(480,area.height()-48));capture(d,name+'-small')
@@ -204,6 +204,12 @@ def run(app, output, phase):
                     m.request_exit();return
                 def confirm():
                     box=QApplication.activeModalWidget()
+                    from uni_ui.design import Prompt
+                    if isinstance(box,Prompt):
+                        capture(box,'restore-confirmation-'+phase)
+                        check(box.buttons['cancel'].text()=='취소' and box.buttons['cancel'].isDefault(),'restore confirmation defaults to cancel')
+                        check(list(box.buttons)==['confirm','cancel'] and box.buttons['confirm'].text()=='복원 준비','same explicit restore actions')
+                        box.buttons['confirm'].click();return
                     if not isinstance(box,QMessageBox):report['errors'].append('Confirmation missing');app.quit();return
                     capture(box,'restore-confirmation-'+phase)
                     check(box.defaultButton().text()=='취소','restore confirmation defaults to cancel')

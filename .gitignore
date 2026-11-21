@@ -1,6 +1,7 @@
 .venv/
 .local/
 verification/
+output/
 releases/
 __pycache__/
 *.py[cod]

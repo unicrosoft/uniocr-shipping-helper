@@ -8,6 +8,8 @@ from .rules import CalendarError,Event,KINDS,WEEKDAYS,description,first_date
 
 
 def ask(parent,title,text,action):
+    from .design import common_owner,confirm
+    if common_owner(parent) is not None:return confirm(parent,title,text,action)
     box=QMessageBox(QMessageBox.Icon.Question,title,text,parent=parent)
     box.setOption(QMessageBox.Option.DontUseNativeDialog,True)
     box.setTextFormat(Qt.TextFormat.PlainText)
@@ -58,6 +60,8 @@ class EventEditor(QDialog):
         self.original=asdict(self.value());self.update_rule()
         tab=(self.title,self.date,self.kind,self.weekday,*self.colors.buttons.values(),self.details,self.save_button)
         for a,b in zip(tab,tab[1:]):QWidget.setTabOrder(a,b)
+        from .design import common_owner,style_editor
+        if common_owner(parent) is not None:style_editor(self)
 
     def value(self):
         return Event(self.title.text(),self.date.date().toString(Qt.DateFormat.ISODate),self.details.toPlainText(),self.kind.currentData(),self.weekday.currentIndex(),self.colors.key)

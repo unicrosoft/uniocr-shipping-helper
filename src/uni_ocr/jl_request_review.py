@@ -55,6 +55,9 @@ class FareHistoryDialog(QDialog):
         close = QPushButton('닫기'); close.clicked.connect(self.reject); actions.addWidget(close)
         layout.addLayout(actions)
 
+        from auxiliary_design import common_owner,apply
+        if common_owner(parent)is not None:apply(self)
+
     def picked(self):
         row = self.table.currentRow()
         return self.rows[row] if 0 <= row < len(self.rows) else None
@@ -174,6 +177,8 @@ def reviewed_dialog(base):
             self.saved_generated = self.generated_state()
             self.refresh_review()
             self.reflow()
+            from auxiliary_design import common_owner,request
+            if common_owner(self.parentWidget())is not None:request(self)
 
         def toggle_compact(self):
             if self.pending: return

@@ -76,8 +76,9 @@ def test_ocr_preview_and_document_list_have_readable_local_dark_palette(qapp, as
     module = assembled(); module.reveal_ocr(); qapp.processEvents()
     preview = module.ocr.preview; listing = module.ocr.documents.list
     preview.setPlainText('원문 미리보기')
-    assert preview.palette().color(QPalette.ColorRole.Text).lightness() > 128
-    assert listing.palette().color(QPalette.ColorRole.Text).lightness() > 128
+    assert module.ocr.ocr_page.property('commonOCRDesign')
+    assert preview.palette().color(QPalette.ColorRole.Text).lightness() < 128
+    assert listing.palette().color(QPalette.ColorRole.Text).lightness() < 128
     scene = module.ocr.view.scene()
     module.host.theme_choice.setCurrentIndex(1); qapp.processEvents()
     assert preview.palette().color(QPalette.ColorRole.Text).lightness() < 128

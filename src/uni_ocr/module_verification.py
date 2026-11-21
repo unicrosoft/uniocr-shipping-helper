@@ -10,7 +10,7 @@ import time
 from uuid import uuid4
 
 from PIL import Image, ImageDraw, ImageFont
-from PySide6.QtCore import Qt, QTimer, QPoint
+from PySide6.QtCore import Qt, QTimer, QPoint, QRect
 from PySide6.QtGui import QKeySequence, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QMessageBox, QDialogButtonBox
@@ -287,6 +287,11 @@ class Probe:
                        'proof OCR never auto-completes checklist')
             manager.resize(min(640,manager.screen().availableGeometry().width()-24),480);self.app.processEvents()
             for control in (manager.review_button,manager.retry_button,manager.stop_button,manager.remove_button):
+                scroll=getattr(manager,'_aux_scroll',None)
+                if scroll is not None:
+                    scroll.ensureWidgetVisible(control);self.app.processEvents()
+                    self.check(scroll.viewport().rect().contains(QRect(control.mapTo(scroll.viewport(),QPoint()),control.size())),
+                               'scrolled proof manager control fully inside viewport: '+control.text())
                 self.check(manager.rect().contains(control.mapTo(manager,control.rect().bottomRight())),'proof manager control remains visible: '+control.text())
             manager.grab().save(str(self.root/'proof-manager.png'))
             review=ProofReviewDialog(store,record.id,ids[0],manager);review.show();self.app.processEvents()

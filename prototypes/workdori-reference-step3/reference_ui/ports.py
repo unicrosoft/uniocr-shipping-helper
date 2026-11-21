@@ -1,0 +1,13 @@
+"""Display snapshots and explicit save requests, supplied by the caller.
+
+A failed save must leave the caller's snapshot unchanged. This UI does not
+provide a production repository or define master-data validation policies.
+"""
+from typing import Protocol
+
+
+class ReferencePorts(Protocol):
+    def rows(self, category: str) -> tuple[tuple[str, ...], ...]: ...
+    def editor_values(self, kind: str, index: int | None) -> dict[str, str]: ...
+    def detail_text(self, category: str, index: int, label_type: str) -> str: ...
+    def save(self, kind: str, index: int | None, values: dict[str, str]) -> None: ...
