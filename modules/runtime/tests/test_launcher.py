@@ -83,23 +83,27 @@ def test_schema6_gui_upgrade_requires_confirmation_and_preserves_backup(qapp,tmp
     record=store.save(Shipment(customer='합성 이전 자료',shipping_company='jiwoo'))
     with store.connection:
         for table in ('proof_review_events','proof_review_heads','proof_ocr_runs','proof_review_meta'):store.connection.execute('DROP TABLE '+table)
+        from qa_company import remove_reference_profile_for_legacy
+        remove_reference_profile_for_legacy(store.connection)
         store.connection.execute('PRAGMA user_version=6')
     store.close();before=path.read_bytes();asked=[];backups=[]
     def answer(*args,**kwargs):
         asked.append(True)
         return QMessageBox.StandardButton.Yes if approve else QMessageBox.StandardButton.No
     monkeypatch.setattr(QMessageBox,'question',answer)
+    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:pytest.fail('Unexpected upgrade warning: '+str(a[2])))
     choices=iter((DatabaseChoice(path),None))
     def observe(module,guard):
         assert approve and module.store.get(record.id).customer==record.customer
         backups.append(module.store.migration_backup)
         QTimer.singleShot(0,module.request_exit)
     assert run(qapp,mode='shipping',settings_store=HotkeySettings(tmp_path/'settings.ini'),enable_tray=False,
-               select_database=lambda:next(choices),observer=observe,guard_factory=Guard)==0
+               select_database=lambda:next(choices),observer=observe,guard_factory=Guard,
+               journal_path=tmp_path/'journal.sqlite3',calendar_path=tmp_path/'calendar.sqlite3')==0
     assert len(asked)==1
     if approve:
         with sqlite3.connect(backups[0]) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==6
-        with sqlite3.connect(path) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==7
+        with sqlite3.connect(path) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==8
     else:assert path.read_bytes()==before and not backups
 
 

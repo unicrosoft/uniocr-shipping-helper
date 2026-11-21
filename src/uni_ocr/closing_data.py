@@ -27,7 +27,7 @@ class ReportSpec:
     end:str=''
     company:str='all'
 
-    def inquiry(self):
+    def inquiry(self,companies=None):
         if self.kind not in REPORTS or self.basis not in BASES or (self.kind=='pallet' and self.basis=='confirmed'):
             raise ShippingError('출력 자료와 날짜 기준을 다시 선택해 주세요.')
         if not self.start or not self.end:
@@ -35,7 +35,7 @@ class ReportSpec:
         result=Inquiry(company=self.company,method='all' if self.kind=='pallet' else self.kind,
             date_basis=self.basis,start=self.start,end=self.end,
             sort={'loading':'loading','unloading':'arrival','confirmed':'confirmed'}[self.basis])
-        result.validate()
+        result.validate(companies)
         return result
 
 
@@ -48,6 +48,7 @@ def check_stop(stop):
 
 class Reader:
     """Only the existing read methods; the connection itself refuses writes."""
+    company_choices=ShippingStore.company_choices
     get=ShippingStore.get
     list=ShippingStore.list
 
@@ -89,7 +90,8 @@ def _task_caption(tasks,family,title):
 
 def collect(reader,spec,stop=None):
     """One read snapshot, all matched IDs; never reads proof original/OCR BLOBs."""
-    ids=identifiers(reader,spec.inquiry());check_stop(stop)
+    companies=reader.company_choices()
+    ids=identifiers(reader,spec.inquiry(companies));check_stop(stop)
     records=[]
     for offset in range(0,len(ids),200):
         check_stop(stop);records.extend(reader.list(identifiers=ids[offset:offset+200]))
@@ -131,7 +133,7 @@ def collect(reader,spec,stop=None):
     result=[]
     for identity in ids:
         check_stop(stop);r=by_id[identity]
-        if r['shipping_company'] not in COMPANIES or r['dispatch_method'] not in METHODS or r['status'] not in STATUSES:
+        if r['shipping_company'] not in companies or r['dispatch_method'] not in METHODS or r['status'] not in STATUSES:
             raise ShippingError('저장된 회사·배차 수단·출고 상태를 확인하지 못했습니다. 기존 자료는 유지합니다.')
         r.update(dates[identity])
         r.update(tasks=tasks[identity],pallet=pallet.get(identity,{}).get('state','unknown'),files=files[identity],
@@ -162,7 +164,7 @@ def collect(reader,spec,stop=None):
                 except (ShippingError,ValueError,TypeError,KeyError):r['warnings'].append('확정 운임 저장값 확인 필요')
             else:r['warnings'].append('확정 운임 기록 없음')
         result.append(r)
-    return {'spec':spec,'created_at':datetime.now().astimezone().isoformat(timespec='seconds'),'rows':result}
+    return {'companies':companies,'spec':spec,'created_at':datetime.now().astimezone().isoformat(timespec='seconds'),'rows':result}
 
 
 def details(reader,row,spec,stop=None):

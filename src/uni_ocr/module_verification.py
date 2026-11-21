@@ -146,7 +146,9 @@ class Probe:
         command += ['--module', self.mode, '--settings', str(self.root / 'settings.ini'),
                     '--namespace', self.namespace, '--no-tray']
         if self.mode != 'ocr':
-            command += ['--database', str(self.root / 'shipments.sqlite3')]
+            command += ['--database', str(self.root / 'shipments.sqlite3'),
+                        '--journal-database', str(self.root/'journal.sqlite3'),
+                        '--calendar-database', str(self.root/'calendar.sqlite3')]
         child = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.children.append(child)
         self.wait(lambda: child.poll() is not None and bool(reopened), 'duplicate activation', 30)
@@ -373,11 +375,29 @@ class Probe:
         self.module.reveal_shipping() if self.mode != 'ocr' else None
 
 
+def install_test_guard(root):
+    """Deny any accidental default-path database access in this opt-in probe."""
+    root=Path(root).resolve()
+    def audit(event,args):
+        if event in ('socket.connect','socket.connect_ex','socket.getaddrinfo','socket.bind','socket.sendto'):
+            raise PermissionError('Module verification is offline')
+        if event.startswith(('winreg.CreateKey','winreg.SetValue','winreg.Delete')):
+            raise PermissionError('Module verification never writes system startup settings')
+        if event=='sqlite3.connect' and str(args[0])!=':memory:':
+            value=str(args[0])
+            if value.startswith('file:'):
+                from urllib.parse import unquote,urlsplit
+                value=unquote(urlsplit(value).path).lstrip('/')
+            if not Path(value).resolve().is_relative_to(root):raise PermissionError('Database outside owned module verification')
+    sys.addaudithook(audit)
+
+
 def run(application, destination, mode):
-    root = Path(destination).absolute()
+    root = Path(destination).resolve()
     if root.exists():
         raise ValueError('Verification requires a new empty destination')
     root.mkdir(parents=True)
+    install_test_guard(root)
     create_fixtures(root / 'fixtures')
     namespace = 'VerifyModules-' + uuid4().hex[:20]
     probe = Probe(application, root, mode, namespace)
@@ -386,7 +406,7 @@ def run(application, destination, mode):
         code = launch(application, mode=mode, settings_store=HotkeySettings(root / 'settings.ini'),
             database=root / 'shipments.sqlite3' if mode != 'ocr' else None, enable_tray=True,
             namespace=namespace, startup_manager=WindowsStartup(backend=MemoryRun()), observer=probe.observe,
-            show_errors=False)
+            show_errors=False,journal_path=root/'journal.sqlite3',calendar_path=root/'calendar.sqlite3')
         probe.check(HotkeySettings(root / 'settings.ini').load()[0] == 'Ctrl+Shift+F3', 'shortcut persists after runtime shutdown')
         if mode != 'ocr' and probe.expected:
             from shipping_store import ShippingStore

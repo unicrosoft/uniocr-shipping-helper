@@ -71,7 +71,7 @@ class ClosingDialog(QDialog):
         self.setWindowTitle('마감 자료 조회·출력 미리보기 · 사내 검토용')
         self.setMinimumSize(600,420)
         area=self.screen().availableGeometry();self.resize(min(1280,area.width()-32),min(900,area.height()-48))
-        self.path=store.path;self.snapshot=None;self.thread=None;self.worker=None;self.stop=None
+        self.company_labels=store.company_choices();self.path=store.path;self.snapshot=None;self.thread=None;self.worker=None;self.stop=None
         self.closing=False;self.page=0;self.page_size=100;self.selected=None;self.pending_detail=False;self._rendering=False;self.failed=False
         outer=QVBoxLayout(self)
         body=QWidget();body.setObjectName('ownedDialogForm');layout=QVBoxLayout(body)
@@ -83,7 +83,7 @@ class ClosingDialog(QDialog):
             b=button(title,lambda checked=False,k=kind:self.choose(k));b.setCheckable(True);self.report_buttons[kind]=b;tabs.addWidget(b)
         layout.addLayout(tabs);self.kind='pallet';self.report_buttons['pallet'].setChecked(True)
         controls=FlowLayout();self.basis=combo({'loading':BASES['loading'],'unloading':BASES['unloading']},'loading')
-        self.company=combo({'all':'전체 회사',**COMPANIES},'all')
+        self.company=combo({'all':'전체 회사',**self.company_labels},'all')
         self.start=QDateEdit();self.end=QDateEdit()
         selected=day if day is not None else QDate.currentDate()
         self.start.setDate(QDate(selected.year(),selected.month(),1));self.end.setDate(QDate(selected.year(),selected.month(),selected.daysInMonth()))
@@ -163,7 +163,7 @@ class ClosingDialog(QDialog):
     def begin(self,operation,*,row=None):
         if self.busy or self.closing:return
         spec=self.snapshot['spec'] if operation=='detail' else self.specification()
-        try:spec.inquiry()
+        try:spec.inquiry(self.company_labels)
         except ShippingError as exc:self.failed=True;self.status.setText(str(exc));self.buttons();return
         self.stop=Event();self.thread=QThread(self)
         self.worker=ReadJob(self.path,operation,spec,self.stop,row=row)
@@ -240,7 +240,7 @@ class ClosingDialog(QDialog):
         else:self.selected=None;self.detail.setPlainText('이 조건의 출고가 없습니다. 날짜 미확인 건은 임의 날짜로 포함하지 않습니다.')
         self.caption.setText(f'{first+1 if rows else 0}~{min(first+self.page_size,len(rows))} / {len(rows)}건')
         self.sum_label.setText(total(self.snapshot))
-        self.scope.setText('적용된 조회: '+REPORTS[spec.kind]+'\n'+BASES[spec.basis]+' '+spec.start+' ~ '+spec.end+' · '+COMPANIES.get(spec.company,'전체 회사')+' · 조회 '+self.snapshot['created_at']+'\n기존 전체 출고와 같이 휴지통 제외·완료/취소 표시. 날짜 미확인은 추측하지 않습니다.')
+        self.scope.setText('적용된 조회: '+REPORTS[spec.kind]+'\n'+BASES[spec.basis]+' '+spec.start+' ~ '+spec.end+' · '+self.company_labels.get(spec.company,'전체 회사')+' · 조회 '+self.snapshot['created_at']+'\n기존 전체 출고와 같이 휴지통 제외·완료/취소 표시. 날짜 미확인은 추측하지 않습니다.')
         self.table.blockSignals(False);self._rendering=False;self.buttons()
 
     def turn(self,delta):

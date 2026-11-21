@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uni-data-local"
-version = "0.2.1"
+version = "0.3.0"
 description = "Offline SQLite access and shipping repositories extracted from UNI Shipping Helper"
 readme = "README.md"
 requires-python = ">=3.12"

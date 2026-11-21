@@ -62,7 +62,7 @@ def test_v1_upgrade_backups_preserves_old_tasks_times_items_history_and_reopen(t
         assert asdict(with_db.get(before['id']))==before
         assert with_db.history(before['id'])==history
         assert with_db.list()[0]['pending_count']==7
-        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==7
+        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==8
         new=with_db.save(synthetic_company(Shipment(customer='새 출고')))
         assert [t.title for t in new.tasks]==list(DEFAULT_TASKS) and len(new.tasks)==5
         assert len(with_db.get(before['id']).tasks)==10
@@ -103,7 +103,7 @@ def test_legacy_restore_upgrades_temporary_copy_without_changing_source(tmp_path
     try:
         assert path.read_bytes()==raw and asdict(store.get(before['id']))==before
         assert store.history(before['id'])==history
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==7
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==8
         recover=ShippingStore(recovery)
         try:assert asdict(recover.get(current.id))==asdict(current)
         finally:recover.close()

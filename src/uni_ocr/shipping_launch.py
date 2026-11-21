@@ -23,6 +23,18 @@ class DatabaseChoice:
     upgrade: bool = False
 
 
+def backup_before_upgrade(choice, paths):
+    """Caller supplies all paths; no repository is migrated or opened for writes."""
+    if not choice.upgrade:
+        return None
+    if inspect(choice.path).version >= SCHEMA_VERSION:
+        return None
+    from workspace_backup.service import WorkspaceBackups
+    settings = paths['settings']
+    return WorkspaceBackups(paths, choice.path.parent/'전환 전 전체 보관').create(
+        settings.read_bytes() if settings.exists() else b'', settings_present=settings.exists(), purpose='manual')['path']
+
+
 def remembered_database(settings):
     backend = settings.backend()
     backend.sync()

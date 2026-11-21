@@ -65,6 +65,13 @@ class Database:
         self._backend()
         return inspect(self.path)
 
+    @property
+    def references(self):
+        return self._backend().references
+
+    def company_choices(self, record=None, *, selectable=False):
+        return self._backend().company_choices(record, selectable=selectable)
+
     def get(self, identifier):
         return self._backend().get(identifier)
 

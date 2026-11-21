@@ -12,7 +12,7 @@ import jl_storage as storage
 
 
 class CompanySelection(QDialog):
-    def __init__(self,records,parent=None):
+    def __init__(self,records,parent=None,*,companies=None):
         super().__init__(parent);self.selected=None;self.setWindowTitle('출고별 회사 선택 · OCR 접수')
         self.resize(800,460);layout=QVBoxLayout(self)
         layout.addWidget(plain_label('분리된 출고마다 출고 회사를 선택해 주세요. OCR로 회사를 추측하지 않으며, 전체 선택 후 한 번에 접수합니다. 취소하면 출고를 등록하지 않습니다.'))
@@ -21,7 +21,7 @@ class CompanySelection(QDialog):
         for i,record in enumerate(records):
             for col,value in enumerate((record.customer or '거래처 미확인',' / '.join(v.name+' '+v.quantity+' '+v.unit for v in record.items))):
                 cell=QTableWidgetItem(value);cell.setFlags(cell.flags() & ~Qt.ItemFlag.ItemIsEditable);cell.setToolTip(value);self.table.setItem(i,col,cell)
-            choice=combo(COMPANIES,'');choice.setAccessibleName(f'{i+1}행 출고 회사');self.table.setCellWidget(i,2,choice);self.choices.append(choice)
+            choice=combo(COMPANIES if companies is None else companies,'');choice.setAccessibleName(f'{i+1}행 출고 회사');self.table.setCellWidget(i,2,choice);self.choices.append(choice)
         layout.addWidget(self.table,1);self.error=plain_label();layout.addWidget(self.error)
         actions=QDialogButtonBox(QDialogButtonBox.StandardButton.Ok|QDialogButtonBox.StandardButton.Cancel)
         actions.button(QDialogButtonBox.StandardButton.Ok).setText('선택 완료 · 접수');actions.button(QDialogButtonBox.StandardButton.Cancel).setText('취소')
@@ -102,7 +102,7 @@ class RequestDialog(SavedDialog):
         form_widget=QWidget();form_widget.setObjectName('ownedDialogForm')
         form=QFormLayout(form_widget);form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows);form_widget.setMinimumWidth(0)
-        self.company=combo(COMPANIES,record.shipping_company);self.method=combo(METHODS,record.dispatch_method)
+        self.company=combo(store.company_choices(record,selectable=True),record.shipping_company);self.method=combo(METHODS,record.dispatch_method)
         form.addRow('출고 회사',self.company);form.addRow('배차 수단',self.method)
         self.inputs={}
         captions=(('customer','상호'),('loading_place','상차지'),('unloading_place','하차지'),('pallet_kind','파레트 종류(AJ 등)'),
@@ -141,7 +141,7 @@ class RequestDialog(SavedDialog):
         actions.addWidget(self.save_button);actions.addStretch();actions.addWidget(self.copy_button);actions.addWidget(button('닫기',self.reject));self.outer.addLayout(actions)
         for name in ('loading_date','loading_time','unloading_date','unloading_time'):self.inputs[name].textEdited.connect(lambda *_:self.date_check.setChecked(False))
         self.initial=self.state()
-        if not self.body.toPlainText():self.body.setPlainText(text(self.value(),self.company.currentData()));self.initial=self.state()
+        if not self.body.toPlainText():self.body.setPlainText(text(self.value(),self.company.currentData(),companies=self.store.company_choices(self.working_record())));self.initial=self.state()
         self.generated=self.body.toPlainText()
 
     def reflow(self):
@@ -172,7 +172,7 @@ class RequestDialog(SavedDialog):
     def state(self):return (asdict(self.value()),self.company.currentData(),self.method.currentData())
 
     def generate(self):
-        generated=text(self.value(),self.company.currentData())
+        generated=text(self.value(),self.company.currentData(),companies=self.store.company_choices(self.working_record()))
         if self.body.toPlainText()!=self.generated and self.body.toPlainText() and QMessageBox.question(self,'요청문 다시 생성','편집 중인 본문을 현재 입력으로 다시 만들까요?',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)!=QMessageBox.StandardButton.Yes:return
         self.body.setPlainText(generated)
         self.generated=generated

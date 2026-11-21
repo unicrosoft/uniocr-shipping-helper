@@ -107,6 +107,9 @@ def restore(paths, archive, *, legacy=False, checkpoint=lambda _: None):
             m = read_archive(archive, stage, expected_identity=identity(paths))
             if m['files']['settings'] is not None:
                 _settings(stage/NAMES['settings'], shipping)
+        if not legacy:
+            from uni_data.reference_restore import prepare_legacy_reference_restore
+            prepare_legacy_reference_restore(stage/NAMES['shipping'], shipping)
         old_settings = paths['settings'].read_bytes() if paths['settings'].exists() else b''
         recovery = WorkspaceBackups(paths, shipping.parent/'복원 전 보관').create(
             old_settings, settings_present=paths['settings'].exists(), purpose='before-restore')['path']

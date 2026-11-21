@@ -114,11 +114,13 @@ class ShipmentEditor(QDialog):
             form.addRow(FIELD_LABELS[name], edit)
         self.inputs['arrival_request'].setPlaceholderText('예: 오전 중 / 10:30까지 — 요청 표현 그대로')
         from jl_dispatch import COMPANIES,METHODS
-        self.shipping_company=combo(COMPANIES,record.shipping_company)
+        self.shipping_company=combo(store.company_choices(record,selectable=True),record.shipping_company)
         self.shipping_company.setAccessibleName('출고 회사')
         self.dispatch_method=combo(METHODS,record.dispatch_method)
         self.dispatch_method.setAccessibleName('배차 수단')
         form.addRow('출고 회사',self.shipping_company);form.addRow('배차 수단',self.dispatch_method)
+        from reference_selection import install as install_reference
+        install_reference(self, form)
         if not record.version:self.intro.setText('거래처와 출고 회사를 선택해 주세요. 나머지는 미정으로 두어도 됩니다. OCR로 출고 회사는 추측하지 않습니다.')
         self.request_date = OptionalDate(record.request_date)
         self.loading = OptionalDate(record.loading_date, with_time=True, time_value=record.loading_time)
@@ -253,6 +255,8 @@ class ShipmentEditor(QDialog):
         record = deepcopy(self.record)
         record.shipping_company=self.shipping_company.currentData()
         record.dispatch_method=self.dispatch_method.currentData()
+        from reference_selection import value as reference_value
+        reference_value(self, record)
         for name, edit in self.inputs.items():
             setattr(record, name, edit.text())
         record.request_date = self.request_date.value()
@@ -332,16 +336,24 @@ def history_text(entries):
             continue
         for name in EDITABLE:
             if before.get(name, '') != after.get(name, ''):
-                def show(value):
+                def show(value, snapshot):
                     from jl_dispatch import COMPANIES,METHODS
-                    if name=='shipping_company':return COMPANIES.get(value,'미지정')
+                    if name=='shipping_company':
+                        ref=snapshot.get('reference') or {}
+                        return ref.get('company_name') or COMPANIES.get(value,'회사 확인 필요')
                     if name=='dispatch_method':return METHODS.get(value,'미지정')
                     if name == 'status': return STATUSES.get(value, value) or '미정'
                     if name == 'transport': return TRANSPORT.get(value, value) or '미정'
                     if name == 'shipment_type':return SHIPMENT_TYPES.get(value,value) or '일반 출고'
                     if name == 'urgent': return '★ 긴급' if value else '일반'
                     return str(value) if value != '' else '미정'
-                result.append(f"  {FIELD_LABELS[name]}: {show(before.get(name, ''))} → {show(after.get(name, ''))}")
+                result.append(f"  {FIELD_LABELS[name]}: {show(before.get(name, ''), before)} → {show(after.get(name, ''), after)}")
+        old_ref=before.get('reference') or {};new_ref=after.get('reference') or {}
+        for key,caption in (('company_name','출고 회사 표시명'),('place_name','선택 납품 장소'),('contact','납품 담당자'),('phone','납품 연락처')):
+            if old_ref.get(key,'')!=new_ref.get(key,''):
+                result.append('  '+caption+': '+(old_ref.get(key) or '미정')+' → '+(new_ref.get(key) or '미정'))
+        if any(old_ref.get(key)!=new_ref.get(key) for key in ('customer_id','place_id')):
+            result.append('  기준정보 연결 변경 · 선택 당시 근거 보존')
         if before.get('items', []) != after['items']:
             def items_text(items):
                 return ', '.join(' / '.join(value for value in (i['name'],i.get('specification',''),
@@ -1253,7 +1265,8 @@ class ShippingWorkspace(QWidget):
                         elif name=='status':value=STATUSES[value]
                         elif name in ('shipping_company','dispatch_method'):
                             from jl_dispatch import COMPANIES,METHODS
-                            value=(COMPANIES if name=='shipping_company' else METHODS)[value]
+                            from uni_data.reference_data import company_label
+                            value=company_label(record) if name=='shipping_company' else METHODS[value]
                         lines.append(FIELD_LABELS[name]+': '+(value or '미정'))
                 if record.urgent and not (record.visit_date if is_visit(record) else record.unloading_date):
                     lines.append('익일 납품 요청인지 확인해 주세요. 날짜는 자동 지정하지 않습니다.')

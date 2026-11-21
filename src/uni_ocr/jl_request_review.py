@@ -266,7 +266,7 @@ def reviewed_dialog(base):
         def generate(self):
             if not hasattr(self, 'review_state'):
                 return super().generate()
-            self.generated_body = text(self.value(), self.company.currentData())
+            self.generated_body = text(self.value(), self.company.currentData(), companies=self.store.company_choices(self.working_record()))
             self.generated = self.generated_body
             self.generated_inputs = asdict(self.value()); self.generated_inputs['body'] = self.generated_body
             self.generated_profile = (self.company.currentData(), self.method.currentData())

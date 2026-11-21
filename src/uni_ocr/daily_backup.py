@@ -270,6 +270,8 @@ def restore_pair(database,settings,archive,*,transform_settings=None,checkpoint=
             raise BackupError('자료 파일에 사용 중이거나 정리되지 않은 변경 기록이 있습니다. 다른 연결을 닫고 정상 종료한 뒤 다시 복원해 주세요. 현재 자료는 변경하지 않았습니다.')
     with tempfile.TemporaryDirectory(prefix='.restore-',dir=database.parent) as folder:
         stage=Path(folder);read_archive(archive,stage,identity=workspace_id(database))
+        from uni_data.reference_restore import prepare_legacy_reference_restore
+        prepare_legacy_reference_restore(stage/'database.sqlite3', database)
         if transform_settings:transform_settings(stage/'settings.ini')
         service=DailyBackups(database,database.parent/'복원 전 보관')
         service.root.mkdir(parents=True,exist_ok=True)

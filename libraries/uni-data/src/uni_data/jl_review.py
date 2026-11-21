@@ -16,7 +16,7 @@ SOURCE_FIELDS = ('customer', 'loading_place', 'unloading_place', 'loading_date',
                  'loading_time', 'unloading_date', 'unloading_time', 'arrival_request',
                  'vehicle', 'transport', 'special', 'shipping_company', 'dispatch_method',
                  'shipment_type')
-CAPTIONS = {'customer': '거래처', 'loading_place': '상차지', 'unloading_place': '하차지',
+CAPTIONS = {'company_name':'출고 회사 표시명','destination_contact':'납품 담당자','customer': '거래처', 'loading_place': '상차지', 'unloading_place': '하차지',
             'loading_date': '상차일', 'loading_time': '상차시간', 'unloading_date': '하차일',
             'unloading_time': '하차시간', 'arrival_request': '도착 요청시간',
             'vehicle': '요청 차량', 'transport': '운송 구분', 'special': '특이사항',
@@ -36,8 +36,8 @@ def empty():
                 include_spec=True, include_note=False)
 
 
-def _decode(value):
-    if not isinstance(value, dict) or set(value) != set(empty()) or value['contract'] != 1:
+def _decode(value, companies=None):
+    if not isinstance(value, dict) or set(value) != set(empty()) or value['contract'] not in (1, 2):
         raise ShippingError('요청문 검수 기록 형식을 확인하지 못했습니다. 기존 기록은 유지합니다.')
     if value['manual'] is not None:
         decode(Draft, value['manual'])
@@ -50,7 +50,12 @@ def _decode(value):
             if set(data) != {'shipment', 'request'} or not isinstance(data['shipment'],dict) or not isinstance(data['request'],dict):
                 raise ShippingError('요청문 비교 기준이 손상되었습니다.')
             decode(Draft, {**data['request'], 'body': ''})
-            if set(data['shipment']) != {*SOURCE_FIELDS, 'items'} or any(not isinstance(data['shipment'][k],str) for k in SOURCE_FIELDS):
+            legacy_fields = {*SOURCE_FIELDS, 'items'}
+            extended_fields = {*legacy_fields, 'company_name', 'destination_phone', 'destination_contact'}
+            # Contract2 may retain a previously confirmed contract1 basis. Saving
+            # a generated draft must not rewrite old manual/review evidence.
+            allowed = (legacy_fields,) if value['contract']==1 else (legacy_fields, extended_fields)
+            if set(data['shipment']) not in allowed or any(not isinstance(v,str) for k,v in data['shipment'].items() if k!='items'):
                 raise ShippingError('출고 정보 비교 기준을 확인하지 못했습니다.')
             items = data['shipment']['items']
             if not isinstance(items,list) or any(not isinstance(i,dict) or set(i)!={'name','quantity','unit','specification','note'} or any(not isinstance(v,str) for v in i.values()) for i in items):
@@ -61,7 +66,7 @@ def _decode(value):
             (any(not isinstance(source.get(k),str) for k in ('id','label','fare_at')) or type(source.get('fare')) is not int or source['fare']<0 or type(source.get('revision')) is not int)):
             raise ShippingError('참고 운임의 출처 기록을 확인하지 못했습니다.')
     profile = value['manual_profile']
-    if profile is not None and (profile.get('shipping_company') not in COMPANIES or profile.get('dispatch_method') not in METHODS):
+    if profile is not None and (profile.get('shipping_company') not in (COMPANIES if companies is None else companies) or profile.get('dispatch_method') not in METHODS):
         raise ShippingError('수기 요청문의 회사·배차 수단을 확인하지 못했습니다.')
     if value['review_body'] is not None and not isinstance(value['review_body'], str):
         raise ShippingError('요청문 확인 기록을 읽지 못했습니다.')
@@ -79,20 +84,27 @@ def read(store, identifier):
     if row is None:
         return empty(), 0
     try:
-        return _decode(json.loads(row['after_json'])), row['id']
+        return _decode(json.loads(row['after_json']), store.company_choices()), row['id']
     except (ValueError, TypeError, KeyError) as exc:
         raise ShippingError('요청문 검수 기록이 손상되었습니다. 기존 본문을 보존했습니다.') from exc
 
 
 def basis(record, draft):
+    from .reference_data import company_label
+    ref=record.reference or {}
     return {'shipment': {**{k: getattr(record, k) for k in SOURCE_FIELDS},
-                         'items': [asdict(i) for i in record.items]},
+                         'items': [asdict(i) for i in record.items], 'company_name': company_label(record),
+                         'destination_phone': ref.get('phone',''), 'destination_contact': ref.get('contact','')},
             'request': {k: v for k, v in asdict(draft).items() if k != 'body'}}
 
 
 def changes(before, now):
     if before is None:
         return ['이전 확인 기준 없음']
+    before = deepcopy(before)
+    legacy = before.get('shipment', {})
+    if 'company_name' not in legacy:
+        legacy.update(company_name=COMPANIES.get(legacy.get('shipping_company'),'미지정'),destination_phone='',destination_contact='')
     result = []
     for group in ('shipment', 'request'):
         for key in dict.fromkeys([*before.get(group, {}), *now.get(group, {})]):
@@ -163,7 +175,7 @@ def _write(store, record, value, expected):
     before, actual = read(store, record.id)
     if expected != actual:
         raise ShippingError('다른 창에서 수기 수정본 또는 운임 출처를 저장했습니다. 입력을 유지하고 다시 열어 주세요.')
-    value = _decode(value)
+    value = _decode(value, store.company_choices())
     if value == before:
         return actual
     storage.event(store, record.id, ACTION, before, value)
@@ -175,11 +187,12 @@ def save(store, record, draft, expected, *, manual=False, confirm=False, source=
     draft = decode(Draft, asdict(draft))
     with store._transaction():
         current = storage.editable(store, record)
-        if not record.shipping_company or record.shipping_company not in COMPANIES or record.dispatch_method != 'jl':
+        if not record.shipping_company or record.shipping_company not in store.company_choices(record) or record.dispatch_method != 'jl':
             raise ShippingError('출고 회사와 제이엘 배차 수단을 선택해 주세요.')
         value, actual = read(store, record.id)
         if actual != expected:
             raise ShippingError('요청문 검수 기록이 다른 창에서 변경되었습니다. 입력은 유지했습니다.')
+        value['contract'] = 2
         if manual:
             value['manual'] = asdict(draft)
             value['saved_basis'] = basis(current, draft)
@@ -189,7 +202,7 @@ def save(store, record, draft, expected, *, manual=False, confirm=False, source=
                 raise ShippingError('수기 수정본을 먼저 저장한 뒤 재확인해 주세요.')
             errors, _ = body_report(draft)
             errors += issues(draft, record.shipping_company, record.dispatch_method,
-                             held_dates=storage.holds(store, current))
+                             held_dates=storage.holds(store, current), companies=store.company_choices(record))
             if errors:
                 raise ShippingError('\n'.join(errors))
             value['review_basis'] = basis(current, draft)
@@ -206,7 +219,7 @@ def preflight(store, record, draft, draft_revision, review_revision, *, verified
         raise ShippingError('다른 창에서 요청문이 변경되었습니다. 현재 입력을 보관하고 다시 확인해 주세요.')
     decode(Draft, asdict(draft))
     held = storage.holds(store, current)
-    errors = issues(draft, record.shipping_company, record.dispatch_method, held_dates=held)
+    errors = issues(draft, record.shipping_company, record.dispatch_method, held_dates=held, companies=store.company_choices(record))
     definite, warnings = body_report(draft)
     errors += definite
     if held and draft.date_basis != storage.date_basis(store, current):

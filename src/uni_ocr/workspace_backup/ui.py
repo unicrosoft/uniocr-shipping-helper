@@ -362,7 +362,8 @@ class CommonDialog(QDialog):
         point=item.data(Qt.ItemDataRole.UserRole)
         if not point['valid']:return
         if self.dirty():self.c.status='미저장 백업 설정을 먼저 저장하거나 취소해 주세요.';self.c.changed.emit();return
-        if not ask(self,'백업 시점으로 복원',self.detail.text()+'\n\n선택한 시점: '+point['created_at']+'\n복원 절차를 시작할까요?', '복원 준비'):return
+        from uni_data.reference_restore import RESTORE_NOTE
+        if not ask(self,'백업 시점으로 복원',self.detail.text()+'\n\n'+RESTORE_NOTE+'\n\n선택한 시점: '+point['created_at']+'\n복원 절차를 시작할까요?', '복원 준비'):return
         if self.c.composition.ocr.busy or not self.c.composition.ocr.may_leave():
             self.c.status='진행 중인 OCR 작업을 확인한 뒤 다시 복원해 주세요. 입력은 유지합니다.'
             self.c.changed.emit();return

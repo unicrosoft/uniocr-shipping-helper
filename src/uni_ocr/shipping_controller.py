@@ -110,7 +110,7 @@ class ShippingController:
 
     def choose_companies(self,records):
         from jl_ui import CompanySelection
-        dialog=CompanySelection(records,self);self.request_dialog=dialog
+        dialog=CompanySelection(records,self,companies=self.store.company_choices(selectable=True));self.request_dialog=dialog
         try:return dialog.selected if dialog.exec()==QDialog.DialogCode.Accepted else None
         finally:self.request_dialog=None;dialog.deleteLater()
 

@@ -8,12 +8,12 @@ def test_journal_lazy_single_page_tab_drafts_and_theme_preserve_shipping(qapp,as
     module=assembled();host=module.host
     assert module.journal is None and not module.journal_path.exists()
     before=deepcopy(module.store.list())
-    assert [s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar']
+    assert [s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar','reference']
     assert host.menu.select('journal');page=module.journal
     assert page.property('commonJournalDesign') and page.todo.add_button.font().pixelSize()==18
     page.todo.new_text.setText('미저장 할 일')
     page.entries.body.setPlainText('미저장 여러 줄\n합성 업무일지')
-    for key in ('home','shipping','ocr','journal'):
+    for key in ('home','shipping','ocr','reference','journal'):
         assert host.menu.select(key)
     host.theme_choice.setCurrentIndex(1);qapp.processEvents()
     assert module.journal is page and page.todo.new_text.text()=='미저장 할 일'
@@ -22,7 +22,7 @@ def test_journal_lazy_single_page_tab_drafts_and_theme_preserve_shipping(qapp,as
     edit=page.entries.day.lineEdit()
     assert edit.contentsRect().width() >= edit.fontMetrics().horizontalAdvance(page.entries.day.date().toString('yyyy.MM.dd'))+10
     assert len([key for key in host.menu._pages if key=='journal'])==1
-    assert module.store.list()==before and module.store.connection.execute('PRAGMA user_version').fetchone()[0]==7
+    assert module.store.list()==before and module.store.connection.execute('PRAGMA user_version').fetchone()[0]==8
     # End the test without discarding prompts; production exit protection has its own test.
     page.todo.new_text.clear();page.entries.body.clear()
 

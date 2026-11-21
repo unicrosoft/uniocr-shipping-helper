@@ -126,8 +126,8 @@ def run(app,output,phase):
                 native_checkpoint('drive')
                 host=c.host;keep['host']=host;check(c.journal is None,'notebook is lazy before opening')
                 wait_startup_backup(app,c)
-                check([s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar'],
-                      'five unique tabs; existing four shortcut positions retained')
+                check([s.key for s in host.menu.specs]==['home','shipping','ocr','journal','calendar','reference'],
+                      'six unique tabs; existing five shortcut positions retained')
                 if phase=='create':
                     saved=c.store.save(Shipment(customer='업무일지 검증용 합성 출고',shipping_company='jiwoo',request_date='2026-11-12'))
                     c.shipping.workspace.focus_registered(saved)
@@ -187,7 +187,7 @@ def run(app,output,phase):
                     t.new_text.setText('탭 이동 중 보존한 할 일')
                     n.body.setPlainText(n.original+'\n임시 입력')
                     identity=id(p)
-                    for key in ('home','shipping','ocr','calendar','journal'):check(host.menu.select(key),'switch tab '+key)
+                    for key in ('home','shipping','ocr','calendar','reference','journal'):check(host.menu.select(key),'switch tab '+key)
                     check(id(c.journal)==identity and t.new_text.text()=='탭 이동 중 보존한 할 일' and n.body.toPlainText().endswith('임시 입력'),'tab transitions preserve the same page and both drafts')
                     check(modal_answer('계속 작성',c.prepare_exit) is False and c.ocr.thread.isRunning(),'cancel final exit protects drafts and existing worker')
                     for theme,index in (('dark',0),('light',1)):
@@ -271,7 +271,7 @@ def run(app,output,phase):
                     check(host.menu.select('shipping'),'return to existing shipping');settle();shot(host,'existing-shipping')
                     check(host.menu.select('journal'),'return to notebook after OCR')
                 check(hashlib.sha256(c.store.connection.serialize()).hexdigest()==before,'shipping database bytes unchanged by notebook and OCR')
-                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'shipping format 7 preserved')
+                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==8,'shipping format 8 preserved')
                 check(asdict(c.store.get(keep['shipping']['id']))==keep['shipping'],'synthetic shipping record unchanged')
                 report['shipping']=keep['shipping'];report['journal_format']=p.store.connection.execute('PRAGMA user_version').fetchone()[0]
                 check(report['journal_format']==1,'separate notebook format 1')

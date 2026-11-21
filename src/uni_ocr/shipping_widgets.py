@@ -432,7 +432,8 @@ class ShipmentDetails(QScrollArea):
         received=any(t.title.strip()=='배차 접수' and t.state=='done' and not t.excluded for t in record.tasks)
         receipt='해당 없음' if is_visit(record) else '접수 완료' if received else '미접수'
         from ui_layout import ElidingLabel
-        self.jl_state=ElidingLabel(COMPANIES[record.shipping_company]+' · '+METHODS[record.dispatch_method]+' · 배차 접수: '+receipt+' · 기사 배정: '+('배차 완료' if confirmation else '미확정'))
+        from uni_data.reference_data import company_label
+        self.jl_state=ElidingLabel(company_label(record)+' · '+METHODS[record.dispatch_method]+' · 배차 접수: '+receipt+' · 기사 배정: '+('배차 완료' if confirmation else '미확정'))
         self.company_label=self.jl_state
         if confirmation:
             self.layout.addWidget(label('기사: '+confirmation['driver']+' · '+confirmation['vehicle']+' · '+confirmation['phone']+'\n확정 운임비: '+confirmation['confirmed_fare']))

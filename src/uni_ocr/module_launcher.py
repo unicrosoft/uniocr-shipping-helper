@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.36'
+MODULE_VERSION = '0.2.37'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -40,7 +40,8 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                                           remember_database, open_repository)
             from shipping_store import ShippingError
             from uni_data.api import MigrationRequired
-            safe_errors += (ShippingError,)
+            from daily_backup import BackupError
+            safe_errors += (ShippingError,BackupError)
             choice = DatabaseChoice(Path(database).absolute(), create=True) if database is not None else remembered_database(settings_store)
             while store is None:
                 if choice is None:
@@ -61,16 +62,19 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                     from workspace_backup.restore import recover_pending as recover_workspace
                     from work_journal.store import default_path as journal_default
                     from work_calendar.store import default_path as calendar_default
-                    recover_workspace(backup_targets(choice.path, journal_path or journal_default(),
-                                                     calendar_path or calendar_default(), settings_store.path))
+                    paths=backup_targets(choice.path, journal_path or journal_default(),
+                                         calendar_path or calendar_default(), settings_store.path)
+                    recover_workspace(paths)
                     recover_pending(choice.path,settings_store.path)
+                    from shipping_launch import backup_before_upgrade
+                    backup_before_upgrade(choice, paths)
                     store = open_repository(choice)
                 except MigrationRequired:
                     if database is not None or not show_errors:
                         raise
                     if startup:return 1
                     answer=QMessageBox.question(None,'출고 자료 백업 후 전환',
-                        '증빙 OCR·검수 이력을 보관하려면 자료를 새 형식으로 전환해야 합니다.\n같은 폴더에 이전 버전용 백업을 먼저 남깁니다. 이전 버전에서는 백업 파일을 사용해야 합니다.\n백업 후 전환할까요?',
+                        '우리 업체·거래처·납품 장소 연결과 납품 연락처를 저장하려면 출고 자료를 형식8로 전환해야 합니다.\n전환 전 전체 보관본과 이전 버전용 DB 백업을 먼저 남깁니다. 이전 EXE는 새 자료를 열 수 없으며 이전 보관본에 신규 작업은 포함되지 않습니다.\n백업 후 전환할까요?',
                         QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
                     choice=replace(choice,upgrade=True) if answer==QMessageBox.StandardButton.Yes else None
                 except ShippingError as exc:
@@ -166,6 +170,7 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-proof-queue',type=Path)
     parser.add_argument('--verify-jl-review',type=Path)
     parser.add_argument('--verify-workspace',type=Path)
+    parser.add_argument('--verify-reference',type=Path)
     parser.add_argument('--verify-three-column',type=Path)
     parser.add_argument('--verify-day-scope',type=Path)
     parser.add_argument('--scope-phase',choices=('create','reopen'),default='create')
@@ -182,6 +187,10 @@ def main(default_mode='menu', argv=None):
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_reference is not None:
+        if args.module!='menu':raise ValueError('Reference QA requires integrated menu mode')
+        from reference_probe import run as verify_reference
+        return verify_reference(application,args.verify_reference,args.review_phase)
     if args.verify_startup_target is not None:
         if args.module!='menu':raise ValueError('Startup target QA needs the integrated workspace')
         from startup_target_probe import run as verify_startup_target

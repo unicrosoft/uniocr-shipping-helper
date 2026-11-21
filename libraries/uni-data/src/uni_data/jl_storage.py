@@ -101,7 +101,7 @@ def preflight(store,record,draft,revision):
     if saved_revision!=revision:raise ShippingError('다른 창에서 요청문이 수정되었습니다. 최신 요청문을 다시 열어 주세요.')
     decode(Draft,asdict(draft))
     held=holds(store,current)
-    errors=copy_issues(draft,record.shipping_company,record.dispatch_method,held_dates=held)
+    errors=copy_issues(draft,record.shipping_company,record.dispatch_method,held_dates=held,companies=store.company_choices(record))
     if held and draft.date_basis!=date_basis(store,current):errors.append('변경된 날짜 판단 근거 재확인')
     if errors:raise ShippingError('배차 요청문을 복사할 수 없습니다.\n\n'+'、'.join(errors)+'를 확인해 주세요.')
     return current
@@ -116,7 +116,7 @@ def save_draft(store,record,draft,revision):
     draft=decode(Draft,asdict(draft))
     with store._transaction():
         current=editable(store,record)
-        if record.dispatch_method!='jl' or record.shipping_company not in COMPANIES or not record.shipping_company:
+        if record.dispatch_method!='jl' or record.shipping_company not in store.company_choices(record) or not record.shipping_company:
             raise ShippingError('출고 회사와 제이엘 배차 수단을 선택해 주세요.')
         before,actual=read(store,record.id)
         if actual!=revision:raise ShippingError('다른 창에서 요청문이 수정되었습니다. 최신 내용을 확인해 주세요.')

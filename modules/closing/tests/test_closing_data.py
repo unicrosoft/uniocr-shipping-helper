@@ -31,7 +31,7 @@ def test_read_only_snapshot_candidates_and_attachments_do_not_change_any_data(se
         html=document(result,{r['id']:details(reader,r,spec()) for r in result['rows']})
         assert '[OCR 후보]' in html and '1O' in html and '회사 양식' in html and '합산 안 함' in html
         with pytest.raises(sqlite3.OperationalError):reader.connection.execute("UPDATE shipments SET customer='not permitted'")
-    assert fingerprint(store)==before and store.connection.execute('PRAGMA user_version').fetchone()[0]==7
+    assert fingerprint(store)==before and store.connection.execute('PRAGMA user_version').fetchone()[0]==8
 
 
 @pytest.mark.parametrize('kind,expected', [('gosok',150000),('jl',180000)])

@@ -71,6 +71,7 @@ class EditorLayout:
         controls=set(dialog.inputs.values())|{dialog.request_date,dialog.loading,dialog.unloading,
             dialog.visit_date,dialog.visit_start,dialog.visit_end,dialog.shipment_type,dialog.transport,
             dialog.status,dialog.urgent,dialog.cancel_reason,dialog.visit_notice,dialog.shipping_company,dialog.dispatch_method}
+        controls.update(dialog.reference_controls)
         while dialog.original_form.count():
             item=dialog.original_form.takeAt(0);widget=item.widget()
             if widget is None:continue
@@ -80,6 +81,8 @@ class EditorLayout:
         self.form=QWidget();self.form.setObjectName('editorForm')
         self.layout=QVBoxLayout(self.form);self.layout.setContentsMargins(2,0,8,0);self.layout.setSpacing(3)
         basic=self.section('basic','기본 정보')
+        basic.addWidget(self.pair(dialog.reference_select,dialog.reference_unlink))
+        basic.addWidget(dialog.reference_status)
         basic.addWidget(self.pair(self.field('거래처',dialog.inputs['customer']),self.field('수신인',dialog.inputs['recipient'])))
         self.configure_date(dialog.request_date,'요청일')
         basic.addWidget(self.field('요청일',dialog.request_date))
@@ -94,6 +97,8 @@ class EditorLayout:
         self.configure_date(dialog.unloading,'하차 예정')
         unloading.layout().addWidget(self.field('하차 예정일 · 시간',dialog.unloading))
         unloading.layout().addWidget(self.field('도착 요청시간',dialog.inputs['arrival_request']))
+        unloading.layout().addWidget(self.field('납품 담당자',dialog.reference_contact))
+        unloading.layout().addWidget(self.field('납품 연락처',dialog.reference_phone))
         schedules.addWidget(self.pair(loading,unloading))
 
         visit=self.section('visit','방문 예정 정보')
@@ -168,7 +173,7 @@ QLineEdit[cancelled="true"] {border:1px solid #c96a48;background:#fff7ed;}
         widget=self.column();widget.layout().setSpacing(3)
         widget.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Maximum)
         title=QLabel(caption);title.setObjectName('editorCaption');title.setWordWrap(True);widget.layout().addWidget(title)
-        if self.review:self.dialog.review_labels[self.review_keys[control]]=title
+        if self.review and control in self.review_keys:self.dialog.review_labels[self.review_keys[control]]=title
         control.setMinimumWidth(0);control.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
         if expand:
             row=QHBoxLayout();row.setContentsMargins(0,0,0,0);row.setSpacing(2);row.addWidget(control,1)
@@ -267,10 +272,10 @@ QLineEdit[cancelled="true"] {border:1px solid #c96a48;background:#fff7ed;}
 
     def tab_order(self):
         d=self.dialog
-        ordered=[d.inputs['customer'],d.inputs['recipient'],d.request_date.known,d.request_date.day,d.shipping_company,d.dispatch_method]
+        ordered=[d.reference_select,d.reference_unlink,d.inputs['customer'],d.inputs['recipient'],d.request_date.known,d.request_date.day,d.shipping_company,d.dispatch_method]
         for place,control in ((d.inputs['loading_place'],d.loading),(d.inputs['unloading_place'],d.unloading)):
             ordered.extend((place,control.known,control.day,control.time_known,control.time))
-        ordered.extend((d.inputs['arrival_request'],d.visit_date.known,d.visit_date.day,d.inputs['visit_place'],
+        ordered.extend((d.inputs['arrival_request'],d.reference_contact,d.reference_phone,d.visit_date.known,d.visit_date.day,d.inputs['visit_place'],
             d.visit_start.known,d.visit_start.time,d.visit_end.known,d.visit_end.time,d.shipment_type,
             self.dispatch_fold.toggle,d.transport,d.inputs['driver'],d.inputs['vehicle'],d.inputs['dispatch_note'],
             d.status,d.urgent,d.cancel_reason,d.save_button))

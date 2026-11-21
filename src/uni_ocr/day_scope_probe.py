@@ -139,7 +139,7 @@ def run(app,output,mode,phase):
                 check(capture(s,w.review_scope)==tuple(expected['delivery_ids']),'fresh process review identities match card scope')
                 check(read(s,expected['confirmed_id'])['completed_at']==expected['confirmed_at'],'explicit delivery timestamp persists after restart')
                 check({key:asdict(s.get(key)) for key in expected['originals']}==expected['originals'],'shipment originals items and tasks unchanged after restart')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==7,'shipping DB7 unchanged after restart')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==8,'shipping DB8 unchanged after restart')
                 check(s.connection.execute('PRAGMA quick_check').fetchone()[0]=='ok','synthetic database integrity')
             except Exception as exc:report['errors'].append(type(exc).__name__+': '+str(exc))
             finally:finish_verification(app,composition,report)

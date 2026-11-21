@@ -7,13 +7,14 @@ OUT.mkdir(parents=True,exist_ok=True)
 if len(sys.argv)<2 or '--help' in sys.argv:
     print('Usage: python scripts/verify_integration_exe.py source | releases/NEW/EXE.exe [workspace jl request destination proof-queue journal calendar backup closing module]')
     raise SystemExit(0)
-binary=sys.argv[1];selected=sys.argv[2:]or['workspace','jl','request','destination','proof-queue','journal','calendar','backup','closing','module']
+binary=sys.argv[1];selected=sys.argv[2:]or['workspace','jl','request','destination','proof-queue','journal','calendar','backup','closing','module','reference']
 if binary=='source':command_base=[sys.executable,str(ROOT/'src/uni_ocr/workdori_entry.py')]
 else:
     exe=(ROOT/binary).resolve()
     if not exe.is_relative_to(ROOT/'releases')or not exe.is_file():raise ValueError('Choose an existing release executable')
     command_base=[str(exe)]
 plan={
+    'reference':('--verify-reference','--review-phase',('create','reopen'),None),
     'workspace':('--verify-workspace',None,('run',),'result.json'),
     'module':('--verify-module',None,('run',),'result.json'),
     'jl':('--verify-jl-review',None,('run',),'result.json'),

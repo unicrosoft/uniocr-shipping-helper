@@ -1,4 +1,28 @@
-# UNI Data Local 0.2.1
+# UNI Data Local 0.3.0
+
+0.3.0은 승인된 기준정보 저장 확장입니다. 출고 DB 형식8의 우리 업체·거래처·납품 장소,
+출고별 영구 연결·당시 값·납품 담당자·전화번호를 저장합니다. 저장소 코드는 독립 모듈이며
+전용 테이블은 출고 DB와 같은 파일·트랜잭션을 사용합니다. 기존 OCR 엔진·모델은 바꾸지 않습니다.
+
+`Database(path)`는 이전 형식을 자동 전환하지 않습니다. `upgrade=True`를 명시한 경우에만
+기존 백업 절차를 거쳐 전환합니다. 업무돌이 통합 실행에서는 별도의 전환 전 전체 보관도 수행합니다.
+구 EXE는 DB8을 지원하지 않으며, 이전 버전으로 돌아갈 때는 전환 전 보관본을 사용해야 합니다.
+그 보관본에는 DB8에서 새로 작성한 자료가 들어 있지 않습니다.
+
+`db.references`는 우리 업체(`companies`)·거래처(`customers`)·납품 장소(`places`)의
+`list/get/save/history/select`와 읽기 전용 `customer_number_matches`를 제공합니다. 경로·UI·OCR·네트워크 접근은 없고,
+호출자가 소유한 출고 연결과 트랜잭션을 빌립니다. `select`는 편집용 사본만 반환하며
+출고와 연결·연락처는 `db.save(record)`에서 함께 저장합니다. ID·revision은 앱이 관리합니다.
+새 업체의 정식 저장에는 업체명·문서 표기명·사업자번호가 필요하고, 기존 두 업체의 선택 자격은 유지합니다.
+
+관련 단독 검사(모델·Qt 없이):
+
+```powershell
+python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests/test_reference_data.py -q
+```
+
+현재 구현·검증·배포 범위는 [DB8 결과 보고](../../docs/REFERENCE-DB8-IMPLEMENTATION.md)를 참고하세요.
+아래의 형식7 설명과 0.2.x 설치 예시는 이전 추출·증빙 개발 기록이며, 현재 형식8 전환 정책과 구분합니다.
 
 Windows 출고도우미 3.37의 로컬 SQLite 접근 라이브러리입니다.
 서버, 네트워크, GUI, OCR 인식 실행, 모델 다운로드를 사용하지 않습니다.

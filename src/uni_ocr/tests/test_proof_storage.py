@@ -148,6 +148,8 @@ def test_legacy_migration_backs_up_and_keeps_prior_completion_exactly(tmp_path):
     path=tmp_path/'legacy.sqlite3';s=ShippingStore(path);r=record(s)
     s.connection.execute("UPDATE tasks SET state='done',completed_at='2026-11-01T10:00:00+09:00' WHERE shipment_id=? AND title='영수증 처리'",(r.id,))
     for table in ('proof_tasks','proof_events','proof_files','proof_pallets','proof_meta'):s.connection.execute('DROP TABLE '+table)
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=4');s.connection.commit();s.close()
     with sqlite3.connect(path) as c:before=list(c.iterdump())
     s=ShippingStore(path)
@@ -166,6 +168,8 @@ def test_legacy_migration_backs_up_and_keeps_prior_completion_exactly(tmp_path):
 def test_failed_v5_migration_keeps_original_v4_database(tmp_path,monkeypatch,failure):
     path=tmp_path/'old.sqlite3';s=ShippingStore(path);r=record(s)
     for table in ('proof_tasks','proof_events','proof_files','proof_pallets','proof_meta'):s.connection.execute('DROP TABLE '+table)
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=4');s.connection.commit();s.close()
     with sqlite3.connect(path) as c:before=list(c.iterdump())
     if failure=='backup':

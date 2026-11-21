@@ -226,13 +226,15 @@ def test_schema6_copy_backup_migration_preserves_all_old_tables(tmp_path):
     with store.connection:
         for table in ('proof_review_events','proof_review_heads','proof_ocr_runs','proof_review_meta'):
             store.connection.execute('DROP TABLE '+table)
+        from conftest import remove_reference_extension
+        remove_reference_extension(store.connection)
         store.connection.execute('PRAGMA user_version=6')
     tables=[r[0] for r in store.connection.execute("SELECT name FROM sqlite_master WHERE type='table'")]
     before={t:[tuple(r) for r in store.connection.execute('SELECT rowid,* FROM '+t)] for t in tables}
     store.close()
     store=ShippingStore(path)
     try:
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==7
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==8
         assert store.migration_backup
         with sqlite3.connect(store.migration_backup) as backup:
             assert backup.execute('PRAGMA user_version').fetchone()[0]==6
@@ -247,6 +249,8 @@ def test_migration_rolls_back_on_failure_and_keeps_backup(tmp_path,monkeypatch):
     path=tmp_path/'synthetic-v6.db';store=ShippingStore(path)
     with store.connection:
         for table in ('proof_review_events','proof_review_heads','proof_ocr_runs','proof_review_meta'):store.connection.execute('DROP TABLE '+table)
+        from conftest import remove_reference_extension
+        remove_reference_extension(store.connection)
         store.connection.execute('PRAGMA user_version=6')
     store.close()
     def fail(c):

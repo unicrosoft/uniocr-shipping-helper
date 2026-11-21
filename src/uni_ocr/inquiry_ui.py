@@ -46,7 +46,7 @@ class InquiryControls(QWidget):
         form=QVBoxLayout(self.form);form.setContentsMargins(8,8,8,8);form.setSpacing(8)
         filters=QWidget();self.filters=filters;grid=QGridLayout(filters);grid.setContentsMargins(0,0,0,0)
         self.basis=choose(DATE_BASES,'조회 날짜 기준');self.period=choose(PERIODS,'조회 기간')
-        self.company=choose({'all':'회사 전체',**COMPANIES},'조회 출고 회사')
+        self.company=choose({'all':'회사 전체',**parent.store.company_choices()},'조회 출고 회사')
         self.method=choose({'all':'배차 수단 전체',**METHODS,'na':'해당 없음'},'조회 배차 수단')
         self.kind=choose({'all':'출고 유형 전체','general':'일반 출고','visit':'방문출고'},'조회 출고 유형')
         self.sort=choose(SORTS,'통합 조회 정렬')
@@ -81,6 +81,14 @@ class InquiryControls(QWidget):
         return self.dialog if self.dialog is not None and self.dialog.isVisible() else None
 
     def add_unreviewed(self,control):self.form_layout.addWidget(control)
+
+    def refresh_companies(self):
+        current=self.company.currentData()
+        self.company.blockSignals(True)
+        self.company.clear()
+        for key,title in {'all':'회사 전체',**self.workspace.store.company_choices()}.items():self.company.addItem(title,key)
+        self.company.setCurrentIndex(max(0,self.company.findData(current)))
+        self.company.blockSignals(False)
 
     def open_conditions(self):
         workspace=self.workspace

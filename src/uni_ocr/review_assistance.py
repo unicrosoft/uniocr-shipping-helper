@@ -251,7 +251,7 @@ class ReviewAssistance(QObject):
         from shipping_ui import TRANSPORT
         from jl_dispatch import COMPANIES
         from visit_shipping import SHIPMENT_TYPES
-        mapping={'transport':TRANSPORT,'shipping_company':COMPANIES,'shipment_type':SHIPMENT_TYPES}.get(key,{})
+        mapping={'transport':TRANSPORT,'shipping_company':d.store.company_choices(record),'shipment_type':SHIPMENT_TYPES}.get(key,{})
         value=mapping.get(value,value) or '미정'
         caption=(str(d.items.currentRow()+1)+'행 ' if key in ITEM_KEYS and d.items.currentRow()>=0 else '')+CAPTIONS.get(key,key)
         self.comparison.setPlainText(caption + (' · 수정값 / OCR 원문 보존' if changed else ' · 현재 입력 / 원문 대조') +

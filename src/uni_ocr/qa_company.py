@@ -25,12 +25,28 @@ def selected_window(window):
     return window
 
 
+def remove_reference_profile_for_legacy(connection):
+    """Remove the DB8-only extension from explicitly synthetic older fixtures."""
+    for table in ('shipment_reference_events','shipment_references','reference_events','delivery_places','customers','own_companies','reference_meta'):
+        connection.execute('DROP TABLE IF EXISTS '+table)
+    for row in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
+        values=[]
+        for key in ('before_json','after_json'):
+            value=json.loads(row[key]) if row[key] else None
+            if value is not None:value.pop('reference',None)
+            values.append(json.dumps(value,ensure_ascii=False) if value is not None else '')
+        connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?',(*values,row['id']))
+
+
 def remove_dispatch_profile_for_legacy(connection,before):
     """Build a genuine pre-v4 synthetic schema; leave all former columns intact."""
+    remove_reference_profile_for_legacy(connection)
     for table in ('proof_tasks','proof_events','proof_files','proof_pallets','proof_meta'):connection.execute('DROP TABLE IF EXISTS '+table)
     for table in ('jl_events','jl_confirmations','jl_drafts','jl_meta'):connection.execute('DROP TABLE '+table)
     for column in ('shipping_company','dispatch_method'):connection.execute('ALTER TABLE shipments DROP COLUMN '+column)
     before['shipping_company']='';before['dispatch_method']='unknown'
+    from uni_data.reference_data import empty_snapshot
+    before['reference']=empty_snapshot()
     for row in connection.execute('SELECT * FROM history').fetchall():
         values=[]
         for key in ('before_json','after_json'):

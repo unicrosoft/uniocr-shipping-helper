@@ -131,6 +131,9 @@ def legacy3(path):
     store=ShippingStore(path);r=record(store);task(r).state='done';r=store.save(r)
     old=asdict(r);old.pop('shipping_company');old.pop('dispatch_method')
     for table in ('jl_events','jl_confirmations','jl_drafts','jl_meta'):store.connection.execute('DROP TABLE '+table)
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(store.connection)
+    old.pop('reference',None)
     for column in ('shipping_company','dispatch_method'):store.connection.execute('ALTER TABLE shipments DROP COLUMN '+column)
     for row in store.connection.execute('SELECT * FROM history').fetchall():
         changed=[]
@@ -149,6 +152,7 @@ def test_migration_backup_preserves_existing_unassigned_data_history_and_restore
     store=ShippingStore(path);backup=store.migration_backup
     with closing(sqlite3.connect(backup)) as c:assert list(c.iterdump())==before and c.execute('PRAGMA user_version').fetchone()[0]==3
     value=store.get(old['id']);after=asdict(value)
+    ref=after.pop('reference');assert ref['company_id'] is None and ref['customer_id'] is None and ref['phone']==''
     assert after.pop('shipping_company')=='' and after.pop('dispatch_method')=='unknown' and after==old
     assert store.history(value.id)==history and storage.read(store,value.id)==(None,0)
     store.restore(backup);assert store.get(value.id).shipping_company=='';store.close()

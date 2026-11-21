@@ -1,0 +1,380 @@
+{
+  "date": "2026-11-21",
+  "workdori": "0.2.37",
+  "shipping_source": "3.55",
+  "uni_data": "0.3.0",
+  "formats": {
+    "shipping": 8,
+    "journal": 1,
+    "calendar": 2,
+    "workspace_archive": 1
+  },
+  "synthetic_only": true,
+  "business_database_used": false,
+  "library_related_tests": {
+    "passed": 64,
+    "errors": 0,
+    "failures": 0,
+    "full_library_suite_run": false
+  },
+  "qa_boundary_test": {
+    "passed": 1
+  },
+  "scopes": {
+    "core_before_final_display": {
+      "evidence": "run-171201-949838",
+      "selection": "core",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 1841,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "runtime_before_final_duplicate_notice": {
+      "evidence": "run-172055-730025",
+      "selection": "module:runtime",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final_reference": {
+      "evidence": "run-172709-181747",
+      "selection": "reference",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 194,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "input": {
+      "evidence": "run-164532-642036",
+      "selection": "module:input",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "closing": {
+      "evidence": "run-164321-031180",
+      "selection": "module:closing",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "common_backup": {
+      "evidence": "run-163438-109715",
+      "selection": "module:common-backup",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frozen_phases": [
+    {
+      "name": "workspace",
+      "phase": "run",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 122,
+      "frozen": true
+    },
+    {
+      "name": "jl",
+      "phase": "run",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 31,
+      "frozen": true
+    },
+    {
+      "name": "request",
+      "phase": "run",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 19,
+      "frozen": true
+    },
+    {
+      "name": "destination",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 36,
+      "frozen": true
+    },
+    {
+      "name": "destination",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 23,
+      "frozen": true
+    },
+    {
+      "name": "proof-queue",
+      "phase": "run",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 50,
+      "frozen": true
+    },
+    {
+      "name": "journal",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 158,
+      "frozen": true
+    },
+    {
+      "name": "journal",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 13,
+      "frozen": true
+    },
+    {
+      "name": "calendar",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 254,
+      "frozen": true
+    },
+    {
+      "name": "calendar",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 19,
+      "frozen": true
+    },
+    {
+      "name": "backup",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 33,
+      "frozen": true
+    },
+    {
+      "name": "backup",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 12,
+      "frozen": true
+    },
+    {
+      "name": "backup",
+      "phase": "returned",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "frozen": true
+    },
+    {
+      "name": "closing",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 32,
+      "frozen": true
+    },
+    {
+      "name": "closing",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 35,
+      "frozen": true
+    },
+    {
+      "name": "module",
+      "phase": "run",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 49,
+      "frozen": true
+    },
+    {
+      "name": "reference",
+      "phase": "create",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 27,
+      "frozen": true
+    },
+    {
+      "name": "reference",
+      "phase": "reopen",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 10,
+      "frozen": true
+    }
+  ],
+  "frozen_total_checks": 928,
+  "archive": {
+    "exe_sha256": "642dc16ebb17743bad15fec311b780d15f06eb5dd35f363e915eb62d46ae5331",
+    "source_matches_build": true,
+    "models_same_as_036": 5,
+    "app_selected_models": 2,
+    "runtime_package_models": 3,
+    "user_database_or_ini_files": 0,
+    "required_modules_present": true,
+    "qa_guard_in_frozen_module": true
+  },
+  "prior_release_preserved": true,
+  "earlier_attempts": {
+    "core_restricted": {
+      "passed": 1809,
+      "failed": 32,
+      "exit_code": 3221226505
+    },
+    "runtime_initial": {
+      "passed": 138,
+      "failed": 3,
+      "exit_code": 1
+    },
+    "first_exe_sequence": {
+      "reported_passed_phases": 7,
+      "inflight_success_report_without_exit_collection": 1,
+      "unstarted": 10,
+      "complete": false,
+      "stopped_before": "legacy module probe"
+    }
+  },
+  "unresolved": [
+    "initial RPC 0x8001010d cause",
+    "single earlier restore replace access-denied direct cause"
+  ],
+  "unverified": [
+    "real business DB transition",
+    "other physical PC and Python-uninstalled clean PC",
+    "new reference UI at Qt200% and Windows125/150%",
+    "long-term operation and large master-data performance",
+    "standalone ShippingHelper3.55 executable build",
+    "manual execution of supplied trial CMD"
+  ],
+  "changed_files": [
+    "README.md",
+    "docs/DEVELOPMENT-JOURNAL.md",
+    "docs/REFERENCE-DB8-IMPLEMENTATION.md",
+    "docs/REFERENCE-STORAGE-STEP1-DESIGN.md",
+    "docs/REFERENCE-STORAGE-STEP1-EXTENSION.md",
+    "docs/TEST-AND-BUILD-0.2.37.md",
+    "docs/WORKDORI-MODULES-GUIDE.txt",
+    "docs/qa/REFERENCE-DB8-0.2.37-summary.json",
+    "libraries/uni-data/README.md",
+    "libraries/uni-data/pyproject.toml",
+    "libraries/uni-data/src/uni_data/__init__.py",
+    "libraries/uni-data/src/uni_data/api.py",
+    "libraries/uni-data/src/uni_data/jl_dispatch.py",
+    "libraries/uni-data/src/uni_data/jl_review.py",
+    "libraries/uni-data/src/uni_data/jl_storage.py",
+    "libraries/uni-data/src/uni_data/reference_data.py",
+    "libraries/uni-data/src/uni_data/reference_restore.py",
+    "libraries/uni-data/src/uni_data/shipping_query.py",
+    "libraries/uni-data/src/uni_data/shipping_store.py",
+    "libraries/uni-data/tests/conftest.py",
+    "libraries/uni-data/tests/test_proof_review.py",
+    "libraries/uni-data/tests/test_reference_data.py",
+    "libraries/uni-data/tests/test_repository.py",
+    "modules/closing/tests/test_closing_data.py",
+    "modules/common-backup/tests/test_reference_backup.py",
+    "modules/common-backup/tests/test_restore_access.py",
+    "modules/runtime/tests/test_calendar.py",
+    "modules/runtime/tests/test_journal.py",
+    "modules/runtime/tests/test_launcher.py",
+    "modules/runtime/tests/test_unified_presentation.py",
+    "modules/runtime/tests/test_verification_boundary.py",
+    "scripts/build-modules.ps1",
+    "scripts/qa_integration.py",
+    "scripts/verify_integration_exe.py",
+    "src/uni_ocr/assets/Modules.version",
+    "src/uni_ocr/assets/ShippingHelper.version",
+    "src/uni_ocr/backup_ui.py",
+    "src/uni_ocr/closing_data.py",
+    "src/uni_ocr/closing_preview.py",
+    "src/uni_ocr/closing_ui.py",
+    "src/uni_ocr/daily_backup.py",
+    "src/uni_ocr/day_scope_probe.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/destination_probe.py",
+    "src/uni_ocr/inquiry_ui.py",
+    "src/uni_ocr/inquiry_workspace_probe.py",
+    "src/uni_ocr/jl_request_review.py",
+    "src/uni_ocr/jl_review_probe.py",
+    "src/uni_ocr/jl_ui.py",
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/module_verification.py",
+    "src/uni_ocr/product_version.py",
+    "src/uni_ocr/proof_queue_probe.py",
+    "src/uni_ocr/qa_company.py",
+    "src/uni_ocr/reference_probe.py",
+    "src/uni_ocr/reference_selection.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/request_review.py",
+    "src/uni_ocr/review_assistance.py",
+    "src/uni_ocr/shipment_editor_layout.py",
+    "src/uni_ocr/shipping_controller.py",
+    "src/uni_ocr/shipping_launch.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/shipping_widgets.py",
+    "src/uni_ocr/startup_target_probe.py",
+    "src/uni_ocr/tests/test_classification_review.py",
+    "src/uni_ocr/tests/test_date_reread.py",
+    "src/uni_ocr/tests/test_destination_picker.py",
+    "src/uni_ocr/tests/test_dispatch_plan.py",
+    "src/uni_ocr/tests/test_information_ui.py",
+    "src/uni_ocr/tests/test_jl_dispatch.py",
+    "src/uni_ocr/tests/test_jl_review.py",
+    "src/uni_ocr/tests/test_proof_recheck.py",
+    "src/uni_ocr/tests/test_proof_storage.py",
+    "src/uni_ocr/tests/test_reference_ui.py",
+    "src/uni_ocr/tests/test_request_dates.py",
+    "src/uni_ocr/tests/test_request_split.py",
+    "src/uni_ocr/tests/test_request_storage.py",
+    "src/uni_ocr/tests/test_sample_forms.py",
+    "src/uni_ocr/tests/test_shipping_query.py",
+    "src/uni_ocr/three_column_probe.py",
+    "src/uni_ocr/work_calendar/probe.py",
+    "src/uni_ocr/work_journal/probe.py",
+    "src/uni_ocr/workspace_backup/restore.py",
+    "src/uni_ocr/workspace_backup/ui.py",
+    "src/uni_ocr/workspace_probe.py"
+  ]
+}

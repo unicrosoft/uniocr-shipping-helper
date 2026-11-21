@@ -95,15 +95,15 @@ def seed(record):
             values=[];break
         values.append(Decimal(match[1]))
     boxes=format(sum(values),'f') if values and sum(values)>0 else ''
-    return Draft(customer=record.customer,loading_place=record.loading_place,unloading_place=record.unloading_place,
+    return Draft(destination_phone=(record.reference or {}).get('phone',''), customer=record.customer,loading_place=record.loading_place,unloading_place=record.unloading_place,
         boxes=boxes,vehicle=record.vehicle,goods=' / '.join(dict.fromkeys(i.name for i in record.items)),
         loading_date=record.loading_date,loading_time=record.loading_time,
         unloading_date=record.unloading_date,unloading_time=record.unloading_time,delivery=record.arrival_request,special=record.special)
 
 
-def issues(draft,company,method,*,held_dates=()):
+def issues(draft,company,method,*,held_dates=(),companies=None):
     errors=[]
-    if company not in COMPANIES or not company:errors.append('출고 회사')
+    if company not in (COMPANIES if companies is None else companies) or not company:errors.append('출고 회사')
     if method!='jl':errors.append('배차 수단을 제이엘로 선택')
     for field,caption in (('customer','상호'),('loading_place','상차지'),('unloading_place','하차지'),
             ('vehicle','차량 종류'),('goods','물품'),('payment','운임 지급 조건'),('special','특이사항 확인(없으면 없음)')):
@@ -130,9 +130,9 @@ def issues(draft,company,method,*,held_dates=()):
     return list(dict.fromkeys(errors))
 
 
-def text(draft,company):
+def text(draft,company,*,companies=None):
     lines=[]
-    if draft.include_company:lines.append('출고 회사 : '+COMPANIES.get(company,'미지정'))
+    if draft.include_company:lines.append('출고 회사 : '+(COMPANIES if companies is None else companies).get(company,'미지정'))
     lines.extend(('상호 : '+draft.customer,'상차지 : '+draft.loading_place,'하차지 : '+draft.unloading_place))
     if draft.pallet_quantity.strip():
         kind='AJ' if draft.pallet_kind.strip() in ('AJ','아주','아주파레트','아주파렛트') else draft.pallet_kind.strip()
@@ -148,8 +148,8 @@ def text(draft,company):
     return '\n\n'.join(lines)
 
 
-def copy_issues(draft,company,method,*,held_dates=()):
-    result=issues(draft,company,method,held_dates=held_dates)
+def copy_issues(draft,company,method,*,held_dates=(),companies=None):
+    result=issues(draft,company,method,held_dates=held_dates,companies=companies)
     if not draft.body.strip():result.append('요청문 본문 생성')
     # Free prose may be edited, but removing/changing essential values must not bypass validation.
     compact=lambda value:re.sub(r'\s','',value)
@@ -161,7 +161,7 @@ def copy_issues(draft,company,method,*,held_dates=()):
         required.append(draft.pallet_quantity.strip()+'p')
         required.append('AJ' if draft.pallet_kind.strip() in ('AJ','아주','아주파레트','아주파렛트') else draft.pallet_kind.strip())
         required.append(draft.pallet_specification.strip().lower())
-    if draft.include_company:required.append(COMPANIES.get(company,'미지정'))
+    if draft.include_company:required.append((COMPANIES if companies is None else companies).get(company,'미지정'))
     if draft.boxes.strip() and not re.search(r'(?i)(?<![\d.])'+re.escape(draft.boxes.strip())+r'\s*(?:box|박스|상자)(?![A-Za-z\d])',draft.body):
         result.append('본문의 박스 수 일치(부분 숫자 일치 제외)')
     if draft.delivery.strip():required.append(draft.delivery)

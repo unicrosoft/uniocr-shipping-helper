@@ -50,7 +50,7 @@ def test_explicit_creation_lifecycle_and_closed_access(tmp_path):
     assert not path.parent.exists()
     with Database(path, create=True) as db:
         record = db.save(shipment(items=[Item('품목', '2박스+낱개3', '박스', '규격', '원문 비고')], memo='메모'))
-        assert db.metadata().version == 7
+        assert db.metadata().version == 8
         assert not hasattr(db, 'connection')
     with pytest.raises(ShippingError):
         db.get(record.id)
@@ -233,6 +233,8 @@ def legacy_v4(path):
     with Database(path, create=True) as db:
         db.save(shipment())
     with closing(connect(path)) as c:
+        from conftest import remove_reference_extension
+        remove_reference_extension(c)
         for name, in c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
             if name.startswith(('proof_', 'delivery_')):
                 c.execute('DROP TABLE ' + name)
@@ -248,7 +250,7 @@ def test_v4_requires_explicit_upgrade_and_keeps_backup(tmp_path):
         Database(path)
     assert exc.value.version == 4 and path.read_bytes() == before
     with Database(path, upgrade=True) as db:
-        assert db.metadata().version == 7 and len(db.list()) == 1
+        assert db.metadata().version == 8 and len(db.list()) == 1
         assert inspect(db.migration_backup).version == 4
 
 

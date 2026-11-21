@@ -35,8 +35,8 @@ class Inquiry:
     day:str=''
     proof_only:bool=False
 
-    def validate(self):
-        if (self.view not in VIEWS or self.company not in ('all',*COMPANIES) or self.method not in ('all','na',*METHODS)
+    def validate(self,companies=None):
+        if (self.view not in VIEWS or self.company not in ('all',*(COMPANIES if companies is None else companies)) or self.method not in ('all','na',*METHODS)
             or self.shipment_type not in ('all','general','visit') or self.status not in ('',*STATUSES)
             or self.date_basis not in DATE_BASES or self.sort not in SORTS or self.scope not in ('all','day','undated')
             or type(self.page) is not int or self.page<0 or type(self.page_size) is not int or not 1<=self.page_size<=100
@@ -102,7 +102,9 @@ def identifiers(store,spec,*,policy=None):
 
 
 def _fetch(store,spec,*,policy=None,identities_only=False):
-    spec.validate();c=store.connection
+    from .reference_data import company_choices
+    companies=company_choices(store)
+    spec.validate(companies);c=store.connection
     tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     from .shipping_trash import visible_clause
     # Use the existing extension's actual table name rather than assuming its presence.
@@ -205,7 +207,7 @@ def _fetch(store,spec,*,policy=None,identities_only=False):
         row=rows[data['id']];row.update(data)
         row['confirmation_warning']=confirmation_warning(data['confirmation_json'],data['confirmed_fare_won'])
         row['inquiry']=True;row['delivery_completed_at']=data['delivery_at']
-        row['inquiry_company']=COMPANIES[row['shipping_company']]
+        row['inquiry_company']=row.get('company_name') or companies[row['shipping_company']]
         receipt={'pending':'미접수','done':'접수','na':'해당 없음','unknown':'접수 확인 필요'}[row['receipt_state']]
         unnecessary=row['shipment_type']=='visit' or row['receipt_state']=='na'
         hint='';row['inquiry_overdue']=False

@@ -232,8 +232,9 @@ class BackupDialog(QDialog):
         point=item.data(Qt.ItemDataRole.UserRole)
         if not point['valid']:return
         when=datetime.fromisoformat(point['created_at']).strftime('%Y-%m-%d %H:%M:%S')
+        from uni_data.reference_restore import RESTORE_NOTE
         answer=QMessageBox.question(self,'복원 전 상태로 돌아가기' if self.controller.view_kind=='before-restore' else '백업 시점으로 복원',
-            KINDS[self.controller.view_kind]+' · '+when+'의 출고 자료·증빙과 설정으로 되돌릴까요?\n현재 자료와 설정은 먼저 별도 보관합니다. 프로그램이 닫힌 후 복원하며, 실패하면 현재 자료로 되돌립니다. 다시 열 때 미저장 입력은 복원되지 않습니다.',
+            RESTORE_NOTE+'\n\n'+KINDS[self.controller.view_kind]+' · '+when+'의 출고 자료·증빙과 설정으로 되돌릴까요?\n현재 자료와 설정은 먼저 별도 보관합니다. 프로그램이 닫힌 후 복원하며, 실패하면 현재 자료로 되돌립니다. 다시 열 때 미저장 입력은 복원되지 않습니다.',
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
         if answer!=QMessageBox.StandardButton.Yes:return
         self.controller.pending_restore=point['path'];self.accept();self.controller.page.request_exit()

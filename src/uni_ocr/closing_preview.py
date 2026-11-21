@@ -24,7 +24,7 @@ def schedule(row,prefix):
 
 def cells(row,spec):
     name=('★ ' if row['urgent'] else '')+(row['customer'] or '거래처 미확인')
-    name+=' / '+COMPANIES.get(row['shipping_company'],'미지정')+' / '+{'active':'진행 중','completed':'완료','cancelled':'취소'}.get(row['status'],'상태 확인 필요')
+    name+=' / '+row.get('company_name',COMPANIES.get(row['shipping_company'],'미지정'))+' / '+{'active':'진행 중','completed':'완료','cancelled':'취소'}.get(row['status'],'상태 확인 필요')
     dates='상 '+schedule(row,'loading')+' / 하 '+schedule(row,'unloading')
     if spec.basis=='confirmed':dates+=' / 배차 확정 기준 '+(row['confirmation_date'] or '미확인')
     if spec.kind=='pallet':
@@ -92,7 +92,7 @@ def document(snapshot,details_by_id):
     headings=['출고·회사·상태','상하차 예정일','출고 구분','첨부·내용 확인','전표 마감'] if spec.kind=='pallet' else ['출고·회사·상태','상하차 예정일','확정 운임','결제 조건','배차 접수']
     parts=['<h2>'+text(REPORTS[spec.kind])+'</h2>',
         '<p><b>사내 검토용 · 회사 양식·용지 크기·결재란 미정</b></p>',
-        '<p>'+text(BASES[spec.basis]+' '+spec.start+' ~ '+spec.end+' / '+COMPANIES.get(spec.company,'전체 회사'))+'</p>',
+        '<p>'+text(BASES[spec.basis]+' '+spec.start+' ~ '+spec.end+' / '+snapshot.get('companies',COMPANIES).get(spec.company,'전체 회사'))+'</p>',
         '<p>'+text('조회 시각 '+snapshot['created_at']+' · 기존 전체 출고 조회와 같이 휴지통은 제외, 완료·취소는 상태를 함께 표시')+'</p>',
         '<p>예정일·배차 확정일을 실제 이동일·청구일·지급일로 바꾸어 해석하지 않습니다.</p>',
         '<table border="1" cellspacing="0" cellpadding="6" width="100%"><thead><tr>'+''.join('<th>'+text(h)+'</th>' for h in headings)+'</tr></thead><tbody>']

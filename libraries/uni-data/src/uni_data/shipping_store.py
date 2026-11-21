@@ -1,5 +1,6 @@
 """Phase 1 shipping records. Local SQLite, explicit saves, no OCR or network IO."""
 from contextlib import closing
+from copy import deepcopy
 from functools import wraps
 from dataclasses import asdict, dataclass, field, fields
 from datetime import date, datetime
@@ -17,7 +18,7 @@ LEGACY_DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '�
                         '차량 및 기사 확인', '상차시간 조율', '특이사항 전달 및 확인', '영수증 처리', '전표 마감')
 DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '배차 접수', '영수증 처리', '전표 마감')
 APPLICATION_ID = 0x554F4333
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 
 
 class ShippingError(Exception):
@@ -92,16 +93,17 @@ class Shipment:
     dispatch_method: str = 'unknown'
     items: list[Item] = field(default_factory=list)
     tasks: list[Task] = field(default_factory=lambda: [Task(title) for title in DEFAULT_TASKS])
+    reference: dict | None = None
 
 
-SCALARS = tuple(f.name for f in fields(Shipment) if f.name not in ('items', 'tasks'))
+SCALARS = tuple(f.name for f in fields(Shipment) if f.name not in ('items', 'tasks', 'reference'))
 EDITABLE = tuple(n for n in SCALARS if n not in ('id', 'version', 'created_at', 'updated_at',
                    'cancelled_at', 'memo_created_at', 'memo_updated_at','visit_dispatch_snapshot'))
 
 
-def validate(record, *, allow_unknown_customer=False,require_company=False):
+def validate(record, *, allow_unknown_customer=False,require_company=False, companies=None):
     from .jl_dispatch import COMPANIES,METHODS
-    if record.shipping_company not in COMPANIES or record.dispatch_method not in METHODS:
+    if record.shipping_company not in (COMPANIES if companies is None else companies) or record.dispatch_method not in METHODS:
         raise ShippingError('출고 회사와 배차 수단을 다시 선택해 주세요.')
     if require_company and not record.shipping_company:
         raise ShippingError('새 출고의 출고 회사를 선택해 주세요. OCR로 회사를 추측하지 않습니다.')
@@ -159,7 +161,7 @@ from .sqlite import connect as _connect, transaction as _transaction_scope, back
 def _check_database(connection):
     version=connection.execute('PRAGMA user_version').fetchone()[0]
     if (connection.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID or
-            version not in (1,2,3,4,5,6,SCHEMA_VERSION)):
+            version not in (1,2,3,4,5,6,7,SCHEMA_VERSION)):
         raise ShippingError('이 출고 데이터의 형식을 지원하지 않습니다. 파일은 변경하지 않았습니다.')
     if connection.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
         raise ShippingError('출고 데이터가 손상되었습니다. 파일을 보존하고 정상 백업을 선택해 주세요.')
@@ -192,6 +194,8 @@ def _check_database(connection):
     validate_delivery(connection,required=version>=6)
     from .proof_review import validate_extension as validate_review
     validate_review(connection,required=version>=7)
+    from .reference_data import validate_schema
+    validate_schema(connection, required=version>=8)
 
 
 def _upgrade_item_columns(connection):
@@ -272,7 +276,7 @@ class ShippingStore:
                 self._create_schema()
             _check_database(self.connection)
             if self.connection.execute('PRAGMA user_version').fetchone()[0]<SCHEMA_VERSION:
-                prefix='before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
+                prefix='before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
                 recovery=self.path.with_name(prefix+datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8]+'.sqlite3')
                 self.backup(recovery)
                 with self._transaction():
@@ -283,6 +287,11 @@ class ShippingStore:
                     _upgrade_proof_tables(self.connection)
                     _upgrade_delivery_tables(self.connection)
                     _upgrade_review_tables(self.connection)
+                    if self.connection.execute('PRAGMA user_version').fetchone()[0] == 7:
+                        from .reference_data import create_schema
+                        create_schema(self.connection)
+                        self.connection.execute('PRAGMA user_version=8')
+                    _check_database(self.connection)
                 self.migration_backup=recovery
         except (OSError, sqlite3.Error, ShippingError) as exc:
             self.close()
@@ -321,6 +330,17 @@ class ShippingStore:
             create_delivery(self.connection)
             from .proof_review import create_extension as create_review
             create_review(self.connection)
+            from .reference_data import create_schema
+            create_schema(self.connection)
+
+    @property
+    def references(self):
+        from .reference_data import ReferenceStore
+        return ReferenceStore(self)
+
+    def company_choices(self, record=None, *, selectable=False):
+        from .reference_data import company_choices
+        return company_choices(self, record, selectable=selectable)
 
     def _transaction(self):
         return _transaction_scope(self.connection, error_type=ShippingError)
@@ -337,7 +357,8 @@ class ShippingStore:
             raise ShippingError('출고 건을 찾지 못했습니다. 목록을 새로 열어 주세요.')
         values = {name: row[name] for name in SCALARS}
         from .jl_dispatch import COMPANIES,METHODS
-        if values['shipping_company'] not in COMPANIES or values['dispatch_method'] not in METHODS:
+        from .reference_data import company_choices
+        if values['shipping_company'] not in company_choices(self) or values['dispatch_method'] not in METHODS:
             raise ShippingError('저장된 출고 회사·배차 수단을 확인하지 못했습니다. 기존 데이터는 유지했습니다.')
         values['urgent'] = bool(values['urgent'])
         record = Shipment(**values)
@@ -345,16 +366,18 @@ class ShippingStore:
             'SELECT * FROM items WHERE shipment_id=? ORDER BY position', (identifier,))]
         record.tasks = [Task(r['title'], r['id'], r['state'], r['completed_at'], bool(r['excluded']))
                         for r in self.connection.execute('SELECT * FROM tasks WHERE shipment_id=? ORDER BY position', (identifier,))]
+        from .reference_data import read_snapshot
+        record.reference = read_snapshot(self, identifier)
         return record
 
     def save(self, record, action='출고 수정', *, _request_evidence=None, _auto_intake=False, _review_assignments=None):
         # Work on an owned copy. Failed validation/transactions never mutate the editor's version.
-        record = Shipment(**{name: getattr(record, name) for name in SCALARS},
+        record = Shipment(**{name: getattr(record, name) for name in SCALARS}, reference=deepcopy(record.reference),
                           items=[Item(**asdict(item)) for item in record.items],
                           tasks=[Task(**asdict(task)) for task in record.tasks])
         unknown_allowed=(_request_evidence is not None or
                          (not record.customer.strip() and record.version>0 and self.has_request(record.id)))
-        validate(record,allow_unknown_customer=bool(unknown_allowed),require_company=record.version==0)
+        validate(record,allow_unknown_customer=bool(unknown_allowed),require_company=record.version==0,companies=self.company_choices())
         with self._transaction():
             from .shipping_trash import assert_visible
             assert_visible(self.connection,record.id)
@@ -364,6 +387,8 @@ class ShippingStore:
                 raise ShippingError('요청서는 새 출고로만 등록합니다. 기존 출고는 변경하지 않았습니다.')
             if (before is not None and before.version != record.version) or (before is None and record.version != 0):
                 raise ShippingError('다른 작업에서 이 출고 건이 변경되었습니다. 창을 다시 열어 최신 내용을 확인해 주세요. 입력 내용은 아직 저장하지 않았습니다.')
+            from .reference_data import prepare as prepare_reference
+            prepare_reference(self, record, before)
             from .visit_shipping import prepare
             restored=prepare(record,before)
             from .proof_review import invalidate
@@ -388,7 +413,8 @@ class ShippingStore:
                                      if task.state == 'done' else '')
             texts = [str(getattr(record, name)) for name in EDITABLE]
             from .jl_dispatch import COMPANIES,METHODS
-            texts.extend((COMPANIES[record.shipping_company],METHODS[record.dispatch_method]))
+            from .reference_data import company_label
+            texts.extend((company_label(record),METHODS[record.dispatch_method]))
             texts += [STATUSES[record.status],SHIPMENT_TYPES[record.shipment_type], {'unknown':'미정','own':'자차','hired':'용차'}[record.transport]]
             texts += [value for item in record.items for value in (item.name, item.quantity, item.unit,item.specification,item.note)]
             texts += [task.title for task in record.tasks]
@@ -405,6 +431,8 @@ class ShippingStore:
             self.connection.executemany('INSERT INTO tasks VALUES (?,?,?,?,?,?,?)',
                 [(task.id, record.id, i, task.title, task.state, task.completed_at, task.excluded)
                  for i, task in enumerate(record.tasks)])
+            from .reference_data import write_snapshot
+            write_snapshot(self, record, before)
             bind_tasks(self,record)
             self.connection.execute('INSERT INTO history(shipment_id,at,action,before_json,after_json) VALUES (?,?,?,?,?)',
                 (record.id, now, action if before else '출고 등록',
@@ -424,7 +452,7 @@ class ShippingStore:
 
     def register_request(self, record, evidence, *, automatic=False):
         from .request_storage import validate_packet, validate_extension
-        validate(record,allow_unknown_customer=True,require_company=True)
+        validate(record,allow_unknown_customer=True,require_company=True,companies=self.company_choices())
         validate_packet(evidence.packet)
         if record.version!=0:raise ShippingError('검수한 요청서는 새 출고로 등록해 주세요.')
         from .request_intake import validate_extension as validate_intake
@@ -442,7 +470,7 @@ class ShippingStore:
         if not pairs:raise ShippingError('등록할 출고 행이 없습니다.')
         identifiers=set();source_ids=set()
         for record,evidence in pairs:
-            validate(record,allow_unknown_customer=True,require_company=True);validate_packet(evidence.packet)
+            validate(record,allow_unknown_customer=True,require_company=True,companies=self.company_choices());validate_packet(evidence.packet)
             if record.version!=0 or record.id in identifiers:raise ShippingError('새 출고 행의 등록 정보를 확인해 주세요. 기존 출고는 변경하지 않았습니다.')
             identifiers.add(record.id)
             for source in evidence.packet.sources:
@@ -577,6 +605,8 @@ class ShippingStore:
                  ORDER BY CASE WHEN s.status='active' AND s.urgent=1 THEN 0 WHEN s.status='active' THEN 1
                       WHEN s.status='completed' THEN 2 ELSE 3 END, (pending_count>0) DESC,
                       s.loading_date,s.loading_time,s.created_at,s.id'''
+        if 'shipment_references' in known_tables:
+            sql=sql.replace('SELECT s.*,s.rowid', "SELECT s.*,(SELECT json_extract(payload_json,'$.company_name') FROM shipment_references WHERE shipment_id=s.id) AS company_name,s.rowid",1)
         rows=[dict(row) for row in self.connection.execute(sql, values)]
         for row in rows:
             row['pending_titles']=json.loads(row.pop('pending_titles_json'))
@@ -640,6 +670,8 @@ class ShippingStore:
                     output.close()
             finally:
                 incoming.close()
+            from .reference_restore import prepare_legacy_reference_restore
+            prepare_legacy_reference_restore(temporary, self.path)
             self.backup(recovery)
             self.close()
             try:

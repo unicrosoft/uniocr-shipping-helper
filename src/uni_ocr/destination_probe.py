@@ -149,7 +149,7 @@ def run(app, output, mode, phase='create'):
                     expected=dict(synthetic_only=True,record=asdict(record),assignments=assignments,**baseline)
                     (root/'expected.json').write_text(json.dumps(expected,ensure_ascii=False,indent=2),encoding='utf-8')
                 check(store.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok','synthetic database integrity ok')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==7,'database format remains 7')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==8,'database format remains 8')
             except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))
             finally:
                 for d in dialogs:d.done(QDialog.DialogCode.Rejected);d.deleteLater()

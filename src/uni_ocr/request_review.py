@@ -618,7 +618,7 @@ class ArchiveViewer(QDialog):
             if key=='status':value=STATUSES.get(value,value)
             if key in ('shipping_company','dispatch_method'):
                 from jl_dispatch import COMPANIES,METHODS
-                value=(COMPANIES if key=='shipping_company' else METHODS).get(value,'미지정')
+                value=((archive['reviewed'].get('reference') or {}).get('company_name') or COMPANIES.get(value,'회사 확인 필요')) if key=='shipping_company' else METHODS.get(value,'미지정')
             if key=='urgent':value='긴급' if value else '일반'
             lines.append(caption+': '+str(value))
         lines.append('\n품목·수량')

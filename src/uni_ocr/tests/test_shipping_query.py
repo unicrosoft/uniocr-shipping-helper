@@ -140,14 +140,18 @@ def test_v5_migration_backup_and_restore_leave_old_records_and_proofs_unchanged(
     from test_proof_storage import file
     import proof_storage
     path=tmp_path/'old5.sqlite3';s=ShippingStore(path);r=new(s);proof_storage.add(s,r,'statement',[file()]);before=asdict(s.get(r.id))
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(s.connection)
     for table in ('delivery_events','delivery_state','delivery_meta'):s.connection.execute('DROP TABLE '+table)
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=5');s.connection.commit();s.close()
     with closing(sqlite3.connect(path)) as c:original_dump=list(c.iterdump())
     upgraded=ShippingStore(path)
     try:
         backup=upgraded.migration_backup;assert backup
         with closing(sqlite3.connect(backup)) as c:assert list(c.iterdump())==original_dump and c.execute('PRAGMA user_version').fetchone()[0]==5
-        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==7
+        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==8
         assert asdict(upgraded.get(r.id))==before and len(proof_storage.listing(upgraded,r.id))==1
         assert not delivery.read(upgraded,r.id)['completed_at']
         delivery.set_completed(upgraded,r,True,0);upgraded.restore(backup)
@@ -186,6 +190,8 @@ def test_selected_calendar_day_compatibility_query_is_read_only(store):
 def test_failed_v6_migration_preserves_v5_exact_contents(tmp_path,monkeypatch,failure):
     path=tmp_path/'old5.sqlite3';s=ShippingStore(path);new(s)
     for table in ('delivery_events','delivery_state','delivery_meta'):s.connection.execute('DROP TABLE '+table)
+    from qa_company import remove_reference_profile_for_legacy
+    remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=5');s.connection.commit();s.close()
     with closing(sqlite3.connect(path)) as c:before=list(c.iterdump())
     if failure=='backup':

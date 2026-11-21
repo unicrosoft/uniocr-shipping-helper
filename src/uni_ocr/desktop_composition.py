@@ -24,6 +24,7 @@ class DesktopComposition:
         self.journal = None
         self.journal_store = None
         self.journal_path = journal_path
+        self.reference = None
         self.calendar = None
         self.calendar_store = None
         self.calendar_path = calendar_path
@@ -35,6 +36,7 @@ class DesktopComposition:
                 PageSpec('ocr', 'UniOCR', self.ocr_page),
                 PageSpec('journal', '업무일지', self.journal_page),
                 PageSpec('calendar', '달력', self.calendar_page),
+                PageSpec('reference', '기준정보', self.reference_page),
             ))
         else:
             self.host = ModuleWindow()
@@ -136,6 +138,19 @@ class DesktopComposition:
                 self.shipping.apply_workspace_theme(self.host.workspace_theme)
         return Page(self.shipping, self.shipping.may_leave)
 
+    def reference_page(self):
+        if self.reference is None:
+            from reference_ui import ReferencePage
+            self.reference = ReferencePage(self.store)
+            self.reference.changed.connect(self.refresh_reference_choices)
+        return Page(self.reference, self.reference.may_leave)
+
+    def refresh_reference_choices(self):
+        # Do not rebuild an editor or replace an in-progress selection.
+        if self.shipping is not None:
+            controls=self.shipping.workspace.inquiry
+            if hasattr(controls,'refresh_companies'):controls.refresh_companies()
+
     def may_change_theme(self):
         return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
                 and (self.shipping is None or self.shipping.may_leave())
@@ -227,6 +242,8 @@ class DesktopComposition:
             self.backups.stop.set()
             return False  # The cancellable capture must finish before repositories close.
         # Ask before stopping existing shipping workers or backup services.
+        if self.reference is not None and not self.reference.may_leave():
+            return False
         if self.calendar is not None and not self.calendar.prepare_close():
             return False
         if self.journal is not None and not self.journal.prepare_close():

@@ -16,7 +16,7 @@ def prepared(store):
     return r, d, revision
 
 
-def test_manual_save_restart_and_backup_keep_generated_and_schema7(store, tmp_path):
+def test_manual_save_restart_and_backup_keep_generated_and_schema8(store, tmp_path):
     r, d, revision = prepared(store)
     manual = replace(d, body=d.body+'\n기사님 연락 부탁드립니다.')
     rr = review.save(store, r, manual, 0, manual=True, source={'kind':'manual'})
@@ -29,7 +29,7 @@ def test_manual_save_restart_and_backup_keep_generated_and_schema7(store, tmp_pa
         reopened = ShippingStore(path)
         state, saved_rr = review.read(reopened, r.id)
         assert state['manual']['body'] == manual.body and saved_rr == rr
-        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0] == 7
+        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0] == 8
         assert legacy.read(reopened, r.id)[0] == d
         reopened.close()
 

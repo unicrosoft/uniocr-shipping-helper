@@ -4,7 +4,7 @@ import os,sys,json,subprocess,datetime,runpy,xml.etree.ElementTree as ET
 import re,threading
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'.local/integration-qa'
 OUT.mkdir(parents=True,exist_ok=True)
-SCOPES={'core','auxiliary',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
+SCOPES={'core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
 def child(folder,selection):
     folder=Path(folder).resolve()
     if selection not in SCOPES or not folder.is_relative_to(OUT.resolve()):raise ValueError('Use an owned QA directory and documented scope')
@@ -44,7 +44,11 @@ def child(folder,selection):
         try:return original_write(self,value)
         finally:registry.key=None
     WindowsRunValue.write=scoped_write
-    plugins=[]
+    class Progress:
+        def pytest_runtest_logstart(self,nodeid,location):
+            (folder/'running-test.txt').write_text(nodeid,encoding='utf-8')
+            with (folder/'tests-started.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps({'nodeid':nodeid})+'\n')
+    plugins=[Progress()]
     if os.environ.get('QA_HOTKEY_TRACE')=='1':
         import ctypes
         from uni_desktop.capture import GlobalCaptureHotkey
@@ -64,14 +68,17 @@ def child(folder,selection):
         GlobalCaptureHotkey.__init__=traced_hotkey
         class Trace:
             def pytest_runtest_setup(self,item):active['test']=item.nodeid
-        plugins=[Trace()]
+        plugins.append(Trace())
     import pytest
-    if selection=='core':nodes=['src/uni_ocr/tests']
+    if selection=='reference-ui':nodes=['src/uni_ocr/tests/test_reference_ui.py']
+    elif selection=='reference':
+        nodes=['src/uni_ocr/tests/'+name for name in ('test_shipping_store.py','test_shipping_query.py','test_jl_dispatch.py','test_jl_ui.py','test_jl_review.py','test_jl_review_ui.py','test_reference_ui.py','test_destination_dictionary.py','test_classification_review.py')]
+    elif selection=='core':nodes=['src/uni_ocr/tests']
     elif selection.startswith('module:'):nodes=[str(ROOT/'modules'/selection.split(':')[1]/'tests')]
     elif selection=='auxiliary':nodes=[str(ROOT/'modules/runtime/tests/test_auxiliary_design.py')]
     else:raise ValueError('Unknown QA scope')
     config=ROOT/'modules'/selection.split(':')[1]/'pytest.ini' if selection.startswith('module:') else ROOT/'modules/runtime/pytest.ini'if selection=='auxiliary'else ROOT/'pytest.ini'
-    args=['-c',str(config),*nodes,'-q','--basetemp='+str(folder/'tmp'),'--junitxml='+str(folder/'results.xml')]
+    args=['-c',str(config),*nodes,('-vv' if os.environ.get('QA_VERBOSE')=='1' else '-q'),'--basetemp='+str(folder/'tmp'),'--junitxml='+str(folder/'results.xml')]
     (folder/'pytest-args.json').write_text(json.dumps(args,ensure_ascii=False,indent=2),encoding='utf-8')
     raise SystemExit(pytest.main(args,plugins=plugins))
 if '--help' in sys.argv:

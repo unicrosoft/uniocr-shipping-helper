@@ -3,7 +3,7 @@
 Shipping services use the optional shipping extra for existing document validation
 and word contracts, without loading OCR models or running recognition.
 """
-__version__ = '0.2.1'
+__version__ = '0.3.0'
 __all__ = ['Database', 'Shipment', 'Item', 'Task', 'ShippingError', 'MigrationRequired']
 
 
