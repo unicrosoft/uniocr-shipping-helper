@@ -171,7 +171,7 @@ def run(app,output,mode):
                 check(hashlib.sha256(storage.load(store,record.id,proof_id).data).hexdigest()==original_hash,'attachment original bytes preserved')
                 check(json.dumps(proof_review.read(store,record.id,proof_id)['raw'],ensure_ascii=False,sort_keys=True)==raw_before,'confirm and completion preserve OCR original')
                 check(store.get(record.id).items==baseline.items and store.get(record.id).unloading_date==baseline.unloading_date,'items and original schedule preserved')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'database stays schema 11')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'database stays schema 12')
                 keep.update(shipment=record.id,proof=proof_id,hash=original_hash,raw=raw_before)
             except Exception as exc:failures.append(type(exc).__name__+': '+str(exc))
             finally:

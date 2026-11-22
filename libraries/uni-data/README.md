@@ -1,3 +1,21 @@
+# UNI Data Local 0.7.0 — 출고 DB12 / 판매 실적
+
+`Database.sales`는 명시적으로 연 저장소를 빌리는 판매 전용 접근 계층입니다. Qt/기본 사용자 경로/OCR 실행/네트워크를 사용하지 않습니다.
+
+- `candidates(query,limit=100,offset=0)` / `candidate(shipment_id)`: 전체 품목 후보. 날짜는 공란, 현재 카탈로그 가격을 자동 적용하지 않습니다.
+- `save(value,identifier=None,revision=0,confirm=False,why='',reopen=False,operation_id=None)`: 검수 사본/전체 확정/사유 정정/취소 후 재검수. 원자 저장·낙관적 충돌 검사·중복 출고/작업 키 차단.
+- `cancel(id,revision,why)` / `get(id)` / `linked(shipment_id)` / `history(id)`: 출고 하나의 생명주기와 불변 전체 스냅샷 이력.
+- `capture(shipment_id)` / `health(value)` / `recheck(value)`: 같은 읽기 시점의 원출고 근거, 실제 관련값 변경 감지, 판매값을 보존한 명시적 대조.
+- `listing(on_day=None,company_id='',customer_id='',state='',query='',undated=True,limit=100,offset=0)` / `summary(...)`: 현재 필터 전체 확정 판매의 업체/세금 조건별 정확한 소계. 출력 순서/최신 이력만 사용하고 원출고를 수정하지 않습니다.
+
+수량·금액은 기존 정확한 10진수 계산을 재사용합니다. 판매일은 ISO 날짜 문자열로 직접 지정합니다. 미정 수량은 검수 사본에서 보존하고 확정에서 차단합니다.
+취소 후 재확정은 같은 ID에서 `reopen=True`, 필수 사유와 `recheck`를 거치며, 신규/재확정은 활성 정식 회사·거래처만 허용합니다. 기존 확정의 정정·취소는 사용 중지 자료에도 허용합니다.
+인덱스·소유 관계·불변 이력·이벤트·모든 리비전을 백업 검증에 포함합니다. 원본문서 BLOB을 판매에 중복 복사하지 않습니다.
+명시적 DB11→12 전환 전에 별도 SQLite 백업을 만듭니다. 데스크톱은 그 전에 전체 백업도 만듭니다. DB12 백업은 당시 판매를 복원하고, DB11 이하 백업은 현재 판매/이력을 보존해 원출고 연결을 재확인합니다.
+
+독립 검사: `PYTHONPATH=libraries/uni-data/src;libraries/uniocr/src`(Windows), `python -m pytest libraries/uni-data/tests/test_sales.py -q`.
+아래는 이전 DB11 API 안내입니다.
+
 # UNI Data Local 0.6.0 — 출고 DB11 / AJ·KPP
 
 `Database.pallets`는 명시적으로 열린 출고 저장소를 빌려 AJ 전표와 KPP 실제 이동을 관리합니다.

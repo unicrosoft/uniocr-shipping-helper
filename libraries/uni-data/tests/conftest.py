@@ -54,5 +54,11 @@ def remove_calculation_extension(connection):
 
 def remove_pallet_extension(connection):
     """Drop only the new extension when constructing authentic legacy fixtures."""
+    remove_sales_extension(connection)
     from uni_data.pallets.schema import TABLE_ORDER
+    for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)
+
+
+def remove_sales_extension(connection):
+    from uni_data.sales.schema import TABLE_ORDER
     for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)

@@ -79,7 +79,7 @@ def test_real_shipment_editor_and_ocr_settings_share_style_without_saving(qapp,a
 def test_all_six_sidebar_buttons_and_theme_selector_fit_minimum_window(qapp,assembled):
     m=assembled();h=m.host;h.resize(640,480);qapp.processEvents()
     assert h.width()==640 and h.height()==480
-    assert h.menu.navigation.count()==7
+    assert h.menu.navigation.count()==8
     assert h.menu.compact_button.isVisible() and not h.menu.sidebar_area.isVisible()
     for i,spec in enumerate(h.menu.specs):
         from PySide6.QtTest import QTest

@@ -56,7 +56,7 @@ def run(app, output, phase, startup=False):
             try:
                 wait_startup_backup(app,c)
                 check(c.mode=='menu' and c.host.product_name=='업무돌이','logon opens Workdori composition')
-                check([s.key for s in c.host.menu.specs]==['home','shipping','ocr','journal','calendar','reference','pallets'],'seven integrated tabs')
+                check([s.key for s in c.host.menu.specs]==['home','shipping','ocr','journal','calendar','reference','pallets','sales'],'eight integrated tabs')
                 if startup:
                     check(not c.host.isVisible() if c.ocr.tray.available else c.host.isVisible(),'existing logon tray or visible fallback preserved')
                     c.ocr.reopen_window()

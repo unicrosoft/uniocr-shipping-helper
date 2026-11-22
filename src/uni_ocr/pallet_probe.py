@@ -138,7 +138,7 @@ def run(app,output,phase='create'):
                     c.host.menu.select('journal');check(c.journal_store.todos()[-1]['done'],'journal completion preserved')
                     c.host.menu.select('calendar');check(c.calendar_store.occurrences('2026-01-01','2026-01-31')[-1].done,'calendar recurring completion and color preserved')
                     c.host.menu.select('pallets');page.tabs.setCurrentIndex(0);capture(c.host,'reopened-aj')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==11,'DB11 exact format')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB12 exact format')
                 check(s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and not s.connection.execute('PRAGMA foreign_key_check').fetchone(),'database integrity and real foreign keys')
             except Exception as exc:
                 errors.append(type(exc).__name__+': '+str(exc));c.host.grab().save(str(root/'failure.png'))
@@ -157,7 +157,7 @@ def run(app,output,phase='create'):
             from daily_backup import digest
             paths=targets(root/'shipping.sqlite3',root/'journal.sqlite3',root/'calendar.sqlite3',root/'settings.ini');service=WorkspaceBackups(paths,root/'backups')
             archive=service.create(paths['settings'].read_bytes() if paths['settings'].exists() else b'',settings_present=paths['settings'].exists(),purpose='manual')['path'];checksum=digest(archive)
-            check(service.verify(archive)['files']['shipping'] is not None,'actual full backup validates DB11 originals')
+            check(service.verify(archive)['files']['shipping'] is not None,'actual full backup validates DB12 originals')
             with closing(ShippingStore(paths['shipping'])) as s:s.pallets.save_entry(expected['account']['id'],'out','2026-11-23','5')
             before={k:digest(p) if p.exists() else None for k,p in paths.items()}
             def fault(step):

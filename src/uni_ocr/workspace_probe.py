@@ -98,7 +98,7 @@ def run(app, output):
                 w = composition.shipping.workspace
                 palette = QPalette(app.palette())
                 check(host.menu.current_key == 'shipping', 'existing shipping startup preserved')
-                check([s.key for s in host.menu.specs] == ['home','shipping','ocr','journal','calendar','reference','pallets'], 'one fixed tab per module including reference data')
+                check([s.key for s in host.menu.specs] == ['home','shipping','ocr','journal','calendar','reference','pallets','sales'], 'one fixed tab per module including reference data')
                 check(host.workspace_theme.name == 'dark', 'charcoal dark default')
                 from workdori_branding import workdori_icon
                 expected_icon=workdori_icon()
@@ -241,12 +241,13 @@ def run(app, output):
                 journal.entries.body.setPlainText('미저장 업무일지\n테마와 탭 전환으로 저장하거나 덮어쓰지 않습니다.')
                 draft=journal.entries.body.toPlainText()
                 journal_before=journal.store.connection.serialize()
+                retained_pages=dict(host.menu._pages)
                 from jl_ui import RequestDialog
                 from proof_ui import ProofDialog
                 from proof_review_ui import ProofReviewDialog
                 for theme_index,theme_name in enumerate(('dark','light')):
                     host.theme_choice.setCurrentIndex(theme_index)
-                    for key in ('home','shipping','ocr','journal','calendar','reference','pallets'):
+                    for key in ('home','shipping','ocr','journal','calendar','reference','pallets','sales'):
                         host.menu.select(key);host.resize(640,480);settle()
                         check(host.width()==640 and host.height()==480,'minimum window '+key+' '+theme_name)
                         shot(host,'unified-'+key+'-'+theme_name+'-narrow')
@@ -276,10 +277,10 @@ def run(app, output):
                     host.hide();ocr.tray.open_action.trigger();settle()
                     check(host.isVisible() and journal.entries.body.toPlainText()==draft,'native tray reopen retains journal draft')
                     check(icon_image(host.windowIcon())==icon_image(expected_icon),'tray reopen retains Workdori icon')
-                check(len(host.menu._pages)==7,'all seven module pages have one retained instance')
+                check(set(host.menu._pages)=={'home','shipping','ocr','journal','calendar','reference','pallets','sales'} and all(host.menu._pages[k]is v for k,v in retained_pages.items()),'all eight module pages keep their original single instances')
                 journal.entries.body.setPlainText(journal.entries.original);journal.todo.new_text.clear()
                 check([asdict(store.get(r.id)) for r in records]==baseline,'navigation and theme do not modify shipment or checklist')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'database remains format 11')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'database remains format 12')
                 check((settings.read_bytes() if settings.exists() else None)==preferences,'settings draft and theme leave persistent settings intact')
                 keep['records']=baseline
             except Exception as exc: report['errors'].append(type(exc).__name__+': '+str(exc))

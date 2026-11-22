@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-22",
+  "base_commit": "8fabff2a2c5c2ddc8912008b64820b2cd5799d8c",
+  "scope": "Synthetic memory UI and storage design only",
+  "current": {
+    "workdori": "0.2.41",
+    "shipping": "3.59",
+    "shipping_db": 11,
+    "journal_db": 1,
+    "calendar_db": 2
+  },
+  "user_decisions": {
+    "sales_day": "manual; scheduled dates reference only",
+    "confirmation": "whole shipment with every item",
+    "correction_cancellation": "reason required; immutable prior values/history; source workflows unchanged"
+  },
+  "proposed_shipping_db": 12,
+  "db12_approved": false,
+  "db_migration_run": false,
+  "real_business_database_original_or_settings_used": false,
+  "product_code_changed": false,
+  "product_source_files_checked": 639,
+  "product_manifest_unchanged": true,
+  "packaged_guide_unchanged": true,
+  "previous_exe_unchanged": true,
+  "tests": [
+    {
+      "platform": "offscreen",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence": ".local\\sales-step5-v1\\offscreen-2.xml"
+    },
+    {
+      "platform": "windows",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence": ".local\\sales-step5-v1\\windows-2.xml"
+    }
+  ],
+  "prototype_guards": [
+    "no product/storage/OCR engine imports",
+    "no SQLite connection",
+    "no socket activity",
+    "no Windows settings writes"
+  ],
+  "prototype_source_state": "memory only; reset on exit",
+  "captures": {
+    "qt_platform": "windows",
+    "qt_scale": "1",
+    "kind": "Qt client/widget renders; not full Windows desktop",
+    "sizes": {
+      "cancelled-record.png": [
+        1920,
+        1080
+      ],
+      "correction-price-compare.png": [
+        1460,
+        900
+      ],
+      "daily-overview.png": [
+        1920,
+        1080
+      ],
+      "draft-date-needed.png": [
+        1460,
+        900
+      ],
+      "duplicate-source.png": [
+        1180,
+        720
+      ],
+      "empty.png": [
+        1920,
+        1080
+      ],
+      "ready-to-confirm.png": [
+        1460,
+        900
+      ],
+      "save-failure.png": [
+        1460,
+        900
+      ],
+      "small-window.png": [
+        1280,
+        800
+      ],
+      "source-changed.png": [
+        1920,
+        1080
+      ],
+      "source-picker.png": [
+        1180,
+        720
+      ],
+      "unsaved.png": [
+        480,
+        200
+      ]
+    }
+  },
+  "pdf": {
+    "file": "output/pdf/업무돌이_판매실적_판매일보_UI_저장설계_2026-11-22.pdf",
+    "pages": 13,
+    "text_extraction_passed": true,
+    "poppler_pages_rendered": 13,
+    "contact_sheet_visual_review": true
+  },
+  "not_verified": [
+    "actual persistent sales database",
+    "DB12 migration",
+    "actual sales backup/restore and failure rollback",
+    "restart persistence",
+    "new EXE",
+    "Qt200 and Windows125/150",
+    "different PC",
+    "actual business data and forms"
+  ],
+  "needs_approval": [
+    "UI layout",
+    "DB12 and pre-migration backups",
+    "legacy restore keep current sales with link recheck",
+    "formal required fields and unlinked legacy shipments",
+    "source-change warning retains old confirmed subtotal",
+    "daily query uses latest valid revision"
+  ],
+  "unresolved": [
+    "cancelled sale reactivation/re-registration policy"
+  ],
+  "publishing": {
+    "commit": false,
+    "push": false,
+    "exe_build": false
+  }
+}

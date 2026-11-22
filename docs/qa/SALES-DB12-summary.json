@@ -1,0 +1,173 @@
+{
+  "version": "0.2.42",
+  "shipping_code": "3.60",
+  "uni_data": "0.7.0",
+  "schemas": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2,
+    "workspace_backup": 1
+  },
+  "approved_policy": {
+    "manual_sales_date": true,
+    "all_shipment_items": true,
+    "explicit_company_customer": true,
+    "place_product_optional": true,
+    "reason_required": true,
+    "same_record_reconfirmation": true,
+    "current_source_recheck": true,
+    "inactive_blocks_new_and_reconfirmation": true,
+    "old_records_correct_cancel": true
+  },
+  "source_tests": {
+    "library": 151,
+    "native": [
+      {
+        "selection": "calculation",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      },
+      {
+        "selection": "module:common-backup",
+        "tests": 88,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      },
+      {
+        "selection": "module:runtime",
+        "tests": 147,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      },
+      {
+        "selection": "pallets",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      },
+      {
+        "selection": "reference",
+        "tests": 194,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      },
+      {
+        "selection": "sales",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "source_unchanged": true,
+        "real_business_data_used": false
+      }
+    ],
+    "total_cases": 602,
+    "post_width_fix_sales_ui": 7
+  },
+  "final_exe": {
+    "path": "releases\\Workdori-0.2.42-sales-db12-final\\업무돌이-0.2.42.exe",
+    "sha256": "2790ac115b354745cd422d2d8ff831283ea4a2b821a01514f39b145a92a62b69",
+    "bytes": 180393519,
+    "source_files": 648,
+    "source_matches": true,
+    "qt100_phases": 8,
+    "qt100_checks": 689,
+    "qt200_phases": 2,
+    "qt200_checks": 56,
+    "all_passed": true,
+    "python_removed_from_path": true,
+    "clean_pc_test": false
+  },
+  "supplemental_exe": {
+    "phases": 12,
+    "checks": 309,
+    "all_passed": true,
+    "artifact": ".local/sales-db12/pre-checker-correction-build",
+    "business_source_identical": true,
+    "changed_probe_files": [
+      "src/uni_ocr/destination_probe.py",
+      "src/uni_ocr/inquiry_workspace_probe.py",
+      "src/uni_ocr/pallet_probe.py",
+      "src/uni_ocr/startup_target_probe.py",
+      "src/uni_ocr/three_column_probe.py",
+      "src/uni_ocr/work_journal/probe.py",
+      "src/uni_ocr/workflow_repair_probe.py",
+      "src/uni_ocr/workspace_probe.py"
+    ]
+  },
+  "preservation": {
+    "actual_business_data_used": false,
+    "actual_settings_used": false,
+    "originals_and_history_compared": true,
+    "actual_restore_and_fresh_process": true,
+    "old_exe_and_guide_unchanged": true,
+    "legacy_db11_sales_retained": true,
+    "legacy_db10_pallets_retained": true
+  },
+  "initial_attempts": [
+    {
+      "kind": "new source capture",
+      "classification": "product in new implementation",
+      "resolution": "manual shipments without request tables handled; library and real UI retested"
+    },
+    {
+      "kind": "test fixtures and version assertions",
+      "classification": "checker",
+      "resolution": "metadata types, authentic legacy profiles, unique task IDs, optional settings and DB12 prompt updated without reducing checks"
+    },
+    {
+      "kind": "native lock",
+      "classification": "not run",
+      "resolution": "one concurrent runtime request was denied; later sequential full run passed"
+    },
+    {
+      "kind": "first backup run",
+      "classification": "one fixture error and one unresolved secondary restore access refusal",
+      "resolution": "fixture Path corrected; failed synthetic workspace recovered in a separate process with all four original file hashes equal; final 88 backup cases passed",
+      "cause_resolved": false
+    },
+    {
+      "kind": "Qt200 customer column",
+      "classification": "new product UI",
+      "resolution": "minimum 144 logical pixels plus horizontal scrolling; sales UI and Qt100/200 source and final EXE retested"
+    },
+    {
+      "kind": "first frozen workspace",
+      "classification": "checker stale seven-module count",
+      "resolution": "eight module keys and retained instances verified; final workspace 138 checks passed"
+    }
+  ],
+  "diagnostics": {
+    "rpc_internal_cause": "unresolved historical issue",
+    "observed_in_final_available_logs": [],
+    "coverage": "available logs only; not complete first-chance coverage",
+    "separate_from_functional_pass": true
+  },
+  "limitations": [
+    "Actual workplace DB migration was not performed",
+    "Other PC and Python-uninstalled clean PC not tested",
+    "Physical Windows scaling, mixed monitors, prolonged operation not tested",
+    "Qt200 and small windows require vertical and table horizontal scrolling; no all-columns-visible claim",
+    "All legacy core tests and special probes were not rerun; executed scopes only",
+    "Only integrated EXE newly built; existing standalone EXEs preserved",
+    "No company-form printing, invoicing, receipt of payment, partial sales or returns"
+  ],
+  "git_commit_or_push": false,
+  "zip_created": false
+}

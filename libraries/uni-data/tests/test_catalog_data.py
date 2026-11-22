@@ -94,7 +94,7 @@ def test_upgrade_db8_backup_and_failure_rollback(tmp_path,monkeypatch):
         assert not c.execute("SELECT name FROM sqlite_master WHERE name='catalog_products'").fetchall()
     monkeypatch.setattr(catalog,'create_schema',create)
     with Database(path,upgrade=True) as db:
-        assert db.metadata().version==11 and db.migration_backup.exists()
+        assert db.metadata().version==12 and db.migration_backup.exists()
         with closing(sqlite3.connect(db.migration_backup)) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==8
 
 

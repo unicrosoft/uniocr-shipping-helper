@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-22",
+  "version": "0.2.42",
+  "schemas": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2
+  },
+  "classification": {
+    "primary": "Confirmed intentional checker-held journal file; OS folder rename denied with WinError5",
+    "secondary": "Historical actor and exact blocked operation unresolved; partial rollback boundary established by saved archive hashes",
+    "reproduced": "Readonly or external sharing lock on calendar/settings reproduces secondary WinError5; this does not prove historical actor",
+    "checker": "Missing operation/target/attributes/exception-chain evidence improved",
+    "product": "No product defect established; durable undo, startup blocking and restart recovery verified"
+  },
+  "historical_evidence": {
+    "calendar_matches_forward_archive": true,
+    "settings_matches_normalized_forward_copy": true,
+    "journal_and_calendar_logical_contents_preserved": true,
+    "recovery_exact_four_files": true
+  },
+  "changes": [
+    "modules/common-backup/tests/restore_access_trace.py",
+    "modules/common-backup/tests/test_restore_access.py",
+    "scripts/restore_access_diagnostic.py"
+  ],
+  "product_source_unchanged": true,
+  "existing_exe_unchanged": true,
+  "exe_sha256": "2790ac115b354745cd422d2d8ff831283ea4a2b821a01514f39b145a92a62b69",
+  "new_exe_built": false,
+  "scope": {
+    "real_business_database_used": false,
+    "real_originals_used": false,
+    "real_settings_used": false,
+    "network_used": false,
+    "permission_bypass": false,
+    "unconditional_retry_added": false
+  },
+  "verification": {
+    "original_baseline": 4,
+    "initial_instrumented": 4,
+    "initial_secondary": 4,
+    "final_location_comparison": [
+      {
+        "location": "workspace",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": true,
+        "source_unchanged": true
+      },
+      {
+        "location": "temp",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": true,
+        "source_unchanged": true
+      },
+      {
+        "location": "workspace",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": true,
+        "source_unchanged": true
+      },
+      {
+        "location": "temp",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": true,
+        "source_unchanged": true
+      }
+    ],
+    "location_executions": 32,
+    "unique_diagnostic_cases": 8,
+    "full_backup": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_duplicate_zip_warning": 1
+    },
+    "existing_exe": {
+      "phases": 5,
+      "checks": 106,
+      "all_passed": true,
+      "scopes": [
+        "sales",
+        "backup"
+      ],
+      "actual_restore": true,
+      "fresh_process": true,
+      "return_to_before_restore": true,
+      "python_removed_from_path": true
+    }
+  },
+  "checker_execution_issue": "First location driver stopped printing CP949/UTF8 text after one completed 8-case run; stdout JSON encoding fixed; four complete new runs passed",
+  "limitations": [
+    "Original secondary denial actor and exact API not provable without original exception/attribute evidence",
+    "No unsolicited secondary denial recurred in current original cases; deliberate error injections did recur",
+    "OneDrive path and local TEMP are on same PC; no causal attribution to OneDrive/security software",
+    "Actual workplace data, other PC, clean PC and long-running deployment not tested",
+    "UI/scaling/OCR engine and full unrelated module/library suites not repeated",
+    "Available native logs are not exhaustive first-chance exception coverage"
+  ],
+  "raw_evidence": [
+    ".local/restore-access-db12",
+    ".local/integration-qa/run-155308-460963-a656f2a2",
+    ".local/integration-qa/exe-flows-155448"
+  ],
+  "git_commit_or_push": false
+}

@@ -4,6 +4,7 @@ from dataclasses import replace
 import hashlib
 import json
 import os
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -13,8 +14,15 @@ import pytest
 from workspace_backup.format import ROLES, connection
 from workspace_backup.restore import journal_path, restore
 from workspace_backup.service import WorkspaceBackups
+from restore_access_trace import RestoreTrace
 
 pytestmark = pytest.mark.skipif(sys.platform != 'win32', reason='Actual Windows directory sharing required')
+
+
+@pytest.fixture(scope='module')
+def restore_app():
+    from PySide6.QtWidgets import QApplication
+    return QApplication.instance()or QApplication([])
 
 HOLDER = r'''
 import ctypes,json,sys
@@ -171,20 +179,28 @@ def test_real_directory_lock_restore_rollback_and_fresh_restart(paths,tmp_path,m
     with closing(connection(paths['shipping'])) as c:
         c.execute("UPDATE shipments SET customer='복원 전 합성 변경'");c.commit()
     before=hashes(paths);before_contents=database_contents(paths)
-    folder=journal_path(paths);holders=[];errors=[];original=os.rename
+    folder=journal_path(paths);holders=[];errors=[];original=os.rename;trace=RestoreTrace(paths,tmp_path)
     def checkpoint(step):
-        if step=='validated':holders.append(DirectoryHolder(tmp_path,folder if kind=='directory' else folder/'journal.json',3))  # No DELETE sharing
+        trace.record('checkpoint',step=step)
+        if step=='validated':
+            holders.append(DirectoryHolder(tmp_path,folder if kind=='directory' else folder/'journal.json',3))  # No DELETE sharing
+            trace.record('injected.holder',pid=holders[0].ready['pid'],kind=kind,persistent=persistent)
     def observed_rename(src,dst,*args,**kwargs):
         try:return original(src,dst,*args,**kwargs)
         except PermissionError as exc:
             if Path(src)==folder:
+                trace.error('finish.rename.error',exc)
                 errors.append(exc.winerror)
-                if not persistent:holders[0].close()
+                if not persistent:holders[0].close();trace.record('injected.holder.released')
             raise
     try:
         with monkeypatch.context() as patch:
+            trace.install(patch)
             patch.setattr(os,'rename',observed_rename)
             with pytest.raises(PermissionError) as failure:restore(paths,archive,checkpoint=checkpoint)
+        trace.error('restore.observed_error',failure.value)
+        import traceback
+        (tmp_path/'observed-restore-exception.txt').write_text(''.join(traceback.format_exception(failure.value)),encoding='utf-8')
         assert failure.value.winerror==winerror and errors==([winerror,winerror] if persistent else [winerror])
         request.node.user_properties.extend([('native_winerrors',json.dumps(errors)),('holder_is_external_process',True)])
         assert before==hashes(paths)  # No partially restored module or false success.
@@ -198,7 +214,7 @@ def test_real_directory_lock_restore_rollback_and_fresh_restart(paths,tmp_path,m
     assert not result['pending'] and result['recovered'] is persistent
     assert {k:r['content'] for k,r in result['databases'].items()}==before_contents
     assert before==hashes(paths)
-    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=11,journal=1,calendar=2)
+    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=12,journal=1,calendar=2)
     assert all(r['integrity']=='ok' for r in result['databases'].values())
     # A later explicit restore must work; neither recovery nor restart retries the requested restore.
     restore(paths,archive)
@@ -207,3 +223,79 @@ def test_real_directory_lock_restore_rollback_and_fresh_restart(paths,tmp_path,m
     assert {k:r['content'] for k,r in result['databases'].items()}==baseline
     assert Path(archive).exists() and hashlib.sha256(Path(archive).read_bytes()).hexdigest()==archive_hash
     assert service.verify(archive) and not list(tmp_path.glob('.workdori-restore-*'))
+
+
+@pytest.mark.parametrize('role',['calendar','settings'])
+@pytest.mark.parametrize('blocker',['readonly','external-handle'])
+def test_secondary_target_denial_keeps_undo_blocks_open_and_recovers(paths,tmp_path,monkeypatch,restore_app,role,blocker):
+    """A second OS refusal must never expose a partially restored workspace."""
+    from work_calendar.store import CalendarStore
+    from work_calendar.rules import Event
+    from module_launcher import run
+    from hotkey_settings import HotkeySettings
+    from shipping_launch import open_repository
+    calendar=CalendarStore(paths['calendar'])
+    try:
+        calendar.add(Event('합성 색상 보존','2026-11-15',kind='monthly',color_key='yellow'))
+        nov=next(r for r in calendar.occurrences('2026-11-15','2026-11-15')if r.event.title=='합성 색상 보존');calendar.set_done(nov,True)
+        dec=next(r for r in calendar.occurrences('2026-12-15','2026-12-15')if r.series==nov.series)
+        calendar.change(dec,replace(dec.event,color_key='blue'),scope='following')
+    finally:calendar.close()
+    service=WorkspaceBackups(paths,tmp_path/'backups');baseline=database_contents(paths)
+    archive=service.create(paths['settings'].read_bytes(),purpose='manual')['path'];archive_hash=hashlib.sha256(Path(archive).read_bytes()).hexdigest()
+    with closing(connection(paths['shipping']))as c:c.execute("UPDATE shipments SET customer='복원 전 합성 변경'");c.commit()
+    before=hashes(paths);before_contents=database_contents(paths);folder=journal_path(paths)
+    holders=[];primary=[];trace=RestoreTrace(paths,tmp_path);rename=os.rename;old_mode=None
+    def checkpoint(step):
+        trace.record('checkpoint',step=step)
+        if step=='validated':
+            holders.append(DirectoryHolder(tmp_path,folder/'journal.json',3));trace.record('injected.primary_holder',pid=holders[0].ready['pid'])
+    def deny_finish(src,dst,*args,**kwargs):
+        nonlocal old_mode
+        try:return rename(src,dst,*args,**kwargs)
+        except PermissionError as exc:
+            if Path(src)==folder:
+                primary.append(exc.winerror);trace.error('finish.rename.error',exc);holders[0].close()
+                if blocker=='readonly':
+                    old_mode=paths[role].stat().st_mode;paths[role].chmod(stat.S_IREAD)
+                    trace.record('injected.secondary_readonly',role=role,attributes=trace.attributes(paths[role]))
+                else:
+                    holders.append(DirectoryHolder(tmp_path,paths[role],3));trace.record('injected.secondary_holder',role=role,pid=holders[-1].ready['pid'])
+            raise
+    try:
+        with monkeypatch.context()as patch:
+            trace.install(patch);patch.setattr(os,'rename',deny_finish)
+            with pytest.raises(PermissionError)as failed:restore(paths,archive,checkpoint=checkpoint)
+        trace.error('restore.observed_secondary_error',failed.value)
+        trace.record('restore.file_hashes',before=before,after=hashes(paths))
+        assert primary==[5]and failed.value.winerror in (5,32)
+        if blocker=='readonly':assert failed.value.winerror==5
+        assert folder.exists()and Path(failed.value.filename2)==paths[role]
+        journal=json.loads((folder/'journal.json').read_text(encoding='utf-8'))
+        assert journal['old']==before
+        from workspace_backup.format import NAMES
+        assert all(hashlib.sha256((folder/NAMES[k]).read_bytes()).hexdigest()==v for k,v in before.items())
+        # Real launcher recovery happens before open_repository, even if files are mixed.
+        opened=[];guards=[]
+        class Guard:
+            def __init__(self,*_):self.closed=False;guards.append(self)
+            def enter(self,**_):return True
+            def close(self):self.closed=True
+        def forbidden_open(*args,**kwargs):opened.append(True);return open_repository(*args,**kwargs)
+        with monkeypatch.context()as patch:
+            patch.setattr('shipping_launch.open_repository',forbidden_open)
+            with pytest.raises(PermissionError):
+                run(restore_app,mode='menu',settings_store=HotkeySettings(paths['settings']),database=paths['shipping'],journal_path=paths['journal'],calendar_path=paths['calendar'],enable_tray=False,guard_factory=Guard,show_errors=False)
+        assert not opened and guards[0].closed and folder.exists()
+        blocked=reopen(tmp_path,paths,blocked=True);assert blocked['pending']and blocked['winerror']in (5,32)
+    finally:
+        if old_mode is not None:paths[role].chmod(old_mode)
+        for holder in holders:holder.close()
+    result=reopen(tmp_path,paths)
+    assert result['recovered']and not result['pending']and hashes(paths)==before
+    assert {k:r['content']for k,r in result['databases'].items()}==before_contents
+    assert {k:r['version']for k,r in result['databases'].items()}==dict(shipping=12,journal=1,calendar=2)
+    restore(paths,archive);result=reopen(tmp_path,paths)
+    assert not result['pending']and not result['recovered']and {k:r['content']for k,r in result['databases'].items()}==baseline
+    assert hashlib.sha256(Path(archive).read_bytes()).hexdigest()==archive_hash
+    trace.record('verified',all_four_before_hashes=True,fresh_process=True,actual_restore=True)

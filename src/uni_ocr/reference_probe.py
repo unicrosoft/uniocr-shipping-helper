@@ -119,7 +119,7 @@ def run(app, output, phase='create'):
                     check(store.references.get('places',expected['place'])['phone']=='010-2222-2222','current master separate after reopen')
                     check(record.memo=='','frozen restore returned original shipment')
                     check(store.references.get('customers',expected['draft'])['state']=='draft','duplicate draft preserved after restore and reopen')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'DB11')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB12')
                 check(store.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok','database integrity')
             except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))
             finally:

@@ -37,7 +37,7 @@ def old7(path):
 def test_upgrade_keeps_old_values_and_backup(tmp_path):
     path = tmp_path/'synthetic.sqlite3'; record, old = old7(path)
     with ShippingStore(path) if hasattr(ShippingStore, '__enter__') else closing(ShippingStore(path)) as s:
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0] ==11
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0] ==12
         assert s.migration_backup.is_file()
         with closing(sqlite3.connect(s.migration_backup)) as c:
             assert '\n'.join(c.iterdump()) == old

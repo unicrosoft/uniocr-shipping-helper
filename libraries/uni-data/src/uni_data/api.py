@@ -74,6 +74,10 @@ class Database:
         return self._backend().catalog
 
     @property
+    def sales(self):
+        return self._backend().sales
+
+    @property
     def pallets(self):
         return self._backend().pallets
 

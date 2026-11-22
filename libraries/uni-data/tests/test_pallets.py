@@ -152,7 +152,7 @@ def test_db10_migration_backup_and_failed_ddl(tmp_path,monkeypatch):
     with sqlite3.connect(path) as c:assert '\n'.join(c.iterdump())==before
     monkeypatch.setattr(schema,'create_schema',real)
     with Database(path,upgrade=True) as db:
-        assert db.metadata().version==11 and db.get(record.id)==record
+        assert db.metadata().version==12 and db.get(record.id)==record
         with sqlite3.connect(db.migration_backup) as c:assert '\n'.join(c.iterdump())==before
 
 

@@ -19,7 +19,7 @@ def run(app,output,mode,*,scope_checks=False):
     from PIL import Image
     root=Path(output).resolve();root.mkdir(parents=True,exist_ok=False)
     report=dict(passed=False,frozen=bool(getattr(sys,'frozen',False)),business_database_used=False,
-                db_format=7,mode=mode,qt_scale=os.environ.get('QT_SCALE_FACTOR','1'),checks=[],errors=[])
+                db_format=12,mode=mode,qt_scale=os.environ.get('QT_SCALE_FACTOR','1'),checks=[],errors=[])
     def audit(event,args):
         if event=='sqlite3.connect' and str(args[0])!=':memory:':
             value=str(args[0])
@@ -132,7 +132,7 @@ def run(app,output,mode,*,scope_checks=False):
                 composition.reveal_ocr();composition.reveal_shipping();settle()
                 check(composition.shipping is original and w.current.id==records[0].id,'module navigation retains selected shipment')
                 check([asdict(store.get(r.id)) for r in records]==baseline,'UI does not mutate source/checklist/completion timestamps')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'DB format remains 11')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB format is 12')
                 saved['records']=baseline
                 if scope_checks:
                     from day_scope_probe import exercise

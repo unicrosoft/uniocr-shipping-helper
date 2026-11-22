@@ -18,7 +18,7 @@ LEGACY_DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '�
                         '차량 및 기사 확인', '상차시간 조율', '특이사항 전달 및 확인', '영수증 처리', '전표 마감')
 DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '배차 접수', '영수증 처리', '전표 마감')
 APPLICATION_ID = 0x554F4333
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 
 
 class ShippingError(Exception):
@@ -203,6 +203,8 @@ def _check_database(connection):
     validate_calculation(connection, required=version>=10)
     from .pallets.schema import validate_schema as validate_pallets
     validate_pallets(connection,required=version>=11)
+    from .sales.schema import validate_schema as validate_sales
+    validate_sales(connection,required=version>=12)
 
 
 def _upgrade_item_columns(connection):
@@ -283,7 +285,7 @@ class ShippingStore:
                 self._create_schema()
             _check_database(self.connection)
             if self.connection.execute('PRAGMA user_version').fetchone()[0]<SCHEMA_VERSION:
-                prefix='before-pallets-v11-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==10 else 'before-calculation-v10-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==9 else 'before-catalog-v9-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==8 else 'before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
+                prefix='before-sales-v12-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==11 else 'before-pallets-v11-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==10 else 'before-calculation-v10-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==9 else 'before-catalog-v9-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==8 else 'before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
                 recovery=self.path.with_name(prefix+datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8]+'.sqlite3')
                 self.backup(recovery)
                 with self._transaction():
@@ -308,6 +310,8 @@ class ShippingStore:
                         self.connection.execute('PRAGMA user_version=10')
                     from .pallets import upgrade
                     upgrade(self.connection)
+                    from .sales.schema import upgrade as upgrade_sales
+                    upgrade_sales(self.connection)
                     _check_database(self.connection)
                 self.migration_backup=recovery
         except (OSError, sqlite3.Error, ShippingError) as exc:
@@ -355,6 +359,13 @@ class ShippingStore:
             create_calculation(self.connection)
             from .pallets.schema import create_schema as create_pallets
             create_pallets(self.connection)
+            from .sales.schema import create_schema as create_sales
+            create_sales(self.connection)
+
+    @property
+    def sales(self):
+        from .sales import SalesStore
+        return SalesStore(self)
 
     @property
     def pallets(self):
@@ -680,6 +691,8 @@ class ShippingStore:
                 _check_database(c)
                 from .pallets.schema import validate_data
                 validate_data(c)
+                from .sales.schema import validate_data as validate_sales
+                validate_sales(c)
             return _backup(self.connection, target, validate=checked)
         except (OSError, sqlite3.Error) as exc:
             raise ShippingError('백업하지 못했습니다. 기존 데이터는 유지됩니다. 새 파일명·권한·여유 공간을 확인해 주세요.') from exc

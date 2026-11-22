@@ -15,6 +15,7 @@ else:
     if not exe.is_relative_to(ROOT/'releases')or not exe.is_file():raise ValueError('Choose an existing release executable')
     command_base=[str(exe)]
 plan={
+    'sales':('--verify-sales','--review-phase',('create','reopen'),None),
     'review':('--verify-review-workspace','--review-phase',('create','reopen'),None),
     'pallets':('--verify-pallets','--review-phase',('create','reopen'),None),
     'calculation':('--verify-calculation','--review-phase',('create','reopen'),None),

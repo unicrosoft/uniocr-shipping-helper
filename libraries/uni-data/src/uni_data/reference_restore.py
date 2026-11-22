@@ -59,7 +59,7 @@ def _prepare_previous_profiles(prepared, current):
     return True
 
 
-def prepare_legacy_reference_restore(prepared,current):
+def _prepare_previous_sales(prepared,current):
     # Read the archive version BEFORE staged migration changes it.
     with closing(connect(prepared,readonly=True)) as incoming:
         _check_database(incoming)
@@ -87,3 +87,31 @@ def prepare_legacy_reference_restore(prepared,current):
 
 
 RESTORE_NOTE+=' DB10 이하 백업에는 AJ·KPP가 없어 현재 기록·원본·정정 이력을 보존합니다. 복원된 출고·기준정보와 다른 연결은 재확인이 필요하며 자동으로 합치지 않습니다.'
+
+
+def prepare_legacy_reference_restore(prepared,current):
+    with closing(connect(prepared,readonly=True)) as incoming:
+        _check_database(incoming)
+        version=incoming.execute('PRAGMA user_version').fetchone()[0]
+    changed=_prepare_previous_sales(prepared,current)
+    from .sales.schema import TABLE_ORDER,validate_data
+    if version>=12:
+        with closing(connect(prepared,readonly=True)) as incoming:validate_data(incoming)
+        return changed
+    with closing(connect(current,readonly=True)) as source:
+        source.execute('BEGIN');_check_database(source)
+        present=source.execute('PRAGMA user_version').fetchone()[0]>=12
+        if present:validate_data(source)
+        with closing(ShippingStore(prepared)) as target:
+            with target._transaction():
+                if present:
+                    for name in TABLE_ORDER:
+                        if name=='sales_meta':continue
+                        for r in source.execute('SELECT * FROM '+name):
+                            cols=tuple(r.keys())
+                            target.connection.execute('INSERT INTO '+name+'('+','.join(cols)+')VALUES('+','.join('?'for _ in cols)+')',tuple(r))
+                validate_data(target.connection);_check_database(target.connection)
+    return True
+
+
+RESTORE_NOTE+=' DB11 이하 백업에는 판매 기록이 없어 현재 판매·정정/취소/재확정 이력을 보존합니다. 연결이 달라지면 확인 필요로 표시하며 당시 금액을 자동 재계산하거나 다른 출고에 합치지 않습니다.'

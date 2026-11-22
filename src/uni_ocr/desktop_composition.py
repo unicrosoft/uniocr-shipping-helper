@@ -28,6 +28,7 @@ class DesktopComposition:
         self.reference_hub = None
         self.catalog = None
         self.pallets = None
+        self.sales = None
         self.calendar = None
         self.calendar_store = None
         self.calendar_path = calendar_path
@@ -41,6 +42,7 @@ class DesktopComposition:
                 PageSpec('calendar', '달력', self.calendar_page),
                 PageSpec('reference', '기준정보', self.reference_page),
                 PageSpec('pallets', 'AJ·KPP', self.pallet_page),
+                PageSpec('sales', '판매 실적', self.sales_page),
             ))
         else:
             self.host = ModuleWindow()
@@ -154,6 +156,7 @@ class DesktopComposition:
 
     def refresh_reference_choices(self):
         # Do not rebuild an editor or replace an in-progress selection.
+        if self.sales is not None:self.sales.refresh_companies()
         if self.shipping is not None:
             controls=self.shipping.workspace.inquiry
             if hasattr(controls,'refresh_companies'):controls.refresh_companies()
@@ -168,7 +171,15 @@ class DesktopComposition:
     def may_change_theme(self):
         return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
                 and (self.shipping is None or self.shipping.may_leave())
+                and (self.sales is None or self.sales.may_leave())
                 and (self.calendar is None or self.calendar.may_leave()))
+
+    def sales_page(self):
+        if self.sales is None:
+            from sales_ui import SalesPage
+            self.sales=SalesPage(self.store)
+        else:self.sales.reload()
+        return Page(self.sales,self.sales.may_leave)
 
     def journal_page(self):
         if self.journal is None:
@@ -259,6 +270,8 @@ class DesktopComposition:
         if self.reference_hub is not None and not self.reference_hub.may_leave():
             return False
         if self.pallets is not None and not self.pallets.may_leave():
+            return False
+        if self.sales is not None and not self.sales.may_leave():
             return False
         if self.calendar is not None and not self.calendar.prepare_close():
             return False

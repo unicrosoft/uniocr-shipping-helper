@@ -54,7 +54,7 @@ def run(app,output,mode,phase='create'):
             try:
                 wait_startup_backup(app,composition)
                 store=composition.store;owner=composition.shipping
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'shipping DB remains format 11')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'shipping DB remains format 12')
                 composition.reveal_shipping();settle()
                 if phase=='reopen':
                     expected=json.loads((root/'expected.json').read_text(encoding='utf-8'))

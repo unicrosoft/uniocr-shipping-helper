@@ -134,7 +134,7 @@ def run(app,output,phase='create'):
                     edit(record,reopen)
                     c.host.menu.select('journal');check(c.journal_store.todos()[-1]['done']==1,'journal completion persists through restore and restart')
                     c.host.menu.select('calendar');check(c.calendar_store.occurrences('2026-01-01','2026-01-31')[-1].done,'calendar occurrence completion and color survive')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==11,'shipping DB11')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==12,'shipping DB12')
                 check(s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and not s.connection.execute('PRAGMA foreign_key_check').fetchall(),'SQLite integrity and foreign keys')
             except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))
             finally:
