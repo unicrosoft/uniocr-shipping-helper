@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-22",
+  "versions": {
+    "workdori": "0.2.44",
+    "shipping": "3.62",
+    "uni_data": "0.7.1"
+  },
+  "schemas": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2,
+    "integrated_backup": 1
+  },
+  "paji": "deferred by user; not implemented",
+  "synthetic_only": true,
+  "real_business_db_originals_settings_used": false,
+  "network_used": false,
+  "scope": "Annual read-only sales / saved confirmed freight / valid actual AJ inquiry, evidence and internal preview. No print/export/settlement or frozen annual ledger.",
+  "source_suites": [
+    {
+      "name": "closing",
+      "run": ".local/integration-qa/run-180030-908238-b08e7346",
+      "tests": 61,
+      "passed": 61,
+      "skipped": 0,
+      "platform": "offscreen"
+    },
+    {
+      "name": "backup",
+      "run": ".local/integration-qa/run-175324-787478-284a2e77",
+      "tests": 104,
+      "passed": 104,
+      "skipped": 0,
+      "platform": "offscreen"
+    },
+    {
+      "name": "reference",
+      "run": ".local/integration-qa/run-175334-924610-bb63479e",
+      "tests": 194,
+      "passed": 194,
+      "skipped": 0,
+      "platform": "offscreen"
+    },
+    {
+      "name": "runtime",
+      "run": ".local/integration-qa/run-175345-274066-12ca1904",
+      "tests": 147,
+      "passed": 146,
+      "skipped": 1,
+      "platform": "offscreen"
+    }
+  ],
+  "unique_source_counts": {
+    "passed": 505,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0
+  },
+  "windows_closing": {
+    "run": ".local/integration-qa/run-180138-190294-824afbad",
+    "passed": 61,
+    "duplicate_of_closing": true
+  },
+  "final_label_focused_run": {
+    "run": ".local/integration-qa/run-180523-664020-58c0f624",
+    "passed": 17,
+    "overlaps_closing": true
+  },
+  "final_exe": {
+    "path": "releases/Workdori-0.2.44-annual-closing-final3/업무돌이-0.2.44.exe",
+    "sha256": "20b13d78d0f85abb1c8823c8286a17a28c42e22a6db44ff30d0e6435265f4076",
+    "source_files": 667,
+    "manifest_matches_current": true,
+    "flows": [
+      {
+        "qt_scale": 1,
+        "run": ".local/integration-qa/exe-flows-180927",
+        "checks": 125,
+        "phases": 3,
+        "passed": true,
+        "groups": [
+          {
+            "name": "annual-closing",
+            "phase": "create",
+            "checks": 37
+          },
+          {
+            "name": "annual-closing",
+            "phase": "reopen",
+            "checks": 39
+          },
+          {
+            "name": "module",
+            "phase": "run",
+            "checks": 49
+          }
+        ],
+        "context": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        },
+        "native_exception_codes": []
+      },
+      {
+        "qt_scale": 2,
+        "run": ".local/integration-qa/exe-flows-181006",
+        "checks": 76,
+        "phases": 2,
+        "passed": true,
+        "groups": [
+          {
+            "name": "annual-closing",
+            "phase": "create",
+            "checks": 37
+          },
+          {
+            "name": "annual-closing",
+            "phase": "reopen",
+            "checks": 39
+          }
+        ],
+        "context": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        },
+        "native_exception_codes": []
+      }
+    ]
+  },
+  "intermediate_final2_regressions": [
+    {
+      "qt_scale": 1,
+      "run": ".local/integration-qa/exe-flows-180401",
+      "checks": 299,
+      "phases": 10,
+      "final_delivery": false
+    },
+    {
+      "qt_scale": 2,
+      "run": ".local/integration-qa/exe-flows-180852",
+      "checks": 76,
+      "phases": 2,
+      "final_delivery": false
+    }
+  ],
+  "intermediate_to_final_source_diff": [
+    "modules/closing/tests/test_annual_data.py",
+    "src/uni_ocr/annual_closing_data.py"
+  ],
+  "source_flow_before_row_height_fix": {
+    "run": ".local/integration-qa/source-flows-175615",
+    "checks": 76,
+    "not_final_binary": true
+  },
+  "initial_issues": [
+    {
+      "run": ".local/integration-qa/run-175159-220379-5e25f429",
+      "result": "13 passed, 3 failed",
+      "classification": "new test expectations",
+      "reason": "Cancelled unknown-tax rows and selected tax group were assumed combined. Changed tests to assert separate groups, two excluded unknown-tax rows and selected group source count; no business rule relaxed."
+    },
+    {
+      "classification": "annual UI",
+      "reason": "Original records rows measured before common font; fixed after style with font metrics/painter spacing and added assertion. Closing records cancels owned evidence worker without late popup; tested."
+    },
+    {
+      "classification": "annual display",
+      "reason": "Blank AJ kind/direction showed only separator; explicit unknown captions added without changing stored values, grouping key or validity."
+    }
+  ],
+  "backup_checks": [
+    "existing daily/full DB10/11 archive current-sale/AJ preservation policies tested",
+    "final binary integrated archive integrity and original archive preservation",
+    "injected partial restore rolled all four files back to exact pre-attempt hashes",
+    "final binary actual full restore then separate-process reopen compared complete shipping DB logical dump, sale/manual values/history, proof original hash and OCR1O, journal done/entry, calendar recurrence completion/color",
+    "existing backup UI restore/return-to-before-restore/fresh-process checks passed on final2 candidate with identical relevant implementation"
+  ],
+  "preservation": {
+    "db12": true,
+    "historical_prices_manual_amounts_and_history": true,
+    "proofs_originals": true,
+    "prior_043_release_guide_and_two_models_unchanged": true,
+    "no_migration": true
+  },
+  "skipped": {
+    "test": "test_menu_capture_cancel_and_native_pixels_keep_shipping_data",
+    "reason": "offscreen cannot exercise Windows desktop; remains skipped although final frozen module49 separately passed native capture/cancel/pixels"
+  },
+  "expected_warning": "duplicate manifest.json warning in intentionally damaged ZIP negative test; 104 cases passed",
+  "sample_performance": {
+    "rows": 214,
+    "seconds": 0.156,
+    "scope": "one synthetic Windows read; not production performance guarantee"
+  },
+  "known_limits": [
+    "Qt200 and small windows need vertical/horizontal scrolling; not all columns or 12 months simultaneously visible",
+    "Qt widget-client captures, not full Windows desktop",
+    "actual Windows DPI/mixed displays, other PC/Python-uninstalled clean PC, real business data migration/use and long running production not tested",
+    "entire core/library census not run; related suites only",
+    "RPC internal COM object/actor/cause remains unresolved; no final available-log codes does not prove resolution",
+    "company form, physical printing/export and annual locking/persisted closing snapshots not implemented",
+    "standalone shipping EXE not rebuilt; integrated Workdori release only"
+  ],
+  "artifacts": "output/annual-closing-0.2.44-final3",
+  "git_commit_push_or_zip_performed": false
+}

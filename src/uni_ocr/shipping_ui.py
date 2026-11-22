@@ -495,6 +495,7 @@ class ShippingWorkspace(QWidget):
                 ('trash','휴지통',self.open_trash),
                 ('closing','마감 자료 조회·출력 미리보기',self.open_closing),
                 ('monthly_closing','월간 마감 자료 · 판매·운송비·AJ',self.open_monthly_closing),
+                ('annual_closing','연간 마감 · 판매·운송비·AJ',self.open_annual_closing),
                 ('storage','저장 위치',lambda:self.storage_requested.emit()),
                 ('backup','백업',self.backup),('restore','백업 복원',self.restore)):
             action=self.tools_menu.addAction(caption);action.triggered.connect(callback)
@@ -722,6 +723,18 @@ class ShippingWorkspace(QWidget):
         except ShippingError as exc:self.notice.setText(str(exc))
         finally:
             if self.proof_dialog is not None:self.proof_dialog.deleteLater();self.proof_dialog=None
+
+    def open_annual_closing(self):
+        if self.closing_dialog is not None:
+            self.closing_dialog.raise_();self.closing_dialog.activateWindow();return
+        if QApplication.activeModalWidget() is not None or self.editor is not None:
+            self.notice.setText('열려 있는 수정·검수 작업을 마친 뒤 연간 자료를 조회해 주세요. 입력은 유지합니다.');return
+        from annual_closing_ui import AnnualClosingDialog
+        self.closing_dialog=AnnualClosingDialog(self.store,self,day=self.day.date())
+        try:
+            QTimer.singleShot(0,self.closing_dialog.reload)
+            self.closing_dialog.exec()
+        finally:self.closing_dialog.deleteLater();self.closing_dialog=None
 
     def open_monthly_closing(self):
         if self.closing_dialog is not None:

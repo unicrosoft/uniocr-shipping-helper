@@ -15,6 +15,7 @@ else:
     if not exe.is_relative_to(ROOT/'releases')or not exe.is_file():raise ValueError('Choose an existing release executable')
     command_base=[str(exe)]
 plan={
+    'annual-closing':('--verify-annual-closing','--review-phase',('create','reopen'),None),
     'monthly-closing':('--verify-monthly-closing','--review-phase',('create','reopen'),None),
     'sales':('--verify-sales','--review-phase',('create','reopen'),None),
     'review':('--verify-review-workspace','--review-phase',('create','reopen'),None),

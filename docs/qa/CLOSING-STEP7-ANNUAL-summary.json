@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-22",
+  "stage": "UI and read-only storage design; product not applied",
+  "base_head": "514eb6482717966b1cd4ed836e9deb20c42bc7cc",
+  "base_versions": {
+    "workdori": "0.2.43",
+    "shipping": "3.61"
+  },
+  "schemas": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2,
+    "integrated_backup": 1
+  },
+  "confirmed_scope": "Selected year Jan 1 through Dec 31; sales, saved confirmed freight, AJ separately; company/tax/pallet-kind/direction distinctions retained",
+  "paji": "User deferred; no fields, calculations, ledger or migration created",
+  "synthetic_only": true,
+  "storage": "memory",
+  "business_database_or_originals_used": false,
+  "personal_settings_used": false,
+  "product_source_or_shared_ui_changed": false,
+  "product_manifest_files_checked": 659,
+  "product_manifest_unchanged": true,
+  "prior_release_and_models_unchanged": true,
+  "db_or_api_changed": false,
+  "storage_design": "Existing DB12 range-read snapshot can be projected into 12 monthly buckets; no schema change needed for read-only inquiry/preview; frozen closing records or period locks need separate approval",
+  "test_runs": [
+    {
+      "platform": "offscreen",
+      "run": ".local/closing-step7-design/offscreen-final4.xml",
+      "tests": 21,
+      "passed": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "windows",
+      "run": ".local/closing-step7-design/native-174533/tests.xml",
+      "tests": 21,
+      "passed": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unique_tests": 21,
+  "do_not_sum_repeated_platforms": true,
+  "windows_context": {
+    "platform": "win32",
+    "role": "launcher; children inherit its token",
+    "security": {
+      "app_container": 0,
+      "elevated": 0,
+      "integrity_rid": 8192
+    }
+  },
+  "native_diagnostics": {
+    "observations": [],
+    "exception_codes": [],
+    "test_fixture_observations": [],
+    "fixture_scope": [],
+    "coverage": "available logs only; no claim of complete first-chance exception coverage",
+    "functional_pass_is_separate": true
+  },
+  "captures": {
+    "synthetic_only": true,
+    "database_used": false,
+    "storage": "memory",
+    "qt_scale": "1",
+    "reference_client_size": [
+      1920,
+      1080
+    ],
+    "capture": "Qt client; not full Windows desktop",
+    "screens": [
+      "01-sales.png",
+      "02-source.png",
+      "03-pending.png",
+      "04-freight.png",
+      "05-aj.png",
+      "06-aj-actual.png",
+      "07-unknown.png",
+      "08-preview.png",
+      "09-empty.png"
+    ]
+  },
+  "initial_issues": [
+    {
+      "kind": "UI proposal",
+      "issue": "date-basis dropdown label clipped",
+      "fix": "prototype minimum input width and font-metric check; no product change"
+    },
+    {
+      "kind": "synthetic fixture",
+      "issue": "unreviewed AJ candidate inherited actual-confirmed caption",
+      "fix": "draft state and explicit English-O annotation; raw candidate remains 1O"
+    },
+    {
+      "kind": "checker",
+      "run": ".local/closing-step7-design/offscreen-final3.xml",
+      "result": "20 passed, 1 failed",
+      "issue": "HTML exact td markup did not allow new right-alignment attributes",
+      "fix": "strict parsed cell values: month1/source121/amount121won/excluded0; test not deleted or loosened to omit whole-result assertion"
+    },
+    {
+      "kind": "checker native repetition",
+      "run": ".local/closing-step7-design/native-174510/result.json",
+      "result": "same single assertion failed; capture not run"
+    }
+  ],
+  "not_verified": [
+    "actual DB/API integration, persistence/restart and real backup/restore",
+    "new integrated or standalone EXE",
+    "other PC or Python-uninstalled clean PC",
+    "Qt200 or physical Windows scale/mixed-DPI/small-window/dark layout",
+    "large-volume DB performance and long-running production",
+    "company print form, physical printing, export, settlement completion, annual snapshot persistence",
+    "existing RPC internal COM actor/cause remains unresolved"
+  ],
+  "not_performed": [
+    "product implementation",
+    "DB migration",
+    "full product/library test repetition",
+    "new EXE build",
+    "Git commit/push"
+  ],
+  "proposal_files": "prototypes/closing-annual-step7-v1",
+  "design": "docs/CLOSING-STEP7-ANNUAL-DESIGN.md",
+  "image_folder": "output/closing-annual-step7-v1"
+}

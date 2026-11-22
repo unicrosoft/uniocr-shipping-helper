@@ -93,7 +93,7 @@ def _sales(reader,spec,stop):
         lines=v['lines'] or [dict(key='',name='',specification='',quantity='',unit='',unit_price='',manual_amount='',final='',tax='unknown',note='')]
         for i,line in enumerate(lines):
             target.append(dict(id=record['id'],revision=record['revision'],line_key=line['key'],line_index=i,
-                day=v['day'],company_id=p['company_id'],company=p['company_name'],customer_id=p['customer_id'],customer=p['customer_name'],
+                day=v['day'],company_id=p['company_id'],company=p['company_name'],customer_id=p['customer_id'],customer=p['customer_name'],customer_business=p['customer_business'],
                 name=line['name'],specification=line['specification'],quantity=line['quantity'],unit=line['unit'],
                 unit_price=line['unit_price'],manual_amount=line['manual_amount'],final=line['final'],tax=line['tax'],note=line['note'],
                 state=v['state'],warning=warning,source_id=v['source_id']))
