@@ -1,0 +1,605 @@
+{
+  "date": "2026-11-22",
+  "versions": {
+    "workdori": "0.2.45",
+    "shipping": "3.63",
+    "shipping_db": 12,
+    "journal_db": 1,
+    "calendar_db": 2,
+    "integrated_backup": 1
+  },
+  "business_data_used": false,
+  "product_implementation": true,
+  "scope": "readonly customer sales ledger inquiry and single selected customer preview",
+  "deferred": [
+    "fax",
+    "physical printing",
+    "file export",
+    "official company form",
+    "payments/receivables"
+  ],
+  "source_results": [
+    {
+      "run": "run-183457-504123-7e558381",
+      "selection": "module:closing",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "run-183152-529760-12c20962",
+      "selection": "module:common-backup",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": false,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 110,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "run-183254-150088-04fc02ad",
+      "selection": "reference",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 194,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "run-183254-135325-d8687310",
+      "selection": "module:runtime",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": false,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 147,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "run": "run-183632-395978-284c44a7",
+      "selection": "customer-ledger",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "run-183716-224251-0825a9de",
+      "selection": "customer-ledger",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "native_diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "test_fixture_observations": [],
+        "fixture_scope": [
+          "tmp"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "focused_input_protection": {
+    "passed": 1,
+    "failed": 0,
+    "report": ".local/customer-ledger-implementation/input-protection/result.xml"
+  },
+  "first_failure": {
+    "passed": 15,
+    "failed": 1,
+    "cause": "synthetic source quantity edited without existing calculation item update",
+    "resolution": "test uses existing calculation edit and confirm contract; protection unchanged"
+  },
+  "preservation": {
+    "final_manifest_files": 676,
+    "changed_existing": [
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/product_version.py",
+      "src/uni_ocr/shipping_ui.py",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/assets/ShippingHelper.version",
+      "src/uni_ocr/tests/test_classification_review.py",
+      "scripts/qa_integration.py",
+      "scripts/verify_integration_exe.py"
+    ],
+    "new_files": [
+      "src/uni_ocr/customer_ledger_data.py",
+      "src/uni_ocr/customer_ledger_preview.py",
+      "src/uni_ocr/customer_ledger_probe.py",
+      "src/uni_ocr/customer_ledger_probe_data.py",
+      "src/uni_ocr/customer_ledger_ui.py",
+      "modules/closing/tests/test_customer_ledger_data.py",
+      "modules/closing/tests/test_customer_ledger_ui.py",
+      "modules/common-backup/tests/test_customer_ledger_backup.py",
+      "modules/runtime/tests/test_customer_ledger.py"
+    ],
+    "protected_unchanged": true,
+    "schema_changed": false,
+    "backup_implementation_changed": false
+  },
+  "diagnostic_limit": "Existing RPC internal cause unresolved; available logs are not full first-chance coverage",
+  "unverified": [
+    "other PC",
+    "Python-free clean PC",
+    "actual business DB migration and long-term use",
+    "physical Windows DPI and mixed monitors",
+    "large/long-running concurrent workload",
+    "official printer/fax",
+    "whole core/library exhaustive suite"
+  ],
+  "final_exe_verification": [
+    {
+      "run": "exe-flows-183931",
+      "qt_scale_factor": 1,
+      "processes": 10,
+      "checks": 313,
+      "rows": [
+        {
+          "name": "customer-ledger",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 34,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\customer-ledger\\probe\\create.json",
+          "screenshots": [
+            "create-empty.png",
+            "create-evidence.png",
+            "create-exceptions.png",
+            "create-ledger.png",
+            "create-preview.png",
+            "create-same-name.png",
+            "create-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\customer-ledger\\probe\\reopen.json",
+          "screenshots": [
+            "create-empty.png",
+            "create-evidence.png",
+            "create-exceptions.png",
+            "create-ledger.png",
+            "create-preview.png",
+            "create-same-name.png",
+            "create-small.png",
+            "reopen-empty.png",
+            "reopen-evidence.png",
+            "reopen-exceptions.png",
+            "reopen-ledger.png",
+            "reopen-preview.png",
+            "reopen-same-name.png",
+            "reopen-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "monthly-closing",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 33,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\monthly-closing\\probe\\create.json",
+          "screenshots": [
+            "create-aj-evidence.png",
+            "create-aj-unreviewed.png",
+            "create-freight-aj.png",
+            "create-preview.png",
+            "create-sales.png",
+            "create-scope.png",
+            "create-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "monthly-closing",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 35,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\monthly-closing\\probe\\reopen.json",
+          "screenshots": [
+            "create-aj-evidence.png",
+            "create-aj-unreviewed.png",
+            "create-freight-aj.png",
+            "create-preview.png",
+            "create-sales.png",
+            "create-scope.png",
+            "create-small.png",
+            "reopen-aj-evidence.png",
+            "reopen-aj-unreviewed.png",
+            "reopen-freight-aj.png",
+            "reopen-preview.png",
+            "reopen-sales.png",
+            "reopen-scope.png",
+            "reopen-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "annual-closing",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 37,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\annual-closing\\probe\\create.json",
+          "screenshots": [
+            "create-aj.png",
+            "create-evidence.png",
+            "create-freight.png",
+            "create-preview.png",
+            "create-records.png",
+            "create-sales.png",
+            "create-small.png",
+            "create-unknown.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "annual-closing",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 39,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\annual-closing\\probe\\reopen.json",
+          "screenshots": [
+            "create-aj.png",
+            "create-evidence.png",
+            "create-freight.png",
+            "create-preview.png",
+            "create-records.png",
+            "create-sales.png",
+            "create-small.png",
+            "create-unknown.png",
+            "reopen-aj.png",
+            "reopen-evidence.png",
+            "reopen-freight.png",
+            "reopen-preview.png",
+            "reopen-records.png",
+            "reopen-sales.png",
+            "reopen-small.png",
+            "reopen-unknown.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "module",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 49,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\module\\probe\\result.json",
+          "screenshots": [
+            "assembled.png",
+            "proof-manager.png",
+            "proof-review.png",
+            "proof-warning.png",
+            "synthetic-proof.png",
+            "synthetic-request.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 33,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\backup\\probe\\create.json",
+          "screenshots": [
+            "damaged.png",
+            "dark-full.png",
+            "dark-small.png",
+            "legacy.png",
+            "light-full.png",
+            "light-small.png",
+            "restore-confirmation-create.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 12,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\backup\\probe\\reopen.json",
+          "screenshots": [
+            "before-restore-choice.png",
+            "damaged.png",
+            "dark-full.png",
+            "dark-small.png",
+            "legacy.png",
+            "light-full.png",
+            "light-small.png",
+            "restore-confirmation-create.png",
+            "restore-confirmation-reopen.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 5,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-183931\\backup\\probe\\returned.json",
+          "screenshots": [
+            "before-restore-choice.png",
+            "damaged.png",
+            "dark-full.png",
+            "dark-small.png",
+            "legacy.png",
+            "light-full.png",
+            "light-small.png",
+            "restore-confirmation-create.png",
+            "restore-confirmation-reopen.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        }
+      ]
+    },
+    {
+      "run": "exe-flows-184513",
+      "qt_scale_factor": 2,
+      "processes": 2,
+      "checks": 70,
+      "rows": [
+        {
+          "name": "customer-ledger",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 34,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-184513\\customer-ledger\\probe\\create.json",
+          "screenshots": [
+            "create-empty.png",
+            "create-evidence.png",
+            "create-exceptions.png",
+            "create-ledger.png",
+            "create-preview.png",
+            "create-same-name.png",
+            "create-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "errors": [],
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-184513\\customer-ledger\\probe\\reopen.json",
+          "screenshots": [
+            "create-empty.png",
+            "create-evidence.png",
+            "create-exceptions.png",
+            "create-ledger.png",
+            "create-preview.png",
+            "create-same-name.png",
+            "create-small.png",
+            "reopen-empty.png",
+            "reopen-evidence.png",
+            "reopen-exceptions.png",
+            "reopen-ledger.png",
+            "reopen-preview.png",
+            "reopen-same-name.png",
+            "reopen-small.png"
+          ],
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        }
+      ]
+    }
+  ],
+  "related_source_unique": {
+    "passed": 529,
+    "skipped": 1,
+    "includes_intermediate_source_runs": true,
+    "platform_repetitions_not_added": true
+  },
+  "source_stage_notes": "Closing77 includes ledger16; final ledger17 adds tooltip1. Input-protection1 separately. Backup110 and runtime146/1skip had concurrent additions/last tooltip change; use final EXE for immutable distribution verification.",
+  "warnings": [
+    "Intentional duplicate manifest warning in malformed archive negative test"
+  ],
+  "skipped_test": "test_menu_capture_cancel_and_native_pixels_keep_shipping_data: offscreen cannot run native capture; separate EXE module49 does not reclassify this skip",
+  "first_build": "Workdori-0.2.45-customer-ledger: retained intermediate build during final tooltip change; not the delivery build",
+  "display_limit": "Qt200% requires content/list/detail scrolling and preview horizontal/vertical scrolling. Fixed main actions verified; physical DPI not equivalent.",
+  "artifact": {
+    "path": "releases/Workdori-0.2.45-customer-ledger-final/업무돌이-0.2.45.exe",
+    "sha256": "4df9bc086e76482b96eaea0ab89ca834f5a929f36ce998a7061cf33daf1f0af6",
+    "source_manifest_files": 676,
+    "source_manifest_matches": true
+  },
+  "screenshots": "output/customer-ledger-0.2.45-final"
+}

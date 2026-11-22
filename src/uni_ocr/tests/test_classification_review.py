@@ -64,10 +64,10 @@ def test_old_unreviewed_case_can_fill_only_empty_fields_without_changing_archive
 
 def test_visible_version_and_windows_resource_are_consistent(window):
     from product_version import VERSION,DISPLAY_NAME,EXECUTABLE_NAME
-    assert VERSION=='3.62' and DISPLAY_NAME in window.windowTitle() and '3.62' in window.product_name
-    assert EXECUTABLE_NAME=='출고도우미-3.62.exe'
+    assert VERSION=='3.63' and DISPLAY_NAME in window.windowTitle() and '3.63' in window.product_name
+    assert EXECUTABLE_NAME=='출고도우미-3.63.exe'
     content=(Path(__file__).resolve().parents[1]/'assets/ShippingHelper.version').read_text(encoding='utf-8')
-    assert "filevers=(3, 62, 0, 0)" in content and "StringStruct('ProductVersion', '3.62')" in content
+    assert "filevers=(3, 63, 0, 0)" in content and "StringStruct('ProductVersion', '3.63')" in content
     assert EXECUTABLE_NAME in content
 
 

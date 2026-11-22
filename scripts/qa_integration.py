@@ -5,7 +5,7 @@ import re,threading
 from uuid import uuid4
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'.local/integration-qa'
 OUT.mkdir(parents=True,exist_ok=True)
-SCOPES={'annual-closing','monthly-closing','sales','pallets','native-regression','calculation','catalog','core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
+SCOPES={'customer-ledger','annual-closing','monthly-closing','sales','pallets','native-regression','calculation','catalog','core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
 def child(folder,selection):
     folder=Path(folder).resolve()
     if selection not in SCOPES or not folder.is_relative_to(OUT.resolve()):raise ValueError('Use an owned QA directory and documented scope')
@@ -75,6 +75,7 @@ def child(folder,selection):
     elif selection=='pallets':nodes=['src/uni_ocr/tests/test_pallet_ui.py']
     elif selection=='monthly-closing':nodes=['modules/closing/tests/test_monthly_data.py','modules/closing/tests/test_monthly_ui.py']
     elif selection=='annual-closing':nodes=['modules/closing/tests/test_annual_data.py','modules/closing/tests/test_annual_ui.py']
+    elif selection=='customer-ledger':nodes=['modules/closing/tests/test_customer_ledger_data.py','modules/closing/tests/test_customer_ledger_ui.py']
     elif selection=='sales':nodes=['src/uni_ocr/tests/test_sales_ui.py']
     elif selection=='calculation':nodes=['src/uni_ocr/tests/test_shipment_calculation_ui.py']
     elif selection=='catalog':nodes=['src/uni_ocr/tests/test_catalog.py']

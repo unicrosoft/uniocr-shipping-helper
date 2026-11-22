@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-22",
+  "baseline_commit": "2e3ce13a0c489d39cdb636a7927d948fb9f46f10",
+  "product_versions": {"workdori": "0.2.44", "shipping": "3.62", "shipping_db": 12, "journal_db": 1, "calendar_db": 2, "integrated_backup": 1},
+  "scope": "synthetic customer sales-ledger UI and read-only storage design; product not connected",
+  "decisions": {"fax_integration": "deferred by user", "first_document": "customer sales closing ledger"},
+  "final_tests": {
+    "unique_cases": 14,
+    "offscreen": {"passed": 14, "failed": 0, "skipped": 0},
+    "windows_qt_100": {"passed": 14, "failed": 0, "skipped": 0, "app_container": false, "elevated": false, "integrity_rid": 8192},
+    "repeated_runs_are_not_additional_unique_cases": true,
+    "coverage": ["company/customer separation", "historical manual values", "tax-separated subtotals", "missing versus zero", "missing and invalid dates", "pending/failed/empty query", "121 whole selected rows", "exact large decimal sums", "HTML escaping", "product/DB/network boundaries", "modal open/close", "1920x1080 control bounds and date text width"]
+  },
+  "visual_review": {"screens": 7, "capture_type": "Qt client", "reference_client_size": [1920,1080], "qt_scale_factor": 1, "output": "output/customer-ledger-step8-v1"},
+  "correction": "Initial native capture wrapped sales date; prototype column width now uses font measurement plus cell margins; same 14 tests repeated successfully",
+  "preservation": {"product_source_files_unchanged": 667, "existing_exe_guide_models_unchanged": 4, "business_data_used": false, "settings_used": false, "db_migration": false, "new_exe_built": false, "committed_or_pushed": false},
+  "diagnostics": {"observed_exception_codes_in_available_final_logs": [], "coverage": "available logs only", "existing_rpc_internal_cause": "unresolved", "functional_pass_does_not_resolve_rpc": true},
+  "unverified": ["product DB integration", "persistence/restart/backup/restore", "official company form", "physical printing/export/fax", "other PC or Python-free clean PC", "Qt200% and physical DPI", "small windows", "dark theme", "large or long-running business workload"],
+  "design_approval_required_before_product_implementation": true
+}
