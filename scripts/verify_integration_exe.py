@@ -15,6 +15,8 @@ else:
     if not exe.is_relative_to(ROOT/'releases')or not exe.is_file():raise ValueError('Choose an existing release executable')
     command_base=[str(exe)]
 plan={
+    'review':('--verify-review-workspace','--review-phase',('create','reopen'),None),
+    'pallets':('--verify-pallets','--review-phase',('create','reopen'),None),
     'calculation':('--verify-calculation','--review-phase',('create','reopen'),None),
     'catalog':('--verify-catalog','--review-phase',('create','reopen'),None),
     'reference':('--verify-reference','--review-phase',('create','reopen'),None),
@@ -52,7 +54,7 @@ with exclusive_native_run():
                 p=subprocess.Popen(command,env=env,cwd=group,stdout=log,stderr=subprocess.STDOUT)
                 try:code=p.wait(timeout=360)
                 except subprocess.TimeoutExpired:p.terminate();p.wait(timeout=15);code='timeout'
-            filename=('result.json'if phase=='create'else'reopen-result.json')if name=='destination'else(report_name or phase+'.json')
+            filename=('result.json'if phase=='create'else'reopen-result.json')if name in ('destination','review')else(report_name or phase+'.json')
             path=target/filename;r=json.loads(path.read_text(encoding='utf-8'))if path.is_file()else{}
             row=dict(name=name,phase=phase,exit_code=code,passed=code==0 and bool(r.get('passed')),checks=len(r.get('checks',[])),errors=r.get('errors',[]),frozen=r.get('frozen'),report=str(path.relative_to(ROOT)),screenshots=sorted(p.name for p in target.glob('*.png')))
             row['native_diagnostics']=diagnostic_logs(group)

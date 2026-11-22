@@ -40,6 +40,7 @@ def remove_reference_extension(connection):
 def remove_calculation_extension(connection):
     """Build a genuine pre-DB10 synthetic database, never a user file."""
     import json
+    remove_pallet_extension(connection)
     for table in ('shipment_calculations','shipment_calculation_meta'):
         connection.execute('DROP TABLE IF EXISTS '+table)
     for identifier,before,after in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
@@ -49,3 +50,9 @@ def remove_calculation_extension(connection):
             if value is not None:value.pop('calculation',None)
             values.append(json.dumps(value,ensure_ascii=False) if value is not None else '')
         connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?',(*values,identifier))
+
+
+def remove_pallet_extension(connection):
+    """Drop only the new extension when constructing authentic legacy fixtures."""
+    from uni_data.pallets.schema import TABLE_ORDER
+    for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)

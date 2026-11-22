@@ -99,7 +99,7 @@ def run(app,output,phase='create'):
                     check(len(s.catalog.list('products'))==2,'Excel product survives restart')
                     check(s.connection.execute('SELECT count(*) FROM catalog_import_rows').fetchone()[0]==1,'import provenance survives restart')
                     check(s.get(e['shipment']).memo=='원문 그대로','original shipment preserved after restart')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==10,'DB10')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==11,'DB11')
                 check(s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok','SQLite integrity')
                 check(not s.connection.execute('PRAGMA foreign_key_check').fetchall(),'foreign key integrity')
             except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))

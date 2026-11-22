@@ -198,7 +198,7 @@ def test_real_directory_lock_restore_rollback_and_fresh_restart(paths,tmp_path,m
     assert not result['pending'] and result['recovered'] is persistent
     assert {k:r['content'] for k,r in result['databases'].items()}==before_contents
     assert before==hashes(paths)
-    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=10,journal=1,calendar=2)
+    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=11,journal=1,calendar=2)
     assert all(r['integrity']=='ok' for r in result['databases'].values())
     # A later explicit restore must work; neither recovery nor restart retries the requested restore.
     restore(paths,archive)

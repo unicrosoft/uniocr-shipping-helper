@@ -144,6 +144,8 @@ def test_malformed_or_crossed_row_binding_fails_atomically(tmp_path):
 def db9_fixture(path):
     with closing(ShippingStore(path)) as s:
         r=s.save(Shipment(customer='기존',shipping_company='jiwoo',items=[Item('원문','미정','')]))
+        from conftest import remove_pallet_extension
+        remove_pallet_extension(s.connection)
         s.connection.execute('DROP TABLE shipment_calculations');s.connection.execute('DROP TABLE shipment_calculation_meta')
         for row in s.connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
             values=[]
@@ -170,7 +172,7 @@ def test_db9_explicit_migration_backup_and_failure_rollback(tmp_path,monkeypatch
         assert not c.execute("SELECT name FROM sqlite_master WHERE name='shipment_calculations'").fetchall()
     monkeypatch.setattr(calc,'create_schema',original_create)
     with Database(path,upgrade=True) as s:
-        assert s.metadata().version==10 and s.get(identifier).calculation is None
+        assert s.metadata().version==11 and s.get(identifier).calculation is None
         with closing(sqlite3.connect(s.migration_backup)) as connection:
             assert list(connection.iterdump())==original_dump
             assert connection.execute('PRAGMA user_version').fetchone()[0]==9
@@ -184,7 +186,7 @@ def test_sqlite_backup_db10_restore_and_old_db9_restore(tmp_path):
         r.memo='変更';s.save(r);s.restore(backup)
         assert asdict(s.get(r.id))==before
         s.restore(old);assert s.get(old_id).calculation is None
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==11
         assert old.read_bytes()==old_bytes
 
 

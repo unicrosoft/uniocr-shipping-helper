@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-22",
+  "versions": {
+    "workdori": "0.2.40",
+    "shipping_code": "3.58",
+    "uni_data": "0.6.0",
+    "shipping_database": 11,
+    "pallet_profile": 1,
+    "journal_database": 1,
+    "calendar_database": 2,
+    "workspace_backup_zip": 1
+  },
+  "approvals": {
+    "db11": true,
+    "aj_required_fields": [
+      "우리 업체",
+      "전표번호",
+      "파레트 유형",
+      "발송일",
+      "수량",
+      "이동 방향",
+      "발송처",
+      "도착처"
+    ],
+    "draft_content_or_original": true,
+    "correction_cancellation_reason_required": true,
+    "inactive_customer_place_existing_returns_only": true,
+    "negative_day_end_blocked": true,
+    "legacy_backup_keeps_current_pallets": true
+  },
+  "tests": [
+    {
+      "scope": "independent_library",
+      "passed": 124,
+      "failed": 0,
+      "skipped": 0,
+      "source_manifest_scope": "all relevant final library code"
+    },
+    {
+      "scope": "backup",
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "platform": "offscreen",
+      "evidence": ".local/integration-qa/run-135032-864623-3dd95836/result.json"
+    },
+    {
+      "scope": "native_pallet_ui",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "platform": "windows",
+      "evidence": ".local/integration-qa/run-132527-558872-e2c7e6e6/result.json"
+    },
+    {
+      "scope": "reference_regression",
+      "passed": 194,
+      "failed": 0,
+      "skipped": 0,
+      "platform": "offscreen",
+      "evidence": ".local/integration-qa/run-131209-421078-65852f9e/result.json"
+    }
+  ],
+  "known_regression": {
+    "test": "test_review_balanced_source_fixed_save_notes_and_manual_source_focus[size1]",
+    "requested_logical_size": [
+      936,
+      468
+    ],
+    "observed_logical_size": [
+      936,
+      636
+    ],
+    "native_runtime_full": {
+      "passed": 141,
+      "failed": 1,
+      "skipped": 0,
+      "evidence": ".local/integration-qa/run-130844-822353-98717980/result.json"
+    },
+    "current_focused": {
+      "passed": 1,
+      "failed": 1,
+      "evidence": ".local/integration-qa/run-131553-667783-d9dfe442/result.json"
+    },
+    "prior_commit": "6d94810fda823a1bb490713a4a219abb4222cc80",
+    "prior_focused": {
+      "passed": 1,
+      "failed": 1,
+      "evidence": ".local/pallet-db11/baseline-head/.local/integration-qa/run-131659-562235-c83d2a15/result.json"
+    },
+    "product_ocr_geometry_changed": false
+  },
+  "frozen": {
+    "path": "releases/Workdori-0.2.40-db11/업무돌이-0.2.40.exe",
+    "sha256": "21ece2877063c868a51902108744c74b4291f53fa53432af81337f600c8538b1",
+    "size": 180320869,
+    "qt100": {
+      "scopes": 14,
+      "process_phases": 24,
+      "checks": 1069,
+      "passed": true,
+      "evidence": ".local/integration-qa/exe-flows-134924/result.json"
+    },
+    "qt200": {
+      "scopes": [
+        "pallets"
+      ],
+      "process_phases": 2,
+      "checks": 66,
+      "passed": true,
+      "evidence": ".local/integration-qa/exe-flows-135845/result.json"
+    },
+    "path_excludes_python": true,
+    "other_clean_pc_verified": false,
+    "standalone_executable_built": false
+  },
+  "source": {
+    "commit": "6d94810fda823a1bb490713a4a219abb4222cc80",
+    "before_files": 628,
+    "after_files": 639,
+    "added": [
+      "libraries/uni-data/src/uni_data/pallets/__init__.py",
+      "libraries/uni-data/src/uni_data/pallets/common.py",
+      "libraries/uni-data/src/uni_data/pallets/documents.py",
+      "libraries/uni-data/src/uni_data/pallets/files.py",
+      "libraries/uni-data/src/uni_data/pallets/ledger.py",
+      "libraries/uni-data/src/uni_data/pallets/schema.py",
+      "libraries/uni-data/tests/test_pallets.py",
+      "modules/common-backup/tests/test_pallet_backup.py",
+      "src/uni_ocr/pallet_probe.py",
+      "src/uni_ocr/pallet_ui.py",
+      "src/uni_ocr/tests/test_pallet_ui.py"
+    ],
+    "changed": [
+      "libraries/uni-data/pyproject.toml",
+      "libraries/uni-data/src/uni_data/__init__.py",
+      "libraries/uni-data/src/uni_data/api.py",
+      "libraries/uni-data/src/uni_data/reference_restore.py",
+      "libraries/uni-data/src/uni_data/shipping_store.py",
+      "libraries/uni-data/tests/conftest.py",
+      "libraries/uni-data/tests/test_catalog_data.py",
+      "libraries/uni-data/tests/test_proof_review.py",
+      "libraries/uni-data/tests/test_reference_data.py",
+      "libraries/uni-data/tests/test_repository.py",
+      "libraries/uni-data/tests/test_restore_file_access.py",
+      "libraries/uni-data/tests/test_shipment_calculation.py",
+      "modules/common-backup/tests/test_calculation_backup.py",
+      "modules/common-backup/tests/test_restore_access.py",
+      "modules/runtime/tests/test_calendar.py",
+      "modules/runtime/tests/test_journal.py",
+      "modules/runtime/tests/test_launcher.py",
+      "modules/runtime/tests/test_unified_presentation.py",
+      "scripts/qa_integration.py",
+      "scripts/verify_integration_exe.py",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/assets/ShippingHelper.version",
+      "src/uni_ocr/calculation_probe.py",
+      "src/uni_ocr/catalog_probe.py",
+      "src/uni_ocr/daily_backup.py",
+      "src/uni_ocr/day_scope_probe.py",
+      "src/uni_ocr/desktop_composition.py",
+      "src/uni_ocr/destination_probe.py",
+      "src/uni_ocr/inquiry_workspace_probe.py",
+      "src/uni_ocr/jl_review_probe.py",
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/product_version.py",
+      "src/uni_ocr/proof_queue_probe.py",
+      "src/uni_ocr/qa_company.py",
+      "src/uni_ocr/reference_probe.py",
+      "src/uni_ocr/startup_target_probe.py",
+      "src/uni_ocr/tests/test_classification_review.py",
+      "src/uni_ocr/tests/test_jl_review.py",
+      "src/uni_ocr/tests/test_reference_ui.py",
+      "src/uni_ocr/tests/test_shipping_query.py",
+      "src/uni_ocr/three_column_probe.py",
+      "src/uni_ocr/work_calendar/probe.py",
+      "src/uni_ocr/work_journal/probe.py",
+      "src/uni_ocr/workspace_probe.py"
+    ],
+    "matches_frozen_build": true,
+    "old_executable_sha256": "5df5d220d97ec924a0180be8492d8feff27daeb3a180fc898d69e38b24cf7289",
+    "old_executable_unchanged": true,
+    "dependencies_verified": 41,
+    "models_verified": {
+      "ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "korean_PP-OCRv5_rec_mobile.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b"
+    }
+  },
+  "protections": {
+    "actual_business_database_used": false,
+    "actual_originals_used": false,
+    "personal_preferences_used": false,
+    "offline": true,
+    "source_original_blob_preserved": true,
+    "old_backups_compatible": true,
+    "restore_and_data_comparison_performed": true,
+    "partial_restore_failure_rollback_verified": true
+  },
+  "diagnostics": {
+    "functional_success_separate_from_native_diagnostics": true,
+    "final_observed_exception_codes": [],
+    "historical_rpc_internal_cause_confirmed": false,
+    "historical_fatal_shutdown_cause_confirmed": false,
+    "coverage": "available logs only"
+  },
+  "target_feature_passed": true,
+  "all_automated_tests_passed": false,
+  "not_verified": [
+    "different PC",
+    "Python-uninstalled clean PC",
+    "real business data and forms",
+    "Windows125/150 and mixed-monitor DPI",
+    "long-running or production-scale use",
+    "hard power interruption",
+    "every native file-picker operation",
+    "every physical screen/frame combination"
+  ],
+  "publishing": {
+    "commit": false,
+    "push": false,
+    "zip": false
+  },
+  "screenshots": "output/pallet-db11-0.2.40"
+}

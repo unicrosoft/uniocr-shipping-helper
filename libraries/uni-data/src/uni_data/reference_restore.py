@@ -17,7 +17,7 @@ RESTORE_NOTE = ('이전 형식(DB7 이하) 백업에는 기준정보가 없습�
                 '서로 다른 시점의 자료이며 현재 전체 자료는 복원 전 보관본으로 남깁니다.')
 
 
-def prepare_legacy_reference_restore(prepared, current):
+def _prepare_previous_profiles(prepared, current):
     if Path(prepared).resolve()==Path(current).resolve():
         raise ShippingError('복원 준비 파일은 현재 자료와 분리해야 합니다. 현재 자료는 변경하지 않았습니다.')
     with closing(connect(prepared, readonly=True)) as incoming:
@@ -57,3 +57,33 @@ def prepare_legacy_reference_restore(prepared, current):
                 validate_schema(target.connection, required=True)
                 _check_database(target.connection)
     return True
+
+
+def prepare_legacy_reference_restore(prepared,current):
+    # Read the archive version BEFORE staged migration changes it.
+    with closing(connect(prepared,readonly=True)) as incoming:
+        _check_database(incoming)
+        version=incoming.execute('PRAGMA user_version').fetchone()[0]
+    changed=_prepare_previous_profiles(prepared,current)
+    if version>=11:
+        from .pallets.schema import validate_data
+        with closing(connect(prepared,readonly=True)) as incoming:validate_data(incoming)
+        return changed
+    from .pallets.schema import TABLE_ORDER,validate_data
+    with closing(connect(current,readonly=True)) as source:
+        source.execute('BEGIN');_check_database(source)
+        present=source.execute('PRAGMA user_version').fetchone()[0]>=11
+        if present:validate_data(source)
+        with closing(ShippingStore(prepared)) as target:
+            with target._transaction():
+                if present:
+                    for name in TABLE_ORDER:
+                        if name=='pallet_meta':continue
+                        for r in source.execute('SELECT * FROM '+name):
+                            cols=tuple(r.keys())
+                            target.connection.execute('INSERT INTO '+name+'('+','.join(cols)+') VALUES('+','.join('?' for _ in cols)+')',tuple(r))
+                validate_data(target.connection);_check_database(target.connection)
+    return True
+
+
+RESTORE_NOTE+=' DB10 이하 백업에는 AJ·KPP가 없어 현재 기록·원본·정정 이력을 보존합니다. 복원된 출고·기준정보와 다른 연결은 재확인이 필요하며 자동으로 합치지 않습니다.'

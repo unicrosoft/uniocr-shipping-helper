@@ -44,6 +44,7 @@ def remove_reference_profile_for_legacy(connection):
 
 def remove_calculation_profile_for_legacy(connection):
     """Remove DB10 data only from synthetic fixtures explicitly downgraded by QA."""
+    remove_pallet_profile_for_legacy(connection)
     for table in ('shipment_calculations','shipment_calculation_meta'):
         connection.execute('DROP TABLE IF EXISTS '+table)
     for row in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
@@ -98,3 +99,8 @@ def save_with_synthetic_proofs(store,record):
         record=store.save(synthetic_company(pending));record.tasks=desired
     synthetic_proofs(store,record,receipt=True)
     return store.save(synthetic_company(record))
+
+
+def remove_pallet_profile_for_legacy(connection):
+    from uni_data.pallets.schema import TABLE_ORDER
+    for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)

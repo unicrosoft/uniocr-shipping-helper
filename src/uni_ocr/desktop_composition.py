@@ -27,6 +27,7 @@ class DesktopComposition:
         self.reference = None
         self.reference_hub = None
         self.catalog = None
+        self.pallets = None
         self.calendar = None
         self.calendar_store = None
         self.calendar_path = calendar_path
@@ -39,6 +40,7 @@ class DesktopComposition:
                 PageSpec('journal', '업무일지', self.journal_page),
                 PageSpec('calendar', '달력', self.calendar_page),
                 PageSpec('reference', '기준정보', self.reference_page),
+                PageSpec('pallets', 'AJ·KPP', self.pallet_page),
             ))
         else:
             self.host = ModuleWindow()
@@ -156,6 +158,13 @@ class DesktopComposition:
             controls=self.shipping.workspace.inquiry
             if hasattr(controls,'refresh_companies'):controls.refresh_companies()
 
+    def pallet_page(self):
+        if self.pallets is None:
+            from pallet_ui import PalletPage
+            self.pallets=PalletPage(self.store)
+        else:self.pallets.reload()
+        return Page(self.pallets,self.pallets.may_leave)
+
     def may_change_theme(self):
         return (QApplication.activeModalWidget() is None and self.ocr.may_leave()
                 and (self.shipping is None or self.shipping.may_leave())
@@ -248,6 +257,8 @@ class DesktopComposition:
             return False  # The cancellable capture must finish before repositories close.
         # Ask before stopping existing shipping workers or backup services.
         if self.reference_hub is not None and not self.reference_hub.may_leave():
+            return False
+        if self.pallets is not None and not self.pallets.may_leave():
             return False
         if self.calendar is not None and not self.calendar.prepare_close():
             return False

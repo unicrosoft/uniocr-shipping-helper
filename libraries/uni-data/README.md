@@ -1,3 +1,27 @@
+# UNI Data Local 0.6.0 — 출고 DB11 / AJ·KPP
+
+`Database.pallets`는 명시적으로 열린 출고 저장소를 빌려 AJ 전표와 KPP 실제 이동을 관리합니다.
+기본 경로 탐색·GUI·OCR 실행·네트워크를 추가하지 않습니다. AJ 원본 판독에는 기존 증빙 파일 계층을 사용합니다.
+
+- `create_account/accounts/account/relink_account`: 업체·거래처·장소·종류·규격, 당시 스냅샷과 연결 정정 이력.
+- `save_entry/entries/entry/project`: 기초·출고·회수·조정, 명시적 정정/취소, 이후 모든 일자의 음수 차단.
+- `save_document/documents/document/confirm_document/cancel_document`: 임시/정식, 기재 수량 검수와 실제 확인을 별도 revision으로 저장.
+- `capture_source/source/source_health`: 현재 기록만 연결, 기존 출고/전표의 실제 변경 비교, 과거 근거 보존.
+- `files/original/retire_file/history`: 원본 불변 BLOB·SHA256, 사용 해제 후에도 원본과 이력 보존.
+
+수량은 정수 문자열로 보존하며 잔량은 정확한 정수로 계산합니다. 생성은 기본적으로 새 작업 ID를 사용합니다.
+재시도 시 동일 `operation_id`를 전달하면 중복 저장을 차단합니다. 같은 날짜·수량의 다른 실물 이동을 자동 합치지 않습니다.
+정정은 `identifier/revision/why`, 취소는 같은 인자와 `cancel=True`를 사용합니다. 내부 식별값은 GUI가 관리합니다.
+
+전환은 `Database(path,upgrade=True)`로 명시하며 DB10 전체를 별도 SQLite 백업한 후 새 표만 추가합니다.
+업무돌이는 명시 확인 후 세 모듈/설정 전체 보관도 먼저 수행합니다. DB10 이하는 현재 AJ/KPP를 보존하는 복원,
+DB11은 백업 당시 AJ/KPP를 복원합니다. 기존 기준정보/제품/단가/계산의 옛 백업 정책은 그대로입니다.
+
+독립 검사: `python -m pytest libraries/uni-data/tests/test_pallets.py -q` (라이브러리 소스 경로 필요).
+[DB11 적용 기록](../../docs/PALLET-DB11-IMPLEMENTATION.md), [검사·빌드 절차](../../docs/TEST-AND-BUILD-0.2.40.md).
+
+아래는 이전 DB10 구현 기록입니다.
+
 # UNI Data Local 0.5.0 — 출고 DB10
 
 출고별 선택적 `Shipment.calculation`에 제품/가격 출처·당시 값·계산 근거·수기 정정값·미반영 입력을 보관합니다.

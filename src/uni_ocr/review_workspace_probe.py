@@ -54,6 +54,7 @@ def run(app,output,mode,phase='create'):
             try:
                 wait_startup_backup(app,composition)
                 store=composition.store;owner=composition.shipping
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'shipping DB remains format 11')
                 composition.reveal_shipping();settle()
                 if phase=='reopen':
                     expected=json.loads((root/'expected.json').read_text(encoding='utf-8'))
@@ -98,6 +99,31 @@ def run(app,output,mode,phase='create'):
                     check(d.review_workspace.source_only and d.evidence.isVisible(),theme+': larger source mode works')
                     check(d.grab().save(str(root/(theme+'-source-focus.png'))),theme+': larger source screenshot captured')
                     d.review_workspace.focus_button.click();settle()
+                    compact=(min(936,area.width()-24),min(468,area.height()-48))
+                    d.resize(*compact);d.move(area.topLeft()+QPoint(12,12));settle()
+                    check((d.width(),d.height())==compact,theme+': compact native window keeps requested size')
+                    for index in range(d.tabs.count()):
+                        d.tabs.setCurrentIndex(index);settle()
+                        check((d.width(),d.height())==compact,theme+': section '+str(index)+' never enlarges compact window')
+                        check(d.rect().contains(QRect(d.save_button.mapTo(d,QPoint()),d.save_button.size())) and d.save_button.height()>=48,
+                              theme+': section '+str(index)+' keeps full fixed Save accessible')
+                    panel=d.calculation_panel
+                    d.tabs.setCurrentIndex(1);settle()
+                    check(panel.compact_scroll is not None and panel.compact_scroll.verticalScrollBar().maximum()>0,
+                          theme+': item page scrolls rather than imposing its hidden minimum')
+                    panel.compact_scroll.ensureWidgetVisible(panel.plan_button);settle()
+                    check(d.rect().contains(QRect(panel.plan_button.mapTo(d,QPoint()),panel.plan_button.size())),
+                          theme+': bottom item action scrolls into compact window')
+                    check(d.grab().save(str(root/(theme+'-compact-items.png'))),theme+': compact items screenshot captured')
+                    d.tabs.setCurrentIndex(3);settle()
+                    for field in (d.special,d.memo):
+                        line=field.fontMetrics().height()+2*field.document().documentMargin()
+                        check(field.viewport().height()>=line and d.rect().contains(QRect(field.mapTo(d,QPoint()),field.size())),
+                              theme+': compact notes retain one full readable line')
+                    check(d.evidence.view.viewport().height()>=200 and area.contains(d.frameGeometry()),
+                          theme+': compact source and window frame fit available desktop')
+                    check(d.grab().save(str(root/(theme+'-compact-notes.png'))),theme+': compact notes screenshot captured')
+                    d.resize(min(1000,area.width()-24),min(680,area.height()-48));settle()
                 check(asdict(d.value())==initial and store.connection.total_changes==changes,'view theme and layout switching never alter data or save')
                 d.tabs.setCurrentIndex(3);d.memo.setPlainText('합성 미저장 메모');settle();memo=d.memo
                 view=d.evidence.view;view.select([0]);view.zoom(1.2);transform=view.transform();scroll=view.verticalScrollBar().value()

@@ -5,7 +5,7 @@ import re,threading
 from uuid import uuid4
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'.local/integration-qa'
 OUT.mkdir(parents=True,exist_ok=True)
-SCOPES={'native-regression','calculation','catalog','core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
+SCOPES={'pallets','native-regression','calculation','catalog','core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
 def child(folder,selection):
     folder=Path(folder).resolve()
     if selection not in SCOPES or not folder.is_relative_to(OUT.resolve()):raise ValueError('Use an owned QA directory and documented scope')
@@ -72,6 +72,7 @@ def child(folder,selection):
         plugins.append(Trace())
     import pytest
     if selection=='native-regression':nodes=['src/uni_ocr/tests/'+name for name in ('test_native_qa_context.py','test_app.py','test_capture_clipboard.py','test_clipboard_qa_input.py','test_jl_clipboard_receipt.py','test_hotkey_settings.py')]
+    elif selection=='pallets':nodes=['src/uni_ocr/tests/test_pallet_ui.py']
     elif selection=='calculation':nodes=['src/uni_ocr/tests/test_shipment_calculation_ui.py']
     elif selection=='catalog':nodes=['src/uni_ocr/tests/test_catalog.py']
     elif selection=='reference-ui':nodes=['src/uni_ocr/tests/test_reference_ui.py']

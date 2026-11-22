@@ -162,7 +162,7 @@ def run(app,output,mode,phase='create'):
                 finally:timer.stop()
                 check(bool(handled) and not callback_errors,'footer controller workflow completed: '+'; '.join(callback_errors))
                 check(store.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok','synthetic DB integrity remains ok')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==10,'shipping format remains 9')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'shipping format remains 11')
             except Exception as exc:errors.append(type(exc).__name__+': '+str(exc))
             finally:
                 for d in dialogs:d.done(QDialog.DialogCode.Rejected);d.deleteLater()

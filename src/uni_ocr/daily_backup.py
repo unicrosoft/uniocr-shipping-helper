@@ -43,6 +43,8 @@ def validate_database(path,*,stop=None):
     """Includes embedded proof/request files and history; no native image decoding."""
     with closing(connect(path,readonly=True)) as c:
         _check_database(c)
+        from uni_data.pallets.schema import validate_data
+        validate_data(c,stop=lambda:cancelled(stop))
         if c.execute('PRAGMA quick_check').fetchall()[0][0]!='ok' or c.execute('PRAGMA foreign_key_check').fetchone():
             raise BackupError('데이터베이스 무결성 검사를 통과하지 못했습니다.')
         tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}

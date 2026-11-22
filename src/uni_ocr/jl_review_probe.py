@@ -159,7 +159,7 @@ def run(app, output, mode):
                 failure=RequestDialog(store,failed,composition.host,copy_factory=Failure)
                 failure.copy();check(storage.dispatch_task(store.get(failed.id)).state=='pending' and '실패' in failure.error.text(),'clipboard failure keeps receipt pending')
                 failure.done(0);failure.deleteLater()
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==10,'database remains format 10')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==11,'database remains format 11')
                 backup=store.backup(root/'checked-backup.sqlite3')
                 snapshot=ShippingStore(backup)
                 check(review.read(snapshot,current.id)[0]['manual']['body']==expected,'existing backup retains manual body and fare provenance')

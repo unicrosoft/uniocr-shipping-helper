@@ -86,7 +86,7 @@ def test_old_db9_archive_restores_its_catalog_without_today_calculation(paths,tm
     undo=restore(paths,point,legacy=legacy)
     with closing(ShippingStore(paths['shipping'])) as s:
         assert s.get(r.id).calculation is None and s.catalog.list('prices')==archived_price
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==11
     assert digest(point)==checksum
     restore(paths,undo)
     with closing(ShippingStore(paths['shipping'])) as s:assert s.get(r.id).calculation['lines'][0]['pending']['note']=='현재 자료'
@@ -109,5 +109,5 @@ def test_full_preupgrade_point_precedes_db9_to10_and_keeps_all_roles(paths,tmp_p
         assert '\n'.join(c.iterdump())==before['shipping']
     assert metadata['files']['journal'] and metadata['files']['calendar'] and metadata['files']['settings']
     with closing(open_repository(choice)) as s:
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==10 and s.migration_backup.exists()
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==11 and s.migration_backup.exists()
     assert all(dumps(paths)[k]==before[k] for k in ('journal','calendar','settings'))

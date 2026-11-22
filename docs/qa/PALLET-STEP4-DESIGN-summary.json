@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-22",
+  "base_commit": "6d94810",
+  "scope": "UI proposal and storage design only",
+  "current": {
+    "workdori": "0.2.39",
+    "shipping": "3.57",
+    "shipping_db": 10,
+    "journal_db": 1,
+    "calendar_db": 2
+  },
+  "proposed_shipping_db": 11,
+  "db11_approved": false,
+  "db_migration_run": false,
+  "real_business_database_original_or_settings_used": false,
+  "user_decisions": {
+    "account_scope": [
+      "own company",
+      "customer",
+      "delivery place",
+      "pallet kind",
+      "pallet size"
+    ],
+    "negative_balance": "block save",
+    "balance_basis": "day end; validate every later day for backdated edits",
+    "legacy_db10_restore": "retain current AJ/KPP records and original files; reconfirm mismatched source links"
+  },
+  "tests": {
+    "offscreen": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "windows": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native_context": {
+      "platform": "win32",
+      "role": "launcher; children inherit its token",
+      "security": {
+        "app_container": 0,
+        "elevated": 0,
+        "integrity_rid": 8192
+      }
+    },
+    "same_cases_repeated": true,
+    "actual_db_or_backup_test": false
+  },
+  "output": {
+    "pdf": {
+      "file": "output\\pdf\\업무돌이_AJ전표_KPP관리_UI_저장설계_2026-11-22.pdf",
+      "pages": 13,
+      "all_pages_text_present": true,
+      "rendered_pages": 13,
+      "renderer": "existing pypdfium2; Poppler not found in available tools"
+    },
+    "screenshots": {
+      "aj-form.png": [
+        1120,
+        900
+      ],
+      "aj-review.png": [
+        1920,
+        1080
+      ],
+      "kpp-adjustments.png": [
+        1920,
+        1080
+      ],
+      "kpp-before.png": [
+        1920,
+        1061
+      ],
+      "kpp-overview.png": [
+        1920,
+        1080
+      ],
+      "movement-blocked.png": [
+        1380,
+        900
+      ],
+      "movement-out.png": [
+        1380,
+        900
+      ],
+      "movement-retroactive-blocked.png": [
+        1380,
+        900
+      ],
+      "opening-zero.png": [
+        1380,
+        900
+      ],
+      "proof-link.png": [
+        1120,
+        650
+      ],
+      "shipment-link.png": [
+        1120,
+        650
+      ],
+      "unsaved.png": [
+        696,
+        200
+      ]
+    },
+    "launch": "prototypes/pallet-step4-v1/실행.cmd",
+    "design": "docs/PALLET-STEP4-DESIGN.md"
+  },
+  "protection": {
+    "product_config_files_unchanged": 628,
+    "existing_pallet_prototype_files_unchanged": 14,
+    "exe_hash_unchanged": true,
+    "sqlite_import_and_connection_blocked": true,
+    "network_and_registry_writes_blocked": true
+  },
+  "prototype_limits": [
+    "Memory only; no SQLite or persistent restart semantics",
+    "No actual file attachment/OCR or shipment/proof service connection",
+    "AJ period search and selected tasks are visual placeholders",
+    "Input form examples use company A / 1100x1100 only; not a business restriction",
+    "KPP correction revisions simulated in memory; production cancellation/full history UI not connected",
+    "AJ field requirements need approval; original 15 mandatory fields not automatically adopted"
+  ],
+  "unverified": [
+    "DB11 migration/preconversion full and SQLite backup",
+    "Actual persistent save/restart/old backup restore and failure recovery",
+    "Real proof copying/hashes and real source link validation",
+    "Qt200%, small window/mixed DPI/other PC/clean PC",
+    "Company slip/closing formats, AJ charge rules and STOCK",
+    "Product integration and new EXE build"
+  ]
+}

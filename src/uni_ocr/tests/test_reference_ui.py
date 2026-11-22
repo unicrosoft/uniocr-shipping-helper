@@ -260,4 +260,4 @@ def test_preupgrade_full_backup_failure_prevents_transition(tmp_path,monkeypatch
     assert path.read_bytes()==original
     point=backup_before_upgrade(choice,paths);assert point
     with closing(open_repository(choice)) as s:
-        assert s.migration_backup.is_file() and s.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert s.migration_backup.is_file() and s.connection.execute('PRAGMA user_version').fetchone()[0]==11

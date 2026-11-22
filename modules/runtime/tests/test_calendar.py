@@ -7,7 +7,7 @@ from work_calendar.rules import Event
 def test_calendar_lazy_single_tab_completion_theme_and_old_data_unchanged(assembled,qapp):
     m=assembled();h=m.host
     assert m.calendar is None and not m.calendar_path.exists()
-    assert [s.key for s in h.menu.specs]==['home','shipping','ocr','journal','calendar','reference']
+    assert [s.key for s in h.menu.specs]==['home','shipping','ocr','journal','calendar','reference','pallets']
     assert h.menu.select('journal')
     m.journal_store.add_todo('기존 합성 할 일');m.journal_store.add_entry('2020-02-29','이전 기록')
     shipping=m.store.connection.serialize();journal=m.journal_store.connection.serialize()
@@ -21,7 +21,7 @@ def test_calendar_lazy_single_tab_completion_theme_and_old_data_unchanged(assemb
     assert m.calendar is page and page.theme.name=='light' and page.date.date()==QDate(2026,11,15)
     assert completed==page.store.occurrences('2026-11-15','2026-11-15')[0].completed_at
     assert m.store.connection.serialize()==shipping and m.journal_store.connection.serialize()==journal
-    assert m.store.connection.execute('PRAGMA user_version').fetchone()[0]==9
+    assert m.store.connection.execute('PRAGMA user_version').fetchone()[0]==11
     assert m.journal_store.connection.execute('PRAGMA user_version').fetchone()[0]==1
     assert sum(s.key=='calendar' for s in h.menu.specs)==1
     assert h.shortcuts[4].key()==QKeySequence('Ctrl+5')

@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.39'
+MODULE_VERSION = '0.2.41'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -74,7 +74,7 @@ def run(application, *, mode, settings_store, database=None, startup=False,
                         raise
                     if startup:return 1
                     answer=QMessageBox.question(None,'출고 자료 백업 후 전환',
-                        '출고별 품목 계산·당시 단가·수기값을 보관하려면 출고 자료를 형식10으로 전환해야 합니다. 기존 출고·기준정보는 보존합니다.\n전환 전 전체 보관본과 이전 버전용 DB 백업을 먼저 남깁니다. 이전 EXE는 새 자료를 열 수 없으며 이전 보관본에 신규 작업은 포함되지 않습니다.\n백업 후 전환할까요?',
+                        'AJ 전표·KPP 이동 기록을 보관하려면 출고 자료를 형식11로 전환해야 합니다. 기존 출고·기준정보·계산 자료는 보존합니다.\n전환 전 전체 보관본과 이전 버전용 DB 백업을 먼저 남깁니다. 이전 EXE는 새 자료를 열 수 없으며 이전 보관본에 신규 작업은 포함되지 않습니다.\n백업 후 전환할까요?',
                         QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
                     choice=replace(choice,upgrade=True) if answer==QMessageBox.StandardButton.Yes else None
                 except ShippingError as exc:
@@ -173,6 +173,7 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-reference',type=Path)
     parser.add_argument('--verify-catalog',type=Path)
     parser.add_argument('--verify-calculation',type=Path)
+    parser.add_argument('--verify-pallets',type=Path)
     parser.add_argument('--verify-three-column',type=Path)
     parser.add_argument('--verify-day-scope',type=Path)
     parser.add_argument('--scope-phase',choices=('create','reopen'),default='create')
@@ -189,6 +190,10 @@ def main(default_mode='menu', argv=None):
     application = QApplication.instance() or QApplication(sys.argv[:1])
     application.setApplicationName('업무돌이' if args.module == 'menu' else 'UniOCR' if args.module == 'ocr' else '출고도우미')
     application.setApplicationVersion(MODULE_VERSION)
+    if args.verify_pallets is not None:
+        if args.module!='menu':raise ValueError('Pallet QA requires integrated menu mode')
+        from pallet_probe import run as verify_pallets
+        return verify_pallets(application,args.verify_pallets,args.review_phase)
     if args.verify_calculation is not None:
         if args.module!='menu':raise ValueError('Calculation QA requires integrated menu mode')
         from calculation_probe import run as verify_calculation

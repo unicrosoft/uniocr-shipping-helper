@@ -73,6 +73,10 @@ class Database:
     def catalog(self):
         return self._backend().catalog
 
+    @property
+    def pallets(self):
+        return self._backend().pallets
+
     def company_choices(self, record=None, *, selectable=False):
         return self._backend().company_choices(record, selectable=selectable)
 

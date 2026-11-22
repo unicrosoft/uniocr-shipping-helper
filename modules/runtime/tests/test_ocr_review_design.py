@@ -3,7 +3,7 @@ from dataclasses import asdict,replace
 import pytest
 from PySide6.QtCore import Qt,QPoint,QRect
 from PySide6.QtGui import QImage,QPalette,QFont,QTextCursor
-from PySide6.QtWidgets import QDialogButtonBox,QMessageBox,QStyleOptionViewItem
+from PySide6.QtWidgets import QDialogButtonBox,QMessageBox,QStyleOptionViewItem,QScrollArea
 from PySide6.QtTest import QTest
 from conftest import wait
 import _uni_ui_library
@@ -138,6 +138,39 @@ def test_review_balanced_source_fixed_save_notes_and_manual_source_focus(qapp,re
     d.review_workspace.focus_button.click();settle(qapp)
     assert not d.review_workspace.source_only and d.packet==source and asdict(d.value())==value
     assert all(abs(a-b)<=2 for a,b in zip(sizes,d.review_splitter.sizes()))
+
+
+@pytest.mark.parametrize('theme',['dark','light'])
+def test_short_review_scrolls_inactive_pages_without_resizing_or_losing_input(qapp,review,theme):
+    m,d,source=review;m.host.theme_choice.setCurrentIndex(0 if theme=='dark' else 1)
+    d.resize(936,468);settle(qapp)
+    d.memo.setPlainText('미저장 메모\n'+('긴 입력 보존 '*100))
+    panel=d.calculation_panel;panel.note.setText('계산 사본 메모')
+    value=asdict(d.value());database=m.store.connection.serialize()
+    assert panel.compact_scroll is not None
+    for index in range(d.tabs.count()):
+        d.tabs.setCurrentIndex(index);settle(qapp)
+        assert (d.width(),d.height())==(936,468)
+        assert inside(d,d.save_button) and d.save_button.height()>=48
+        page=d.tabs.widget(index)
+        if index==1:
+            assert page.layout().itemAt(0).widget() is panel.compact_scroll
+            assert panel.compact_scroll.verticalScrollBar().maximum()>0
+            panel.compact_scroll.ensureWidgetVisible(d.add_item_button);settle(qapp)
+            assert inside(d,d.add_item_button) and d.add_item_button.isVisible()
+            panel.compact_scroll.ensureWidgetVisible(panel.plan_button);settle(qapp)
+            assert inside(d,panel.plan_button) and panel.plan_button.isVisible()
+        elif index==2:
+            assert isinstance(page,QScrollArea)
+            page.ensureWidgetVisible(d.add_task_button);settle(qapp)
+            assert inside(d,d.add_task_button) and d.add_task_button.isVisible()
+        else:
+            assert isinstance(page,QScrollArea)
+    for size in ((1240,820),(936,468)):
+        d.resize(*size);settle(qapp)
+        assert (d.width(),d.height())==size
+    assert asdict(d.value())==value and d.packet==source
+    assert m.store.connection.serialize()==database
 
 
 def test_tools_uncertain_navigation_source_and_unsaved_cancel_remain_independent(qapp,review,monkeypatch):

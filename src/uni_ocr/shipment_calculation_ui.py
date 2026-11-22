@@ -194,9 +194,11 @@ class CalculationPanel:
         self.totals=label('');self.totals.setStyleSheet('background:#F1F5F9;color:#182230;padding:8px;')
         self.plan_button=button('준비수량 수기 정정',self.adjust_plan,icon_name='pencil');self.original_layout.addWidget(row(self.totals,self.plan_button))
         self.compact_scroll=None
-        if editor.screen().availableGeometry().height()<750:
+        if not expand or editor.screen().availableGeometry().height()<750:
             # Keep the same controls/order; scroll this page instead of forcing
             # the entire dialog beyond the available screen. Save stays outside.
+            # An embedded OCR review can be short even on a tall monitor. Its
+            # inactive item page must not impose a native window minimum height.
             content=QWidget();content.setLayout(page.layout());content.setMinimumHeight(620)
             outer=QVBoxLayout(page);outer.setContentsMargins(0,0,0,0)
             self.compact_scroll=scroll(content);outer.addWidget(self.compact_scroll)

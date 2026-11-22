@@ -29,7 +29,7 @@ def test_manual_save_restart_and_backup_keep_generated_and_schema8(store, tmp_pa
         reopened = ShippingStore(path)
         state, saved_rr = review.read(reopened, r.id)
         assert state['manual']['body'] == manual.body and saved_rr == rr
-        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0] ==10
+        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0] ==11
         assert legacy.read(reopened, r.id)[0] == d
         reopened.close()
 

@@ -234,7 +234,7 @@ def test_schema6_copy_backup_migration_preserves_all_old_tables(tmp_path):
     store.close()
     store=ShippingStore(path)
     try:
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==11
         assert store.migration_backup
         with sqlite3.connect(store.migration_backup) as backup:
             assert backup.execute('PRAGMA user_version').fetchone()[0]==6

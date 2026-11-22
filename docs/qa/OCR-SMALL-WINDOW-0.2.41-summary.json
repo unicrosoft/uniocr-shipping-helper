@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-22",
+  "versions": {
+    "workdori": "0.2.41",
+    "shipping_code": "3.59",
+    "uni_data": "0.6.0",
+    "shipping_database": 11,
+    "journal_database": 1,
+    "calendar_database": 2
+  },
+  "classification": {
+    "product": "Hidden item-page minimum propagated to Windows dialog because scrolling depended only on monitor height.",
+    "environment": "Native Windows reproduces; offscreen does not enforce the same window minimum.",
+    "tester": "Original expectations preserved; new test corrected nested-scroll ownership assertion."
+  },
+  "baseline": {
+    "windows": {
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "evidence": ".local/integration-qa/run-140634-970511-9cc1ff90/result.json"
+    },
+    "offscreen": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "evidence": ".local/integration-qa/run-140614-571008-a7505dae/result.json"
+    },
+    "size_requested": [
+      936,
+      468
+    ],
+    "size_observed": [
+      936,
+      636
+    ]
+  },
+  "tests": [
+    {
+      "scope": "original_and_new_native_focus",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "source_unchanged": true,
+      "evidence": ".local\\integration-qa\\run-141448-079023-364bf100\\result.json",
+      "native_exception_codes": []
+    },
+    {
+      "scope": "windows_runtime",
+      "tests": 144,
+      "passed": 144,
+      "failed": 0,
+      "skipped": 0,
+      "source_unchanged": true,
+      "evidence": ".local\\integration-qa\\run-141520-722399-b8b0b932\\result.json",
+      "native_exception_codes": []
+    },
+    {
+      "scope": "related_input_calculation_offscreen",
+      "tests": 59,
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0,
+      "source_unchanged": true,
+      "evidence": ".local\\integration-qa\\run-141517-160401-038c3edd\\result.json",
+      "native_exception_codes": []
+    }
+  ],
+  "frozen": {
+    "qt100": {
+      "evidence": ".local\\integration-qa\\exe-flows-142105\\result.json",
+      "process_phases": 2,
+      "checks": 69,
+      "passed": true,
+      "db_version": 11,
+      "integrity": [
+        "ok"
+      ],
+      "foreign_key_violations": 0,
+      "db_sha_unchanged_by_readonly_inspection": true,
+      "native_exception_codes": []
+    },
+    "qt200": {
+      "evidence": ".local\\integration-qa\\exe-flows-142135\\result.json",
+      "process_phases": 2,
+      "checks": 69,
+      "passed": true,
+      "db_version": 11,
+      "integrity": [
+        "ok"
+      ],
+      "foreign_key_violations": 0,
+      "db_sha_unchanged_by_readonly_inspection": true,
+      "native_exception_codes": []
+    }
+  },
+  "artifact": {
+    "path": "releases\\Workdori-0.2.41-ocr-small-window\\업무돌이-0.2.41.exe",
+    "sha256": "b16649fd037c5e258a68ec95c28bbafbd6c1c6aeec910a866356a72d448af44d",
+    "bytes": 180323879,
+    "source_manifest_matches": true,
+    "source_files": 639,
+    "guide_matches": true,
+    "previous_0240_executable_unchanged": true,
+    "standalone_built": false
+  },
+  "changed_source_files": [
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/product_version.py",
+    "src/uni_ocr/review_workspace_probe.py",
+    "src/uni_ocr/shipment_calculation_ui.py",
+    "src/uni_ocr/assets/Modules.version",
+    "src/uni_ocr/assets/ShippingHelper.version",
+    "src/uni_ocr/tests/test_classification_review.py",
+    "modules/runtime/tests/test_ocr_review_design.py",
+    "scripts/verify_integration_exe.py"
+  ],
+  "protections": {
+    "actual_business_database_used": false,
+    "actual_originals_used": false,
+    "personal_settings_used": false,
+    "offline": true,
+    "storage_library_unchanged": true,
+    "new_migration": false,
+    "models_unchanged": true,
+    "unsaved_input_and_original_reopened": true
+  },
+  "diagnostics": {
+    "historical_rpc_internal_cause_confirmed": false,
+    "coverage": "available logs only; functional pass separate from first-chance coverage"
+  },
+  "not_verified": [
+    "different PC",
+    "Python-uninstalled clean PC",
+    "real business documents",
+    "Windows125/150 and mixed-monitor DPI",
+    "long-running or production-scale use",
+    "all project-wide suites repeated"
+  ],
+  "publishing": {
+    "commit": false,
+    "push": false,
+    "zip": false
+  },
+  "screenshots": "output\\ocr-small-window-0.2.41",
+  "all_requested_checks_passed": true,
+  "initial_new_test_assumption_failures": [
+    {
+      "evidence": ".local/integration-qa/run-140837-815879-ad538912/result.json",
+      "passed": 142,
+      "failed": 2
+    },
+    {
+      "evidence": ".local/integration-qa/run-141124-125025-84ef5425/result.json",
+      "passed": 0,
+      "failed": 2
+    }
+  ],
+  "initial_new_test_correction": "Assert the existing nested compact_scroll identity for item page; original geometry/data/reachability expectations unchanged."
+}
