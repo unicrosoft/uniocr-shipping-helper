@@ -48,6 +48,8 @@ def set_state(store,identifier,version,trashed):
                 trashed INTEGER NOT NULL CHECK(trashed IN (0,1)),moved_at TEXT NOT NULL,restored_at TEXT NOT NULL)''')
         before=asdict(current);now=timestamp();current.version+=1;current.updated_at=now
         store.connection.execute('UPDATE shipments SET version=?,updated_at=? WHERE id=?',(current.version,now,identifier))
+        from .shipment_calculation import write as write_calculation
+        write_calculation(store,current)
         if trashed:
             store.connection.execute("INSERT INTO shipment_trash VALUES (?,1,?,'') ON CONFLICT(shipment_id) DO UPDATE SET trashed=1,moved_at=excluded.moved_at,restored_at=''",(identifier,now))
         else:store.connection.execute('UPDATE shipment_trash SET trashed=0,restored_at=? WHERE shipment_id=?',(now,identifier))

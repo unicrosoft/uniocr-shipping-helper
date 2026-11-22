@@ -22,7 +22,7 @@ def test_journal_lazy_single_page_tab_drafts_and_theme_preserve_shipping(qapp,as
     edit=page.entries.day.lineEdit()
     assert edit.contentsRect().width() >= edit.fontMetrics().horizontalAdvance(page.entries.day.date().toString('yyyy.MM.dd'))+10
     assert len([key for key in host.menu._pages if key=='journal'])==1
-    assert module.store.list()==before and module.store.connection.execute('PRAGMA user_version').fetchone()[0]==8
+    assert module.store.list()==before and module.store.connection.execute('PRAGMA user_version').fetchone()[0]==9
     # End the test without discarding prompts; production exit protection has its own test.
     page.todo.new_text.clear();page.entries.body.clear()
 

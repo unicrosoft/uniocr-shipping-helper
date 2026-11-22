@@ -27,6 +27,10 @@ def selected_window(window):
 
 def remove_reference_profile_for_legacy(connection):
     """Remove the DB8-only extension from explicitly synthetic older fixtures."""
+    from uni_data.catalog_data import TABLE_ORDER
+    remove_calculation_profile_for_legacy(connection)
+    for table in reversed(TABLE_ORDER):
+        connection.execute('DROP TABLE IF EXISTS '+table)
     for table in ('shipment_reference_events','shipment_references','reference_events','delivery_places','customers','own_companies','reference_meta'):
         connection.execute('DROP TABLE IF EXISTS '+table)
     for row in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
@@ -34,6 +38,19 @@ def remove_reference_profile_for_legacy(connection):
         for key in ('before_json','after_json'):
             value=json.loads(row[key]) if row[key] else None
             if value is not None:value.pop('reference',None)
+            values.append(json.dumps(value,ensure_ascii=False) if value is not None else '')
+        connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?',(*values,row['id']))
+
+
+def remove_calculation_profile_for_legacy(connection):
+    """Remove DB10 data only from synthetic fixtures explicitly downgraded by QA."""
+    for table in ('shipment_calculations','shipment_calculation_meta'):
+        connection.execute('DROP TABLE IF EXISTS '+table)
+    for row in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
+        values=[]
+        for key in ('before_json','after_json'):
+            value=json.loads(row[key]) if row[key] else None
+            if value is not None:value.pop('calculation',None)
             values.append(json.dumps(value,ensure_ascii=False) if value is not None else '')
         connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?',(*values,row['id']))
 

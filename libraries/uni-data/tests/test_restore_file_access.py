@@ -21,7 +21,7 @@ from test_repository import shipment, evidence, png
 def snapshot(path):
     with closing(connect(path, readonly=True)) as connection:
         assert connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-        assert connection.execute('PRAGMA user_version').fetchone()[0]==7
+        assert connection.execute('PRAGMA user_version').fetchone()[0]==10
         return sha256('\n'.join(connection.iterdump()).encode()).hexdigest()
 
 
@@ -79,7 +79,7 @@ def test_restore_access_failure_preserves_data_then_explicit_retry_and_fresh_pro
         assert len(database.list())==2 and asdict(database.get(r.id))==original_record
         assert database.history(r.id)==history and database.request_evidence(r.id)==original_archive
         assert database.proof(r.id,proof['id']).data==raw
-        assert database.metadata().version==7
+        assert database.metadata().version==10
     finally:database.close()
     program='''
 from pathlib import Path
@@ -87,7 +87,7 @@ import hashlib,sqlite3,sys
 path=Path(sys.argv[1]);c=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)
 try:
     assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-    assert c.execute('PRAGMA user_version').fetchone()[0]==7
+    assert c.execute('PRAGMA user_version').fetchone()[0]==10
     assert hashlib.sha256('\\n'.join(c.iterdump()).encode()).hexdigest()==sys.argv[2]
 finally:c.close()
 '''

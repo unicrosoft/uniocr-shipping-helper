@@ -20,6 +20,10 @@ def pytest_configure(config):
 def remove_reference_extension(connection):
     """Construct an authentic pre-DB8 synthetic fixture, without app imports."""
     import json
+    remove_calculation_extension(connection)
+    from uni_data.catalog_data import TABLE_ORDER
+    for table in reversed(TABLE_ORDER):
+        connection.execute('DROP TABLE IF EXISTS '+table)
     for table in ('shipment_reference_events', 'shipment_references', 'reference_events',
                   'delivery_places', 'customers', 'own_companies', 'reference_meta'):
         connection.execute('DROP TABLE IF EXISTS ' + table)
@@ -31,3 +35,17 @@ def remove_reference_extension(connection):
                 value.pop('reference', None)
             values.append(json.dumps(value, ensure_ascii=False) if value is not None else '')
         connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?', (*values, identifier))
+
+
+def remove_calculation_extension(connection):
+    """Build a genuine pre-DB10 synthetic database, never a user file."""
+    import json
+    for table in ('shipment_calculations','shipment_calculation_meta'):
+        connection.execute('DROP TABLE IF EXISTS '+table)
+    for identifier,before,after in connection.execute('SELECT id,before_json,after_json FROM history').fetchall():
+        values=[]
+        for raw in (before,after):
+            value=json.loads(raw) if raw else None
+            if value is not None:value.pop('calculation',None)
+            values.append(json.dumps(value,ensure_ascii=False) if value is not None else '')
+        connection.execute('UPDATE history SET before_json=?,after_json=? WHERE id=?',(*values,identifier))

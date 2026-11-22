@@ -69,6 +69,10 @@ class Database:
     def references(self):
         return self._backend().references
 
+    @property
+    def catalog(self):
+        return self._backend().catalog
+
     def company_choices(self, record=None, *, selectable=False):
         return self._backend().company_choices(record, selectable=selectable)
 

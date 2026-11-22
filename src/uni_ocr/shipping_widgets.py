@@ -448,6 +448,16 @@ class ShipmentDetails(QScrollArea):
         if record.items:
             self.item_table=ItemSummary(record.items);self.layout.addWidget(self.item_table)
         else:self.layout.addWidget(label('품목 미입력','muted'))
+        if record.calculation is not None:
+            from uni_data.shipment_calculation import summary,TAX,plan_current
+            totals=summary(record.calculation,(record.reference or {}).get('customer_id'))
+            amount=' / '.join(TAX[k]+': '+v+'원' for k,v in totals['groups'].items()) or '확인된 금액 없음'
+            text='저장 당시 제품 금액 · '+amount+'\n준비 계산 '+str(totals['pallets'])+'판 + '+str(totals['loose'])+'박스 (총 '+str(totals['boxes'])+'박스)'
+            if totals['pending'] or totals['loading_pending']:text+=' · 일부 확인 필요'
+            plan=record.calculation['plan']
+            if plan:text+='\n'+('수기 준비수량 ' if plan_current(record.calculation,(record.reference or {}).get('customer_id')) else '이전 수기값 · 재확인 ')+str(plan['pallets'])+'판 + '+str(plan['loose'])+'박스'
+            text+='\n제품 금액·배차 준비용 수량이며 운송비·실제 파레트 출고와 별도'
+            self.layout.addWidget(label(text))
         self.layout.addWidget(label('특이사항','sectionTitle'))
         self.special_text=label(record.special or '특이사항 없음')
         self.special_text.setMinimumWidth(0)

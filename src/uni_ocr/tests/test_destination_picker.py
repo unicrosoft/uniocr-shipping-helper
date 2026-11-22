@@ -157,7 +157,7 @@ def test_multiline_candidate_roundtrip_and_failed_save_preserve_evidence(picker,
     backup=tmp_path/'saved-roundtrip.sqlite3';window.store.backup(backup)
     reopened=ShippingStore(backup)
     try:
-        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0]==8
+        assert reopened.connection.execute('PRAGMA user_version').fetchone()[0]==10
         assert reopened.get(saved.id)==saved
         assert reopened.request_evidence(saved.id)['assignments']==review.assignments
         assert reopened.request_evidence(saved.id)['packet']==review.packet

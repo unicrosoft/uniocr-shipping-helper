@@ -18,7 +18,7 @@ LEGACY_DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '�
                         '차량 및 기사 확인', '상차시간 조율', '특이사항 전달 및 확인', '영수증 처리', '전표 마감')
 DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '배차 접수', '영수증 처리', '전표 마감')
 APPLICATION_ID = 0x554F4333
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 10
 
 
 class ShippingError(Exception):
@@ -94,9 +94,10 @@ class Shipment:
     items: list[Item] = field(default_factory=list)
     tasks: list[Task] = field(default_factory=lambda: [Task(title) for title in DEFAULT_TASKS])
     reference: dict | None = None
+    calculation: dict | None = None
 
 
-SCALARS = tuple(f.name for f in fields(Shipment) if f.name not in ('items', 'tasks', 'reference'))
+SCALARS = tuple(f.name for f in fields(Shipment) if f.name not in ('items', 'tasks', 'reference', 'calculation'))
 EDITABLE = tuple(n for n in SCALARS if n not in ('id', 'version', 'created_at', 'updated_at',
                    'cancelled_at', 'memo_created_at', 'memo_updated_at','visit_dispatch_snapshot'))
 
@@ -161,7 +162,7 @@ from .sqlite import connect as _connect, transaction as _transaction_scope, back
 def _check_database(connection):
     version=connection.execute('PRAGMA user_version').fetchone()[0]
     if (connection.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID or
-            version not in (1,2,3,4,5,6,7,SCHEMA_VERSION)):
+            version not in range(1,SCHEMA_VERSION+1)):
         raise ShippingError('이 출고 데이터의 형식을 지원하지 않습니다. 파일은 변경하지 않았습니다.')
     if connection.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
         raise ShippingError('출고 데이터가 손상되었습니다. 파일을 보존하고 정상 백업을 선택해 주세요.')
@@ -196,6 +197,10 @@ def _check_database(connection):
     validate_review(connection,required=version>=7)
     from .reference_data import validate_schema
     validate_schema(connection, required=version>=8)
+    from .catalog_data import validate_schema as validate_catalog
+    validate_catalog(connection, required=version>=9)
+    from .shipment_calculation import validate_schema as validate_calculation
+    validate_calculation(connection, required=version>=10)
 
 
 def _upgrade_item_columns(connection):
@@ -276,7 +281,7 @@ class ShippingStore:
                 self._create_schema()
             _check_database(self.connection)
             if self.connection.execute('PRAGMA user_version').fetchone()[0]<SCHEMA_VERSION:
-                prefix='before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
+                prefix='before-calculation-v10-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==9 else 'before-catalog-v9-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==8 else 'before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
                 recovery=self.path.with_name(prefix+datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8]+'.sqlite3')
                 self.backup(recovery)
                 with self._transaction():
@@ -291,6 +296,14 @@ class ShippingStore:
                         from .reference_data import create_schema
                         create_schema(self.connection)
                         self.connection.execute('PRAGMA user_version=8')
+                    if self.connection.execute('PRAGMA user_version').fetchone()[0] == 8:
+                        from .catalog_data import create_schema as create_catalog
+                        create_catalog(self.connection)
+                        self.connection.execute('PRAGMA user_version=9')
+                    if self.connection.execute('PRAGMA user_version').fetchone()[0] == 9:
+                        from .shipment_calculation import create_schema as create_calculation
+                        create_calculation(self.connection)
+                        self.connection.execute('PRAGMA user_version=10')
                     _check_database(self.connection)
                 self.migration_backup=recovery
         except (OSError, sqlite3.Error, ShippingError) as exc:
@@ -332,6 +345,15 @@ class ShippingStore:
             create_review(self.connection)
             from .reference_data import create_schema
             create_schema(self.connection)
+            from .catalog_data import create_schema as create_catalog
+            create_catalog(self.connection)
+            from .shipment_calculation import create_schema as create_calculation
+            create_calculation(self.connection)
+
+    @property
+    def catalog(self):
+        from .catalog_data import CatalogStore
+        return CatalogStore(self)
 
     @property
     def references(self):
@@ -368,11 +390,14 @@ class ShippingStore:
                         for r in self.connection.execute('SELECT * FROM tasks WHERE shipment_id=? ORDER BY position', (identifier,))]
         from .reference_data import read_snapshot
         record.reference = read_snapshot(self, identifier)
+        from .shipment_calculation import read as read_calculation
+        record.calculation = read_calculation(self, identifier)
         return record
 
     def save(self, record, action='출고 수정', *, _request_evidence=None, _auto_intake=False, _review_assignments=None):
         # Work on an owned copy. Failed validation/transactions never mutate the editor's version.
         record = Shipment(**{name: getattr(record, name) for name in SCALARS}, reference=deepcopy(record.reference),
+                          calculation=deepcopy(record.calculation),
                           items=[Item(**asdict(item)) for item in record.items],
                           tasks=[Task(**asdict(task)) for task in record.tasks])
         unknown_allowed=(_request_evidence is not None or
@@ -389,6 +414,8 @@ class ShippingStore:
                 raise ShippingError('다른 작업에서 이 출고 건이 변경되었습니다. 창을 다시 열어 최신 내용을 확인해 주세요. 입력 내용은 아직 저장하지 않았습니다.')
             from .reference_data import prepare as prepare_reference
             prepare_reference(self, record, before)
+            from .shipment_calculation import prepare as prepare_calculation
+            prepare_calculation(self, record, before)
             from .visit_shipping import prepare
             restored=prepare(record,before)
             from .proof_review import invalidate
@@ -433,6 +460,8 @@ class ShippingStore:
                  for i, task in enumerate(record.tasks)])
             from .reference_data import write_snapshot
             write_snapshot(self, record, before)
+            from .shipment_calculation import write as write_calculation
+            write_calculation(self, record)
             bind_tasks(self,record)
             self.connection.execute('INSERT INTO history(shipment_id,at,action,before_json,after_json) VALUES (?,?,?,?,?)',
                 (record.id, now, action if before else '출고 등록',

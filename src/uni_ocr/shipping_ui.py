@@ -208,6 +208,8 @@ class ShipmentEditor(QDialog):
         actions.accepted.connect(self.save)
         actions.rejected.connect(self.reject)
         outer.addWidget(actions)
+        from shipment_calculation_ui import CalculationPanel
+        self.calculation_panel = CalculationPanel(self, items_page, expand=grouped)
         self.initial = asdict(self.value())
         if grouped:
             from shipment_editor_layout import EditorLayout
@@ -269,6 +271,8 @@ class ShipmentEditor(QDialog):
         record.special, record.memo = self.special.toPlainText(), self.memo.toPlainText()
         record.items = [Item(*(self.items.item(row, column).text() for column in range(5)))
                         for row in range(self.items.rowCount())]
+        if hasattr(self, 'calculation_panel'):
+            record.calculation = self.calculation_panel.value()
         previous = {task.id: task for task in record.tasks}
         record.tasks = []
         for row in range(self.tasks.rowCount()):
@@ -359,6 +363,11 @@ def history_text(entries):
                 return ', '.join(' / '.join(value for value in (i['name'],i.get('specification',''),
                     (i['quantity']+' '+i['unit']).strip(),i.get('note','')) if value) for i in items) or '없음'
             result.append('  품목: ' + items_text(before.get('items', [])) + ' → ' + items_text(after['items']))
+        if before.get('calculation') != after.get('calculation'):
+            from uni_data.shipment_calculation import summary, TAX
+            values=summary(after.get('calculation'),(after.get('reference') or {}).get('customer_id'))
+            amounts=' / '.join(TAX[k]+': '+v+'원' for k,v in values['groups'].items()) or '확인된 금액 없음'
+            result.append('  품목 계산 변경 · 당시 기준·수기값 보존 / '+amounts+' / 미확인 '+str(values['pending'])+'행')
         old = {task['id']: task for task in before.get('tasks', [])}
         for task in after['tasks']:
             previous = old.get(task['id'])

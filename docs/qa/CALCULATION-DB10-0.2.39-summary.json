@@ -1,0 +1,1031 @@
+{
+  "version": "0.2.39",
+  "shipping_version": "3.57",
+  "data_library": "0.5.0",
+  "formats": {
+    "shipping": 10,
+    "journal": 1,
+    "calendar": 2,
+    "workspace_backup": 1
+  },
+  "business_database_used": false,
+  "originals_or_personal_settings_used": false,
+  "offline": true,
+  "pure": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": ".local/db10-lib-final103.xml"
+  },
+  "related": [
+    {
+      "selection": "calculation",
+      "platform": "windows",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/integration-qa/run-084624-463693-2fb92043/result.json"
+    },
+    {
+      "selection": "module:common-backup",
+      "platform": "offscreen",
+      "exit_code": 0,
+      "real_business_data_used": false,
+      "source_unchanged": true,
+      "not_run_reason": null,
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": ".local/integration-qa/run-084649-606727-1fc0382b/result.json"
+    }
+  ],
+  "migration_prompt": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 7,
+    "platform": "offscreen",
+    "report": ".local/integration-qa/db10-launcher-final/results.xml",
+    "note": "Only approval/cancel cases selected. First local invocation was rejected by the existing QA folder guard; rerun used the required owned folder."
+  },
+  "exe": {
+    "file": "releases/Workdori-0.2.39-calculation-db10-final8/업무돌이-0.2.39.exe",
+    "bytes": 180233844,
+    "sha256": "5df5d220d97ec924a0180be8492d8feff27daeb3a180fc898d69e38b24cf7289",
+    "source_matches": true,
+    "source_files": 625,
+    "critical_flows": [
+      {
+        "report": ".local/integration-qa/exe-flows-085750/result.json",
+        "rows": [
+          {
+            "name": "calculation",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 31,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-085750\\calculation\\probe\\create.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "product-picker-0.png",
+              "product-picker-1.png"
+            ]
+          },
+          {
+            "name": "calculation",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 9,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-085750\\calculation\\probe\\reopen.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "product-picker-0.png",
+              "product-picker-1.png",
+              "reopened-editor.png"
+            ]
+          },
+          {
+            "name": "request",
+            "phase": "run",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 19,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-085750\\request\\probe\\result.json",
+            "screenshots": [
+              "joined-review.png",
+              "table-review.png"
+            ]
+          }
+        ]
+      },
+      {
+        "report": ".local/integration-qa/exe-flows-085824/result.json",
+        "rows": [
+          {
+            "name": "calculation",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 32,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-085824\\calculation\\probe\\create.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "compact-selected-row.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "product-picker-0.png",
+              "product-picker-1.png"
+            ]
+          },
+          {
+            "name": "calculation",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 9,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-085824\\calculation\\probe\\reopen.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "compact-selected-row.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "product-picker-0.png",
+              "product-picker-1.png",
+              "reopened-editor.png"
+            ]
+          }
+        ]
+      }
+    ],
+    "critical_checks": 100,
+    "all_program_regressions_passed": false,
+    "python_path_excluded": true,
+    "clean_pc_verified": false,
+    "raw_data_files_in_release": []
+  },
+  "phase_source_delta": {
+    "added": [
+      "libraries/uni-data/src/uni_data/shipment_calculation.py",
+      "libraries/uni-data/tests/test_shipment_calculation.py",
+      "modules/common-backup/tests/test_calculation_backup.py",
+      "src/uni_ocr/calculation_probe.py",
+      "src/uni_ocr/shipment_calculation_ui.py",
+      "src/uni_ocr/tests/test_shipment_calculation_ui.py"
+    ],
+    "modified": [
+      "libraries/uni-data/pyproject.toml",
+      "libraries/uni-data/src/uni_data/__init__.py",
+      "libraries/uni-data/src/uni_data/reference_restore.py",
+      "libraries/uni-data/src/uni_data/shipping_store.py",
+      "libraries/uni-data/src/uni_data/shipping_trash.py",
+      "libraries/uni-data/tests/conftest.py",
+      "libraries/uni-data/tests/test_catalog_data.py",
+      "libraries/uni-data/tests/test_proof_review.py",
+      "libraries/uni-data/tests/test_reference_data.py",
+      "libraries/uni-data/tests/test_repository.py",
+      "libraries/uni-data/tests/test_restore_file_access.py",
+      "modules/common-backup/tests/test_catalog_backup.py",
+      "modules/common-backup/tests/test_restore_access.py",
+      "modules/runtime/tests/test_launcher.py",
+      "scripts/qa_integration.py",
+      "scripts/verify_integration_exe.py",
+      "src/uni_ocr/assets/Modules.version",
+      "src/uni_ocr/assets/ShippingHelper.version",
+      "src/uni_ocr/catalog_probe.py",
+      "src/uni_ocr/day_scope_probe.py",
+      "src/uni_ocr/destination_probe.py",
+      "src/uni_ocr/inquiry_workspace_probe.py",
+      "src/uni_ocr/jl_review_probe.py",
+      "src/uni_ocr/module_launcher.py",
+      "src/uni_ocr/product_version.py",
+      "src/uni_ocr/proof_queue_probe.py",
+      "src/uni_ocr/qa_company.py",
+      "src/uni_ocr/reference_probe.py",
+      "src/uni_ocr/shipping_ui.py",
+      "src/uni_ocr/shipping_widgets.py",
+      "src/uni_ocr/tests/test_classification_review.py",
+      "src/uni_ocr/tests/test_date_reread.py",
+      "src/uni_ocr/tests/test_destination_picker.py",
+      "src/uni_ocr/tests/test_dispatch_plan.py",
+      "src/uni_ocr/tests/test_information_ui.py",
+      "src/uni_ocr/tests/test_jl_review.py",
+      "src/uni_ocr/tests/test_proof_recheck.py",
+      "src/uni_ocr/tests/test_reference_ui.py",
+      "src/uni_ocr/tests/test_request_dates.py",
+      "src/uni_ocr/tests/test_request_split.py",
+      "src/uni_ocr/tests/test_request_storage.py",
+      "src/uni_ocr/tests/test_sample_forms.py",
+      "src/uni_ocr/tests/test_shipping_query.py",
+      "src/uni_ocr/three_column_probe.py",
+      "src/uni_ocr/work_calendar/probe.py",
+      "src/uni_ocr/work_journal/probe.py",
+      "src/uni_ocr/workspace_probe.py"
+    ],
+    "removed": []
+  },
+  "earlier_candidate_regressions": {
+    "build": "Workdori-0.2.39-calculation-db10-final5",
+    "report": ".local/db10-final5-batch-083646/result.json",
+    "jobs": [
+      {
+        "name": "calculation",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "calculation",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 25,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083647\\calculation\\probe\\create.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png"
+            ]
+          },
+          {
+            "name": "calculation",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 9,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083647\\calculation\\probe\\reopen.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "reopened-editor.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\calculation-1.log"
+      },
+      {
+        "name": "catalog",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "catalog",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 17,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083705\\catalog\\probe\\create.json",
+            "screenshots": [
+              "catalog-prices.png",
+              "catalog-products.png",
+              "price-editor.png",
+              "product-editor.png",
+              "xlsx-reviewed.png"
+            ]
+          },
+          {
+            "name": "catalog",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 9,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083705\\catalog\\probe\\reopen.json",
+            "screenshots": [
+              "catalog-prices.png",
+              "catalog-products.png",
+              "price-editor.png",
+              "product-editor.png",
+              "xlsx-reviewed.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\catalog-1.log"
+      },
+      {
+        "name": "workspace",
+        "scale": "1",
+        "exit_code": 1,
+        "rows": [
+          {
+            "name": "workspace",
+            "phase": "run",
+            "exit_code": 1,
+            "passed": false,
+            "checks": 121,
+            "errors": [
+              "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+              "native clipboard contains selected original text"
+            ],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083720\\workspace\\probe\\result.json",
+            "screenshots": [
+              "brand-tray.png",
+              "brand-window.png",
+              "home-dark.png",
+              "ocr-light.png",
+              "ocr-narrow.png",
+              "shipping-dark.png",
+              "shipping-light.png",
+              "shipping-maximized.png",
+              "shipping-narrow.png",
+              "unified-calendar-dark-narrow.png",
+              "unified-calendar-dark.png",
+              "unified-calendar-light-narrow.png",
+              "unified-calendar-light.png",
+              "unified-editor-dark.png",
+              "unified-editor-light.png",
+              "unified-home-dark-narrow.png",
+              "unified-home-dark.png",
+              "unified-home-light-narrow.png",
+              "unified-home-light.png",
+              "unified-jl-dark.png",
+              "unified-jl-light.png",
+              "unified-journal-dark-narrow.png",
+              "unified-journal-dark.png",
+              "unified-journal-light-narrow.png",
+              "unified-journal-light.png",
+              "unified-ocr-dark-narrow.png",
+              "unified-ocr-dark.png",
+              "unified-ocr-light-narrow.png",
+              "unified-ocr-light.png",
+              "unified-proof-review-dark.png",
+              "unified-proof-review-light.png",
+              "unified-proofs-dark.png",
+              "unified-proofs-light.png",
+              "unified-reference-dark-narrow.png",
+              "unified-reference-dark.png",
+              "unified-reference-light-narrow.png",
+              "unified-reference-light.png",
+              "unified-shipping-dark-narrow.png",
+              "unified-shipping-dark.png",
+              "unified-shipping-light-narrow.png",
+              "unified-shipping-light.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\workspace-1.log"
+      },
+      {
+        "name": "jl",
+        "scale": "1",
+        "exit_code": 1,
+        "rows": [
+          {
+            "name": "jl",
+            "phase": "run",
+            "exit_code": 1,
+            "passed": false,
+            "checks": 20,
+            "errors": [
+              "AssertionError: real protected clipboard receives exact selected manual text"
+            ],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083757\\jl\\probe\\result.json",
+            "screenshots": [
+              "fare-comparison.png",
+              "input-640.png",
+              "request-1100.png",
+              "request-640.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\jl-1.log"
+      },
+      {
+        "name": "request",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "request",
+            "phase": "run",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 19,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083808\\request\\probe\\result.json",
+            "screenshots": [
+              "joined-review.png",
+              "table-review.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\request-1.log"
+      },
+      {
+        "name": "destination",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "destination",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 36,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083818\\destination\\probe\\result.json",
+            "screenshots": [
+              "create-dark-destination.png",
+              "create-light-destination.png",
+              "synthetic-request.png"
+            ]
+          },
+          {
+            "name": "destination",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 23,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083818\\destination\\probe\\reopen-result.json",
+            "screenshots": [
+              "create-dark-destination.png",
+              "create-light-destination.png",
+              "reopen-dark-destination.png",
+              "reopen-light-destination.png",
+              "synthetic-request.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\destination-1.log"
+      },
+      {
+        "name": "proof-queue",
+        "scale": "1",
+        "exit_code": 1,
+        "rows": [
+          {
+            "name": "proof-queue",
+            "phase": "run",
+            "exit_code": 1,
+            "passed": false,
+            "checks": 30,
+            "errors": [
+              "AssertionError: Timeout: original selected text copied"
+            ],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083840\\proof-queue\\probe\\result.json",
+            "screenshots": [
+              "missing-proof.png",
+              "recheck-changed.png",
+              "recheck-current-1100.png",
+              "recheck-current-700.png",
+              "three-reasons.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\proof-queue-1.log"
+      },
+      {
+        "name": "journal",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "journal",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 158,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083857\\journal\\probe\\create.json",
+            "screenshots": [
+              "confirmation-delete-dark.png",
+              "confirmation-delete-light.png",
+              "confirmation-discard-dark.png",
+              "confirmation-discard-light.png",
+              "existing-ocr.png",
+              "existing-shipping.png",
+              "layout-dirty-640-dark.png",
+              "layout-dirty-640-light.png",
+              "layout-empty-640-dark.png",
+              "layout-empty-640-light.png",
+              "layout-failure-640-dark.png",
+              "layout-failure-640-light.png",
+              "layout-many-long-dark.png",
+              "layout-many-long-light.png",
+              "notes-dark.png",
+              "notes-light.png",
+              "notes-small.png",
+              "synthetic-ocr.png",
+              "todos-dark.png",
+              "todos-light.png",
+              "todos-small-edit.png"
+            ]
+          },
+          {
+            "name": "journal",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 13,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083857\\journal\\probe\\reopen.json",
+            "screenshots": [
+              "confirmation-delete-dark.png",
+              "confirmation-delete-light.png",
+              "confirmation-discard-dark.png",
+              "confirmation-discard-light.png",
+              "existing-ocr.png",
+              "existing-shipping.png",
+              "layout-dirty-640-dark.png",
+              "layout-dirty-640-light.png",
+              "layout-empty-640-dark.png",
+              "layout-empty-640-light.png",
+              "layout-failure-640-dark.png",
+              "layout-failure-640-light.png",
+              "layout-many-long-dark.png",
+              "layout-many-long-light.png",
+              "notes-dark.png",
+              "notes-light.png",
+              "notes-small.png",
+              "reopen-past-records.png",
+              "synthetic-ocr.png",
+              "todos-dark.png",
+              "todos-light.png",
+              "todos-small-edit.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\journal-1.log"
+      },
+      {
+        "name": "calendar",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "calendar",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 254,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083947\\calendar\\probe\\create.json",
+            "screenshots": [
+              "approved-dark-day.png",
+              "approved-dark-month-body.png",
+              "approved-dark-month.png",
+              "approved-dark-small-day.png",
+              "approved-dark-small-month.png",
+              "approved-dark-small-week-collapsed.png",
+              "approved-dark-small-week.png",
+              "approved-dark-week-collapsed.png",
+              "approved-dark-week-expanded.png",
+              "approved-date-reset.png",
+              "approved-light-day.png",
+              "approved-light-month-body.png",
+              "approved-light-month.png",
+              "approved-light-small-day.png",
+              "approved-light-small-month.png",
+              "approved-light-small-week-collapsed.png",
+              "approved-light-small-week.png",
+              "approved-light-week-collapsed.png",
+              "approved-light-week-expanded.png",
+              "approved-scroll-after.png",
+              "approved-scroll-before.png",
+              "color-following-edit.png",
+              "dark-day.png",
+              "dark-form.png",
+              "dark-maximized.png",
+              "dark-month.png",
+              "dark-small-day.png",
+              "dark-small-month.png",
+              "dark-small-week.png",
+              "dark-week.png",
+              "density-dark-month.png",
+              "density-light-month.png",
+              "empty-day.png",
+              "light-day.png",
+              "light-form.png",
+              "light-maximized.png",
+              "light-month.png",
+              "light-small-day.png",
+              "light-small-month.png",
+              "light-small-week.png",
+              "light-week.png",
+              "registration.png"
+            ]
+          },
+          {
+            "name": "calendar",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 19,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-083947\\calendar\\probe\\reopen.json",
+            "screenshots": [
+              "approved-dark-day.png",
+              "approved-dark-month-body.png",
+              "approved-dark-month.png",
+              "approved-dark-small-day.png",
+              "approved-dark-small-month.png",
+              "approved-dark-small-week-collapsed.png",
+              "approved-dark-small-week.png",
+              "approved-dark-week-collapsed.png",
+              "approved-dark-week-expanded.png",
+              "approved-date-reset.png",
+              "approved-light-day.png",
+              "approved-light-month-body.png",
+              "approved-light-month.png",
+              "approved-light-small-day.png",
+              "approved-light-small-month.png",
+              "approved-light-small-week-collapsed.png",
+              "approved-light-small-week.png",
+              "approved-light-week-collapsed.png",
+              "approved-light-week-expanded.png",
+              "approved-scroll-after.png",
+              "approved-scroll-before.png",
+              "color-following-edit.png",
+              "dark-day.png",
+              "dark-form.png",
+              "dark-maximized.png",
+              "dark-month.png",
+              "dark-small-day.png",
+              "dark-small-month.png",
+              "dark-small-week.png",
+              "dark-week.png",
+              "density-dark-month.png",
+              "density-light-month.png",
+              "empty-day.png",
+              "light-day.png",
+              "light-form.png",
+              "light-maximized.png",
+              "light-month.png",
+              "light-small-day.png",
+              "light-small-month.png",
+              "light-small-week.png",
+              "light-week.png",
+              "registration.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\calendar-1.log"
+      },
+      {
+        "name": "backup",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "backup",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 33,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084029\\backup\\probe\\create.json",
+            "screenshots": [
+              "damaged.png",
+              "dark-full.png",
+              "dark-small.png",
+              "legacy.png",
+              "light-full.png",
+              "light-small.png",
+              "restore-confirmation-create.png"
+            ]
+          },
+          {
+            "name": "backup",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 12,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084029\\backup\\probe\\reopen.json",
+            "screenshots": [
+              "before-restore-choice.png",
+              "damaged.png",
+              "dark-full.png",
+              "dark-small.png",
+              "legacy.png",
+              "light-full.png",
+              "light-small.png",
+              "restore-confirmation-create.png",
+              "restore-confirmation-reopen.png"
+            ]
+          },
+          {
+            "name": "backup",
+            "phase": "returned",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 5,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084029\\backup\\probe\\returned.json",
+            "screenshots": [
+              "before-restore-choice.png",
+              "damaged.png",
+              "dark-full.png",
+              "dark-small.png",
+              "legacy.png",
+              "light-full.png",
+              "light-small.png",
+              "restore-confirmation-create.png",
+              "restore-confirmation-reopen.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\backup-1.log"
+      },
+      {
+        "name": "closing",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "closing",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 32,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084336\\closing\\probe\\create.json",
+            "screenshots": [
+              "create-dark-1200.png",
+              "create-dark-640.png",
+              "create-gosok.png",
+              "create-light-1200.png",
+              "create-light-640.png",
+              "create-pallet-preview.png"
+            ]
+          },
+          {
+            "name": "closing",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 35,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084336\\closing\\probe\\reopen.json",
+            "screenshots": [
+              "create-dark-1200.png",
+              "create-dark-640.png",
+              "create-gosok.png",
+              "create-light-1200.png",
+              "create-light-640.png",
+              "create-pallet-preview.png",
+              "reopen-dark-1200.png",
+              "reopen-dark-640.png",
+              "reopen-gosok.png",
+              "reopen-light-1200.png",
+              "reopen-light-640.png",
+              "reopen-pallet-preview.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\closing-1.log"
+      },
+      {
+        "name": "module",
+        "scale": "1",
+        "exit_code": 1,
+        "rows": [
+          {
+            "name": "module",
+            "phase": "run",
+            "exit_code": 1,
+            "passed": false,
+            "checks": 2,
+            "errors": [
+              {
+                "type": "AssertionError",
+                "message": "native tray and default global shortcut available"
+              },
+              {
+                "type": "AssertionError",
+                "message": "shortcut persists after runtime shutdown"
+              }
+            ],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084353\\module\\probe\\result.json",
+            "screenshots": []
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\module-1.log"
+      },
+      {
+        "name": "reference",
+        "scale": "1",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "reference",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 27,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084400\\reference\\probe\\create.json",
+            "screenshots": [
+              "reference-duplicates.png",
+              "reference-master.png",
+              "shipment-reference.png"
+            ]
+          },
+          {
+            "name": "reference",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 10,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084400\\reference\\probe\\reopen.json",
+            "screenshots": [
+              "reference-duplicates.png",
+              "reference-master.png",
+              "shipment-reference.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\reference-1.log"
+      },
+      {
+        "name": "calculation",
+        "scale": "2",
+        "exit_code": 0,
+        "rows": [
+          {
+            "name": "calculation",
+            "phase": "create",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 26,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084417\\calculation\\probe\\create.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "compact-selected-row.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png"
+            ]
+          },
+          {
+            "name": "calculation",
+            "phase": "reopen",
+            "exit_code": 0,
+            "passed": true,
+            "checks": 9,
+            "errors": [],
+            "frozen": true,
+            "report": ".local\\integration-qa\\exe-flows-084417\\calculation\\probe\\reopen.json",
+            "screenshots": [
+              "calculation-editor.png",
+              "compact-selected-row.png",
+              "manual-reconfirmed.png",
+              "price-comparison.png",
+              "reopened-editor.png"
+            ]
+          }
+        ],
+        "log": ".local\\db10-final5-batch-083646\\calculation-2.log"
+      }
+    ],
+    "note": "Candidate build only; not repeated as a complete suite on delivery final8. Keep failures and partial checks distinct from passed jobs."
+  },
+  "previous_build_copy_control": {
+    "build": "0.2.38",
+    "report": ".local/integration-qa/exe-flows-082753/result.json",
+    "rows": [
+      {
+        "name": "workspace",
+        "phase": "run",
+        "exit_code": 1,
+        "passed": false,
+        "checks": 121,
+        "errors": [
+          "native original copy reports success; 클립보드 복사에 실패했습니다. 다시 시도해 주세요.",
+          "native clipboard contains selected original text"
+        ],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-082753\\workspace\\probe\\result.json",
+        "screenshots": [
+          "brand-tray.png",
+          "brand-window.png",
+          "home-dark.png",
+          "ocr-light.png",
+          "ocr-narrow.png",
+          "shipping-dark.png",
+          "shipping-light.png",
+          "shipping-maximized.png",
+          "shipping-narrow.png",
+          "unified-calendar-dark-narrow.png",
+          "unified-calendar-dark.png",
+          "unified-calendar-light-narrow.png",
+          "unified-calendar-light.png",
+          "unified-editor-dark.png",
+          "unified-editor-light.png",
+          "unified-home-dark-narrow.png",
+          "unified-home-dark.png",
+          "unified-home-light-narrow.png",
+          "unified-home-light.png",
+          "unified-jl-dark.png",
+          "unified-jl-light.png",
+          "unified-journal-dark-narrow.png",
+          "unified-journal-dark.png",
+          "unified-journal-light-narrow.png",
+          "unified-journal-light.png",
+          "unified-ocr-dark-narrow.png",
+          "unified-ocr-dark.png",
+          "unified-ocr-light-narrow.png",
+          "unified-ocr-light.png",
+          "unified-proof-review-dark.png",
+          "unified-proof-review-light.png",
+          "unified-proofs-dark.png",
+          "unified-proofs-light.png",
+          "unified-reference-dark-narrow.png",
+          "unified-reference-dark.png",
+          "unified-reference-light-narrow.png",
+          "unified-reference-light.png",
+          "unified-shipping-dark-narrow.png",
+          "unified-shipping-dark.png",
+          "unified-shipping-light-narrow.png",
+          "unified-shipping-light.png"
+        ]
+      }
+    ],
+    "root_cause": "not established; matching failure does not prove an environment cause"
+  },
+  "original_version_guard": {
+    "control_version": 9,
+    "after_version": 10,
+    "after_integrity": "ok",
+    "all_old_table_rows_equal": true,
+    "calculation_rows": 0,
+    "older_exe_refusal_trace": "ShippingError: 원본은 변경하지 않았습니다 (process.log)",
+    "normal_dialog_exit": "not verified; 45 second subprocess timeout",
+    "pre_post_raw_hash": "not retained; do not claim byte-for-byte preservation",
+    "trial_files_only": true
+  },
+  "source_key_contracts": {
+    "price_only_jl_basis_unchanged": true,
+    "price_only_proof_key_unchanged": true,
+    "item_quantity_change_detected": true,
+    "database_file_unchanged": true,
+    "scope": "existing source-key contracts; not a clipboard or proof confirmation GUI test"
+  },
+  "whole_core_attempts": [
+    {
+      "platform": "offscreen",
+      "tests": 1860,
+      "passed": 1808,
+      "failures": 52,
+      "process_exit": "0xC0000409",
+      "report": ".local/integration-qa/run-080715-187354-ddb7b7bb",
+      "final_source": false
+    },
+    {
+      "platform": "windows",
+      "started": 389,
+      "remaining": "not run",
+      "final_counts": null,
+      "interrupted": true,
+      "diagnostic": "0x8001010d",
+      "report": ".local/integration-qa/run-081704-954798-f7a1bd37",
+      "final_source": false
+    }
+  ],
+  "unresolved": [
+    "Native original/request clipboard copy failures, including a baseline 0.2.38 control; cause unconfirmed.",
+    "Native tray/global shortcut availability and cleanup failures.",
+    "RPC diagnostic and whole-core process shutdown status are not resolved by this feature.",
+    "One intermediate restore WinError5 not conclusively attributed; later scoped backup 62 and actual frozen rollback passed."
+  ],
+  "unverified": [
+    "Real business DB migration and workplace data comparisons",
+    "Other PC and clean PC without Python",
+    "Windows OS scale/mixed DPI and prolonged real IME use",
+    "Large multi-year volume and long-running reliability",
+    "New standalone shipping EXE (integrated EXE only)",
+    "Normal older-EXE rejection-dialog exit after observed refusal"
+  ],
+  "previous_release_unchanged": true,
+  "commit_push_zip_performed": false
+}

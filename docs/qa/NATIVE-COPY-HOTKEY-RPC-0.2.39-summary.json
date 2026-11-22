@@ -1,0 +1,1070 @@
+{
+  "date": "2026-11-22",
+  "version": "0.2.39",
+  "shipping_version": "3.57",
+  "formats": {
+    "shipping": 10,
+    "journal": 1,
+    "calendar": 2
+  },
+  "product_code_changed": false,
+  "new_exe_built": false,
+  "real_business_data_or_settings_used": false,
+  "offline": true,
+  "clipboard_controls": {
+    "restricted": {
+      "passed": false,
+      "synthetic_only": true,
+      "results": [
+        {
+          "case": "hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "pumped-hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "native-hidden",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "visible",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "visible-pumped",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        },
+        {
+          "case": "show-hide",
+          "security": {
+            "app_container": 1,
+            "elevated": 0,
+            "integrity_rid": 4096
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": false,
+              "privacy_flags": {},
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": false,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": false,
+                "CanIncludeInClipboardHistory": false,
+                "ExcludeClipboardContentFromMonitorProcessing": false
+              },
+              "passed": false,
+              "warning_codes": [
+                "0x80070005"
+              ]
+            }
+          ],
+          "passed": false,
+          "exit_code": 1
+        }
+      ]
+    },
+    "ordinary_user": {
+      "passed": true,
+      "synthetic_only": true,
+      "results": [
+        {
+          "case": "hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "pumped-hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "native-hidden",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "visible",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "visible-pumped",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": true,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "case": "show-hide",
+          "security": {
+            "app_container": 0,
+            "elevated": 0,
+            "integrity_rid": 8192
+          },
+          "qt": "6.12.0",
+          "foreground_owned": false,
+          "active": false,
+          "business_data_used": false,
+          "copies": [
+            {
+              "protected": false,
+              "text_and_paste_match": true,
+              "privacy_flags": {},
+              "passed": true,
+              "warning_codes": []
+            },
+            {
+              "protected": true,
+              "text_and_paste_match": true,
+              "privacy_flags": {
+                "CanUploadToCloudClipboard": true,
+                "CanIncludeInClipboardHistory": true,
+                "ExcludeClipboardContentFromMonitorProcessing": true
+              },
+              "passed": true,
+              "warning_codes": []
+            }
+          ],
+          "passed": true,
+          "exit_code": 0
+        }
+      ]
+    },
+    "attempts_each_profile": 12,
+    "classification": "Restricted AppContainer execution context denies both plain and protected Qt/OLE clipboard; same script succeeds under non-elevated ordinary user"
+  },
+  "rpc_controls": {
+    "restricted": {
+      "execution_context": {
+        "platform": "win32",
+        "role": "launcher; children inherit its token",
+        "security": {
+          "app_container": 1,
+          "elevated": 0,
+          "integrity_rid": 4096
+        }
+      },
+      "cases": [
+        {
+          "case": "event-loop",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "event-loop",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 1,
+                "elevated": 0,
+                "integrity_rid": 4096
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "pumped-edit",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "pumped-edit",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 1,
+                "elevated": 0,
+                "integrity_rid": 4096
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "pumped-thread",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "pumped-thread",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 91
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 1,
+                "elevated": 0,
+                "integrity_rid": 4096
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "capabilities",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "capabilities",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 1,
+                "elevated": 0,
+                "integrity_rid": 4096
+              }
+            },
+            "business_data_used": false,
+            "capabilities": {
+              "tray_available": true,
+              "hotkeys": [
+                {
+                  "sequence": "Ctrl+F2",
+                  "registered": false,
+                  "error": 5
+                },
+                {
+                  "sequence": "Ctrl+Shift+F24",
+                  "registered": false,
+                  "error": 5
+                }
+              ]
+            },
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        }
+      ],
+      "diagnostics": {
+        "observations": [
+          {
+            "file": "capabilities/native.log",
+            "line": 5,
+            "codes": [
+              "0x8001010d"
+            ],
+            "access_violation": false
+          },
+          {
+            "file": "event-loop/native.log",
+            "line": 5,
+            "codes": [
+              "0x8001010d"
+            ],
+            "access_violation": false
+          },
+          {
+            "file": "pumped-edit/native.log",
+            "line": 5,
+            "codes": [
+              "0x8001010d"
+            ],
+            "access_violation": false
+          },
+          {
+            "file": "pumped-thread/native.log",
+            "line": 13,
+            "codes": [
+              "0x8001010d"
+            ],
+            "access_violation": false
+          }
+        ],
+        "exception_codes": [
+          "0x8001010d"
+        ],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "business_data_used": false,
+      "offline": true,
+      "root_cause_resolved": false
+    },
+    "ordinary_user": {
+      "execution_context": {
+        "platform": "win32",
+        "role": "launcher; children inherit its token",
+        "security": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      },
+      "cases": [
+        {
+          "case": "event-loop",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "event-loop",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 0,
+                "elevated": 0,
+                "integrity_rid": 8192
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "pumped-edit",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "pumped-edit",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 0,
+                "elevated": 0,
+                "integrity_rid": 8192
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "pumped-thread",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "pumped-thread",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 93
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 0,
+                "elevated": 0,
+                "integrity_rid": 8192
+              }
+            },
+            "business_data_used": false,
+            "capabilities": null,
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        },
+        {
+          "case": "capabilities",
+          "exit_code": 0,
+          "functional_passed": true,
+          "detail": {
+            "case": "capabilities",
+            "functional_passed": true,
+            "qt": "6.12.0",
+            "state": {
+              "ticks": 60,
+              "worker_ticks": 0
+            },
+            "security": {
+              "platform": "win32",
+              "role": "launcher; children inherit its token",
+              "security": {
+                "app_container": 0,
+                "elevated": 0,
+                "integrity_rid": 8192
+              }
+            },
+            "business_data_used": false,
+            "capabilities": {
+              "tray_available": true,
+              "hotkeys": [
+                {
+                  "sequence": "Ctrl+F2",
+                  "registered": true,
+                  "error": 0,
+                  "released": true,
+                  "release_error": 0
+                },
+                {
+                  "sequence": "Ctrl+Shift+F24",
+                  "registered": true,
+                  "error": 0,
+                  "released": true,
+                  "release_error": 0
+                }
+              ]
+            },
+            "diagnostic_mode": "current exception thread plus normal all-thread checkpoints; no code filtering"
+          }
+        }
+      ],
+      "diagnostics": {
+        "observations": [],
+        "exception_codes": [],
+        "coverage": "available logs only; no claim of complete first-chance exception coverage",
+        "functional_pass_is_separate": true
+      },
+      "business_data_used": false,
+      "offline": true,
+      "root_cause_resolved": false
+    },
+    "component_identity_confirmed": false,
+    "classification": "Reproduced in minimal Qt without Workdori/DB/OCR only under restricted profile in this comparison; underlying COM object and original fatal-process crash cause unresolved"
+  },
+  "source_regression": {
+    "selection": "native-regression",
+    "platform": "windows",
+    "exit_code": 0,
+    "real_business_data_used": false,
+    "source_unchanged": true,
+    "not_run_reason": null,
+    "native_diagnostics": {
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [
+        {
+          "file": "tmp/test_diagnostics_keeps_all_nat0/child/native.log",
+          "line": 1,
+          "codes": [
+            "0x80010108"
+          ],
+          "access_violation": false
+        },
+        {
+          "file": "tmp/test_diagnostics_keeps_all_nat0/native.log",
+          "line": 1,
+          "codes": [
+            "0x8001010d"
+          ],
+          "access_violation": false
+        },
+        {
+          "file": "tmp/test_diagnostics_keeps_all_nat0/native.log",
+          "line": 3,
+          "codes": [],
+          "access_violation": true
+        },
+        {
+          "file": "tmp/test_injected_fixture_codes_ar0/process.log",
+          "line": 1,
+          "codes": [
+            "0x8001010d"
+          ],
+          "access_violation": false
+        },
+        {
+          "file": "tmp/test_injected_fixture_codes_ar0/tmp/native.log",
+          "line": 1,
+          "codes": [
+            "0x80010108"
+          ],
+          "access_violation": false
+        }
+      ],
+      "fixture_scope": [
+        "tmp"
+      ],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    "tests": 85,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": ".local/integration-qa/run-113828-439177-e55e9d8e/result.json"
+  },
+  "intermediate_regression": {
+    "report": ".local/integration-qa/run-113710-741464-d1a9e909/result.json",
+    "passed": 84,
+    "note": "Initial metadata aggregation mixed intentionally generated fixture exception lines with real runtime observations; preserved, then separated with an extra strict regression test"
+  },
+  "exe_suite": {
+    "file": "releases/Workdori-0.2.39-calculation-db10-final8/업무돌이-0.2.39.exe",
+    "sha256": "5df5d220d97ec924a0180be8492d8feff27daeb3a180fc898d69e38b24cf7289",
+    "checks": 252,
+    "rows": [
+      {
+        "name": "workspace",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 122,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113333\\workspace\\probe\\result.json",
+        "screenshots": [
+          "brand-tray.png",
+          "brand-window.png",
+          "home-dark.png",
+          "ocr-light.png",
+          "ocr-narrow.png",
+          "shipping-dark.png",
+          "shipping-light.png",
+          "shipping-maximized.png",
+          "shipping-narrow.png",
+          "unified-calendar-dark-narrow.png",
+          "unified-calendar-dark.png",
+          "unified-calendar-light-narrow.png",
+          "unified-calendar-light.png",
+          "unified-editor-dark.png",
+          "unified-editor-light.png",
+          "unified-home-dark-narrow.png",
+          "unified-home-dark.png",
+          "unified-home-light-narrow.png",
+          "unified-home-light.png",
+          "unified-jl-dark.png",
+          "unified-jl-light.png",
+          "unified-journal-dark-narrow.png",
+          "unified-journal-dark.png",
+          "unified-journal-light-narrow.png",
+          "unified-journal-light.png",
+          "unified-ocr-dark-narrow.png",
+          "unified-ocr-dark.png",
+          "unified-ocr-light-narrow.png",
+          "unified-ocr-light.png",
+          "unified-proof-review-dark.png",
+          "unified-proof-review-light.png",
+          "unified-proofs-dark.png",
+          "unified-proofs-light.png",
+          "unified-reference-dark-narrow.png",
+          "unified-reference-dark.png",
+          "unified-reference-light-narrow.png",
+          "unified-reference-light.png",
+          "unified-shipping-dark-narrow.png",
+          "unified-shipping-dark.png",
+          "unified-shipping-light-narrow.png",
+          "unified-shipping-light.png"
+        ]
+      },
+      {
+        "name": "jl",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 31,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113333\\jl\\probe\\result.json",
+        "screenshots": [
+          "fare-comparison.png",
+          "input-640.png",
+          "request-1100.png",
+          "request-640.png"
+        ]
+      },
+      {
+        "name": "proof-queue",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 50,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113333\\proof-queue\\probe\\result.json",
+        "screenshots": [
+          "missing-proof.png",
+          "queue-1100.png",
+          "queue-700.png",
+          "recheck-changed.png",
+          "recheck-current-1100.png",
+          "recheck-current-700.png",
+          "three-reasons.png"
+        ]
+      },
+      {
+        "name": "module",
+        "phase": "run",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 49,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113333\\module\\probe\\result.json",
+        "screenshots": [
+          "assembled.png",
+          "proof-manager.png",
+          "proof-review.png",
+          "proof-warning.png",
+          "synthetic-proof.png",
+          "synthetic-request.png"
+        ]
+      }
+    ],
+    "report": ".local/integration-qa/exe-flows-113333/result.json",
+    "note": "Ran under approved ordinary-user execution before launcher-context metadata was added; no context file was captured for that initial run"
+  },
+  "db10_frozen_regression": {
+    "checks": 40,
+    "rows": [
+      {
+        "name": "calculation",
+        "phase": "create",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 31,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113906\\calculation\\probe\\create.json",
+        "screenshots": [
+          "calculation-editor.png",
+          "manual-reconfirmed.png",
+          "price-comparison.png",
+          "product-picker-0.png",
+          "product-picker-1.png"
+        ],
+        "native_diagnostics": {
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        }
+      },
+      {
+        "name": "calculation",
+        "phase": "reopen",
+        "exit_code": 0,
+        "passed": true,
+        "checks": 9,
+        "errors": [],
+        "frozen": true,
+        "report": ".local\\integration-qa\\exe-flows-113906\\calculation\\probe\\reopen.json",
+        "screenshots": [
+          "calculation-editor.png",
+          "manual-reconfirmed.png",
+          "price-comparison.png",
+          "product-picker-0.png",
+          "product-picker-1.png",
+          "reopened-editor.png"
+        ],
+        "native_diagnostics": {
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        }
+      }
+    ],
+    "report": ".local/integration-qa/exe-flows-113906/result.json",
+    "launcher_context": {
+      "platform": "win32",
+      "role": "launcher; children inherit its token",
+      "security": {
+        "app_container": 0,
+        "elevated": 0,
+        "integrity_rid": 8192
+      }
+    },
+    "trial_database_checks": {
+      "shipping.sqlite3": {
+        "version": 10,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "read_only_trial_check": true
+      },
+      "journal.sqlite3": {
+        "version": 1,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "read_only_trial_check": true
+      },
+      "calendar.sqlite3": {
+        "version": 2,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "read_only_trial_check": true
+      }
+    }
+  },
+  "changed_files": {
+    "scripts/verify_rpc_context.py": "added",
+    "scripts/native_qa_context.py": "added",
+    "src/uni_ocr/tests/test_native_qa_context.py": "added",
+    "scripts/verify_integration_exe.py": "modified",
+    "scripts/qa_integration.py": "modified"
+  },
+  "security_policy_or_privacy_flags_changed": false,
+  "unverified": [
+    "RPC COM object/server identity and exact internal Windows path",
+    "Historical 0xC0000409 and other fatal-process crashes",
+    "Final whole-core suite after the previous feature implementation",
+    "Other physical PC and clean PC without Python",
+    "Actual business DB migration or real company policy and restart",
+    "New ordinary-user Qt200 percent run in this follow-up; no UI changes made",
+    "Complete native first-chance exception coverage"
+  ]
+}

@@ -279,7 +279,7 @@ def run(app, output):
                 check(len(host.menu._pages)==6,'all six module pages have one retained instance')
                 journal.entries.body.setPlainText(journal.entries.original);journal.todo.new_text.clear()
                 check([asdict(store.get(r.id)) for r in records]==baseline,'navigation and theme do not modify shipment or checklist')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==8,'database remains format 8')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==10,'database remains format 10')
                 check((settings.read_bytes() if settings.exists() else None)==preferences,'settings draft and theme leave persistent settings intact')
                 keep['records']=baseline
             except Exception as exc: report['errors'].append(type(exc).__name__+': '+str(exc))

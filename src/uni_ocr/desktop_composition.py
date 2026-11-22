@@ -25,6 +25,8 @@ class DesktopComposition:
         self.journal_store = None
         self.journal_path = journal_path
         self.reference = None
+        self.reference_hub = None
+        self.catalog = None
         self.calendar = None
         self.calendar_store = None
         self.calendar_path = calendar_path
@@ -143,7 +145,10 @@ class DesktopComposition:
             from reference_ui import ReferencePage
             self.reference = ReferencePage(self.store)
             self.reference.changed.connect(self.refresh_reference_choices)
-        return Page(self.reference, self.reference.may_leave)
+            from catalog_ui import CatalogPage, ReferenceHub
+            self.catalog = CatalogPage(self.store)
+            self.reference_hub = ReferenceHub(self.reference, self.catalog)
+        return Page(self.reference_hub, self.reference_hub.may_leave)
 
     def refresh_reference_choices(self):
         # Do not rebuild an editor or replace an in-progress selection.
@@ -242,7 +247,7 @@ class DesktopComposition:
             self.backups.stop.set()
             return False  # The cancellable capture must finish before repositories close.
         # Ask before stopping existing shipping workers or backup services.
-        if self.reference is not None and not self.reference.may_leave():
+        if self.reference_hub is not None and not self.reference_hub.may_leave():
             return False
         if self.calendar is not None and not self.calendar.prepare_close():
             return False

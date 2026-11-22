@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-22",
+  "scope": "design-only; synthetic memory prototype; no product implementation",
+  "source_baseline": {
+    "workdori": "0.2.38",
+    "shipping": "3.56",
+    "shipping_schema": 9,
+    "git_head": "ec9aed7",
+    "prior_uncommitted_work": "preserved"
+  },
+  "prototype": "prototypes/catalog-step3-v1/preview.py",
+  "design": "docs/CATALOG-STEP3-DESIGN.md",
+  "pdf": "output/pdf/업무돌이_출고품목_계산_당시단가_설계시안_2026-11-22.pdf",
+  "pdf_pages": 11,
+  "checks": {
+    "independent_memory_and_qt_tests": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_evidence": ".local/catalog-step3-tests2.xml",
+    "pdf_all_pages_rendered_and_contact_sheet_reviewed": true,
+    "pdf_text_extraction_all_pages_nonempty": true,
+    "windows_qt_100_client_render": "1920x1009; not a whole desktop screenshot",
+    "product_manifest_files": 619,
+    "product_manifest_changes": 0,
+    "existing_exe_sha256": "e6143c8f910a49766638818f99ed92f493f14f568f2ade8888fca1aefcc3fbc3",
+    "new_exe_built": false,
+    "new_files_trailing_whitespace": "none"
+  },
+  "design_only_proposals": [
+    "DB10 optional shipment calculation snapshot; retain Item five-field contract",
+    "explicit product candidate, row calculation confirmation, final shipment save boundaries",
+    "freeze applied price and basis; no historical recalculation from current master data",
+    "manual overrides retained with original basis and recheck on relevant input change",
+    "no automatic linkage of old shipment lines",
+    "pre-migration full and SQLite backups; old archive timeline remains authoritative",
+    "exact decimal without automatic rounding or VAT; mixed-tax subtotals",
+    "optional incomplete calculation metadata does not strengthen existing shipment save requirements"
+  ],
+  "unverified_or_limited": [
+    "960x700 space constraint remains; narrow layout not accepted as usable",
+    "Qt200 percent and other PCs not tested",
+    "actual DB10 migration, permanent storage, process restart, backup and restore not executed",
+    "production integration and regression suite not run; production source unchanged",
+    "real business DB, originals and personal settings not accessed",
+    "existing Windows RPC diagnostic cause and old EXE error-window termination limitation not resolved in this design task",
+    "Repository-wide diff check reports pre-existing CRLF/trailing-whitespace diagnostics in prior uncommitted work; those files were not altered in this design task"
+  ]
+}

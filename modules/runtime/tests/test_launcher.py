@@ -88,6 +88,10 @@ def test_schema6_gui_upgrade_requires_confirmation_and_preserves_backup(qapp,tmp
         store.connection.execute('PRAGMA user_version=6')
     store.close();before=path.read_bytes();asked=[];backups=[]
     def answer(*args,**kwargs):
+        assert '형식10' in args[2] and '당시 단가·수기값' in args[2]
+        assert '전체 보관본과 이전 버전용 DB 백업' in args[2]
+        assert args[3] == QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No
+        assert args[4] == QMessageBox.StandardButton.No
         asked.append(True)
         return QMessageBox.StandardButton.Yes if approve else QMessageBox.StandardButton.No
     monkeypatch.setattr(QMessageBox,'question',answer)
@@ -103,7 +107,7 @@ def test_schema6_gui_upgrade_requires_confirmation_and_preserves_backup(qapp,tmp
     assert len(asked)==1
     if approve:
         with sqlite3.connect(backups[0]) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==6
-        with sqlite3.connect(path) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==8
+        with sqlite3.connect(path) as c:assert c.execute('PRAGMA user_version').fetchone()[0]==10
     else:assert path.read_bytes()==before and not backups
 
 

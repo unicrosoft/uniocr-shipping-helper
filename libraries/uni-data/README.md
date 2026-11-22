@@ -1,3 +1,48 @@
+# UNI Data Local 0.5.0 — 출고 DB10
+
+출고별 선택적 `Shipment.calculation`에 제품/가격 출처·당시 값·계산 근거·수기 정정값·미반영 입력을 보관합니다.
+`Item` 5개 필드와 요청문/증빙 계약은 유지합니다. 행 키는 앱이 관리하고 삭제/복구/순서 변경과 함께 이동합니다.
+`uni_data.shipment_calculation`은 경로·GUI·모델·네트워크 없이 선택/계산/검증 함수를 제공하며,
+최종 `Database.save`에서 출고·계산·변경 이력을 하나의 트랜잭션으로 저장합니다. 계산 미확인은 기존 출고 저장 조건을 강화하지 않습니다.
+금액은 정확한 십진 문자열입니다. 과거 값은 현재 단가를 조회해 재계산하지 않습니다. 새로 선택/갱신하는 기준만 최종 저장에서 다시 검증합니다.
+수기 금액과 수량 확인 근거를 함께 보존하며, 준비 파레트는 실제 파레트 이동·전표 마감과 별개입니다.
+
+DB9→10은 별도 SQLite 안전 백업 후 새 표만 생성합니다. 앱에서는 명시적 전환 승인과 공통 전체 보관을 먼저 수행합니다.
+DB10 백업은 계산까지 복원하고, DB9는 당시 카탈로그를 복원하되 당시 없던 계산은 미연결로 둡니다.
+현재 출고의 계산 스냅샷을 옛 출고에 이식하지 않습니다. DB8/7 이하의 기존 카탈로그/기준정보 보존 정책은 유지합니다.
+
+관련 독립 검사:
+
+```powershell
+python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests/test_shipment_calculation.py -q
+```
+
+아래는 이전 DB9 구현 기록입니다.
+
+# UNI Data Local 0.4.0 — 출고 DB9
+
+DB9는 기존 DB8 기준정보에 제품·적재 기준·거래처별 현재 단가와 Excel 검수 근거를 추가합니다.
+기존 `Database(path)`의 명시적 생성/전환 경계와 기존 출고 API는 유지합니다.
+`db.catalog`는 `list/get/save/set_active/history/issues`를 제공하며 경로 탐색·Qt·OCR·네트워크를 사용하지 않습니다.
+제품은 `products`, 현재 가격은 `prices`로 구분합니다. UI가 받은 ID·revision은 앱이 관리하며 최종 저장 트랜잭션에서 다시 검증합니다.
+단가는 문자열 원표기와 정확한 십진 문자열을 보관합니다. 거래처·제품 선택의 현재 revision을 확인하며 미정과 0을 구분합니다.
+제품/가격 수정은 기존 출고·당시 이력을 바꾸지 않습니다. 출고 품목·가격 연결은 아직 구현하지 않았습니다.
+
+옛 DB8 이하 백업에는 카탈로그가 없어 현재 카탈로그와 이력을 준비 파일에 보존합니다.
+복원 후 현재 거래처가 없거나 관련 정보가 다르면 `issues`로 확인 필요를 반환하며 자동 재연결하지 않습니다.
+DB7 이하 복원의 기존 업체/거래처/장소 보존 정책도 유지합니다. FK를 비활성화하지 않습니다.
+구 DB8 EXE로 DB9를 열 수 없으므로 전환 전 보관본을 따로 남겨야 합니다.
+
+관련 검사:
+
+```powershell
+python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests/test_catalog_data.py libraries/uni-data/tests/test_reference_data.py -q
+```
+
+[DB9 구현·보존 정책](../../docs/CATALOG-DB9-IMPLEMENTATION.md), [재현 안내](../../docs/TEST-AND-BUILD-0.2.38.md).
+XLSX 판독/행 검수는 애플리케이션의 별도 어댑터이며 독립 저장 라이브러리에 Excel·Qt 의존성을 추가하지 않습니다.
+아래는 이전 기준정보/추출 개발 안내입니다.
+
 # UNI Data Local 0.3.0
 
 0.3.0은 승인된 기준정보 저장 확장입니다. 출고 DB 형식8의 우리 업체·거래처·납품 장소,

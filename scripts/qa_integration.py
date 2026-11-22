@@ -2,9 +2,10 @@
 from pathlib import Path
 import os,sys,json,subprocess,datetime,runpy,xml.etree.ElementTree as ET
 import re,threading
+from uuid import uuid4
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'.local/integration-qa'
 OUT.mkdir(parents=True,exist_ok=True)
-SCOPES={'core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
+SCOPES={'native-regression','calculation','catalog','core','auxiliary','reference','reference-ui',*('module:'+name for name in ('runtime','calendar','journal','input','closing','proofs','common-backup','backups','dashboard','shipping-design'))}
 def child(folder,selection):
     folder=Path(folder).resolve()
     if selection not in SCOPES or not folder.is_relative_to(OUT.resolve()):raise ValueError('Use an owned QA directory and documented scope')
@@ -70,7 +71,10 @@ def child(folder,selection):
             def pytest_runtest_setup(self,item):active['test']=item.nodeid
         plugins.append(Trace())
     import pytest
-    if selection=='reference-ui':nodes=['src/uni_ocr/tests/test_reference_ui.py']
+    if selection=='native-regression':nodes=['src/uni_ocr/tests/'+name for name in ('test_native_qa_context.py','test_app.py','test_capture_clipboard.py','test_clipboard_qa_input.py','test_jl_clipboard_receipt.py','test_hotkey_settings.py')]
+    elif selection=='calculation':nodes=['src/uni_ocr/tests/test_shipment_calculation_ui.py']
+    elif selection=='catalog':nodes=['src/uni_ocr/tests/test_catalog.py']
+    elif selection=='reference-ui':nodes=['src/uni_ocr/tests/test_reference_ui.py']
     elif selection=='reference':
         nodes=['src/uni_ocr/tests/'+name for name in ('test_shipping_store.py','test_shipping_query.py','test_jl_dispatch.py','test_jl_ui.py','test_jl_review.py','test_jl_review_ui.py','test_reference_ui.py','test_destination_dictionary.py','test_classification_review.py')]
     elif selection=='core':nodes=['src/uni_ocr/tests']
@@ -88,9 +92,11 @@ if len(sys.argv)>1 and sys.argv[1]=='--child':child(sys.argv[2],sys.argv[3])
 else:
     selection=sys.argv[1] if len(sys.argv)>1 else 'core'
     if selection not in SCOPES:raise ValueError('Choose a documented QA scope')
-    folder=OUT/('run-'+datetime.datetime.now().strftime('%H%M%S-%f'));folder.mkdir()
+    folder=OUT/('run-'+datetime.datetime.now().strftime('%H%M%S-%f')+'-'+uuid4().hex[:8]);folder.mkdir()
     source=runpy.run_path(str(ROOT/'scripts/module_manifest.py'))['manifest'](ROOT)
     (folder/'source-before.json').write_text(json.dumps(source,indent=2),encoding='utf-8')
+    from native_qa_context import execution_context,diagnostic_logs
+    (folder/'execution-context.json').write_text(json.dumps(execution_context(),indent=2),encoding='utf-8')
     env=dict(os.environ,QT_QPA_PLATFORM=os.environ.get('QA_PLATFORM','windows'if os.name=='nt'else'offscreen'),QT_SCALE_FACTOR='1',PYTHONUTF8='1')
     if env['QT_QPA_PLATFORM']not in ('windows','offscreen'):raise ValueError('Choose Windows or offscreen QA')
     print(str(folder),flush=True)
@@ -106,6 +112,7 @@ else:
         code=2;not_run='another native GUI verification is already running'
     result={'selection':selection,'platform':env['QT_QPA_PLATFORM'],'exit_code':code,'real_business_data_used':False,
             'source_unchanged':source==runpy.run_path(str(ROOT/'scripts/module_manifest.py'))['manifest'](ROOT),'not_run_reason':not_run}
+    result['native_diagnostics']=diagnostic_logs(folder,fixture_dirs=('tmp',))
     if (folder/'results.xml').is_file():
         s=ET.parse(folder/'results.xml').getroot().find('testsuite');result.update({k:int(s.get(k,0)) for k in ('tests','failures','errors','skipped')})
     (folder/'result.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result),flush=True)
