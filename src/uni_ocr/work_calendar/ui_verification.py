@@ -4,11 +4,29 @@ import json
 from PySide6.QtCore import Qt,QDate,QPoint,QRect,QTimer
 from PySide6.QtTest import QTest
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QApplication,QMessageBox
+from PySide6.QtWidgets import QApplication,QMessageBox,QAbstractItemView
 from .rules import Event,CalendarError
 from .editor import EventEditor
 from .views import OccurrenceDelegate
 from .layout_verification import stable_assessment
+
+
+def visible_checkbox_target(listing,excluded,selected_key,settle):
+    """Prepare one visible nonselected row; two simultaneous rows are not required.
+
+    This is QA input setup, before recording the scroll position. A viewport
+    that cannot fit even one complete row remains a failure, never a skip.
+    """
+    candidates=[listing.item(i) for i in range(listing.count())
+                if listing.item(i).data(Qt.ItemDataRole.UserRole).series not in excluded
+                and listing.item(i).data(Qt.ItemDataRole.UserRole).key!=selected_key]
+    def complete(item):return listing.viewport().rect().contains(listing.visualItemRect(item))
+    for item in candidates:
+        if complete(item):return item
+    for item in candidates:
+        listing.scrollToItem(item,QAbstractItemView.ScrollHint.PositionAtTop);settle()
+        if complete(item):return item
+    raise AssertionError('Calendar scroll QA cannot expose one complete nonselected checkbox row; no pass recorded.')
 
 
 def verify(page,host,root,phase,check,capture,settle):
@@ -49,9 +67,12 @@ def verify(page,host,root,phase,check,capture,settle):
     check(not current(ids['6']).done and not current(ids['6']).completed_at,'native explicit completion release persisted')
     check(not current(ids['5'],'2026-11-16').done,'native completion does not complete other dates')
     p.day_list.verticalScrollBar().setValue(p.day_list.verticalScrollBar().maximum()//2);settle()
-    visible=[p.day_list.item(i) for i in range(p.day_list.count()) if 0<=p.day_list.visualItemRect(p.day_list.item(i)).top() and p.day_list.visualItemRect(p.day_list.item(i)).bottom()<p.day_list.viewport().height() and p.day_list.item(i).data(Qt.ItemDataRole.UserRole).series not in (ids['5'],ids['6'])]
-    mouse(visible[0]);selection=p.selected.key;scroll=p.day_list.verticalScrollBar().value()
-    capture(host,'approved-scroll-before');mouse(visible[1],checkbox=True)
+    selection=p.selected.key
+    target=visible_checkbox_target(p.day_list,(ids['5'],ids['6']),selection,settle)
+    target_value=target.data(Qt.ItemDataRole.UserRole);was_done=current(target_value.series).done
+    scroll=p.day_list.verticalScrollBar().value()
+    capture(host,'approved-scroll-before');mouse(target,checkbox=True)
+    check(current(target_value.series).done!=was_done,'scroll target checkbox persists actual occurrence change')
     check(p.day_list.verticalScrollBar().value()==scroll and p.selected.key==selection,'native checkbox keeps scroll and previous selection')
     capture(host,'approved-scroll-after');p.date.setDate(QDate(2026,11,16));settle()
     check(p.day_list.verticalScrollBar().value()==0 and p.selected is None,'native new date resets scroll and invalid selection')

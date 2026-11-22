@@ -1,0 +1,1182 @@
+{
+  "date": "2026-11-22",
+  "baseline_commit": "f03317af3ebd6266537b8013cccf95cd3f4c4fd3",
+  "versions": {
+    "workdori": "0.2.45",
+    "shipping": "3.63"
+  },
+  "schema": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2,
+    "backup": 1
+  },
+  "normal_business_ui_or_storage_changed": false,
+  "qa_checker_changed": [
+    "src/uni_ocr/work_calendar/ui_verification.py"
+  ],
+  "qa_regression_added": [
+    "modules/calendar/tests/test_qa_scroll_setup.py"
+  ],
+  "qa_regression_tests_passed": 3,
+  "new_exe_build": true,
+  "product_manifest_files": 677,
+  "business_data_used": false,
+  "user_originals_used": false,
+  "personal_settings_used": false,
+  "old_release_and_models_unchanged": true,
+  "scope_note": "Workflow assertions, not exhaustive unit or production certification. Suite totals and calendar layout findings are separate; repetitions are not unique feature counts.",
+  "runs": [
+    {
+      "run": "exe-flows-191822",
+      "qt_scale_factor": 1,
+      "artifact": "final rebuilt EXE",
+      "scope": [
+        "reference",
+        "catalog",
+        "calculation",
+        "pallets",
+        "sales",
+        "request",
+        "destination",
+        "review",
+        "jl",
+        "proof-queue",
+        "journal",
+        "calendar",
+        "workspace",
+        "closing",
+        "monthly-closing",
+        "annual-closing",
+        "customer-ledger",
+        "module",
+        "backup"
+      ],
+      "processes": 34,
+      "checks": 1418,
+      "rows": [
+        {
+          "name": "reference",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 27,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\reference\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "reference",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 10,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\reference\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "catalog",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 17,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\catalog\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "catalog",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 9,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\catalog\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calculation",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 31,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\calculation\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calculation",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 9,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\calculation\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "pallets",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 55,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\pallets\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "pallets",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 11,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\pallets\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "sales",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 44,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\sales\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "sales",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 12,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\sales\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "request",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 19,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\request\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "destination",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\destination\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "destination",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 23,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\destination\\probe\\reopen-result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "review",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 61,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\review\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "review",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 8,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\review\\probe\\reopen-result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "jl",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 31,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\jl\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "proof-queue",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 50,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\proof-queue\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "journal",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 160,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\journal\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "journal",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 13,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\journal\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 255,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\calendar\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 19,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\calendar\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "workspace",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 138,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\workspace\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "closing",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 32,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\closing\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "closing",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 35,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\closing\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "monthly-closing",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 33,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\monthly-closing\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "monthly-closing",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 35,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\monthly-closing\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "annual-closing",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 37,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\annual-closing\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "annual-closing",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 39,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\annual-closing\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 34,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\customer-ledger\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\customer-ledger\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "module",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 49,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\module\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 33,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\backup\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 12,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\backup\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 5,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-191822\\backup\\probe\\returned.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        }
+      ],
+      "context": {
+        "platform": "win32",
+        "role": "launcher; children inherit its token",
+        "security": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      },
+      "python_excluded_from_child_path": true
+    },
+    {
+      "run": "exe-flows-193038",
+      "qt_scale_factor": 1,
+      "artifact": "final ZIP extracted EXE",
+      "scope": [
+        "module",
+        "workspace",
+        "journal",
+        "calendar",
+        "customer-ledger"
+      ],
+      "processes": 8,
+      "checks": 704,
+      "rows": [
+        {
+          "name": "module",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 49,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\module\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "workspace",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 138,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\workspace\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "journal",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 160,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\journal\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "journal",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 13,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\journal\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 255,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\calendar\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 19,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\calendar\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 34,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\customer-ledger\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-193038\\customer-ledger\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        }
+      ],
+      "context": {
+        "platform": "win32",
+        "role": "launcher; children inherit its token",
+        "security": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      },
+      "python_excluded_from_child_path": true
+    },
+    {
+      "run": "exe-flows-192847",
+      "qt_scale_factor": 2,
+      "artifact": "final ZIP extracted EXE",
+      "scope": [
+        "module",
+        "review",
+        "customer-ledger",
+        "calendar"
+      ],
+      "processes": 7,
+      "checks": 460,
+      "rows": [
+        {
+          "name": "module",
+          "phase": "run",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 49,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\module\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "review",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 61,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\review\\probe\\result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "review",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 8,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\review\\probe\\reopen-result.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 34,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\customer-ledger\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "customer-ledger",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 36,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\customer-ledger\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "create",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 253,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\calendar\\probe\\create.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        },
+        {
+          "name": "calendar",
+          "phase": "reopen",
+          "exit_code": 0,
+          "passed": true,
+          "checks": 19,
+          "frozen": true,
+          "report": ".local\\integration-qa\\exe-flows-192847\\calendar\\probe\\reopen.json",
+          "native_diagnostics": {
+            "observations": [],
+            "exception_codes": [],
+            "test_fixture_observations": [],
+            "fixture_scope": [],
+            "coverage": "available logs only; no claim of complete first-chance exception coverage",
+            "functional_pass_is_separate": true
+          }
+        }
+      ],
+      "context": {
+        "platform": "win32",
+        "role": "launcher; children inherit its token",
+        "security": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      },
+      "python_excluded_from_child_path": true
+    }
+  ],
+  "calendar_layout": [
+    {
+      "run": "exe-flows-191822",
+      "scale": 1,
+      "status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "failures": 0,
+      "all_applicable_passed": true,
+      "scope": "Calendar page geometry only; not a new physical display or whole-EXE certification."
+    },
+    {
+      "run": "exe-flows-193038",
+      "scale": 1,
+      "status_counts": {
+        "pass": 22,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 2,
+        "not_run": 0
+      },
+      "failures": 0,
+      "all_applicable_passed": true,
+      "scope": "Calendar page geometry only; not a new physical display or whole-EXE certification."
+    },
+    {
+      "run": "exe-flows-192847",
+      "scale": 2,
+      "status_counts": {
+        "pass": 20,
+        "fail": 0,
+        "space_constraint": 0,
+        "not_applicable": 4,
+        "not_run": 0
+      },
+      "failures": 0,
+      "all_applicable_passed": true,
+      "scope": "Calendar page geometry only; not a new physical display or whole-EXE certification."
+    }
+  ],
+  "package": {
+    "source": "releases\\Workdori-0.2.45-step9-checker-final",
+    "release": "releases\\Workdori-0.2.45-step9-final-20261122",
+    "zip": "releases\\업무돌이-0.2.45-실사용-최종점검-20261122.zip",
+    "zip_sha256": "72d221df1cb2bc2967a79f2447a06200bffe2b1afd4798486e51800b499f49fb",
+    "zip_bytes": 180079636,
+    "unpacked": "releases\\Workdori-0.2.45-step9-final-unpacked-20261122\\업무돌이-0.2.45",
+    "files": {
+      "LICENSE.txt": "875b705074a2aba06d2d001520b600d61d72ae6810ae71880d218bb2f295754b",
+      "licenses/Python/LICENSE.txt": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+      "licenses/third-party/altgraph/altgraph-0.17.5.dist-info/LICENSE": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+      "licenses/third-party/certifi/certifi-2026.10.19.dist-info/licenses/LICENSE": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "licenses/third-party/charset-normalizer/charset_normalizer-3.5.2.dist-info/licenses/LICENSE": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+      "licenses/third-party/colorama/colorama-0.4.6.dist-info/licenses/LICENSE.txt": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "licenses/third-party/colorlog/colorlog-6.12.0.dist-info/licenses/LICENSE": "b1d9082bc483623fd59fc7279b457f0e40d942a76426cde257239e04dfe4125a",
+      "licenses/third-party/defusedxml/defusedxml-0.7.1.dist-info/LICENSE": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+      "licenses/third-party/et-xmlfile/et_xmlfile-2.0.0.dist-info/AUTHORS.txt": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107",
+      "licenses/third-party/et-xmlfile/et_xmlfile-2.0.0.dist-info/LICENCE.python": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+      "licenses/third-party/et-xmlfile/et_xmlfile-2.0.0.dist-info/LICENCE.rst": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "licenses/third-party/idna/idna-3.20.dist-info/licenses/LICENSE.md": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "licenses/third-party/INVENTORY.txt": "061104b725283dfeb6a1409c02b898b4a966bd08d4b6ec492629cb2c7d2a14b7",
+      "licenses/third-party/MODEL-NOTICE.txt": "8725bfa541f83591a09e122cd5ffdff255fbf11ba0fd660b9ea9ef2c228b86a8",
+      "licenses/third-party/numpy/numpy/_core/include/numpy/random/LICENSE.txt": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "licenses/third-party/numpy/numpy/ma/LICENSE": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "licenses/third-party/numpy/numpy/random/LICENSE.md": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/LICENSE.txt": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/highway/LICENSE": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/ma/LICENSE": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/LICENSE.md": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+      "licenses/third-party/numpy/numpy-2.5.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+      "licenses/third-party/omegaconf/omegaconf-2.4.0.dist-info/licenses/ATTRIBUTION/LICENSE-antlr4": "3db1fb3ee79a4b4f9918fc4d0f6133bf18a3cf787f126cd22f8aa9b862281c0c",
+      "licenses/third-party/omegaconf/omegaconf-2.4.0.dist-info/licenses/LICENSE": "b31375ed5d5cbe7ec2d0c4c14df8afa7a8e5501bbe25f70b6cbc461685f4b91a",
+      "licenses/third-party/onnxruntime/onnxruntime/LICENSE": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "licenses/third-party/opencv-python-headless/cv2/LICENSE-3RD-PARTY.txt": "c1d60169b55cee56452b227c2fd2a7b9ddda3dd3741065f1c6201072be73fadb",
+      "licenses/third-party/opencv-python-headless/cv2/LICENSE.txt": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107",
+      "licenses/third-party/opencv-python-headless/opencv_python_headless-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt": "c1d60169b55cee56452b227c2fd2a7b9ddda3dd3741065f1c6201072be73fadb",
+      "licenses/third-party/opencv-python-headless/opencv_python_headless-5.0.0.93.dist-info/LICENSE.txt": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107",
+      "licenses/third-party/openpyxl/openpyxl-3.1.5.dist-info/LICENCE.rst": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "licenses/third-party/packaging/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "licenses/third-party/packaging/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "licenses/third-party/packaging/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "licenses/third-party/pefile/pefile-2024.8.26.dist-info/LICENSE": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
+      "licenses/third-party/pillow/pillow-13.0.0.dist-info/licenses/LICENSE": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
+      "licenses/third-party/protobuf/protobuf-7.36.2.dist-info/LICENSE": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "licenses/third-party/pyclipper/pyclipper-1.4.0.dist-info/licenses/LICENSE": "73c25539e7fb486b834c33747d579e0bc56c0f984294c88f3cb2329420ba300f",
+      "licenses/third-party/pyinstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+      "licenses/third-party/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.9.dist-info/licenses/LICENSE": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/LICENSES/Apache-2.0.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+      "licenses/third-party/pypdfium2/pypdfium2-5.14.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+      "licenses/third-party/PySide6/pyside6-6.12.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/PySide6_Addons/pyside6_addons-6.12.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/PySide6_Essentials/pyside6_essentials-6.12.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/PySide6_Pdf/pyside6_pdf-6.12.0.140.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/PySide6_WebEngine/pyside6_webengine-6.12.0.140.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/Python/LICENSE.txt": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+      "licenses/third-party/pywin32-ctypes/pywin32_ctypes-0.2.3.dist-info/LICENSE.txt": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+      "licenses/third-party/PyYAML/pyyaml-6.0.3.dist-info/licenses/LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "licenses/third-party/Qt/GPL-2.0-only.txt": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "licenses/third-party/Qt/GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "licenses/third-party/Qt/LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "licenses/third-party/rapidocr/rapidocr-3.10.0.dist-info/licenses/LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+      "licenses/third-party/rapidocr/rapidocr-3.10.0.dist-info/licenses/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+      "licenses/third-party/requests/requests-2.34.2.dist-info/licenses/LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "licenses/third-party/requests/requests-2.34.2.dist-info/licenses/NOTICE": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+      "licenses/third-party/setuptools/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+      "licenses/third-party/setuptools/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "licenses/third-party/setuptools/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+      "licenses/third-party/setuptools/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "licenses/third-party/setuptools/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "licenses/third-party/setuptools/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "licenses/third-party/setuptools/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "licenses/third-party/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "licenses/third-party/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "licenses/third-party/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "licenses/third-party/setuptools/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "licenses/third-party/setuptools/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "licenses/third-party/setuptools/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "licenses/third-party/setuptools/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "licenses/third-party/setuptools/setuptools/config/_validate_pyproject/NOTICE": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+      "licenses/third-party/setuptools/setuptools/config/NOTICE": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+      "licenses/third-party/setuptools/setuptools-84.2.1.dist-info/licenses/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "licenses/third-party/shapely/shapely-2.2.0.dist-info/licenses/LICENSE.txt": "e8cd7d34604d2758ff589f0f34d6ed79c3f7fb14aaf5e12fb09221421391a3bf",
+      "licenses/third-party/shapely/shapely-2.2.0.dist-info/licenses/LICENSE_GEOS": "7233baa9a7d4a17257b357706b7dbdc4b675e5ca45425b3418673b16990cf239",
+      "licenses/third-party/shapely/shapely-2.2.0.dist-info/licenses/LICENSE_win32": "fdbb2abb8c598c8888755b52340bddcee38668a2def23e51e7d9e3f187bb8d51",
+      "licenses/third-party/shiboken6/shiboken6-6.12.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "licenses/third-party/six/six-1.17.0.dist-info/LICENSE": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+      "licenses/third-party/tqdm/tqdm-4.70.1.dist-info/licenses/LICENCE": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+      "licenses/third-party/urllib3/urllib3-2.8.0.dist-info/licenses/LICENSE.txt": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "배포정보.txt": "518c7ec8bad9dfd8d7aa31cb24bb7f4c4d615e78460ad1b49fd6e6a3279a54a1",
+      "사용안내.txt": "0ea7dc741ac7d258d2c23284163b61f985efccca90663e61316c546d58cb108d",
+      "업무돌이-0.2.45.exe": "e846b2aedc9b03a29fe125ed5b3bc03b37e0ba23cc088989be1770e92d1d37ec",
+      "처음_읽어주세요.txt": "190f2311df4ec492c26781d325fcd55c9bf166c6673b2df4b342bdbded300f33"
+    },
+    "crc_passed": true,
+    "extracted_all_hashes_match": true,
+    "user_data_included": false,
+    "synthetic_artifacts_included": false,
+    "exe_sha256": "e846b2aedc9b03a29fe125ed5b3bc03b37e0ba23cc088989be1770e92d1d37ec",
+    "exe_unpacked_not_yet_executed": false,
+    "unpacked_runtime_checks_passed": true
+  },
+  "initial_findings": [
+    {
+      "run": "exe-flows-190824",
+      "issue": "Qt200 native capture pointer press timeout",
+      "classification": "cause unconfirmed",
+      "checks_before_failure": 45,
+      "unchanged_exe_retry": "exe-flows-191328",
+      "retry_checks": 49,
+      "minimal_native_trials_passed": 3,
+      "product_change": false
+    },
+    {
+      "run": "exe-flows-190949",
+      "issue": "Qt200 calendar checker indexed two fully visible rows although only one fitted",
+      "classification": "QA setup defect",
+      "checks_before_failure": 129,
+      "reopen_not_run": true,
+      "resolution": "Expose a distinct fully visible checkbox target before recording scroll, retain exact scroll and selection assertions, assert actual persisted completion changes",
+      "normal_product_change": false
+    }
+  ],
+  "intermediate_results": [
+    {
+      "run": "exe-flows-185437",
+      "processes": 34,
+      "checks": 1417
+    },
+    {
+      "run": "exe-flows-190516",
+      "processes": 8,
+      "checks": 703
+    },
+    {
+      "run": "source-flows-191516",
+      "checks": 272
+    }
+  ],
+  "deferred": [
+    "waste paper closing",
+    "fax/bulk transmission",
+    "official print form and physical print/export",
+    "STOCK"
+  ],
+  "unverified": [
+    "other PC and Python-free clean PC",
+    "physical Windows DPI and mixed monitors",
+    "real business DB and long-running/dense/concurrent use",
+    "standalone EXE rebuilds",
+    "physical fax/printer",
+    "every library/core test and all first-chance native exceptions"
+  ],
+  "rpc_internal_cause": "unresolved; functional passes and available-log diagnostics are distinct",
+  "capture_first_timeout_cause": "unresolved; unchanged retry and three minimal native trials passed",
+  "git_commit_or_push_performed": false
+}
