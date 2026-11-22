@@ -1,3 +1,9 @@
+## 0.7.1 — 읽기 전용 조회 보완 (DB12 유지)
+
+`shipping_query.undated_identifiers(store, spec)`는 선택 날짜 기준이 미확정인 출고 ID를 기존 회사·수단·상태·휴지통/날짜 보류 규칙으로 반환합니다. 기간 포함 여부를 추정하지 않으며 기존 조회 결과·호출자 트랜잭션을 바꾸지 않습니다.
+`proof_review.read`는 결과/검수 판정을 유지하고 내부 파일 메타데이터만 읽습니다. 원본을 반환하는 `original()`은 기존 바이트/해시 검증을 유지합니다.
+앱/OCR 엔진·새 의존성·DB 전환은 추가하지 않았습니다. 관련 단독 검사는 `tests/test_query_dates.py`, `tests/test_proof_review.py`, `tests/test_pallets.py`입니다.
+
 # UNI Data Local 0.7.0 — 출고 DB12 / 판매 실적
 
 `Database.sales`는 명시적으로 연 저장소를 빌리는 판매 전용 접근 계층입니다. Qt/기본 사용자 경로/OCR 실행/네트워크를 사용하지 않습니다.

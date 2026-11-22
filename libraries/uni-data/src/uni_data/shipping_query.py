@@ -101,7 +101,19 @@ def identifiers(store,spec,*,policy=None):
         return tuple(dict.fromkeys(_fetch(store,spec,policy=policy,identities_only=True)))
 
 
-def _fetch(store,spec,*,policy=None,identities_only=False):
+@database_read
+def undated_identifiers(store,spec):
+    """Missing selected-basis dates, with the existing holds/visibility rules.
+
+    No invented interval membership. The caller presents these separately from
+    dated totals; all other company/method/status conditions remain in force.
+    """
+    from dataclasses import replace
+    with read_snapshot(store):
+        return tuple(dict.fromkeys(_fetch(store,replace(spec,start='',end=''),identities_only=True,missing_date=True)))
+
+
+def _fetch(store,spec,*,policy=None,identities_only=False,missing_date=False):
     from .reference_data import company_choices
     companies=company_choices(store)
     spec.validate(companies);c=store.connection
@@ -182,6 +194,7 @@ def _fetch(store,spec,*,policy=None,identities_only=False):
         'received':"CASE WHEN receipt_state='done' THEN inquiry_stamp_day(receipt_at) ELSE '' END",
         'confirmed':'inquiry_stamp_day(confirmation_at)','delivered':'inquiry_stamp_day(delivery_at)'}
     expression=date_expression[spec.date_basis]
+    if missing_date:outer.append('COALESCE('+expression+",'')=''")
     for operator,value in (('>=',spec.start),('<=',spec.end)):
         if value:outer.extend([expression+"!=''",expression+operator+'?']);params.append(value)
     where=' WHERE '+' AND '.join(outer) if outer else ''

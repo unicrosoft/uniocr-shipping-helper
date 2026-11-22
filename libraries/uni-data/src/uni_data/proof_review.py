@@ -73,10 +73,11 @@ def attached(store, identifiers):
     store.connection.executemany("INSERT INTO proof_review_heads VALUES(?,'','pending','','','','')",((i,) for i in identifiers))
 
 
-def file_row(store, shipment_id, identifier, *, active=True):
+def file_row(store, shipment_id, identifier, *, active=True, metadata_only=False):
     from .shipping_trash import assert_visible
     assert_visible(store.connection, shipment_id)
-    row = store.connection.execute('SELECT * FROM proof_files WHERE shipment_id=? AND id=?',(shipment_id,identifier)).fetchone()
+    columns='id,shipment_id,kind,name,media_type,sha256,created_at,deleted_at,revision' if metadata_only else '*'
+    row = store.connection.execute('SELECT '+columns+' FROM proof_files WHERE shipment_id=? AND id=?',(shipment_id,identifier)).fetchone()
     if row is None or (active and row['deleted_at']):
         raise ShippingError('활성 증빙을 찾지 못했습니다. 목록을 다시 확인해 주세요. 원본은 유지합니다.')
     return row
@@ -145,7 +146,9 @@ def finish(store, shipment_id, identifier, run, *, raw=None, state='ready'):
 
 @database_read
 def read(store, shipment_id, identifier, *, run_id=None):
-    row = file_row(store,shipment_id,identifier,active=False)
+    # Review and provenance comparison need metadata, not original file bytes.
+    # original() keeps its byte/hash validation and remains unchanged.
+    row = file_row(store,shipment_id,identifier,active=False,metadata_only=True)
     head = store.connection.execute('SELECT * FROM proof_review_heads WHERE proof_id=?',(identifier,)).fetchone()
     if head is None:
         raise ShippingError('증빙 검수 연결을 확인하지 못했습니다. 원본은 유지합니다.')

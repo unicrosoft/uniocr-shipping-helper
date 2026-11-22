@@ -63,10 +63,10 @@ class Reader:
 
 
 @contextmanager
-def opened(path,stop=None):
+def opened(path,stop=None,*,reader_type=Reader):
     reader=None
     try:
-        reader=Reader(path)
+        reader=reader_type(path)
         reader.connection.set_progress_handler(lambda: int(stop is not None and stop.is_set()),1000)
         check_stop(stop)
         with read_snapshot(reader):yield reader
@@ -88,10 +88,14 @@ def _task_caption(tasks,family,title):
     return ' / '.join(dict.fromkeys(('제외' if t['excluded'] else TASK_STATES.get(t['state'],'확인 필요')) for t in matching))
 
 
-def collect(reader,spec,stop=None):
+def collect(reader,spec,stop=None,*,missing_date=False):
     """One read snapshot, all matched IDs; never reads proof original/OCR BLOBs."""
     companies=reader.company_choices()
-    ids=identifiers(reader,spec.inquiry(companies));check_stop(stop)
+    if missing_date:
+        from shipping_query import undated_identifiers
+        ids=undated_identifiers(reader,spec.inquiry(companies))
+    else:ids=identifiers(reader,spec.inquiry(companies))
+    check_stop(stop)
     records=[]
     for offset in range(0,len(ids),200):
         check_stop(stop);records.extend(reader.list(identifiers=ids[offset:offset+200]))

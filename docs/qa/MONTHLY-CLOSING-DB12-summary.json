@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-22",
+  "versions": {
+    "workdori": "0.2.43",
+    "shipping": "3.61",
+    "uni_data": "0.7.1"
+  },
+  "schemas": {
+    "shipping": 12,
+    "journal": 1,
+    "calendar": 2,
+    "integrated_backup": 1
+  },
+  "synthetic_only": true,
+  "real_business_data_or_settings_used": false,
+  "network_used": false,
+  "scope": "Internal read-only monthly sales / saved confirmed freight / AJ inquiry and preview; no company form, real printing, export or settlement completion.",
+  "source_suites": [
+    {
+      "name": "closing",
+      "run": ".local/integration-qa/run-171708-182022-50d94e64",
+      "tests": 44,
+      "passed": 44,
+      "skipped": 0,
+      "platform": "windows"
+    },
+    {
+      "name": "common-backup",
+      "run": ".local/integration-qa/run-164304-357137-4354faac",
+      "tests": 98,
+      "passed": 98,
+      "skipped": 0,
+      "platform": "offscreen"
+    },
+    {
+      "name": "reference",
+      "run": ".local/integration-qa/run-164707-534092-aed201b2",
+      "tests": 194,
+      "passed": 194,
+      "skipped": 0,
+      "platform": "offscreen"
+    },
+    {
+      "name": "runtime",
+      "run": ".local/integration-qa/run-164751-072500-9564ede0",
+      "tests": 147,
+      "passed": 146,
+      "skipped": 1,
+      "platform": "offscreen"
+    },
+    {
+      "name": "library-related.xml",
+      "path": ".local/monthly-closing-db12/library-related.xml",
+      "tests": 53,
+      "passed": 53,
+      "skipped": 0
+    },
+    {
+      "name": "query-library-final.xml",
+      "path": ".local/monthly-closing-db12/query-library-final.xml",
+      "tests": 2,
+      "passed": 2,
+      "skipped": 0
+    }
+  ],
+  "unique_source_totals": {
+    "passed": 537,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0
+  },
+  "repeated_closing_offscreen": {
+    "run": ".local/integration-qa/run-171513-280425-498e9843",
+    "passed": 44,
+    "in_unique_total": false
+  },
+  "final_exe": {
+    "path": "releases/Workdori-0.2.43-monthly-closing-final3/업무돌이-0.2.43.exe",
+    "sha256": "2e17f83370d9deb2ac167443b40351a4daab904d4d954b153b7a1b2be11c2135",
+    "source_manifest_files": 659,
+    "current_manifest_match": true,
+    "flows": [
+      {
+        "qt_scale": 1,
+        "run": ".local/integration-qa/exe-flows-172119",
+        "phases": 10,
+        "checks": 290,
+        "passed": true,
+        "groups": [
+          {
+            "name": "monthly-closing",
+            "phase": "create",
+            "checks": 33,
+            "passed": true
+          },
+          {
+            "name": "monthly-closing",
+            "phase": "reopen",
+            "checks": 35,
+            "passed": true
+          },
+          {
+            "name": "closing",
+            "phase": "create",
+            "checks": 32,
+            "passed": true
+          },
+          {
+            "name": "closing",
+            "phase": "reopen",
+            "checks": 35,
+            "passed": true
+          },
+          {
+            "name": "module",
+            "phase": "run",
+            "checks": 49,
+            "passed": true
+          },
+          {
+            "name": "sales",
+            "phase": "create",
+            "checks": 44,
+            "passed": true
+          },
+          {
+            "name": "sales",
+            "phase": "reopen",
+            "checks": 12,
+            "passed": true
+          },
+          {
+            "name": "backup",
+            "phase": "create",
+            "checks": 33,
+            "passed": true
+          },
+          {
+            "name": "backup",
+            "phase": "reopen",
+            "checks": 12,
+            "passed": true
+          },
+          {
+            "name": "backup",
+            "phase": "returned",
+            "checks": 5,
+            "passed": true
+          }
+        ],
+        "native_exception_codes": [],
+        "context": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      },
+      {
+        "qt_scale": 2,
+        "run": ".local/integration-qa/exe-flows-172630",
+        "phases": 2,
+        "checks": 68,
+        "passed": true,
+        "groups": [
+          {
+            "name": "monthly-closing",
+            "phase": "create",
+            "checks": 33,
+            "passed": true
+          },
+          {
+            "name": "monthly-closing",
+            "phase": "reopen",
+            "checks": 35,
+            "passed": true
+          }
+        ],
+        "native_exception_codes": [],
+        "context": {
+          "app_container": 0,
+          "elevated": 0,
+          "integrity_rid": 8192
+        }
+      }
+    ]
+  },
+  "backup_verification": [
+    "all three synthetic module DBs and original files / manual JL text / sale amounts and histories retained",
+    "injected partial restore failure rolled all four files back",
+    "actual full restore and separate process reopen matched complete DB logical dumps and original hashes",
+    "existing backup UI restore and return to before-restore state verified in separate processes",
+    "daily/full old DB10/11 archive retention rules covered by six new common-backup cases"
+  ],
+  "preservation": {
+    "previous_release_and_guide": true,
+    "two_existing_ocr_models": true,
+    "db_schema_and_business_rules": true
+  },
+  "initial_failures": [
+    {
+      "kind": "fixture/checker",
+      "detail": "invalid test phone/receipt status; metadata length misclassification; unsynchronized quantity edit fixture; old expected schema8 and version3.60; new context manager test misuse; corrected tests/fixtures without weakening product validation"
+    },
+    {
+      "kind": "restricted execution / native",
+      "runs": [
+        "run-163512-682577-2b986230",
+        "run-163900-768285-6376c1e4",
+        "run-164135-178420-64a7044a"
+      ],
+      "baseline_head": "53db1ce",
+      "detail": "original HEAD closing native pytest reproduced RPC0x8001010d and native termination; exact internal actor unresolved; general-user Windows final44 passed"
+    },
+    {
+      "kind": "restricted frozen run",
+      "run": ".local/integration-qa/exe-flows-165641",
+      "detail": "monthly62 and old closing67 passed; module tray/global-hotkey assertions failed; later scopes not run"
+    },
+    {
+      "kind": "stopped test-owned backup reopen",
+      "run": ".local/integration-qa/exe-flows-165818",
+      "detail": "sales56 and backup create33 passed; test-owned backup reopen manually stopped and later phases not run. Not a successful run or natural timeout."
+    },
+    {
+      "kind": "not run",
+      "run": ".local/integration-qa/run-170539-459570-b60095cb",
+      "detail": "concurrent native QA mutex blocked request; not counted as test execution"
+    }
+  ],
+  "intermediate_candidates": [
+    {
+      "folder": "Workdori-0.2.43-monthly-closing",
+      "superseded": true,
+      "final_delivery": false
+    },
+    {
+      "folder": "Workdori-0.2.43-monthly-closing-final2",
+      "superseded": true,
+      "final_delivery": false
+    }
+  ],
+  "skipped_test": {
+    "name": "test_menu_capture_cancel_and_native_pixels_keep_shipping_data",
+    "reason": "offscreen cannot exercise Windows desktop; separate frozen module49 native capture checks passed, but this pytest remains skipped"
+  },
+  "known_limits": [
+    "RPC internal COM cause/actor not established; no claim of resolution from absent final available-log diagnostics",
+    "Qt200 and narrow windows require vertical/horizontal scrolling; not all table columns or rows simultaneously visible",
+    "Qt client-widget captures, not full Windows desktop captures",
+    "no other PC or Python-uninstalled clean PC verification; frozen child PATH excluded Python on development PC",
+    "physical Windows DPI, mixed displays, real business DB migration/use, long-running production and large-volume performance unverified",
+    "related suites only; not entire core/library test census",
+    "company print form / real printing / export / settlement confirmation remain deferred"
+  ],
+  "sample_performance": {
+    "sales_item_rows": 212,
+    "seconds": 0.125,
+    "claim": "one synthetic Windows sample; no long-term or production performance guarantee"
+  },
+  "source_changes": [
+    "monthly_closing_data.py",
+    "monthly_closing_preview.py",
+    "monthly_closing_ui.py",
+    "monthly_closing_probe.py",
+    "monthly_closing_probe_data.py",
+    "shipping_ui.py tools entry",
+    "closing_data.py optional read adapters",
+    "uni_data.shipping_query undated helper",
+    "uni_data.proof_review metadata-only file access",
+    "version resources and relevant tests / QA routing"
+  ],
+  "artifacts": "output/monthly-closing-0.2.43",
+  "git_commit_push_or_zip_performed": false
+}

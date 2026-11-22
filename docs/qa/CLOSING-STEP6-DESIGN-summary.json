@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-22",
+  "baseline_commit": "53db1cec3cc06f5f66346a6c8bb82a3f43c68a26",
+  "versions": {
+    "workdori": "0.2.42",
+    "shipping": "3.60",
+    "shipping_db": 12,
+    "journal_db": 1,
+    "calendar_db": 2
+  },
+  "scope": "Synthetic isolated UI and read-only report design only; no product implementation",
+  "tests": {
+    "offscreen-final3": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "windows-final3": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unique_cases": 15,
+  "native_diagnostic": {
+    "rpc_observed": true,
+    "capture_rpc_observed": false,
+    "cause": "Unresolved; Windows process completed all 15 cases; not treated as resolved"
+  },
+  "initial_failure": {
+    "passed": 13,
+    "failed": 1,
+    "reason": "Windows first native show adjusted client to 1920x1061",
+    "change": "Test/capture reference resize after first show; expected 1920x1080 and bounds assertions preserved"
+  },
+  "protected_product_release_model_files": 796,
+  "protected_hashes_unchanged": true,
+  "product_code_modified": false,
+  "real_database_accessed": false,
+  "real_originals_accessed": false,
+  "personal_settings_accessed": false,
+  "schema_changed": false,
+  "new_exe_built": false,
+  "network_used": false,
+  "printed": false,
+  "fixtures": "invented in model.py; memory only",
+  "page_size": 100,
+  "whole_result_case": 121,
+  "pdf": {
+    "path": "output/pdf/업무돌이_6단계_월간마감_운송비_AJ_UI_설계_2026-11-22.pdf",
+    "pages": 8,
+    "rendered_pages": 8
+  },
+  "raw_evidence": ".local/closing-step6-design",
+  "limitations": [
+    "No product/DB/persistence/restore/printer integration tested",
+    "Other PC, clean PC, Qt200, physical/mixed DPI and long-running/large data performance not tested",
+    "Company form and proposed report date/subtotal rules need approval",
+    "RPC internal cause unresolved"
+  ]
+}

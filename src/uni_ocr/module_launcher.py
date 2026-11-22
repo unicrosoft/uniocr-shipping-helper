@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.42'
+MODULE_VERSION = '0.2.43'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -175,6 +175,7 @@ def main(default_mode='menu', argv=None):
     parser.add_argument('--verify-calculation',type=Path)
     parser.add_argument('--verify-pallets',type=Path)
     parser.add_argument('--verify-sales',type=Path)
+    parser.add_argument('--verify-monthly-closing',type=Path)
     parser.add_argument('--verify-three-column',type=Path)
     parser.add_argument('--verify-day-scope',type=Path)
     parser.add_argument('--scope-phase',choices=('create','reopen'),default='create')
@@ -195,6 +196,10 @@ def main(default_mode='menu', argv=None):
         if args.module!='menu':raise ValueError('Sales QA requires integrated menu mode')
         from sales_probe import run as verify_sales
         return verify_sales(application,args.verify_sales,args.review_phase)
+    if args.verify_monthly_closing is not None:
+        if args.module!='menu':raise ValueError('Monthly closing QA requires integrated menu mode')
+        from monthly_closing_probe import run as verify_monthly
+        return verify_monthly(application,args.verify_monthly_closing,args.review_phase)
     if args.verify_pallets is not None:
         if args.module!='menu':raise ValueError('Pallet QA requires integrated menu mode')
         from pallet_probe import run as verify_pallets
