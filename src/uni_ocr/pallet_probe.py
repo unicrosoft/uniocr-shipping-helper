@@ -138,7 +138,7 @@ def run(app,output,phase='create'):
                     c.host.menu.select('journal');check(c.journal_store.todos()[-1]['done'],'journal completion preserved')
                     c.host.menu.select('calendar');check(c.calendar_store.occurrences('2026-01-01','2026-01-31')[-1].done,'calendar recurring completion and color preserved')
                     c.host.menu.select('pallets');page.tabs.setCurrentIndex(0);capture(c.host,'reopened-aj')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB12 exact format')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==13,'DB13 exact format')
                 check(s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and not s.connection.execute('PRAGMA foreign_key_check').fetchone(),'database integrity and real foreign keys')
             except Exception as exc:
                 errors.append(type(exc).__name__+': '+str(exc));c.host.grab().save(str(root/'failure.png'))

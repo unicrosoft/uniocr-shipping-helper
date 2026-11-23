@@ -38,7 +38,7 @@ class Database:
                 raise MigrationRequired(version)
         elif not create:
             raise ShippingError('출고 데이터 파일이 없습니다. 새 데이터 생성은 별도로 요청해 주세요.')
-        self._store = ShippingStore(self.path)
+        self._store = ShippingStore(self.path, upgrade=upgrade)
 
     @property
     def migration_backup(self):
@@ -72,6 +72,10 @@ class Database:
     @property
     def catalog(self):
         return self._backend().catalog
+
+    @property
+    def movements(self):
+        return self._backend().movements
 
     @property
     def sales(self):

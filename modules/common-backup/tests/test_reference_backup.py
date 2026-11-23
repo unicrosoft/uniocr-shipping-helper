@@ -60,7 +60,7 @@ def test_db7_archive_keeps_current_masters_without_linking(paths,tmp_path,legacy
     service=DailyBackups(paths['shipping'],tmp_path/'backups') if legacy else WorkspaceBackups(paths,tmp_path/'backups')
     point=(service.manual(paths['settings'].read_bytes()) if legacy else service.create(paths['settings'].read_bytes(),purpose='manual'))['path']
     archive_hash=digest(point)
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         customer=add_master(s)
         s.save(Shipment(customer='현시점 추가 출고',shipping_company='jiwoo'))
     before=inspect(paths['shipping'])
@@ -68,7 +68,7 @@ def test_db7_archive_keeps_current_masters_without_linking(paths,tmp_path,legacy
     after=inspect(paths['shipping'])
     assert after['customers']==before['customers'] and after['history']==before['history']
     assert '현시점 추가 출고' not in after['records'] and digest(point)==archive_hash
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         assert all(s.get(row['id']).reference['customer_id'] is None for row in s.list())
     restore(paths,recovery);assert inspect(paths['shipping'])==before
 
@@ -76,7 +76,7 @@ def test_db7_archive_keeps_current_masters_without_linking(paths,tmp_path,legacy
 def test_db7_prepared_restore_failure_rolls_back_current_full_bytes(paths,tmp_path):
     make7(paths);service=WorkspaceBackups(paths,tmp_path/'backups')
     point=service.create(paths['settings'].read_bytes(),purpose='manual')['path']
-    with closing(ShippingStore(paths['shipping'])) as s:add_master(s)
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:add_master(s)
     before={k:digest(p) for k,p in paths.items()}
     def fail(step):
         if step=='shipping':raise RuntimeError('synthetic partial replacement')

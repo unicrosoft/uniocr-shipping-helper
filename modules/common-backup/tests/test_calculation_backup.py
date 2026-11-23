@@ -74,22 +74,22 @@ def test_partial_restore_rolls_back_calculations_and_every_other_module(paths,tm
 @pytest.mark.parametrize('legacy',[False,True])
 def test_old_db9_archive_restores_its_catalog_without_today_calculation(paths,tmp_path,legacy):
     from qa_company import remove_calculation_profile_for_legacy
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         r,_,_=seed(s);remove_calculation_profile_for_legacy(s.connection);s.connection.execute('PRAGMA user_version=9');s.connection.commit()
         archived_price=s.catalog.list('prices')
     service=DailyBackups(paths['shipping'],tmp_path/'backup') if legacy else WorkspaceBackups(paths,tmp_path/'backup')
     point=(service.manual(paths['settings'].read_bytes()) if legacy else service.create(paths['settings'].read_bytes(),purpose='manual'))['path']
     checksum=digest(point)
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         r=s.get(r.id);new=calc.new_line(r.items[0]);new['pending']=dict(unit_price='999',manual_amount='',note='현재 자료',manual_confirm=True)
         r.calculation=dict(version=1,lines=[new],plan=None);s.save(r)
     undo=restore(paths,point,legacy=legacy)
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         assert s.get(r.id).calculation is None and s.catalog.list('prices')==archived_price
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==12
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==13
     assert digest(point)==checksum
     restore(paths,undo)
-    with closing(ShippingStore(paths['shipping'])) as s:assert s.get(r.id).calculation['lines'][0]['pending']['note']=='현재 자료'
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:assert s.get(r.id).calculation['lines'][0]['pending']['note']=='현재 자료'
 
 
 def test_full_preupgrade_point_precedes_db9_to10_and_keeps_all_roles(paths,tmp_path):
@@ -109,5 +109,5 @@ def test_full_preupgrade_point_precedes_db9_to10_and_keeps_all_roles(paths,tmp_p
         assert '\n'.join(c.iterdump())==before['shipping']
     assert metadata['files']['journal'] and metadata['files']['calendar'] and metadata['files']['settings']
     with closing(open_repository(choice)) as s:
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==12 and s.migration_backup.exists()
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==13 and s.migration_backup.exists()
     assert all(dumps(paths)[k]==before[k] for k in ('journal','calendar','settings'))

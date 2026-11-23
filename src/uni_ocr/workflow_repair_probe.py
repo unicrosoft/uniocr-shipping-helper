@@ -272,7 +272,7 @@ def run(app,output,mode):
                 check(asdict(store.get(untouched.id))==untouched_before,'unrelated synthetic record unchanged')
                 check(store.request_evidence(record.id)['packet'].sources[0].data==request_bytes,'request original survives entire lifecycle')
                 report['db_format']=store.connection.execute('PRAGMA user_version').fetchone()[0]
-                check(report['db_format']==12,'DB format is 12')
+                check(report['db_format']==13,'DB format is 13')
                 keep['final']=asdict(current)
                 if mode=='menu':
                     host.theme_choice.setCurrentIndex(1);settle()

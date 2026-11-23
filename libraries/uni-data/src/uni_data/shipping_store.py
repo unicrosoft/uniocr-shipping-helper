@@ -18,7 +18,7 @@ LEGACY_DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '�
                         '차량 및 기사 확인', '상차시간 조율', '특이사항 전달 및 확인', '영수증 처리', '전표 마감')
 DEFAULT_TASKS = ('출고요청서 공유', '물품 및 수량 확인', '배차 접수', '영수증 처리', '전표 마감')
 APPLICATION_ID = 0x554F4333
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 
 class ShippingError(Exception):
@@ -205,6 +205,8 @@ def _check_database(connection):
     validate_pallets(connection,required=version>=11)
     from .sales.schema import validate_schema as validate_sales
     validate_sales(connection,required=version>=12)
+    from .kpp_movement.schema import validate_schema as validate_movements
+    validate_movements(connection,required=version>=13)
 
 
 def _upgrade_item_columns(connection):
@@ -273,7 +275,7 @@ def _upgrade_review_tables(connection):
 
 
 class ShippingStore:
-    def __init__(self, path=None):
+    def __init__(self, path=None, *, upgrade=False):
         self.path = Path(path) if path is not None else default_database_path()
         self.connection = None
         self.migration_backup=None
@@ -285,7 +287,10 @@ class ShippingStore:
                 self._create_schema()
             _check_database(self.connection)
             if self.connection.execute('PRAGMA user_version').fetchone()[0]<SCHEMA_VERSION:
-                prefix='before-sales-v12-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==11 else 'before-pallets-v11-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==10 else 'before-calculation-v10-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==9 else 'before-catalog-v9-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==8 else 'before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
+                if not upgrade:
+                    from .api import MigrationRequired
+                    raise MigrationRequired(self.connection.execute('PRAGMA user_version').fetchone()[0])
+                prefix='before-movement-v13-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==12 else 'before-sales-v12-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==11 else 'before-pallets-v11-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==10 else 'before-calculation-v10-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==9 else 'before-catalog-v9-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==8 else 'before-reference-v8-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==7 else 'before-review-v7-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==6 else 'before-delivery-v6-' if self.connection.execute('PRAGMA user_version').fetchone()[0]==5 else 'before-proofs-v5-'
                 recovery=self.path.with_name(prefix+datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:8]+'.sqlite3')
                 self.backup(recovery)
                 with self._transaction():
@@ -312,6 +317,8 @@ class ShippingStore:
                     upgrade(self.connection)
                     from .sales.schema import upgrade as upgrade_sales
                     upgrade_sales(self.connection)
+                    from .kpp_movement.schema import upgrade as upgrade_movements
+                    upgrade_movements(self.connection)
                     _check_database(self.connection)
                 self.migration_backup=recovery
         except (OSError, sqlite3.Error, ShippingError) as exc:
@@ -361,6 +368,13 @@ class ShippingStore:
             create_pallets(self.connection)
             from .sales.schema import create_schema as create_sales
             create_sales(self.connection)
+            from .kpp_movement.schema import create_schema as create_movements
+            create_movements(self.connection)
+
+    @property
+    def movements(self):
+        from .kpp_movement import MovementStore
+        return MovementStore(self)
 
     @property
     def sales(self):
@@ -693,6 +707,8 @@ class ShippingStore:
                 validate_data(c)
                 from .sales.schema import validate_data as validate_sales
                 validate_sales(c)
+                from .kpp_movement.schema import validate_data as validate_movements
+                validate_movements(c)
             return _backup(self.connection, target, validate=checked)
         except (OSError, sqlite3.Error) as exc:
             raise ShippingError('백업하지 못했습니다. 기존 데이터는 유지됩니다. 새 파일명·권한·여유 공간을 확인해 주세요.') from exc

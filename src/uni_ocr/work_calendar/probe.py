@@ -213,7 +213,7 @@ def run(app,output,phase):
                 report['month_layout']=dict(samples=layout_samples,**layout_summary(layout_samples))
                 report['passed_scope']='Existing functional checks; month-layout completeness is reported separately.'
                 check(digest(c.store)==before_shipping and digest(c.journal_store)==before_journal,'calendar never changes shipping or journal data')
-                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'shipping format 12')
+                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==13,'shipping format 13')
                 check(c.journal_store.connection.execute('PRAGMA user_version').fetchone()[0]==1,'journal format 1')
                 check(s.connection.execute('PRAGMA user_version').fetchone()[0]==2,'separate calendar format 2')
                 saved.update(calendar=digest(s),shipping=before_shipping,journal=before_journal)

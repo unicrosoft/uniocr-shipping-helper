@@ -60,5 +60,7 @@ def remove_pallet_extension(connection):
 
 
 def remove_sales_extension(connection):
+    from uni_data.kpp_movement.schema import TABLE_ORDER as MOVEMENTS
+    for table in reversed(MOVEMENTS):connection.execute('DROP TABLE IF EXISTS '+table)
     from uni_data.sales.schema import TABLE_ORDER
     for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)

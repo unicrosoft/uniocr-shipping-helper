@@ -11,7 +11,7 @@ from dataclasses import asdict
 from PySide6.QtCore import QTimer, Qt, QBuffer, QIODevice
 from PySide6.QtGui import QImage, QColor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QMessageBox, QFileDialog, QLineEdit
+from PySide6.QtWidgets import QApplication, QMessageBox, QFileDialog, QLineEdit, QPushButton
 
 
 def run(app, output, phase):
@@ -202,10 +202,15 @@ def run(app, output, phase):
                     check(database_hashes()==expected['changed'],'fresh process returned to exact pre-restore DBs')
                     backend=settings.backend();backend.sync();check(backend.value('synthetic/restore')=='changed','pre-restore settings returned');del backend
                     m.request_exit();return
-                def confirm():
+                def confirm_checked():
                     box=QApplication.activeModalWidget()
                     from uni_ui.design import Prompt
                     if isinstance(box,Prompt):
+                        app.processEvents()
+                        area=box.screen().availableGeometry()
+                        check(area.contains(box.frameGeometry()),'restore approval fits actual available screen')
+                        for control in (*box.buttons.values(),box.findChild(QPushButton,'closeDialog')):
+                            check(control is not None and area.contains(control.mapToGlobal(control.rect().center())),'approval action physically on screen')
                         capture(box,'restore-confirmation-'+phase)
                         check(box.buttons['cancel'].text()=='취소' and box.buttons['cancel'].isDefault(),'restore confirmation defaults to cancel')
                         check(list(box.buttons)==['confirm','cancel'] and box.buttons['confirm'].text()=='복원 준비','same explicit restore actions')
@@ -214,6 +219,13 @@ def run(app, output, phase):
                     capture(box,'restore-confirmation-'+phase)
                     check(box.defaultButton().text()=='취소','restore confirmation defaults to cancel')
                     next(b for b in box.buttons() if box.buttonRole(b)==QMessageBox.ButtonRole.AcceptRole).click()
+                def confirm():
+                    try:confirm_checked()
+                    except Exception as exc:
+                        report['errors'].append(type(exc).__name__+': '+str(exc))
+                        box=QApplication.activeModalWidget()
+                        if box is not None:box.reject()
+                        app.quit()
                 if phase=='create':(root/'expected.json').write_text(json.dumps(expected,indent=2),encoding='utf-8')
                 QTimer.singleShot(80,confirm);d.restore.click()
                 check(c.pending_restore is not None and m.ocr.exit_requested,'explicit restore goes through real shutdown')

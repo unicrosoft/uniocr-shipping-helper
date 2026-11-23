@@ -1,3 +1,18 @@
+## 앱 동봉 개발 소스 — DB13 KPP 출납 (별도 wheel 미배포)
+
+업무돌이0.2.46/출고도우미3.64에 동봉하는 소스는 DB13을 지원한다. 아래0.7.1 이하 항목은 기존 배포 이력이며 이번에 같은 버전의 wheel을 덮어쓰거나 새 wheel을 배포하지 않았다.
+
+`Database.movements`는 Qt/기본 경로/OCR 엔진/네트워크 없이 호출하는 독립 출납 접근 계층이다.
+
+- `save(value, identifier=None, revision=0, why='', operation_id=None, cancel=False)`: 등록, 사유 정정, 취소. 당시 전체 스냅샷/불변 이력, 중복 저장 키와 낙관적 충돌 검사. 계정·기초·잔량 API를 호출하거나 숨은 기록을 만들지 않는다.
+- `get(id)`, `history(id)`, `list(start='', end='', kind='', query='')`, `health(record)`: 취소 기록을 포함한 조회와 연결 확인. 필수 입력/사용 중지 회수의 과거 출고 근거는 저장 경계에서도 검증한다.
+- `value`: `day`, `kind`(`out`/`return`), 명시적 `company_id/customer_id/place_id`, `pallet_kind/size/quantity/memo`. GUI가 참조/저장 키를 관리하며 일반 사용자에게 내부 ID를 입력시키지 않는다.
+- `Database(path,upgrade=True)`뿐 아니라 내부 `ShippingStore(path,upgrade=True)`도 전환 승인이 필요하다. 이전 DB를 기본 생성자로 열기만 해서는 변환하지 않는다. 앱은 전체 보관, 라이브러리는 SQLite 보관을 각각 소유한다.
+- 옛 DB12 이하 복원에서 현재 새 출납/이력을 보존하고, DB13 백업은 해당 시점으로 복원한다. 기존 출고·판매·파레트 영역의 의미와 백업 정책은 유지한다.
+
+단독 검사: `python -m pytest -c libraries/uni-data/pyproject.toml libraries/uni-data/tests/test_kpp_movement.py -q`.
+[구현·이전 백업·검증·배포 기록](../../docs/KPP-MOVEMENT-IMPLEMENTATION-0.2.46.md).
+
 ## 0.7.1 — 읽기 전용 조회 보완 (DB12 유지)
 
 `shipping_query.undated_identifiers(store, spec)`는 선택 날짜 기준이 미확정인 출고 ID를 기존 회사·수단·상태·휴지통/날짜 보류 규칙으로 반환합니다. 기간 포함 여부를 추정하지 않으며 기존 조회 결과·호출자 트랜잭션을 바꾸지 않습니다.

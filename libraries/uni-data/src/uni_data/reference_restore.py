@@ -29,7 +29,7 @@ def _prepare_previous_profiles(prepared, current):
             # The archive's catalog is authoritative. Only create the absent
             # calculation contract in this staging file; never carry current
             # shipment snapshots into an older timeline.
-            with closing(ShippingStore(prepared)):
+            with closing(ShippingStore(prepared, upgrade=True)):
                 pass
             return True
     with closing(connect(current, readonly=True)) as source:
@@ -46,7 +46,7 @@ def _prepare_previous_profiles(prepared, current):
             return False
         # Keep one read snapshot, copying one row at a time. In particular do not
         # load all retained XLSX originals into RAM before preparing the restore.
-        with closing(ShippingStore(prepared)) as target:
+        with closing(ShippingStore(prepared, upgrade=True)) as target:
             with target._transaction():
                 for name in names:
                     for source_row in source.execute('SELECT * FROM ' + name):
@@ -74,7 +74,7 @@ def _prepare_previous_sales(prepared,current):
         source.execute('BEGIN');_check_database(source)
         present=source.execute('PRAGMA user_version').fetchone()[0]>=11
         if present:validate_data(source)
-        with closing(ShippingStore(prepared)) as target:
+        with closing(ShippingStore(prepared, upgrade=True)) as target:
             with target._transaction():
                 if present:
                     for name in TABLE_ORDER:
@@ -89,7 +89,7 @@ def _prepare_previous_sales(prepared,current):
 RESTORE_NOTE+=' DB10 이하 백업에는 AJ·KPP가 없어 현재 기록·원본·정정 이력을 보존합니다. 복원된 출고·기준정보와 다른 연결은 재확인이 필요하며 자동으로 합치지 않습니다.'
 
 
-def prepare_legacy_reference_restore(prepared,current):
+def _prepare_previous_movements(prepared,current):
     with closing(connect(prepared,readonly=True)) as incoming:
         _check_database(incoming)
         version=incoming.execute('PRAGMA user_version').fetchone()[0]
@@ -102,7 +102,7 @@ def prepare_legacy_reference_restore(prepared,current):
         source.execute('BEGIN');_check_database(source)
         present=source.execute('PRAGMA user_version').fetchone()[0]>=12
         if present:validate_data(source)
-        with closing(ShippingStore(prepared)) as target:
+        with closing(ShippingStore(prepared, upgrade=True)) as target:
             with target._transaction():
                 if present:
                     for name in TABLE_ORDER:
@@ -115,3 +115,31 @@ def prepare_legacy_reference_restore(prepared,current):
 
 
 RESTORE_NOTE+=' DB11 이하 백업에는 판매 기록이 없어 현재 판매·정정/취소/재확정 이력을 보존합니다. 연결이 달라지면 확인 필요로 표시하며 당시 금액을 자동 재계산하거나 다른 출고에 합치지 않습니다.'
+
+
+RESTORE_NOTE+=' DB12 이하 백업에는 새 KPP 출납이 없어 현재 출납과 모든 정정·취소 이력을 보존합니다. 이는 백업 당시 전체 값으로 되돌리는 것과 다르며 연결이 달라지면 재확인이 필요합니다.'
+
+
+def prepare_legacy_reference_restore(prepared,current):
+    with closing(connect(prepared,readonly=True)) as incoming:
+        _check_database(incoming)
+        version=incoming.execute('PRAGMA user_version').fetchone()[0]
+    changed=_prepare_previous_movements(prepared,current)
+    from .kpp_movement.schema import TABLE_ORDER,validate_data
+    if version>=13:
+        with closing(connect(prepared,readonly=True)) as incoming:validate_data(incoming)
+        return changed
+    with closing(connect(current,readonly=True)) as source:
+        source.execute('BEGIN');_check_database(source)
+        present=source.execute('PRAGMA user_version').fetchone()[0]>=13
+        if present:validate_data(source)
+        with closing(ShippingStore(prepared,upgrade=True)) as target:
+            with target._transaction():
+                if present:
+                    for name in TABLE_ORDER:
+                        if name=='kpp_movement_meta':continue
+                        for r in source.execute('SELECT * FROM '+name):
+                            cols=tuple(r.keys())
+                            target.connection.execute('INSERT INTO '+name+'('+','.join(cols)+')VALUES('+','.join('?'for _ in cols)+')',tuple(r))
+                validate_data(target.connection);_check_database(target.connection)
+    return True

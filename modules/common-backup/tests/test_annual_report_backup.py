@@ -25,11 +25,11 @@ def test_annual_full_restore_and_undo(paths,tmp_path,legacy):
 @pytest.mark.parametrize('legacy',[False,True])
 def test_annual_old_archive_preserves_current_and_rechecks(paths,tmp_path,version,legacy):
     from qa_company import remove_sales_profile_for_legacy,remove_pallet_profile_for_legacy
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         (remove_sales_profile_for_legacy if version==11 else remove_pallet_profile_for_legacy)(s.connection)
         s.connection.execute('PRAGMA user_version='+str(version));s.connection.commit()
     archive=point(paths,tmp_path/'old',legacy)
-    with closing(ShippingStore(paths['shipping'])) as s:a,doc,r,proof,raw=seed(s);saved=sale(s,r)
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:a,doc,r,proof,raw=seed(s);saved=sale(s,r)
     restore(paths,archive,legacy=legacy);report=read(paths['shipping'],Spec(2026))
     assert any(r['id']==saved['id'] and r['warning'] for r in report['rows'])
     assert any(g['amount']=='900000' for g in report['groups'])

@@ -214,7 +214,7 @@ def test_real_directory_lock_restore_rollback_and_fresh_restart(paths,tmp_path,m
     assert not result['pending'] and result['recovered'] is persistent
     assert {k:r['content'] for k,r in result['databases'].items()}==before_contents
     assert before==hashes(paths)
-    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=12,journal=1,calendar=2)
+    assert {k:r['version'] for k,r in result['databases'].items()}==dict(shipping=13,journal=1,calendar=2)
     assert all(r['integrity']=='ok' for r in result['databases'].values())
     # A later explicit restore must work; neither recovery nor restart retries the requested restore.
     restore(paths,archive)
@@ -294,7 +294,7 @@ def test_secondary_target_denial_keeps_undo_blocks_open_and_recovers(paths,tmp_p
     result=reopen(tmp_path,paths)
     assert result['recovered']and not result['pending']and hashes(paths)==before
     assert {k:r['content']for k,r in result['databases'].items()}==before_contents
-    assert {k:r['version']for k,r in result['databases'].items()}==dict(shipping=12,journal=1,calendar=2)
+    assert {k:r['version']for k,r in result['databases'].items()}==dict(shipping=13,journal=1,calendar=2)
     restore(paths,archive);result=reopen(tmp_path,paths)
     assert not result['pending']and not result['recovered']and {k:r['content']for k,r in result['databases'].items()}==baseline
     assert hashlib.sha256(Path(archive).read_bytes()).hexdigest()==archive_hash

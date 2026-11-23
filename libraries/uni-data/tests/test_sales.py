@@ -30,6 +30,8 @@ def confirmed(s,r):
 def old11(path):
     with closing(ShippingStore(path))as s:
         r,c=seed(s)
+        from uni_data.kpp_movement.schema import TABLE_ORDER as MOVEMENTS
+        for t in reversed(MOVEMENTS):s.connection.execute('DROP TABLE '+t)
         for t in reversed(TABLE_ORDER):s.connection.execute('DROP TABLE '+t)
         s.connection.execute('PRAGMA user_version=11');s.connection.commit()
         return r,c
@@ -161,7 +163,7 @@ def test_db11_upgrade_backup_and_no_automatic_sales(tmp_path):
     with pytest.raises(MigrationRequired):Database(path)
     assert hashlib.sha256(path.read_bytes()).hexdigest()==oldhash
     with Database(path,upgrade=True)as db:
-        assert db.metadata().version==12 and db.sales.summary()['rows']==0
+        assert db.metadata().version==13 and db.sales.summary()['rows']==0
         assert db.get(r.id)==r and db.migration_backup.is_file()
         with sqlite3.connect(db.migration_backup)as old:assert old.execute('PRAGMA user_version').fetchone()[0]==11
 

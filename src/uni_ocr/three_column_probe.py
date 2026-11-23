@@ -132,7 +132,7 @@ def run(app,output,mode,*,scope_checks=False):
                 composition.reveal_ocr();composition.reveal_shipping();settle()
                 check(composition.shipping is original and w.current.id==records[0].id,'module navigation retains selected shipment')
                 check([asdict(store.get(r.id)) for r in records]==baseline,'UI does not mutate source/checklist/completion timestamps')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB format is 12')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==13,'DB format is 13')
                 saved['records']=baseline
                 if scope_checks:
                     from day_scope_probe import exercise

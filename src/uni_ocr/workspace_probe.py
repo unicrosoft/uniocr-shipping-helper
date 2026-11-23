@@ -280,7 +280,7 @@ def run(app, output):
                 check(set(host.menu._pages)=={'home','shipping','ocr','journal','calendar','reference','pallets','sales'} and all(host.menu._pages[k]is v for k,v in retained_pages.items()),'all eight module pages keep their original single instances')
                 journal.entries.body.setPlainText(journal.entries.original);journal.todo.new_text.clear()
                 check([asdict(store.get(r.id)) for r in records]==baseline,'navigation and theme do not modify shipment or checklist')
-                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'database remains format 12')
+                check(store.connection.execute('PRAGMA user_version').fetchone()[0]==13,'database remains format 13')
                 check((settings.read_bytes() if settings.exists() else None)==preferences,'settings draft and theme leave persistent settings intact')
                 keep['records']=baseline
             except Exception as exc: report['errors'].append(type(exc).__name__+': '+str(exc))

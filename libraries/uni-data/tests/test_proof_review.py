@@ -220,7 +220,7 @@ def test_finished_comparison_rechecks_on_edit_and_receipt_ignores_pallet_edits(c
 
 
 def test_schema6_copy_backup_migration_preserves_all_old_tables(tmp_path):
-    path=tmp_path/'synthetic-v6.db';store=ShippingStore(path)
+    path=tmp_path/'synthetic-v6.db';store=ShippingStore(path,upgrade=True)
     record=store.save(Shipment(customer='합성 이전 자료',shipping_company='jiwoo'))
     identifier=files.add(store,record,'statement',[file()])[0]
     with store.connection:
@@ -232,9 +232,9 @@ def test_schema6_copy_backup_migration_preserves_all_old_tables(tmp_path):
     tables=[r[0] for r in store.connection.execute("SELECT name FROM sqlite_master WHERE type='table'")]
     before={t:[tuple(r) for r in store.connection.execute('SELECT rowid,* FROM '+t)] for t in tables}
     store.close()
-    store=ShippingStore(path)
+    store=ShippingStore(path,upgrade=True)
     try:
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==12
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==13
         assert store.migration_backup
         with sqlite3.connect(store.migration_backup) as backup:
             assert backup.execute('PRAGMA user_version').fetchone()[0]==6
@@ -246,7 +246,7 @@ def test_schema6_copy_backup_migration_preserves_all_old_tables(tmp_path):
 
 def test_migration_rolls_back_on_failure_and_keeps_backup(tmp_path,monkeypatch):
     import uni_data.shipping_store as module
-    path=tmp_path/'synthetic-v6.db';store=ShippingStore(path)
+    path=tmp_path/'synthetic-v6.db';store=ShippingStore(path,upgrade=True)
     with store.connection:
         for table in ('proof_review_events','proof_review_heads','proof_ocr_runs','proof_review_meta'):store.connection.execute('DROP TABLE '+table)
         from conftest import remove_reference_extension
@@ -257,7 +257,7 @@ def test_migration_rolls_back_on_failure_and_keeps_backup(tmp_path,monkeypatch):
         c.execute('CREATE TABLE should_rollback(value TEXT)')
         raise ShippingError('합성 저장 실패')
     monkeypatch.setattr(module,'_upgrade_review_tables',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     c=sqlite3.connect(path)
     try:
         assert c.execute('PRAGMA user_version').fetchone()[0]==6

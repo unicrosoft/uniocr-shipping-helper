@@ -47,6 +47,8 @@ def validate_database(path,*,stop=None):
         validate_data(c,stop=lambda:cancelled(stop))
         from uni_data.sales.schema import validate_data as validate_sales
         validate_sales(c,stop=lambda:cancelled(stop))
+        from uni_data.kpp_movement.schema import validate_data as validate_movements
+        validate_movements(c,stop=lambda:cancelled(stop))
         if c.execute('PRAGMA quick_check').fetchall()[0][0]!='ok' or c.execute('PRAGMA foreign_key_check').fetchone():
             raise BackupError('데이터베이스 무결성 검사를 통과하지 못했습니다.')
         tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}

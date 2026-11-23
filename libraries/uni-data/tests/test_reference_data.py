@@ -36,8 +36,8 @@ def old7(path):
 
 def test_upgrade_keeps_old_values_and_backup(tmp_path):
     path = tmp_path/'synthetic.sqlite3'; record, old = old7(path)
-    with ShippingStore(path) if hasattr(ShippingStore, '__enter__') else closing(ShippingStore(path)) as s:
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0] ==12
+    with closing(ShippingStore(path,upgrade=True)) as s:
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0] ==13
         assert s.migration_backup.is_file()
         with closing(sqlite3.connect(s.migration_backup)) as c:
             assert '\n'.join(c.iterdump()) == old
@@ -54,7 +54,7 @@ def test_backup_failure_leaves_db7(tmp_path, monkeypatch):
     path = tmp_path/'synthetic.sqlite3'; _, old = old7(path)
     def fail(*a, **k): raise ShippingError('합성 백업 실패')
     monkeypatch.setattr(ShippingStore, 'backup', fail)
-    with pytest.raises(ShippingError): ShippingStore(path)
+    with pytest.raises(ShippingError): ShippingStore(path,upgrade=True)
     with closing(sqlite3.connect(path)) as c:
         assert '\n'.join(c.iterdump()) == old
 
@@ -66,7 +66,7 @@ def test_db8_ddl_failure_rolls_back_and_retains_backup(tmp_path, monkeypatch):
         c.execute('CREATE TABLE reference_partial(value TEXT)')
         raise ShippingError('합성 전환 실패')
     monkeypatch.setattr(reference_data,'create_schema',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     assert path.read_bytes()==before
     copies=list(tmp_path.glob('before-reference-v8-*.sqlite3'));assert len(copies)==1
     with closing(sqlite3.connect(copies[0])) as c:assert '\n'.join(c.iterdump())==old

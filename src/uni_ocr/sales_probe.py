@@ -124,7 +124,7 @@ def run(app,output,phase='create'):
                     c.host.menu.select('journal');check(c.journal_store.todos()[-1]['done'],'journal done preserved')
                     c.host.menu.select('calendar');occ=c.calendar_store.occurrences('2026-02-28','2026-02-28')[-1];check(occ.done and occ.event.color_key=='purple','recurrence completion and color preserved')
                     c.host.menu.select('sales');page.all_days.setChecked(True);page.reload();page.list.setCurrentCell(0,0);capture(c.host,'sales-reopened')
-                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB12 exact format')
+                check(s.connection.execute('PRAGMA user_version').fetchone()[0]==13,'DB13 exact format')
                 check(s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok'and not s.connection.execute('PRAGMA foreign_key_check').fetchone(),'integrity and foreign keys')
             except Exception as exc:
                 errors.append(type(exc).__name__+': '+str(exc));c.host.grab().save(str(root/'failure.png'))

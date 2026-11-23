@@ -101,7 +101,7 @@ def run(app,output,phase='create'):
                         capture(d.child_dialog,'unknown');d.child_dialog.reject();app.processEvents()
                         d.resize(640,480);app.processEvents();capture(d,'small')
                         for b in (d.detail,d.unknown,d.preview,d.close_button):check(d.rect().contains(QRect(b.mapTo(d,QPoint()),b.size())),'fixed annual action accessible')
-                        check(s.connection.execute('PRAGMA user_version').fetchone()[0]==12,'DB12 unchanged')
+                        check(s.connection.execute('PRAGMA user_version').fetchone()[0]==13,'DB13 current format')
                         check(logical(s)==before,'view selection scopes and previews never change any DB table')
                     except Exception as exc:
                         errors.append(type(exc).__name__+': '+str(exc))

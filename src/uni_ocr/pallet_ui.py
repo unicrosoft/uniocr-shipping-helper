@@ -276,7 +276,7 @@ def originals_dialog(store,owner,parent=None):
     style_dialog(d);fit_dialog(d,800,600);return d
 
 
-class PalletPage(QWidget):
+class LegacyPalletPage(QWidget):
     def __init__(self,store,parent=None):
         super().__init__(parent);self.store=store;self.editor=None;self.aj_rows=[];self.entry_rows=[];self.accounts=[];self.selected_aj=None;self.selected_entry=None
         outer=QVBoxLayout(self);outer.setContentsMargins(24,24,24,24);outer.setSpacing(16);outer.addWidget(label('AJ 전표 · KPP 관리','title'))
@@ -459,3 +459,29 @@ class PalletPage(QWidget):
     def manage_entry_files(self):
         if self.selected_entry:self.dialog(originals_dialog(self.store,self.selected_entry,self))
         else:self.notice.setText('출고·회수·수량 조정 내역에서 원본을 확인할 기록을 선택해 주세요.')
+
+
+class PalletPage(LegacyPalletPage):
+    """AJ is unchanged; normal KPP input has no legacy account dependency."""
+    def __init__(self,store,parent=None):
+        super().__init__(store,parent)
+        from kpp_movement_ui import MovementPage
+        self.legacy_kpp=self.tabs.widget(1);self.tabs.removeTab(1)
+        self.movements=MovementPage(store,self,legacy=self.show_legacy_kpp)
+        self.tabs.addTab(self.movements,'KPP 출납')
+
+    def show_legacy_kpp(self):
+        from PySide6.QtWidgets import QPushButton
+        d=QDialog(self);d.setWindowTitle('기존 KPP 기록 · 원본 · 이력');l=QVBoxLayout(d)
+        l.addWidget(label('보존된 기존 장부입니다. 새 출납은 KPP 출납에서 등록합니다. 기존 정정·취소는 원래 장부 검증을 적용합니다.','muted'))
+        l.addWidget(self.legacy_kpp);l.addWidget(button('닫기',d.accept))
+        from shipping_design import style_dialog
+        style_dialog(d);fit_dialog(d,1440,900)
+        for b in self.legacy_kpp.findChildren(QPushButton):
+            if b.text() in ('계정 등록','기초 잔량','출고·회수·조정'):b.hide()
+        try:self.dialog(d)
+        finally:self.legacy_kpp.setParent(self);self.legacy_kpp.hide()
+        self.movements.reload()
+
+    def may_leave(self):
+        return self.movements.may_leave() and super().may_leave()

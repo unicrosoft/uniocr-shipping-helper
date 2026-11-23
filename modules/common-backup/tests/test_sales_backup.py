@@ -47,20 +47,20 @@ def test_sales_complete_restore_undo_and_original_hash(paths,tmp_path,legacy):
 @pytest.mark.parametrize('legacy',[False,True])
 def test_legacy_backup_keeps_current_sales_and_rechecks_link(paths,tmp_path,version,legacy):
     from qa_company import remove_sales_profile_for_legacy,remove_pallet_profile_for_legacy
-    with closing(ShippingStore(paths['shipping']))as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True))as s:
         (remove_sales_profile_for_legacy if version==11 else remove_pallet_profile_for_legacy)(s.connection)
         s.connection.execute('PRAGMA user_version='+str(version));s.connection.commit()
     archive=point(paths,tmp_path/'old',legacy);checksum=digest(archive)
-    with closing(ShippingStore(paths['shipping']))as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True))as s:
         a,doc,r,_,_=seed(s);saved=sale(s,r);history=s.sales.history(saved['id'])
     restore(paths,archive,legacy=legacy)
-    with closing(ShippingStore(paths['shipping']))as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True))as s:
         assert s.sales.get(saved['id'])==saved and s.sales.history(saved['id'])==history
         assert '확인 필요' in s.sales.health(saved['value'])
         assert s.sales.summary()['groups'][0]['amount']=='900000'
         if version==10:assert s.pallets.document(doc['id'])==doc
         else:assert not s.pallets.documents()
-        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==12
+        assert s.connection.execute('PRAGMA user_version').fetchone()[0]==13
     assert digest(archive)==checksum
 
 

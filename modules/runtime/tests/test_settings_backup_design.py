@@ -197,3 +197,27 @@ def test_backup_restore_confirmation_cancel_does_not_schedule_or_close_anything(
     assert c.pending_restore is None and not m.ocr.closing and d.isVisible()
     assert m.store.connection.serialize()==before
     d.reject()
+
+
+def test_long_backup_approval_scrolls_without_changing_text_or_actions(qapp):
+    from PySide6.QtWidgets import QWidget,QApplication
+    from PySide6.QtCore import QTimer
+    from settings_backup_design import ask
+    parent=QWidget();parent.setProperty('settingsBackupDesign',True)
+    text='복원 영향과 현재 기록 보존 안내\n'*180;errors=[];seen=[]
+    def inspect():
+        d=QApplication.activeModalWidget();seen.append(d)
+        try:
+            qapp.processEvents()
+            assert d.screen().availableGeometry().contains(d.frameGeometry()),(d.screen().availableGeometry().getRect(),d.frameGeometry().getRect())
+            assert d.message.text()==text and d.approval_body.toPlainText()==text
+            assert d.approval_body.verticalScrollBar().maximum()>0
+            assert list(d.buttons)==['confirm','cancel']
+            assert d.buttons['confirm'].text()=='복원 준비' and d.buttons['cancel'].text()=='취소'
+            assert d.buttons['cancel'].isDefault()
+            for b in d.buttons.values():assert d.screen().availableGeometry().contains(b.mapToGlobal(b.rect().center()))
+        except Exception as exc:errors.append(exc)
+        finally:d.buttons['cancel'].click()
+    QTimer.singleShot(0,inspect)
+    assert not ask(parent,'백업 시점으로 복원',text,'복원 준비') and seen
+    assert not errors,errors

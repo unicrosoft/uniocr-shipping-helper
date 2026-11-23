@@ -84,7 +84,7 @@ def open_repository(choice):
             raise MigrationRequired(metadata.version)
     elif not choice.create:
         raise ShippingError('연결했던 자료 파일을 찾지 못했습니다. 새로 만들지 않았습니다. 원래 파일이나 백업을 선택해 주세요.')
-    return ShippingStore(path)
+    return ShippingStore(path, upgrade=choice.upgrade)
 
 
 class DatabaseChoiceDialog(QDialog):

@@ -29,7 +29,7 @@ def snapshot(path):
 
 @pytest.mark.parametrize('legacy',[False,True])
 def test_db8_restore_preserves_catalog_orphan_and_return(paths,tmp_path,legacy):
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         from qa_company import remove_calculation_profile_for_legacy
         remove_calculation_profile_for_legacy(s.connection)
         for name in reversed(TABLE_ORDER):s.connection.execute('DROP TABLE '+name)
@@ -37,16 +37,16 @@ def test_db8_restore_preserves_catalog_orphan_and_return(paths,tmp_path,legacy):
     service=DailyBackups(paths['shipping'],tmp_path/'backups') if legacy else WorkspaceBackups(paths,tmp_path/'backups')
     point=(service.manual(paths['settings'].read_bytes()) if legacy else service.create(paths['settings'].read_bytes(),purpose='manual'))['path']
     checksum=digest(point)
-    with closing(ShippingStore(paths['shipping'])) as s:c,p,v=add(s)
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:c,p,v=add(s)
     before=snapshot(paths['shipping']);undo=restore(paths,point,legacy=legacy)
     assert snapshot(paths['shipping'])==before and digest(point)==checksum
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         assert not any(r['id']==c['id'] for r in s.references.list('customers'))
         assert s.catalog.issues(s.catalog.get('prices',v['id']))==['거래처 연결 확인 필요']
         assert s.connection.execute('PRAGMA foreign_key_check').fetchall()==[]
     restore(paths,undo)
     assert snapshot(paths['shipping'])==before
-    with closing(ShippingStore(paths['shipping'])) as s:assert s.catalog.issues(s.catalog.get('prices',v['id']))==[]
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:assert s.catalog.issues(s.catalog.get('prices',v['id']))==[]
 
 
 def test_db9_backup_restore_full_comparison_and_fresh_process(paths,tmp_path):

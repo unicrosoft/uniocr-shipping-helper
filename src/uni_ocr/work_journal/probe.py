@@ -271,7 +271,7 @@ def run(app,output,phase):
                     check(host.menu.select('shipping'),'return to existing shipping');settle();shot(host,'existing-shipping')
                     check(host.menu.select('journal'),'return to notebook after OCR')
                 check(hashlib.sha256(c.store.connection.serialize()).hexdigest()==before,'shipping database bytes unchanged by notebook and OCR')
-                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==12,'shipping format 12 preserved')
+                check(c.store.connection.execute('PRAGMA user_version').fetchone()[0]==13,'shipping format 13 preserved')
                 check(asdict(c.store.get(keep['shipping']['id']))==keep['shipping'],'synthetic shipping record unchanged')
                 report['shipping']=keep['shipping'];report['journal_format']=p.store.connection.execute('PRAGMA user_version').fetchone()[0]
                 check(report['journal_format']==1,'separate notebook format 1')

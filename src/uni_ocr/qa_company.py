@@ -108,5 +108,11 @@ def remove_pallet_profile_for_legacy(connection):
 
 
 def remove_sales_profile_for_legacy(connection):
+    remove_movement_profile_for_legacy(connection)
     from uni_data.sales.schema import TABLE_ORDER
+    for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)
+
+
+def remove_movement_profile_for_legacy(connection):
+    from uni_data.kpp_movement.schema import TABLE_ORDER
     for table in reversed(TABLE_ORDER):connection.execute('DROP TABLE IF EXISTS '+table)

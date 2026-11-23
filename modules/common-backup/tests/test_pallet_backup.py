@@ -48,15 +48,15 @@ def test_pallet_full_legacy_backup_restore_and_undo(paths,tmp_path,legacy):
 @pytest.mark.parametrize('legacy',[False,True])
 def test_old10_retains_current_pallets_and_marks_missing_links(paths,tmp_path,legacy):
     from qa_company import remove_pallet_profile_for_legacy
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         remove_pallet_profile_for_legacy(s.connection);s.connection.execute('PRAGMA user_version=10');s.connection.commit()
         old_shipments=[r['id'] for r in s.list()];old_customers=s.references.list('customers')
     service=DailyBackups(paths['shipping'],tmp_path/'old') if legacy else WorkspaceBackups(paths,tmp_path/'old')
     point=(service.manual(paths['settings'].read_bytes()) if legacy else service.create(paths['settings'].read_bytes(),purpose='manual'))['path'];checksum=digest(point)
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         a,d,r,proof,raw=seed(s);history=s.pallets.history(d['id']);file=s.pallets.files(d['id'])[0]
     restore(paths,point,legacy=legacy)
-    with closing(ShippingStore(paths['shipping'])) as s:
+    with closing(ShippingStore(paths['shipping'],upgrade=True)) as s:
         assert s.pallets.document(d['id'])==d and s.pallets.history(d['id'])==history
         assert s.pallets.original(d['id'],file['id']).data==raw
         assert s.pallets.source_health(s.pallets.source(d['id'])) and s.pallets.account_health(a)

@@ -1,7 +1,7 @@
 """Opt-in presentation for existing settings and common backups; no writes."""
 from PySide6.QtCore import QSize, Qt, QObject, QEvent, QTimer
 from PySide6.QtWidgets import (QLabel, QPushButton, QScrollArea,
-    QVBoxLayout, QWidget, QFrame, QSizePolicy, QKeySequenceEdit, QSpinBox)
+    QVBoxLayout, QWidget, QFrame, QSizePolicy, QKeySequenceEdit, QSpinBox, QTextEdit)
 import _uni_ui_library
 from uni_ui.design import apply_design, icon, Prompt
 from uni_ui.design.assets import action_icon
@@ -136,6 +136,50 @@ def apply_progress_design(dialog):
     dialog.setMinimumWidth(420);dialog.adjustSize()
 
 
+class BackupApprovalFit(QObject):
+    """Reposition after the common content fitter has processed its resize."""
+    def __init__(self,dialog):
+        super().__init__(dialog);self.dialog=dialog;self.pending=False;self.fitting=False
+        dialog.installEventFilter(self);self.schedule()
+    def schedule(self):
+        if not self.pending and not self.fitting:
+            self.pending=True;QTimer.singleShot(0,self,self.fit)
+    def eventFilter(self,watched,event):
+        if event.type() in (QEvent.Type.Show,QEvent.Type.Resize,QEvent.Type.LayoutRequest):self.schedule()
+        return False
+    def fit(self):
+        self.pending=False;self.fitting=True
+        try:
+            d=self.dialog;area=d.screen().availableGeometry()
+            d._content_presentation.fit();d.layout().activate()
+            if not area.contains(d.frameGeometry()):d.move(area.center()-d.rect().center())
+        finally:self.fitting=False
+
+
+def fit_backup_approval(dialog):
+    """Keep long restore explanations inside the screen, with fixed actions.
+
+    This is scoped to backup/settings approvals; normal short prompts and the
+    common content-measured dialog contract remain unchanged.
+    """
+    area=dialog.screen().availableGeometry()
+    if dialog.height()<=area.height()-32 and dialog.width()<=area.width()-32:return
+    body=QTextEdit(dialog);body.setReadOnly(True);body.setPlainText(dialog.message.text())
+    body.setObjectName('backupApprovalBody');body.setAccessibleName('복원 영향과 보존 안내 · 전체 내용 스크롤')
+    body.setFrameShape(QFrame.Shape.NoFrame);body.setFont(dialog.message.font())
+    body.setStyleSheet('QTextEdit#backupApprovalBody {font-family:Pretendard;font-size:20px;color:#182230;background:white;border:none;padding:0;}')
+    body.setMinimumSize(0,80);body.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    body.setMinimumHeight(min(320,max(80,area.height()-224)))
+    body.setMaximumHeight(max(80,area.height()-224))
+    body.setLineWrapMode(QTextEdit.LineWrapMode.WidgetWidth)
+    dialog.layout().replaceWidget(dialog.message,body);dialog.message.hide()
+    dialog.approval_body=body
+    presentation=dialog._content_presentation
+    presentation.MAX_TEXT_WIDTH=min(presentation.MAX_TEXT_WIDTH,max(240,area.width()-80))
+    presentation.fit()
+    dialog.approval_fit=BackupApprovalFit(dialog)
+
+
 def ask(parent,title,text,action):
     if not parent.property('settingsBackupDesign'):
         from work_calendar.editor import ask as previous
@@ -144,5 +188,6 @@ def ask(parent,title,text,action):
     dialog.setProperty('uniDesignDialogRoot',True)
     for b in dialog.buttons.values():b.setAutoDefault(False)
     dialog.buttons['cancel'].setDefault(True);dialog.buttons['cancel'].setFocus()
+    fit_backup_approval(dialog)
     try:dialog.exec();return dialog.choice=='confirm'
     finally:dialog.deleteLater()

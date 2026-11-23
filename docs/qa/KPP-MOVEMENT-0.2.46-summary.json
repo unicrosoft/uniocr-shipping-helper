@@ -1,0 +1,83 @@
+{
+  "version": "0.2.46",
+  "shipping_version": "3.64",
+  "shipping_schema": 13,
+  "journal_schema": 1,
+  "calendar_schema": 2,
+  "archive_formats_unchanged": true,
+  "unit_data": {
+    "passed": 172,
+    "report": ".local/kpp13-data-verified.xml"
+  },
+  "backup": {
+    "passed": 133,
+    "report": ".local/integration-qa/run-124137-832636-094d2181/results.xml",
+    "additional_preupgrade_passed": 1
+  },
+  "runtime_initial": {
+    "passed": 143,
+    "failed": 4,
+    "skipped": 1,
+    "report": ".local/integration-qa/run-124409-942703-9feaa4c4/results.xml"
+  },
+  "runtime_rechecked": {
+    "passed": 17,
+    "report": ".local/kpp13-runtime-schema.xml",
+    "entire_148_not_repeated": true
+  },
+  "initial_build": {
+    "native100_report": ".local/integration-qa/exe-flows-124730/result.json",
+    "native100_scopes": 19,
+    "native100_phases": 34,
+    "native100_checks": 1383,
+    "visual_gate_failed_at_200": true,
+    "normal_click_success_was_not_visual_success": true
+  },
+  "backup_approval_regression": {
+    "passed": 19,
+    "report": ".local/kpp13-approval-fit-final.xml",
+    "source_native200_report": ".local/integration-qa/source-flows-130554/result.json"
+  },
+  "native100": {
+    "phases": 9,
+    "scopes": 5,
+    "checks": 345,
+    "report": ".local/integration-qa/exe-flows-130825/result.json",
+    "all_passed": true,
+    "entire_initial_19_scopes_not_repeated": true
+  },
+  "native200": {
+    "phases": 5,
+    "scopes": 2,
+    "checks": 92,
+    "report": ".local/integration-qa/exe-flows-131254/result.json",
+    "all_passed": true
+  },
+  "exe": "releases\\Workdori-0.2.46-kpp-movements-final\\업무돌이-0.2.46.exe",
+  "exe_sha256": "8943e1be3b263fd3c3ae406c70aa2860659d0dc561aa52f52be19605b3ecbdd8",
+  "old_exe_new_format_rejection": {
+    "passed": true,
+    "protection_verified": true,
+    "old_exe_sha256": "e846b2aedc9b03a29fe125ed5b3bc03b37e0ba23cc088989be1770e92d1d37ec",
+    "db_source_copy_sha256": "6e006fd6ff2c6f39ee4e4c8a64b64ee579a034dca717f4871155580a0b92bc4c",
+    "db_after": "6e006fd6ff2c6f39ee4e4c8a64b64ee579a034dca717f4871155580a0b92bc4c",
+    "same_as_original_synthetic_copy": true,
+    "normal_shutdown_verified": false,
+    "exit_code": "timeout",
+    "reason": "old QA entry does not catch rejected DB13; exception dialog kept worker alive; only identified owned worker terminated",
+    "synthetic_only": true
+  },
+  "source_matches_final_build": true,
+  "actual_business_data_used": false,
+  "actual_business_settings_used": false,
+  "originals_used": "synthetic only",
+  "offline": true,
+  "limitations": [
+    "one offscreen native-capture node skipped",
+    "historical RPC/capture causes remain unconfirmed",
+    "other PC / Python-free clean PC unverified",
+    "physical Windows DPI and mixed monitors unverified",
+    "long-running/high-volume business use unverified",
+    "no new standalone shipping EXE or data wheel"
+  ]
+}
