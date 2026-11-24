@@ -87,9 +87,10 @@ class OptionalClock(QWidget):
 
 
 class ShipmentEditor(QDialog):
-    def __init__(self, store, record, parent=None, *, grouped=True):
+    def __init__(self, store, record, parent=None, *, grouped=True,customer_required=None):
         super().__init__(parent)
         self.store, self.record = store, deepcopy(record)
+        self.customer_required=(not (record.version and store.has_request(record.id))) if customer_required is None else customer_required
         self.visit_confirmation=None
         self.saved = None
         self.setWindowTitle('출고 수정' if record.version else '출고 수동 등록')
@@ -146,6 +147,11 @@ class ShipmentEditor(QDialog):
         form.addRow('상태', self.status)
         form.addRow('', self.urgent)
         form.addRow('취소 사유', self.cancel_reason)
+        from uni_ui.design import mark_form_required,set_field_required,mark_required_columns
+        self.required_labels=mark_form_required(form,[*([self.inputs['customer']] if self.customer_required else []),*([self.shipping_company] if not record.version else [])])
+        self.required_labels[self.cancel_reason]=form.labelForField(self.cancel_reason)
+        def required_status(*_):set_field_required(self.required_labels[self.cancel_reason],'취소 사유',self.cancel_reason,required=self.status.currentData()=='cancelled')
+        self.status.currentIndexChanged.connect(required_status);required_status()
         self.tabs.addTab(scroll(form_widget), '출고 정보')
 
         items_page = QWidget()
@@ -153,6 +159,7 @@ class ShipmentEditor(QDialog):
         items_layout.addWidget(plain_label('품목별 진행 상태는 관리하지 않습니다. 수량은 입력한 표현 그대로 보관합니다.'))
         self.items = QTableWidget(0, 5)
         self.items.setHorizontalHeaderLabels(['품목', '수량', '단위', '규격', '품목별 비고'])
+        mark_required_columns(self.items,{0:('품목','')},purpose='품목 행이 있을 때 필수')
         self.items.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.items.setAccessibleName('출고 품목과 수량')
         items_layout.addWidget(self.items)
@@ -174,6 +181,7 @@ class ShipmentEditor(QDialog):
         tasks_layout.addWidget(plain_label('항목을 자유롭게 추가·수정하세요. 제외해도 이력은 남습니다. 제외 체크를 풀면 복원됩니다.'))
         self.tasks = QTableWidget(0, 3)
         self.tasks.setHorizontalHeaderLabels(['업무명', '상태', '목록에서 제외'])
+        mark_required_columns(self.tasks,{0:('업무명','')},purpose='체크리스트 항목이 있을 때 필수')
         self.tasks.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.tasks.setColumnWidth(1, 120)
         self.tasks.setColumnWidth(2, 120)
@@ -218,6 +226,9 @@ class ShipmentEditor(QDialog):
         if parent is not None and parent.property('shippingDesignEnabled'):
             from shipping_design import style_editor
             style_editor(self)
+        if not hasattr(self,'packet'):
+            from work_drafts import attach_shipment
+            attach_shipment(self,actions)
 
     def create_tabs(self):
         return QTabWidget()
@@ -252,8 +263,12 @@ class ShipmentEditor(QDialog):
         excluded.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable)
         excluded.setCheckState(Qt.CheckState.Checked if task.excluded else Qt.CheckState.Unchecked)
         self.tasks.setItem(row, 2, excluded)
+        if hasattr(self,'draft_session'):
+            self.tasks.cellWidget(row,1).currentIndexChanged.connect(self.draft_session.save_action.refresh)
 
     def value(self):
+        from work_input_guard import commit_table_input
+        commit_table_input(self.items);commit_table_input(self.tasks)
         record = deepcopy(self.record)
         record.shipping_company=self.shipping_company.currentData()
         record.dispatch_method=self.dispatch_method.currentData()
@@ -285,8 +300,11 @@ class ShipmentEditor(QDialog):
 
     def save(self):
         try:
+            if hasattr(self,'draft_session') and self.draft_session.defer_incomplete():return
             if not self.approve_visit_change(self.value()):return
+            if hasattr(self,'draft_session') and not self.draft_session.begin():return
             self.saved = self.store.save(self.value())
+            if hasattr(self,'draft_session'):self.draft_session.finished(self.saved.id)
         except ShippingError as exc:
             self.error.setText(str(exc))
             return
@@ -319,14 +337,22 @@ class ShipmentEditor(QDialog):
         finally:self.visit_confirmation=None;dialog.deleteLater()
 
     def reject(self):
-        if hasattr(self, 'initial') and self.initial != asdict(self.value()):
-            choice = QMessageBox.question(self, '입력 내용 보관', '아직 저장하지 않은 내용이 있습니다. 저장하지 않고 닫을까요?',
-                QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Cancel)
-            if choice != QMessageBox.StandardButton.Discard:
-                return
-        # Finish the discard question before ending the nested approval loop.
-        if self.visit_confirmation is not None:self.visit_confirmation.reject()
-        super().reject()
+        from work_input_guard import leave_once
+        with leave_once(self) as allowed:
+            if not allowed:return
+            expanded=getattr(getattr(self,'editor_layout',None),'expanded_dialog',None)
+            if expanded is not None:
+                expanded.reject()
+                if expanded.isVisible():return
+            dirty=hasattr(self,'initial') and self.initial!=asdict(self.value())
+            if hasattr(self,'draft_session'):dirty=dirty or self.draft_session.dirty()
+            if dirty:
+                choice = QMessageBox.question(self, '입력 내용 보관', '아직 저장하지 않은 내용이 있습니다. 저장하지 않고 닫을까요?',
+                    QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Cancel)
+                if choice != QMessageBox.StandardButton.Discard:return
+            # Finish the discard question before ending the nested approval loop.
+            if self.visit_confirmation is not None:self.visit_confirmation.reject()
+            super().reject()
 
 
 def history_text(entries):

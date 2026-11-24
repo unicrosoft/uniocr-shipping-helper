@@ -265,7 +265,7 @@ class RequestReview(ShipmentEditor):
                               else self.assignments+latest)
         self.dictionary_dialog=None
         self.destination_dialog=None
-        super().__init__(store,self.classification.record,owner,grouped=False)
+        super().__init__(store,self.classification.record,owner,grouped=False,customer_required=False)
         proposed=self.classification_source.get('proposed',{})
         filled=sum(bool(proposed.get(key)) and not (key=='transport' and proposed.get(key)=='unknown') for key in LABELS if not key.startswith('item_'))
         self.intro.setText(f'최초 자동 입력 {filled}항목 · 현재 저장값을 표시합니다. 필요한 항목만 수정하세요. '+

@@ -272,7 +272,10 @@ def test_secondary_target_denial_keeps_undo_blocks_open_and_recovers(paths,tmp_p
         if blocker=='readonly':assert failed.value.winerror==5
         assert folder.exists()and Path(failed.value.filename2)==paths[role]
         journal=json.loads((folder/'journal.json').read_text(encoding='utf-8'))
-        assert journal['old']==before
+        # Backup2 journals additionally preserve the exact absence of the
+        # three owner-bound draft files; the original four checks stay intact.
+        from workspace_backup.format import DRAFT_ROLES
+        assert journal['old']==before|{k:None for k in DRAFT_ROLES}
         from workspace_backup.format import NAMES
         assert all(hashlib.sha256((folder/NAMES[k]).read_bytes()).hexdigest()==v for k,v in before.items())
         # Real launcher recovery happens before open_repository, even if files are mixed.

@@ -76,6 +76,9 @@ class DestinationPicker(QDialog):
         candidate = section('하차지 입력 후보 · 사용자 수정 가능')
         self.candidate = QPlainTextEdit(); self.candidate.setFixedHeight(80)
         self.candidate.setAccessibleName('하차지 입력 후보'); candidate.addWidget(self.candidate)
+        from uni_ui.design import set_field_required
+        self.candidate_caption=candidate.itemAt(0).widget()
+        set_field_required(self.candidate_caption,self.candidate_caption.text(),self.candidate)
         self.candidate_status = plain_label(); candidate.addWidget(self.candidate_status)
         row = QHBoxLayout(); candidate.addLayout(row)
         self.candidate_actions=row

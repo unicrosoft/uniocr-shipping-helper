@@ -110,3 +110,25 @@ python -m pytest -c libraries/uni-ui/pyproject.toml libraries/uni-ui/tests -q
 `PageMenu(navigation_mode='sidebar')`는 264px 왼쪽 메뉴와 640px 작업 공간을 함께 확보할 수 없을 때 왼쪽 작은 ‘메뉴’ 버튼을 사용한다. 별도의 페이지를 만들거나 기존 페이지를 닫지 않으며, 같은 `select`·`may_leave`·선택600·실패/재시도 계약을 따른다. 메뉴 닫기/Esc는 화면을 전환하지 않는다. 테마 선택 등 앱별 조작은 조립 코드의 책임이며 공통 메뉴가 설정을 저장하지 않는다.
 
 현재 통합 실행본과 전체 회귀의 남은 제한은 `docs/UI-INTEGRATION-0.2.34-RESULTS.md`에 기록했다. 이 패키지 단독 성공을 제품 전체 검증으로 취급하지 않는다.
+
+## 입력칸의 휠 동작
+
+`apply_design(root)`를 사용하는 화면은 날짜·시간·정수/소수 입력과 선택 목록의 휠 변경을 포커스가 있을 때만 허용한다. 클릭 또는 Tab으로 선택한 입력칸에서 기존 휠 조작을 사용하고, 다른 조작으로 포커스를 옮기면 다시 차단한다. 호버만 한 입력칸에서는 값을 바꾸는 대신 바깥 스크롤 영역으로 휠을 전달한다.
+
+늦게 생성하는 하위 입력칸에도 적용하며, 공통 디자인을 적용하지 않은 별도 창에는 적용하지 않는다. 텍스트 본문·목록·표·OCR 미리보기의 스크롤/확대는 이 입력 정책의 대상이 아니다. 열린 선택 목록은 기존 스크롤을 유지한다. 값·저장 신호·범위·날짜 형식·DB 구조는 이 모듈이 수정하지 않는다.
+
+관련 회귀 검사: `tests/test_wheel_focus.py`. 적용 범위와 Windows 검증·배포 미반영 상태는 저장소의 `docs/INPUT-WHEEL-FOCUS.md`를 참고한다.
+
+## 공통 필수 입력 표시
+
+`field_label(caption, control, required=True)`는 항목명 옆 빨간 별표와 보조 읽기 이름을 제공한다. `AutomaticSaveState(state, required_controls, parent)`는 호출자가 지정한 필수 입력의 유무에 따라 기존 draft/ready 선택을 읽기 전용으로 표시한다. 공백은 미입력이고 명시적으로 선택한0은 입력값이다. 문구를 안전하게 표시하며 업무 데이터를 저장하지 않는다.
+
+무엇이 필수인지와 실제 저장 검증·중복/연결·정정 사유·업무 확정은 호출 모듈의 책임이다. 이 부품으로 판매 확정·검수 승인·배송 완료를 자동 처리하지 않는다. 기존 draft/ready가 없는 저장 구조를 만들어 주는 기능도 아니다. 적용/검증은 저장소의 `docs/REQUIRED-FIELDS-COMMON-ROLLOUT.md`, 별도 초안 설계는 `docs/ALL-FORMS-DRAFT-DESIGN.md`에 구분한다.
+
+`set_field_required(label, caption, control, required=...)`는 취소·주간 반복 등 조건부 필수의 표시와 해제를 처리하며 원래 보조 읽기 이름을 복구한다. `mark_form_required(form, controls)`는 명시한 기존 폼 라벨만 꾸민다. `mark_required_columns(table, {column: (caption, optional_suffix)})`는 표의 필수 입력 헤더를 표시하면서 열 데이터·너비·순서·정렬/클릭 설정을 유지한다. 두 입력 중 하나만 필요한 조건은 그룹으로 설명하고 각각을 무조건 필수로 만들지 않는다.
+
+필수 캡션은 이 부품에서 이스케이프한 서식만 사용한다. 상위 테마가 일반 문자열 표시를 강제할 때도 `uniRequired`인 안전한 캡션만 구별하고, 사용자 제목·본문은 일반 문자열로 유지한다. 이번 표시 통일의 제품 소스 적용·모듈 검사와 배포 전 상태는 `docs/REQUIRED-MARKERS-STEP1.md`에 기록했다.
+
+## 순차 적용8번 소스 추가 — 저장/완료 구분 안내
+
+`uni_ui.design.ActionBoundaryNotice`는 내용 저장과 업무 완료의 역할을 표시하는 읽기 전용 부품이다. 기존 ElidingLabel·폰트/팔레트를 사용하고 가로/세로 배치를 지원한다. 긴 문구는 화면에서만 생략하며 전체 툴팁/접근성 설명을 유지한다. 버튼·저장 콜백·업무 판단·DB 접근은 없다. 기존 API와 디자인 버전은 유지한다. 앱 어댑터와 검사/제한은 `docs/SAVE-COMPLETION-STEP8.md`를 따른다. 새 wheel·EXE/ZIP 배포는 하지 않았다.

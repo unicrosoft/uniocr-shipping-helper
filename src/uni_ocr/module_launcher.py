@@ -16,7 +16,7 @@ from windows_startup import STARTUP_FLAG, WindowsStartup
 from single_instance import SingleInstance, InstanceError
 from desktop_composition import DesktopComposition
 
-MODULE_VERSION = '0.2.46'
+MODULE_VERSION = '0.2.49'
 
 
 def run(application, *, mode, settings_store, database=None, startup=False,
@@ -312,4 +312,4 @@ def main(default_mode='menu', argv=None):
     return run(application, mode=args.module, settings_store=HotkeySettings(args.settings),
         database=args.database, startup=args.startup, enable_tray=not args.no_tray, namespace=args.namespace,
         journal_path=args.journal_database,calendar_path=args.calendar_database,
-        startup_manager=WindowsStartup(sys.executable if getattr(sys, 'frozen', False) else None))
+        startup_manager=WindowsStartup(sys.executable if getattr(sys, 'frozen', False) else None,module=args.module))

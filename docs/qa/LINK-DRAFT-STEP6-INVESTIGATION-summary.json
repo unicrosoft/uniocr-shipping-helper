@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-24",
+  "scope": "current implementation investigation, not new feature verification",
+  "checks": [
+    "Current place Save refuses missing customer; input and normal DB preserved",
+    "Current price Save refuses missing parents; zero/input and normal DB preserved",
+    "Existing draft format1 rejects place_form without altering entries/history",
+    "Existing draft format1 rejects price_form without altering entries/history",
+    "shipment already stores unlinked input separately without normal records",
+    "kpp already stores unlinked input separately without normal records",
+    "Existing shipping backup2 reads and validates current draft1",
+    "All current source/config fingerprints unchanged during investigation"
+  ],
+  "passed": 8,
+  "product_code_changed": false,
+  "new_storage_implemented": false,
+  "migration_run": false,
+  "business_data_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "exe_built": false,
+  "zip_built": false,
+  "files": ".local\\link-draft-step6-investigation-20261124-113417",
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "drafts": 1,
+    "backups": 2
+  }
+}

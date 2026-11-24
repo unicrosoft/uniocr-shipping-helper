@@ -112,7 +112,8 @@ def test_list_and_detail_scroll_independently_and_view_never_writes(window,qapp)
 
 def test_tool_menu_contains_all_existing_utilities_and_native_refresh(window,qapp):
     record(window);w=window.workspace
-    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원','목록 요약 표시','마감 자료 조회·출력 미리보기'}
+    assert {a.text() for a in w.tools_menu.actions()}=={'새로고침','분류 사전','휴지통','저장 위치','백업','백업 복원','목록 요약 표시','마감 자료 조회·출력 미리보기',
+        '월간 마감 자료 · 판매·운송비·AJ','연간 마감 · 판매·운송비·AJ','거래처별 판매 마감원장'}
     before=asdict(w.current)
     choose_action(qapp,w.tools_button,w.refresh_action)
     assert asdict(w.current)==before

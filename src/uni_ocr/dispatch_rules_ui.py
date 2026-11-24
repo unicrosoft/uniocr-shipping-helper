@@ -38,12 +38,16 @@ class RuleEditor(QDialog):
         self.safety=QCheckBox('지정 상차시각의 안전 권장 규칙 사용');form.addRow(self.safety)
         self.safety_loading=clock(960);self.safety_request=clock(660)
         form.addRow('이 시각에 상차하면',self.safety_loading);form.addRow('같은 날 이 시각에 배차 권장',self.safety_request)
+        from uni_ui.design import mark_form_required
+        self.required_labels=mark_form_required(form,[self.origin,self.daeso,self.sinnaero,self.work_start,self.lunch_start,self.lunch_end,self.work_end,self.lead,self.safety_loading,self.safety_request])
         form.addRow(plain_label('안전 권장 규칙을 일반 여유시간 역산보다 우선합니다. 마감시간이 아닙니다.'))
         scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(general)
         self.tabs.addTab(scroll,'업무·여유시간')
         routes_page=QWidget();routes_layout=QVBoxLayout(routes_page)
         routes_layout.addWidget(plain_label('이동시간은 실제 도로 소요시간이 아닌 경험값입니다. 60분=1시간. 시간 사용을 끄면 하차시간 역산은 보류합니다. 상차일시·장소가 확인되면 상차 기준 권장은 가능합니다.'))
         self.routes=QTableWidget(len(REGIONS),5);self.routes.setHorizontalHeaderLabels(['하차 권역','시간 사용','최소(분)','최대(분)','운송 패턴'])
+        from uni_ui.design import mark_required_columns
+        mark_required_columns(self.routes,{2:('최소(분)',' · 시간 사용 시'),3:('최대(분)',' · 시간 사용 시'),4:('운송 패턴','')})
         self.routes.verticalHeader().hide();self.routes.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.routes.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.routes.horizontalHeader().setStretchLastSection(True)

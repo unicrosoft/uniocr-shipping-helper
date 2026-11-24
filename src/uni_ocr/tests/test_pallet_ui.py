@@ -45,7 +45,9 @@ def test_aj_draft_formal_quantity_confirm_and_original_values(qapp,tmp_path,monk
     monkeypatch.setattr(ui,'confirm',lambda *a:True)
     with closing(ShippingStore(tmp_path/'test.sqlite3')) as s:
         d=ui.AJEditor(s);d.show();d.inputs['memo'].setText('미확인 원문');d.save();assert d.saved['state']=='draft'
-        e=ui.AJEditor(s,d.saved);e.show();e.state.setCurrentIndex(1);e.why.setText('합성 정식 전환');e.save();assert e.isVisible() and e.inputs['memo'].text()=='미확인 원문'
+        e=ui.AJEditor(s,d.saved);e.show();e.why.setText('합성 임시 보완');e.save()
+        assert e.saved['state']=='draft' and e.saved['fields']['memo']=='미확인 원문'
+        e=ui.AJEditor(s,e.saved);e.show();e.why.setText('합성 정식 전환')
         for k,v in values().items():e.inputs[k].setText(v)
         e.company.setCurrentIndex(e.company.findData('jiwoo'));e.save();doc=e.saved;assert doc['state']=='ready'
         a=ui.ActionDialog('기재 수량 검수',quantity=True);a.handler=lambda x:s.pallets.confirm_document(doc['id'],doc['revision'],x.qty.text());a.show();a.qty.setText('1O');a.submit();assert a.isVisible() and a.qty.text()=='1O'

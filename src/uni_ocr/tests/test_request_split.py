@@ -1,4 +1,5 @@
 """Invented dispatch tables and independent local DBs; no business originals."""
+from shipping_store import SCHEMA_VERSION
 from qa_company import synthetic_company,synthetic_companies,selected_review
 from dataclasses import replace,asdict
 from io import BytesIO
@@ -143,7 +144,7 @@ def test_batch_archive_intakes_independent_checklists_and_reopen(window,qapp):
     with_store=ShippingStore(window.store.path)
     try:
         assert len(with_store.list())==4 and with_store.request_evidence(saved[2].id)==archives[2]
-        assert with_store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert with_store.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
     finally:with_store.close()
 
 

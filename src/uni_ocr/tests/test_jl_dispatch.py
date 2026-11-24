@@ -149,7 +149,7 @@ def legacy3(path):
 def test_migration_backup_preserves_existing_unassigned_data_history_and_restore(tmp_path):
     path=tmp_path/'legacy.sqlite3';old,history=legacy3(path)
     with closing(sqlite3.connect(path)) as c:before=list(c.iterdump())
-    store=ShippingStore(path);backup=store.migration_backup
+    store=ShippingStore(path,upgrade=True);backup=store.migration_backup
     with closing(sqlite3.connect(backup)) as c:assert list(c.iterdump())==before and c.execute('PRAGMA user_version').fetchone()[0]==3
     value=store.get(old['id']);after=asdict(value)
     ref=after.pop('reference');assert ref['company_id'] is None and ref['customer_id'] is None and ref['phone']==''
@@ -162,7 +162,7 @@ def test_failed_backup_never_migrates_real_or_test_database(tmp_path,monkeypatch
     path=tmp_path/'legacy.sqlite3';legacy3(path);before=path.read_bytes()
     def fail(*a):raise ShippingError('synthetic backup failure')
     monkeypatch.setattr(ShippingStore,'backup',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     assert path.read_bytes()==before
 
 

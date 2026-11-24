@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-24",
+  "scope": "step7 close/navigation/save-failure input protection; module-only source verification",
+  "business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "shipping_drafts": "existing1/2 unchanged",
+    "journal_drafts": 1,
+    "calendar_drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step7-ui": {
+      "xml": ".local/input-protection-step7-20261124-124010/step7-ui/tests.xml",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-native100": {
+      "xml": ".local/input-protection-step7-20261124-124010/step7-native100/tests.xml",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-native200": {
+      "xml": ".local/input-protection-step7-20261124-124010/step7-native200/tests.xml",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-shipping-regression": {
+      "xml": ".local/input-protection-step7-20261124-123807/step7-shipping-regression/tests.xml",
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-journal": {
+      "xml": ".local/input-protection-step7-20261124-123807/step7-journal/tests.xml",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-calendar": {
+      "xml": ".local/input-protection-step7-20261124-123807/step7-calendar/tests.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-ui": {
+      "xml": ".local/input-protection-step7-20261124-123700/step3-ui/tests.xml",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-reuse": {
+      "xml": ".local/input-protection-step7-20261124-123700/step3-reuse/tests.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-other-inputs": {
+      "xml": ".local/input-protection-step7-20261124-124137/step7-other-inputs/tests.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_results": [
+    {
+      "xml": ".local/input-protection-step7-20261124-123446/step7-ui/tests.xml",
+      "tests": 8,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "7 failed product-path expectations: unknown schedule, live checklist cell, expanded child, four repeated-close routes; one fixture failure selecting hidden item tab"
+    },
+    {
+      "xml": ".local/input-protection-step7-20261124-123558/step7-ui/tests.xml",
+      "tests": 8,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "7 passed after product changes; hidden item-tab fixture still failed; corrected selection via actual tab ancestor, assertions retained"
+    },
+    {
+      "xml": ".local/input-protection-step7-20261124-123700/step7-ui/tests.xml",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "18 passed; later expanded to current styled path and real readonly/retry/reentrant cases"
+    }
+  ],
+  "changes": [
+    "Live table delegate commits to form model before capture; no normal DB posting",
+    "Exact shipment draft snapshot also protects unchecked schedule values",
+    "Expanded child must pass its existing reject question before parent closes",
+    "Per-widget nested leave guard reuses exact existing decisions; flag resets in finally",
+    "Existing known save failures keep old normal/draft records, current input and navigation veto"
+  ],
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/migration.py": true,
+    "libraries/uni-data/src/uni_data/drafts/store.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "changed_source_files": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/pallet_ui.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/shipment_editor_layout.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_calendar/page.py",
+    "src/uni_ocr/work_journal/page.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_source_files": [
+    "src/uni_ocr/work_input_guard.py",
+    "src/uni_ocr/tests/test_input_protection_step7.py"
+  ],
+  "removed_source_files": [],
+  "python_syntax_checked": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/pallet_ui.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/shipment_editor_layout.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_calendar/page.py",
+    "src/uni_ocr/work_journal/page.py",
+    "scripts/qa_draft_workflows.py",
+    "src/uni_ocr/work_input_guard.py",
+    "src/uni_ocr/tests/test_input_protection_step7.py"
+  ],
+  "screenshots": [
+    "output\\design\\input-protection-step7-20261124\\step7-native100-close-cancel.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native100-close-escape.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native100-close-close.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native100-close-discard.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native100-close-reentrant.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native200-close-cancel.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native200-close-escape.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native200-close-close.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native200-close-discard.png",
+    "output\\design\\input-protection-step7-20261124\\step7-native200-close-reentrant.png"
+  ],
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "backup_full_suite_repeated": false,
+  "limitations": [
+    "Full integration/new EXE/ZIP deferred to step10",
+    "Qt100/200 simulated Windows scaling, not physical monitor DPI changes",
+    "No actual Windows logoff/reboot, otherPC/cleanPC or long production run",
+    "Earlier initial restore access denial, RPC and other-PC startup causes remain unconfirmed",
+    "Existing JL/proof guards reused; OCR engine and real OCR recognition not rerun"
+  ]
+}

@@ -71,7 +71,9 @@ class ProofDialog(QDialog):
             self.pallet_save=button('구분 저장',self.save_pallet);row.addWidget(self.pallet_save);layout.addLayout(row)
             layout.addWidget(plain_label('직접 선택합니다. 있음: 전표 첨부 필수 / 없음: 전표 첨부 불필요 / 미확인: 완료 전 선택 필요'))
         self.kind=combo({k:v for k,v in KINDS.items() if (k=='pallet_slip')==(category=='slip')},'pallet_slip' if category=='slip' else 'receipt')
-        tools=FlowLayout();tools.addWidget(self.kind);self.add_button=button('파일 첨부',self.add_files);tools.addWidget(self.add_button)
+        from uni_ui.design import field_label
+        self.kind_caption=field_label('증빙 종류',self.kind,required=True)
+        tools=FlowLayout();tools.addWidget(self.kind_caption);tools.addWidget(self.kind);self.add_button=button('파일 첨부',self.add_files);tools.addWidget(self.add_button)
         self.source_button=button('보관 원본에서 선택',self.add_stored);self.source_button.setEnabled(store.has_request(record.id));tools.addWidget(self.source_button)
         self.deleted=QCheckBox('삭제한 증빙도 보기');self.deleted.toggled.connect(self.refresh);tools.addWidget(self.deleted);layout.addLayout(tools)
         self.table=QTableWidget(0,5);self.table.setHorizontalHeaderLabels(['종류','파일','첨부 시각','보관 상태','OCR · 사용자 확인'])

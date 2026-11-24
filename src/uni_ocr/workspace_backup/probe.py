@@ -7,6 +7,7 @@ import sys
 import time
 import shutil
 import zipfile
+import faulthandler
 from dataclasses import asdict
 from PySide6.QtCore import QTimer, Qt, QBuffer, QIODevice
 from PySide6.QtGui import QImage, QColor
@@ -21,14 +22,18 @@ def run(app, output, phase):
     from daily_backup import DailyBackups
     from work_calendar.rules import Event
     from .service import WorkspaceBackups
-    from .format import ROLES, targets, connection
+    from .format import ROLES, DRAFT_ROLES, expanded, targets, connection
     from shipping_store import Shipment
     from contextlib import closing
     root=Path(output).resolve()
     if phase=='create':root.mkdir(parents=True,exist_ok=False)
     report=dict(passed=False,frozen=bool(getattr(sys,'frozen',False)),phase=phase,
                 scale=os.environ.get('QT_SCALE_FACTOR','1'),business_database_used=False,checks=[],errors=[])
+    trace=(root/(phase+'-checks.jsonl')).open('w',encoding='utf-8')
+    stack=(root/(phase+'-stacks.log')).open('w',encoding='utf-8')
+    faulthandler.dump_traceback_later(90,repeat=True,file=stack)
     def audit(event,args):
+        if event in ('socket.connect','socket.getaddrinfo'):raise PermissionError('Offline synthetic probe')
         if event!='sqlite3.connect' or str(args[0])==':memory:':return
         p=str(args[0])
         if p.startswith('file:'):
@@ -56,11 +61,14 @@ def run(app, output, phase):
         raise AssertionError('Timed out: '+str(predicate))
     def check(value,label):
         report['checks'].append(dict(name=label,passed=bool(value)))
+        trace.write(json.dumps(report['checks'][-1],ensure_ascii=False)+'\n');trace.flush()
         if not value:raise AssertionError(label)
     def database_hashes():
         values={}
-        for role in ROLES[:3]:
-            with closing(connection(paths[role],readonly=True)) as c:
+        full=expanded(paths)
+        for role in (*ROLES[:3],*DRAFT_ROLES):
+            if not full[role].exists():continue
+            with closing(connection(full[role],readonly=True)) as c:
                 values[role]=hashlib.sha256('\n'.join(c.iterdump()).encode()).hexdigest()
         return values
     def capture(widget,name):
@@ -100,7 +108,7 @@ def run(app, output, phase):
             try:
                 c=m.backups
                 wait(lambda:c.attempt_day is not None and not c.busy)
-                check(c.paths==paths,'explicit isolated paths for all four stores')
+                check(c.paths==expanded(paths),'explicit isolated paths for all seven saved stores')
                 check(m.host.menu.select('journal'),'journal tab opens')
                 check(m.host.menu.select('calendar'),'calendar tab opens')
                 if phase=='create':
@@ -127,6 +135,9 @@ def run(app, output, phase):
                     m.calendar_store.add(Event('말일 일정','2026-01-31',kind='monthly',color_key='purple'))
                     occurrence=m.calendar_store.occurrences('2026-02-28','2026-02-28')[0]
                     m.calendar_store.set_done(occurrence,True)
+                    from draft_backup_probe import seed as seed_copies, verify as verify_copies, change_copy
+                    expected['copies']=seed_copies(app,m,check,capture)
+                    verify_copies(app,m,expected['copies'],check,capture)
                     expected['before']=database_hashes()
                     legacy=DailyBackups(paths['shipping'],root/'backups').manual(paths['settings'].read_bytes())['path']
                     m.journal.entries.body.setPlainText('백업 중에도 보존할 미저장 메모')
@@ -137,10 +148,14 @@ def run(app, output, phase):
                     check(m.journal.entries.body.toPlainText()=='백업 중에도 보존할 미저장 메모','manual backup leaves journal draft')
                     point=next(p for p in c.points if p['purpose']=='manual' and not p['legacy'])
                     expected['archive']=point['path']
+                    with zipfile.ZipFile(point['path']) as z:
+                        manifest=json.loads(z.read('manifest.json'))
+                        check(manifest['version']==2 and all(manifest['files'][role] for role in c.paths),'full archive 2 includes every normal and draft store')
                     m.store.get(record.id)
                     record.memo='복원 전 변경한 출고';m.store.save(record)
                     m.journal_store.add_todo('복원 전 변경한 할 일')
                     m.calendar_store.add(Event('복원 전 변경 일정','2026-11-13'))
+                    change_copy(m,expected['copies'])
                     expected['changed']=database_hashes()
                     b=settings.backend();b.setValue('synthetic/restore','changed');b.sync();del b
                     # Real prior archive coexists in the same list; no new-format reinterpretation.
@@ -193,6 +208,8 @@ def run(app, output, phase):
                     choose_file(d,Path(expected['archive']))
                 elif phase=='reopen':
                     check(database_hashes()==expected['before'],'fresh process restored all DBs plus original proof/history')
+                    from draft_backup_probe import verify as verify_copies
+                    verify_copies(app,m,expected['copies'],check,capture)
                     m.backup_button.click();wait(lambda:c.dialog is not None and not c.busy);d=c.dialog
                     d.recovery.click();wait(lambda:not c.busy)
                     check(c.points and all(p['purpose']=='before-restore' for p in c.points),'recovery points listed explicitly')
@@ -200,6 +217,8 @@ def run(app, output, phase):
                     capture(d,'before-restore-choice')
                 else:
                     check(database_hashes()==expected['changed'],'fresh process returned to exact pre-restore DBs')
+                    from draft_backup_probe import verify as verify_copies
+                    verify_copies(app,m,expected['copies'],check,capture,changed=True)
                     backend=settings.backend();backend.sync();check(backend.value('synthetic/restore')=='changed','pre-restore settings returned');del backend
                     m.request_exit();return
                 def confirm_checked():
@@ -231,6 +250,7 @@ def run(app, output, phase):
                 check(c.pending_restore is not None and m.ocr.exit_requested,'explicit restore goes through real shutdown')
             except Exception as exc:
                 report['errors'].append(type(exc).__name__+': '+str(exc))
+                print('BACKUP PROBE ERROR: '+report['errors'][-1],flush=True)
                 if m.journal is not None:m.journal.entries.body.setPlainText(m.journal.entries.original)
                 m.request_exit();app.quit()
         QTimer.singleShot(100,drive)
@@ -245,4 +265,6 @@ def run(app, output, phase):
         report['passed']=code==0 and not report['errors'] and all(c['passed'] for c in report['checks'])
     except Exception as exc:report['errors'].append(type(exc).__name__+': '+str(exc))
     (root/(phase+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    trace.close()
+    faulthandler.cancel_dump_traceback_later();stack.close()
     return 0 if report['passed'] else 1

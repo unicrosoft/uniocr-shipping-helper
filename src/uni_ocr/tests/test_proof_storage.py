@@ -152,7 +152,7 @@ def test_legacy_migration_backs_up_and_keeps_prior_completion_exactly(tmp_path):
     remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=4');s.connection.commit();s.close()
     with sqlite3.connect(path) as c:before=list(c.iterdump())
-    s=ShippingStore(path)
+    s=ShippingStore(path,upgrade=True)
     try:
         with sqlite3.connect(s.migration_backup) as c:
             assert list(c.iterdump())==before and c.execute('PRAGMA user_version').fetchone()[0]==4
@@ -179,7 +179,7 @@ def test_failed_v5_migration_keeps_original_v4_database(tmp_path,monkeypatch,fai
         original=proof.create_extension
         def fail(c):original(c);raise sqlite3.OperationalError('synthetic DDL failure')
         monkeypatch.setattr(proof,'create_extension',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     with sqlite3.connect(path) as c:assert list(c.iterdump())==before and c.execute('PRAGMA user_version').fetchone()[0]==4
 
 

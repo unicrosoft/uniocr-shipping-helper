@@ -117,7 +117,9 @@ def test_review_common_display_does_not_change_approved_contract_or_proposal(qap
     assert d.evidence.fit_mode=='width' and d.review_workspace.stack.widget(0)is d.review_form
     assert d.property('uniDesignDialogRoot') and d.inputs['customer'].font().pixelSize()==18
     assert d.layout().contentsMargins().left()==10 and d.layout().spacing()==4
-    assert all(d.items.horizontalHeaderItem(i).toolTip()==d.items.horizontalHeaderItem(i).text()for i in range(5))
+    assert d.items.horizontalHeader().required_columns=={0:('품목','')}
+    assert d.items.horizontalHeaderItem(0).toolTip()=='품목 · 품목 행이 있을 때 필수'
+    assert all(d.items.horizontalHeaderItem(i).toolTip()==d.items.horizontalHeaderItem(i).text()for i in range(1,5))
     assert not d.loading.time_value() and not d.unloading.time_value()
 
 

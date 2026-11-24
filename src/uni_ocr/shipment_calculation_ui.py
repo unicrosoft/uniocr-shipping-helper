@@ -129,6 +129,8 @@ class PlanAdjustment(QDialog):
         self.pallets=line_edit(str(current['pallets']));self.loose=line_edit(str(current['loose']));self.note=line_edit()
         self.note.setMaxLength(2_147_483_647);self.note.setText(current.get('note',''))
         form.addRow('준비 파레트 수',self.pallets);form.addRow('나머지 박스',self.loose);form.addRow('정정 메모 (선택)',self.note)
+        from uni_ui.design import mark_form_required
+        self.required_labels=mark_form_required(form,[self.pallets,self.loose])
         layout.addWidget(scroll(body),1);self.error=label('');layout.addWidget(self.error)
         layout.addWidget(row(button('취소',self.reject),button('이번 편집에 반영',self.apply,primary=True)))
         self.initial=self.values();style(self,800,540)
@@ -169,6 +171,9 @@ class CalculationPanel:
         form=QFormLayout();form.setSpacing(16);form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.unit_price=line_edit();self.unit_price.setAccessibleName('박스당 적용단가')
         form.addRow('박스당 적용단가 (원)',self.unit_price);pv.addLayout(form)
+        from uni_ui.design import mark_form_required
+        self.required_labels=mark_form_required(form,[self.unit_price])
+        self.required_labels[self.unit_price].setToolTip('현재 행에 계산을 반영할 때 필수 · 출고 저장 전체의 필수 조건을 추가하지 않습니다.')
         self.toggle=button('수기 금액·정정 메모 펼치기',self.toggle_optional);pv.addWidget(self.toggle)
         self.optional=QWidget();of=QFormLayout(self.optional);of.setContentsMargins(0,0,0,0);of.setSpacing(16);of.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.amount=line_edit();self.note=line_edit();self.manual=QCheckBox('수기 단가를 직접 확인했습니다')

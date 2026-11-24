@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-24",
+  "scope": "step4 missing-field reasons and explicit startup module; source only",
+  "business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "real_Run_key_written": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step4-common": {
+      "xml": ".local/missing-step4-20261124-103504/step4-common/tests.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-ui": {
+      "xml": ".local/missing-step4-20261124-103504/step4-ui/tests.xml",
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-native100": {
+      "xml": ".local/missing-step4-20261124-103504/step4-native100/tests.xml",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-native200": {
+      "xml": ".local/missing-step4-20261124-103504/step4-native200/tests.xml",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-reuse200": {
+      "xml": ".local/missing-step4-20261124-103504/step4-reuse200/tests.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "journal": {
+      "xml": ".local/missing-step4-20261124-103346/journal/tests.xml",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-journal-layout200": {
+      "xml": ".local/missing-step4-20261124-103346/step4-journal-layout200/tests.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-editor": {
+      "xml": ".local/missing-step4-20261124-103032/step3-editor/tests.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "xml": ".local/missing-step4-20261124-103032/calendar/tests.xml",
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-startup-legacy": {
+      "xml": ".local/missing-step4-20261124-103032/step4-startup-legacy/tests.xml",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-startup100": {
+      "xml": ".local/missing-step4-20261124-103610/step4-startup100/tests.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step4-startup200": {
+      "xml": ".local/missing-step4-20261124-103610/step4-startup200/tests.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_results": [
+    {
+      "xml": ".local/step4-startup-repro.xml",
+      "failures": 4,
+      "classification": "reproduced product defect: module argument omitted",
+      "fixed": true
+    },
+    {
+      "xml": ".local/missing-step4-20261124-102900/step4-startup-legacy/tests.xml",
+      "tests": 21,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "wrong test environment: offscreen native tray/hotkey/process assumptions",
+      "resolution": "same 21 assertions passed in Windows context; no weakening"
+    },
+    {
+      "xml": ".local/missing-step4-20261124-102948/step4-native200/tests.xml",
+      "tests": 36,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "product layout: extra notice increased journal tab minimum height",
+      "resolution": "compact todo gaps 8px; same 36 tests passed"
+    }
+  ],
+  "startup_scope": {
+    "affected_PC": "other PC",
+    "observed_window": "UniOCR standalone",
+    "affected_version": null,
+    "other_PC_root_cause_confirmed": false,
+    "reproduced_condition": "OCR-default entry opened using --module menu loses override when settings saved; logon arguments revert to EXE default",
+    "fixed": "explicit module saved only through existing settings Save",
+    "this_PC_read_only_inspection": "no matching Run properties, Startup/CommonStartup files or running application EXEs found in normal Windows context",
+    "real_logon_or_reboot_tested": false,
+    "registry_test_scope": "in-memory backend or isolated Software\\UniOCR\\Verification leaf"
+  },
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/store.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "changed_files": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/ocr_runtime.py",
+    "src/uni_ocr/pallet_ui.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_journal/design.py",
+    "src/uni_ocr/work_journal/page.py",
+    "libraries/uni-desktop/src/uni_desktop/windows_startup.py",
+    "libraries/uni-ui/src/uni_ui/design/forms.py",
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_files": [
+    "src/uni_ocr/tests/test_missing_fields_ui.py",
+    "libraries/uni-ui/tests/test_missing_notice.py",
+    "modules/runtime/tests/test_startup_module.py"
+  ],
+  "removed_files": [],
+  "screenshots": [
+    "output\\design\\missing-fields-step4-20261124\\step4-native100-shipment-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native100-kpp-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native100-calendar-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native100-todo-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native100-entry-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native200-shipment-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native200-kpp-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native200-calendar-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native200-todo-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-native200-entry-missing.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-companies-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-customers-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-places-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-products-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-prices-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-reuse200-aj-required.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-startup100-startup-module-after.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-startup100-startup-module-before.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-startup200-startup-module-after.png",
+    "output\\design\\missing-fields-step4-20261124\\step4-startup200-startup-module-before.png"
+  ],
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "limitations": [
+    "Whole integration and packaging at step10",
+    "Actual other PC version/registration and physical reboot unverified",
+    "No clean PC or long production workload test",
+    "Earlier restore access denial and RPC root causes remain unconfirmed",
+    "No new draft manager, parentless master draft policy or approval automation"
+  ]
+}

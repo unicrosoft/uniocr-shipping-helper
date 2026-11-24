@@ -1,0 +1,941 @@
+{
+  "date": "2026-11-24",
+  "version": "0.2.49",
+  "shipping": "3.67",
+  "base": "0453a53ad7e3bd16876ccaaa229ac49eadd2e717",
+  "branch": "codex/uniocr-3-phase1",
+  "repository": "unicrosoft/uniocr-shipping-helper",
+  "repository_private_verified": true,
+  "initial_remote_sha": "0453a53ad7e3bd16876ccaaa229ac49eadd2e717",
+  "publication_state": "prepared; final commit and remote result are verified separately",
+  "included_paths": [
+    "README.md",
+    "docs/ALL-FORMS-DRAFT-DESIGN.md",
+    "docs/AUTOMATIC-SAVE-STEP3.md",
+    "docs/CUSTOMER-REQUIRED-AUTO-STATE.md",
+    "docs/DB13-COMPATIBILITY-0.2.47.txt",
+    "docs/DB13-COMPATIBILITY-0.2.48.txt",
+    "docs/DB13-UPGRADE-0.2.46.txt",
+    "docs/DEVELOPMENT-JOURNAL.md",
+    "docs/DRAFT-COMPATIBILITY-0.2.49.txt",
+    "docs/DRAFT-LIST-STEP5.md",
+    "docs/GIT-PUBLISH-0.2.49.md",
+    "docs/INPUT-PATCH-IMPLEMENTATION-0.2.47.md",
+    "docs/INPUT-PROTECTION-STEP7.md",
+    "docs/INPUT-WHEEL-FOCUS.md",
+    "docs/LINK-DRAFT-STEP6-DESIGN.md",
+    "docs/LINK-DRAFT-STEP6-IMPLEMENTATION.md",
+    "docs/MISSING-FIELDS-STEP4.md",
+    "docs/PORTABLE-0.2.46-RUNCHECK.md",
+    "docs/PORTABLE-0.2.46.md",
+    "docs/PORTABLE-0.2.47.md",
+    "docs/RELEASE-START-0.2.46.txt",
+    "docs/RELEASE-START-0.2.47.txt",
+    "docs/RELEASE-START-0.2.48.txt",
+    "docs/RELEASE-START-0.2.49.txt",
+    "docs/REQUIRED-DRAFT-STEP10-RELEASE.md",
+    "docs/REQUIRED-DRAFT-STEP2-DESIGN.md",
+    "docs/REQUIRED-DRAFT-STEP2-IMPLEMENTATION.md",
+    "docs/REQUIRED-FIELDS-COMMON-ROLLOUT.md",
+    "docs/REQUIRED-FIELDS-RELEASE-0.2.48.md",
+    "docs/REQUIRED-MARKERS-STEP1.md",
+    "docs/SAVE-COMPLETION-STEP8.md",
+    "docs/STORAGE-GUIDE-STEP9.md",
+    "docs/TEST-AND-BUILD-0.2.49.md",
+    "docs/WORKDORI-MODULES-GUIDE.txt",
+    "docs/qa/AUTOMATIC-SAVE-STEP3-summary.json",
+    "docs/qa/DRAFT-LIST-STEP5-summary.json",
+    "docs/qa/GIT-PUBLISH-0.2.49-summary.json",
+    "docs/qa/INPUT-PATCH-0.2.47-summary.json",
+    "docs/qa/INPUT-PROTECTION-STEP7-summary.json",
+    "docs/qa/LINK-DRAFT-STEP6-INVESTIGATION-summary.json",
+    "docs/qa/LINK-DRAFT-STEP6-summary.json",
+    "docs/qa/MISSING-FIELDS-STEP4-summary.json",
+    "docs/qa/PORTABLE-0.2.46-RUNCHECK-summary.json",
+    "docs/qa/PORTABLE-0.2.48-summary.json",
+    "docs/qa/REQUIRED-DRAFT-STEP10-summary.json",
+    "docs/qa/REQUIRED-DRAFT-STEP2-INVESTIGATION-summary.json",
+    "docs/qa/REQUIRED-DRAFT-STEP2-summary.json",
+    "docs/qa/REQUIRED-FIELDS-0.2.48-summary.json",
+    "docs/qa/REQUIRED-FIELDS-COMMON-summary.json",
+    "docs/qa/REQUIRED-MARKERS-STEP1-summary.json",
+    "docs/qa/SAVE-COMPLETION-STEP8-summary.json",
+    "docs/qa/STORAGE-GUIDE-STEP9-summary.json",
+    "libraries/uni-data/DRAFTS.md",
+    "libraries/uni-data/README.md",
+    "libraries/uni-data/src/uni_data/drafts/__init__.py",
+    "libraries/uni-data/src/uni_data/drafts/migration.py",
+    "libraries/uni-data/src/uni_data/drafts/store.py",
+    "libraries/uni-data/tests/test_drafts.py",
+    "libraries/uni-data/tests/test_link_drafts.py",
+    "libraries/uni-desktop/README.md",
+    "libraries/uni-desktop/src/uni_desktop/windows_startup.py",
+    "libraries/uni-ui/README.md",
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "libraries/uni-ui/src/uni_ui/design/action_boundary.py",
+    "libraries/uni-ui/src/uni_ui/design/forms.py",
+    "libraries/uni-ui/src/uni_ui/design/presentation.py",
+    "libraries/uni-ui/src/uni_ui/design/wheel.py",
+    "libraries/uni-ui/tests/test_action_boundary.py",
+    "libraries/uni-ui/tests/test_missing_notice.py",
+    "libraries/uni-ui/tests/test_required_forms.py",
+    "libraries/uni-ui/tests/test_save_action.py",
+    "libraries/uni-ui/tests/test_wheel_focus.py",
+    "modules/common-backup/tests/conftest.py",
+    "modules/common-backup/tests/test_draft_backups.py",
+    "modules/common-backup/tests/test_link_drafts_backup.py",
+    "modules/common-backup/tests/test_restore_access.py",
+    "modules/runtime/tests/test_draft_overview.py",
+    "modules/runtime/tests/test_input_wheel_focus.py",
+    "modules/runtime/tests/test_ocr_review_design.py",
+    "modules/runtime/tests/test_startup_module.py",
+    "modules/runtime/tests/test_storage_guide.py",
+    "scripts/qa_draft_workflows.py",
+    "src/uni_ocr/assets/Modules.version",
+    "src/uni_ocr/assets/ShippingHelper.version",
+    "src/uni_ocr/backup_ui.py",
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/daily_backup.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/destination_picker.py",
+    "src/uni_ocr/dictionary_ui.py",
+    "src/uni_ocr/dispatch_rules_ui.py",
+    "src/uni_ocr/dispatch_ui.py",
+    "src/uni_ocr/draft_backup_probe.py",
+    "src/uni_ocr/jl_ui.py",
+    "src/uni_ocr/kpp_movement_ui.py",
+    "src/uni_ocr/module_launcher.py",
+    "src/uni_ocr/ocr_runtime.py",
+    "src/uni_ocr/pallet_ui.py",
+    "src/uni_ocr/product_version.py",
+    "src/uni_ocr/proof_ui.py",
+    "src/uni_ocr/reference_probe.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/request_review.py",
+    "src/uni_ocr/request_verification.py",
+    "src/uni_ocr/sales_ui.py",
+    "src/uni_ocr/shipment_calculation_ui.py",
+    "src/uni_ocr/shipment_editor_layout.py",
+    "src/uni_ocr/shipping_page.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/tests/test_auto_draft_routing.py",
+    "src/uni_ocr/tests/test_classification_review.py",
+    "src/uni_ocr/tests/test_compact_shipping.py",
+    "src/uni_ocr/tests/test_customer_required_ui.py",
+    "src/uni_ocr/tests/test_date_reread.py",
+    "src/uni_ocr/tests/test_destination_picker.py",
+    "src/uni_ocr/tests/test_dispatch_plan.py",
+    "src/uni_ocr/tests/test_draft_manager.py",
+    "src/uni_ocr/tests/test_information_ui.py",
+    "src/uni_ocr/tests/test_input_protection_step7.py",
+    "src/uni_ocr/tests/test_jl_dispatch.py",
+    "src/uni_ocr/tests/test_jl_review.py",
+    "src/uni_ocr/tests/test_link_draft_ui.py",
+    "src/uni_ocr/tests/test_missing_fields_ui.py",
+    "src/uni_ocr/tests/test_pallet_ui.py",
+    "src/uni_ocr/tests/test_proof_recheck.py",
+    "src/uni_ocr/tests/test_proof_storage.py",
+    "src/uni_ocr/tests/test_reference_ui.py",
+    "src/uni_ocr/tests/test_request_dates.py",
+    "src/uni_ocr/tests/test_request_split.py",
+    "src/uni_ocr/tests/test_request_storage.py",
+    "src/uni_ocr/tests/test_required_entry_forms.py",
+    "src/uni_ocr/tests/test_required_markers_policy.py",
+    "src/uni_ocr/tests/test_sample_forms.py",
+    "src/uni_ocr/tests/test_save_completion_step8.py",
+    "src/uni_ocr/tests/test_shipping_query.py",
+    "src/uni_ocr/tests/test_shipping_ui.py",
+    "src/uni_ocr/tests/test_storage_guide_step9.py",
+    "src/uni_ocr/tests/test_visit_shipping.py",
+    "src/uni_ocr/tests/test_work_drafts.py",
+    "src/uni_ocr/work_action_boundary.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_calendar/page.py",
+    "src/uni_ocr/work_draft_browser.py",
+    "src/uni_ocr/work_draft_index.py",
+    "src/uni_ocr/work_draft_manager.py",
+    "src/uni_ocr/work_draft_navigation.py",
+    "src/uni_ocr/work_draft_routing.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_input_guard.py",
+    "src/uni_ocr/work_journal/design.py",
+    "src/uni_ocr/work_journal/page.py",
+    "src/uni_ocr/work_journal/probe.py",
+    "src/uni_ocr/work_link_drafts.py",
+    "src/uni_ocr/work_storage_guide.py",
+    "src/uni_ocr/work_storage_guide_ui.py",
+    "src/uni_ocr/workspace_backup/format.py",
+    "src/uni_ocr/workspace_backup/inspection.py",
+    "src/uni_ocr/workspace_backup/probe.py",
+    "src/uni_ocr/workspace_backup/restore.py",
+    "src/uni_ocr/workspace_backup/service.py",
+    "src/uni_ocr/workspace_backup/ui.py"
+  ],
+  "included_files": 161,
+  "payload_hashes_excluding_this_self_referential_summary": {
+    "README.md": {
+      "bytes": 91933,
+      "sha256": "055ad7ab9386c7dba0e5583b9f7cd2bb0813a217a47d852c009ad7f129cf0a54"
+    },
+    "docs/ALL-FORMS-DRAFT-DESIGN.md": {
+      "bytes": 16952,
+      "sha256": "6609f8891aa1aab1dd1c3c9e8f8cdb8bf6cf0848f6c5effa9e103f34f02bfcb9"
+    },
+    "docs/AUTOMATIC-SAVE-STEP3.md": {
+      "bytes": 8747,
+      "sha256": "cf0353699bdd59c43e4320cc1dc43d7394d6c9d4664d06cf8488b5380f28cc93"
+    },
+    "docs/CUSTOMER-REQUIRED-AUTO-STATE.md": {
+      "bytes": 5693,
+      "sha256": "31a1a192ea3e92efb997760028cec57b0422db777252464ba5138794b06c3118"
+    },
+    "docs/DB13-COMPATIBILITY-0.2.47.txt": {
+      "bytes": 2819,
+      "sha256": "e1e846e18aceec7a00e4d4824bc4b89c15626f5189676932c6c76ba4fbb96960"
+    },
+    "docs/DB13-COMPATIBILITY-0.2.48.txt": {
+      "bytes": 1459,
+      "sha256": "e3c0399a4e0b415208cc60bde459ec8a152d9d1bfd3dc4f2ebe9c9fae762fcb9"
+    },
+    "docs/DB13-UPGRADE-0.2.46.txt": {
+      "bytes": 3966,
+      "sha256": "063ad95f9bd65dc5e6fe6f23329a41cc4d316c40b348a9680c764253f2f79dde"
+    },
+    "docs/DEVELOPMENT-JOURNAL.md": {
+      "bytes": 376677,
+      "sha256": "5d2edbdb872a1cf886121d802be15dcbd9becfaef4670b202d2ffc503c5c8e61"
+    },
+    "docs/DRAFT-COMPATIBILITY-0.2.49.txt": {
+      "bytes": 2796,
+      "sha256": "a395cfa7d49474f0e90afcac47bd368e03f80f2c5dd1baa17f8acbbd437cf46e"
+    },
+    "docs/DRAFT-LIST-STEP5.md": {
+      "bytes": 10495,
+      "sha256": "6ddbd84c2cd56ac89ac566937b52022c72bb1c9960769ea3bc509cee6b194b5a"
+    },
+    "docs/GIT-PUBLISH-0.2.49.md": {
+      "bytes": 6498,
+      "sha256": "7ce795960d1b95a9bb0686ea89f475ce309ac3a8214d30cdb7be56bdfc35814a"
+    },
+    "docs/INPUT-PATCH-IMPLEMENTATION-0.2.47.md": {
+      "bytes": 9566,
+      "sha256": "e90b1d94bedf82f3f84e69036fffeefaf06dc94425c5353f53dc781736b734de"
+    },
+    "docs/INPUT-PROTECTION-STEP7.md": {
+      "bytes": 7346,
+      "sha256": "13bc7f11e73dd1c7e5294de61f5be11fc7ef92f4b4758efb9f3a116c0184b808"
+    },
+    "docs/INPUT-WHEEL-FOCUS.md": {
+      "bytes": 5699,
+      "sha256": "2a2c4855d65f0343237dc51dafc22d436c6e5def1a228109d9f857dbb4ebcf5f"
+    },
+    "docs/LINK-DRAFT-STEP6-DESIGN.md": {
+      "bytes": 10154,
+      "sha256": "13c9355abfd2e937a090e7b3646bc3046148d537982bc3f26571c0a33282c1b1"
+    },
+    "docs/LINK-DRAFT-STEP6-IMPLEMENTATION.md": {
+      "bytes": 8932,
+      "sha256": "628d595d60778e3fef3dea8a49c8568024095f2ae8e194d48b4e1696097191b3"
+    },
+    "docs/MISSING-FIELDS-STEP4.md": {
+      "bytes": 8833,
+      "sha256": "e6ead19ec5841d7f391356ef125f95a24ed344e85775c94456e32e94d4887912"
+    },
+    "docs/PORTABLE-0.2.46-RUNCHECK.md": {
+      "bytes": 8196,
+      "sha256": "25381aadf05923736eb5b57e4dac693a408a0c225e0aeb2dc187d920ad10fab1"
+    },
+    "docs/PORTABLE-0.2.46.md": {
+      "bytes": 6675,
+      "sha256": "4a8b600aed844014f462a6ef37918bcf137d2cb3a7725cd96491f43c08b0ed79"
+    },
+    "docs/PORTABLE-0.2.47.md": {
+      "bytes": 4709,
+      "sha256": "b28741ea10b73b13896054c1ecef6340901f9b3ccef9ae05940dfff964b18842"
+    },
+    "docs/RELEASE-START-0.2.46.txt": {
+      "bytes": 3829,
+      "sha256": "a2800c6ed2f8858c7fb0a1d1a867b6e025ee8709ae5a84fd68b28404c430c0aa"
+    },
+    "docs/RELEASE-START-0.2.47.txt": {
+      "bytes": 3438,
+      "sha256": "343ab2f873f2c7aa430378c2d3c6879b9860f96cad859ee4f4bdfb53d493026d"
+    },
+    "docs/RELEASE-START-0.2.48.txt": {
+      "bytes": 2765,
+      "sha256": "a3a8cacc1e32f28acfaaa7d004dbc3452b8eb8c3234461c767321358c9ab03db"
+    },
+    "docs/RELEASE-START-0.2.49.txt": {
+      "bytes": 3518,
+      "sha256": "aaef2ba5b2e532df4349af0b0972faea60b686424c1518e521b2965e3cc3a912"
+    },
+    "docs/REQUIRED-DRAFT-STEP10-RELEASE.md": {
+      "bytes": 13173,
+      "sha256": "986b65dcf71b6d5598b9596a5ce570d744b5619863196f3f425886537372f37a"
+    },
+    "docs/REQUIRED-DRAFT-STEP2-DESIGN.md": {
+      "bytes": 17184,
+      "sha256": "37bf39d112645c8e4a54d23250d6a954201d2eba473b1a73978663fc5de45c96"
+    },
+    "docs/REQUIRED-DRAFT-STEP2-IMPLEMENTATION.md": {
+      "bytes": 11265,
+      "sha256": "1486dca671cdcbe3deb64da072071724d2d60348ae10ef36a59cf7461b40735e"
+    },
+    "docs/REQUIRED-FIELDS-COMMON-ROLLOUT.md": {
+      "bytes": 7717,
+      "sha256": "aff2c190a22bad877aa3116449c9af89206a81f799bf82020900b353cbd63466"
+    },
+    "docs/REQUIRED-FIELDS-RELEASE-0.2.48.md": {
+      "bytes": 8471,
+      "sha256": "75622c6621c4f6065f4f9c2a58c8158e260e98c4871b0473d766d256fe26415a"
+    },
+    "docs/REQUIRED-MARKERS-STEP1.md": {
+      "bytes": 9625,
+      "sha256": "94d5bac94cb02e120772ba0e28a7a4d8337aee6a87512b1c6b0790044eb7b02e"
+    },
+    "docs/SAVE-COMPLETION-STEP8.md": {
+      "bytes": 10664,
+      "sha256": "0acda2acc3e0fe39b66738820a48d5087dd9a487bba7a60484cd63f062320d13"
+    },
+    "docs/STORAGE-GUIDE-STEP9.md": {
+      "bytes": 10163,
+      "sha256": "428ef6485ab63a05e49f54801999941f74a9843d1a18fc1bb60357821272a5c2"
+    },
+    "docs/TEST-AND-BUILD-0.2.49.md": {
+      "bytes": 7846,
+      "sha256": "c3a9c9e6194ab0dea17456f67254c069437fc24776ff2e89d9c578b7aaa44c3f"
+    },
+    "docs/WORKDORI-MODULES-GUIDE.txt": {
+      "bytes": 92563,
+      "sha256": "989997dd091b8aa48d11d1f41878c89e557ab99726cf5576e7c9355a6f4a7002"
+    },
+    "docs/qa/AUTOMATIC-SAVE-STEP3-summary.json": {
+      "bytes": 9051,
+      "sha256": "8b1ed1f7f653294183082b2e65877c2afa2f34ba3b9de21441a17eb6efd4d63e"
+    },
+    "docs/qa/DRAFT-LIST-STEP5-summary.json": {
+      "bytes": 12389,
+      "sha256": "61e4fb5eb7a974dfeed1dcdd6ef8ce1794449904e6d3277f696dac465b4c3fcb"
+    },
+    "docs/qa/INPUT-PATCH-0.2.47-summary.json": {
+      "bytes": 12503,
+      "sha256": "611aec6510da3f17d6634780cd1427af46f355ac7433352f2f7d7a45d95d76b0"
+    },
+    "docs/qa/INPUT-PROTECTION-STEP7-summary.json": {
+      "bytes": 10780,
+      "sha256": "89bd454aec8561f2403551e856eaf96fa1ec838becf7692284264d518141e65e"
+    },
+    "docs/qa/LINK-DRAFT-STEP6-INVESTIGATION-summary.json": {
+      "bytes": 1208,
+      "sha256": "86b08c06a7b4735fd1388cd487bf0f6e2a50e8d2d5e5425d9e5bf932fb82513b"
+    },
+    "docs/qa/LINK-DRAFT-STEP6-summary.json": {
+      "bytes": 21748,
+      "sha256": "1f820664ecc5e1ab5ec1e11d3e52254ef35d03bff3a99a7a3ece7b7d97b89296"
+    },
+    "docs/qa/MISSING-FIELDS-STEP4-summary.json": {
+      "bytes": 11731,
+      "sha256": "ef1cf1fad9bbc20202cebaf78ba6cbb02cb27921e751a1180d6a2e9b98e20c09"
+    },
+    "docs/qa/PORTABLE-0.2.46-RUNCHECK-summary.json": {
+      "bytes": 7257,
+      "sha256": "bd495ed20d3a78f4e0cd57547bad9bfcf91a5776b5586123c5a5bc995b51eebd"
+    },
+    "docs/qa/PORTABLE-0.2.48-summary.json": {
+      "bytes": 882,
+      "sha256": "6f7a689cfae617088c7b31c91defbc36b64ca978c170eb5e763115d8f5922a0e"
+    },
+    "docs/qa/REQUIRED-DRAFT-STEP10-summary.json": {
+      "bytes": 125445,
+      "sha256": "097b67aa36197516fd1c6ecf44644c9a1ca65d4ffdcfea0ace5127e20e591e66"
+    },
+    "docs/qa/REQUIRED-DRAFT-STEP2-INVESTIGATION-summary.json": {
+      "bytes": 3317,
+      "sha256": "5a61b74298be2d38fae60a0ff1011c720e527a010e96569df7d473b59c69b639"
+    },
+    "docs/qa/REQUIRED-DRAFT-STEP2-summary.json": {
+      "bytes": 7823,
+      "sha256": "f3cb0758196670d07211e603a6b93a9ad67330c046afd5ff8056e42d919f9717"
+    },
+    "docs/qa/REQUIRED-FIELDS-0.2.48-summary.json": {
+      "bytes": 40667,
+      "sha256": "71b381e435cbb99540025444e82e160577b5bc7b447ca129166a2bb5965e4377"
+    },
+    "docs/qa/REQUIRED-FIELDS-COMMON-summary.json": {
+      "bytes": 2794,
+      "sha256": "b42114eb47a8cf2eab03f28c52a6ba96fd98a008b66b9aa94b2818881ea6c7d6"
+    },
+    "docs/qa/REQUIRED-MARKERS-STEP1-summary.json": {
+      "bytes": 5171,
+      "sha256": "a6f6dc94f403c17ac508f0db7d3b66b25eb68aa81d1adbc748c8c83346c8539a"
+    },
+    "docs/qa/SAVE-COMPLETION-STEP8-summary.json": {
+      "bytes": 15704,
+      "sha256": "23b3b372112ccc2767e8efb34a2bb622bcdb49fac0d60c8122ceba07189c3429"
+    },
+    "docs/qa/STORAGE-GUIDE-STEP9-summary.json": {
+      "bytes": 12473,
+      "sha256": "3d456ebad192ae00065ef759fae6b7aa8630caa8d736748e14d0028a797aeec7"
+    },
+    "libraries/uni-data/DRAFTS.md": {
+      "bytes": 3775,
+      "sha256": "0bf0a27f544bb71079899a56152076566f0828467fedf8ad806b9f6c9e31a279"
+    },
+    "libraries/uni-data/README.md": {
+      "bytes": 22420,
+      "sha256": "743e36a890da998d68c2860e94e81dbc3a8b7bbdd77fd1df592e16b8f2aa8633"
+    },
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": {
+      "bytes": 167,
+      "sha256": "d3a430478f88f5d7e2dc37692e3b9b1eadf2f426357512623018a932d6b2a163"
+    },
+    "libraries/uni-data/src/uni_data/drafts/migration.py": {
+      "bytes": 3408,
+      "sha256": "e8c872a70a881879238870c135fffaf53928a8a506ffd03a1ef83f3fc702a268"
+    },
+    "libraries/uni-data/src/uni_data/drafts/store.py": {
+      "bytes": 12793,
+      "sha256": "f8afcc2660fd3b9f9ca0073d54f9cf00dd53f3314e500dc64d14f22a94d53f35"
+    },
+    "libraries/uni-data/tests/test_drafts.py": {
+      "bytes": 3835,
+      "sha256": "7a944d7d67c56ea5425eb50b6f8675fe1064986912c7126027276e6d28463ae9"
+    },
+    "libraries/uni-data/tests/test_link_drafts.py": {
+      "bytes": 5685,
+      "sha256": "f2e1483981eb16f75c06dcc45bb6b58af02f793c5593a46a128de949f385981e"
+    },
+    "libraries/uni-desktop/README.md": {
+      "bytes": 1494,
+      "sha256": "a525613de5a5d8e286b3809b89263add117562a8f038f91b6be8e2f7a38cc945"
+    },
+    "libraries/uni-desktop/src/uni_desktop/windows_startup.py": {
+      "bytes": 5529,
+      "sha256": "a30de2ecab424a1d24d62dcf6ac43851602a3aba95f8e25ee3382599f19c4bb9"
+    },
+    "libraries/uni-ui/README.md": {
+      "bytes": 13075,
+      "sha256": "27c4e6ce86795e32c1d2cf8d594739faad86947cf032e078339c0b17f9f39bad"
+    },
+    "libraries/uni-ui/src/uni_ui/design/__init__.py": {
+      "bytes": 662,
+      "sha256": "e7f50d724a14d40f9c80daaf05952e6dccf9f48fcc63d75773822867c08648f8"
+    },
+    "libraries/uni-ui/src/uni_ui/design/action_boundary.py": {
+      "bytes": 1392,
+      "sha256": "5b9f69a8d4b67dd1548ea97d417b5fb32aa542067acf32cbcb4d490d97ff2524"
+    },
+    "libraries/uni-ui/src/uni_ui/design/forms.py": {
+      "bytes": 9158,
+      "sha256": "a7e1fd73ab88403f77fca88eee3e66bfe28fd54dcd61232294d5355d43072b1a"
+    },
+    "libraries/uni-ui/src/uni_ui/design/presentation.py": {
+      "bytes": 1083,
+      "sha256": "0f972828114a122ecbd29848980ea333947c980414d029a25f85b133e894307a"
+    },
+    "libraries/uni-ui/src/uni_ui/design/wheel.py": {
+      "bytes": 3426,
+      "sha256": "759c6b69dbe2187368a45ab9a54b81c703f36acea107d70152fe9cd757b59eee"
+    },
+    "libraries/uni-ui/tests/test_action_boundary.py": {
+      "bytes": 1950,
+      "sha256": "93a992a0435c568d47bd6b54706bd5890260d9994d5d1fe2e266369706a20469"
+    },
+    "libraries/uni-ui/tests/test_missing_notice.py": {
+      "bytes": 2124,
+      "sha256": "fbe8ad7639ea0dc1c19d61c8c82e8dfb97376e56f18fcbcc6288527587958f0a"
+    },
+    "libraries/uni-ui/tests/test_required_forms.py": {
+      "bytes": 2988,
+      "sha256": "5a40a6a02a600fc83abb0fc8c8fb63368dec5dabe8eb8c539857577f128fdbd9"
+    },
+    "libraries/uni-ui/tests/test_save_action.py": {
+      "bytes": 1059,
+      "sha256": "e46fea5f6135106369b61c73d6369e6b9064ef27219522281001ba1aad2ebfbb"
+    },
+    "libraries/uni-ui/tests/test_wheel_focus.py": {
+      "bytes": 8299,
+      "sha256": "42558bbfc89d69d5374679155f11c29ca438cf1f89dbce76fbee8d64df893fbc"
+    },
+    "modules/common-backup/tests/conftest.py": {
+      "bytes": 2763,
+      "sha256": "fc11b961b1dd76eae97477e9ccac08652459a2bd6f37bf5c725cce8fc373c36f"
+    },
+    "modules/common-backup/tests/test_draft_backups.py": {
+      "bytes": 12061,
+      "sha256": "5a6ed7449e07447990ac0ccedc48a5301463f0c8e7d660f3511990b8de5e5bbf"
+    },
+    "modules/common-backup/tests/test_link_drafts_backup.py": {
+      "bytes": 5857,
+      "sha256": "882ace925c6585387dec7987aff772852dd9869d1028c2b6a972655080d1a47a"
+    },
+    "modules/common-backup/tests/test_restore_access.py": {
+      "bytes": 16724,
+      "sha256": "658624cd9fc2b2b028377534fcde7466ed993bcfefd428177f4bcab5997ee4b8"
+    },
+    "modules/runtime/tests/test_draft_overview.py": {
+      "bytes": 3800,
+      "sha256": "23159985273693a1c3e7aa8acd303bd3045bd9dd35066ae9df6b8986d73d4cb8"
+    },
+    "modules/runtime/tests/test_input_wheel_focus.py": {
+      "bytes": 3286,
+      "sha256": "125df3e68b749d5eb8f2bb6dcd6fb5c4c3aa72dff5d38c52033fe30e0e8b0210"
+    },
+    "modules/runtime/tests/test_ocr_review_design.py": {
+      "bytes": 14077,
+      "sha256": "ffb19ae86f8aac601d65f04e81259b0a205b8d38a7abb547edae998183023380"
+    },
+    "modules/runtime/tests/test_startup_module.py": {
+      "bytes": 5261,
+      "sha256": "ba75f5860ab3f7f2597d004c00bf7e1423102e212628fc6c20b69e2fc0878b35"
+    },
+    "modules/runtime/tests/test_storage_guide.py": {
+      "bytes": 4145,
+      "sha256": "c2d667654ff6a93365522de2959677e2fb30b38722a3f1f335582c7328bb4b6f"
+    },
+    "scripts/qa_draft_workflows.py": {
+      "bytes": 11733,
+      "sha256": "b95884e832c13354e179fa5d11cf61c1ffbf48b1346368d6e5f09b6aa278b416"
+    },
+    "src/uni_ocr/assets/Modules.version": {
+      "bytes": 599,
+      "sha256": "07e484d293bf5cb3b1095fab51726959ea52e9a88b14df949d7ef78ef44f37df"
+    },
+    "src/uni_ocr/assets/ShippingHelper.version": {
+      "bytes": 644,
+      "sha256": "c45727fba52056131cb13d8663ad9761f90e8f7ee47eb518bf5be61066436b9b"
+    },
+    "src/uni_ocr/backup_ui.py": {
+      "bytes": 18033,
+      "sha256": "6961b148d9427f84699ad6f9bda9b36a9f1c9ea730753979e4c44c42290d1c44"
+    },
+    "src/uni_ocr/catalog_ui.py": {
+      "bytes": 17617,
+      "sha256": "b07a9d65eac8810bbc106e8acbeeb23fd8cd7185e87e0b155a757f29037518a8"
+    },
+    "src/uni_ocr/daily_backup.py": {
+      "bytes": 24853,
+      "sha256": "e6aab62c26d32ab24b3042bdf0718c338b7b7a85b8de426d4e88ef29d63ed3ec"
+    },
+    "src/uni_ocr/desktop_composition.py": {
+      "bytes": 15015,
+      "sha256": "8d07b42d929c7a9c25f810defcf3ebfe7d9109617768d6c2ecc809ec1f242fca"
+    },
+    "src/uni_ocr/destination_picker.py": {
+      "bytes": 19285,
+      "sha256": "31e9df7ab71625896956f106d4dd29abdd5954293a422941871fab199136043c"
+    },
+    "src/uni_ocr/dictionary_ui.py": {
+      "bytes": 10053,
+      "sha256": "8376966f1f0a04e73b03228b913c215d9cd72f58ae3dea37c95a101e35283fc2"
+    },
+    "src/uni_ocr/dispatch_rules_ui.py": {
+      "bytes": 8345,
+      "sha256": "b8ebaf7c6d49214471328fc70957c599dfb7f364491e9eefaf942266988d4207"
+    },
+    "src/uni_ocr/dispatch_ui.py": {
+      "bytes": 5685,
+      "sha256": "d549558210249fd2063b30704fc8ce9153c6c353a834e6c604c9e017e1a62e42"
+    },
+    "src/uni_ocr/draft_backup_probe.py": {
+      "bytes": 6598,
+      "sha256": "81d45ef71bd7490b0f30f130dfdabcc07ed6a72b85487b04789544f80fe8539a"
+    },
+    "src/uni_ocr/jl_ui.py": {
+      "bytes": 20433,
+      "sha256": "5a1d5f8f62381a429438e2ad458e5e55d054f47cae564d89ea983600d9e5ffa5"
+    },
+    "src/uni_ocr/kpp_movement_ui.py": {
+      "bytes": 10613,
+      "sha256": "ec806e892ee7b8d3687a1857291b1092fbfb17d80420c719f292c31673d249c2"
+    },
+    "src/uni_ocr/module_launcher.py": {
+      "bytes": 20295,
+      "sha256": "af45a334c4734b02e1103775d7b97e7dd2be065e67b2cbb56677f737f725baad"
+    },
+    "src/uni_ocr/ocr_runtime.py": {
+      "bytes": 68505,
+      "sha256": "f5e7d93e07faef469f215b0d5785ebf50c48c29666f2776cddc459787f7f74d3"
+    },
+    "src/uni_ocr/pallet_ui.py": {
+      "bytes": 43143,
+      "sha256": "60de380590b04bf1ec167898de15b1c496536c30d057115fb7074fc6e110d11a"
+    },
+    "src/uni_ocr/product_version.py": {
+      "bytes": 204,
+      "sha256": "e241f922884d5ba763f2e9b596e2c6aee722792d49ae6918ee133bd94978db91"
+    },
+    "src/uni_ocr/proof_ui.py": {
+      "bytes": 18920,
+      "sha256": "d1261ebe6b098cdeba0129b99e35541083cbc8d3f4530efd94deccc8a4cad526"
+    },
+    "src/uni_ocr/reference_probe.py": {
+      "bytes": 14111,
+      "sha256": "e75cc394bbc5bebd36d39e02c15f0bd07bd52c1999f2565f7d9f57cfec66d06f"
+    },
+    "src/uni_ocr/reference_ui.py": {
+      "bytes": 17812,
+      "sha256": "20032ef64797f403428badfbffbd4bfefddc2cbef0927ba893fa2a6b54b2818e"
+    },
+    "src/uni_ocr/request_review.py": {
+      "bytes": 38567,
+      "sha256": "e42171fa1032281222af02e1da4e4be77d971f41b3e66e08d01cd0cea383b611"
+    },
+    "src/uni_ocr/request_verification.py": {
+      "bytes": 16373,
+      "sha256": "f9f709aec5a7fc2dca36572ec7f087b398ea9adfd05c2831e56d9e9975b802c2"
+    },
+    "src/uni_ocr/sales_ui.py": {
+      "bytes": 27685,
+      "sha256": "ed4de0c0fe664ffaa904938653158fa6e7cd2a50723285fbe8ad30a0f4b2db61"
+    },
+    "src/uni_ocr/shipment_calculation_ui.py": {
+      "bytes": 23874,
+      "sha256": "87a87ece9f40c78a75f9a171f455c3f84b0e563ff24029983443bb6168f081e4"
+    },
+    "src/uni_ocr/shipment_editor_layout.py": {
+      "bytes": 19641,
+      "sha256": "ba724fda1dc1590ba82db574d9ac695f82a720f8acb8c2eac43b633ff12b3cac"
+    },
+    "src/uni_ocr/shipping_page.py": {
+      "bytes": 6914,
+      "sha256": "7edd2a55eee1baf3b3ef43a0f734def7104858bb718449dacf73de089f65f61a"
+    },
+    "src/uni_ocr/shipping_ui.py": {
+      "bytes": 99647,
+      "sha256": "a1a99ac0f2039a8a8849c15db6bc3614faa0adf75df4319bb07b16f5aa2e56b3"
+    },
+    "src/uni_ocr/tests/test_auto_draft_routing.py": {
+      "bytes": 13760,
+      "sha256": "86236d1e4428d9b7fec25b74afe46c1f31741e0fb4d084431d9d991716dd8dea"
+    },
+    "src/uni_ocr/tests/test_classification_review.py": {
+      "bytes": 5212,
+      "sha256": "13dd2874ecfbcdf3f17656818a871451b2e00afe67223a13aa6fdfd45b4b4214"
+    },
+    "src/uni_ocr/tests/test_compact_shipping.py": {
+      "bytes": 9087,
+      "sha256": "1fba9af02943fe41e47a335267c80661a15f74be41e3d14522c309f73fa4d566"
+    },
+    "src/uni_ocr/tests/test_customer_required_ui.py": {
+      "bytes": 7233,
+      "sha256": "0fcf5bd292e78c627ed563d1154555aae2246e26f965b4f9165de394e816e51a"
+    },
+    "src/uni_ocr/tests/test_date_reread.py": {
+      "bytes": 5819,
+      "sha256": "9f39e581c2fd7054e64656ad4cc6bf76325568d21ea086b59e1f9569a084eb93"
+    },
+    "src/uni_ocr/tests/test_destination_picker.py": {
+      "bytes": 10753,
+      "sha256": "3d795ad7dd6d1fd8b30e7ee15d57175dc320d0e8c343a72243eb84172c90f4b6"
+    },
+    "src/uni_ocr/tests/test_dispatch_plan.py": {
+      "bytes": 12770,
+      "sha256": "0b99d0e08a3c1c0c7af0d746d280f7e2bb058c54b11b8a7358e87fcdf8d9527c"
+    },
+    "src/uni_ocr/tests/test_draft_manager.py": {
+      "bytes": 19652,
+      "sha256": "09304a354a1c9b06b3784710b72b4e68c40a7f7b6ccd09dd268fa9d356967c6a"
+    },
+    "src/uni_ocr/tests/test_information_ui.py": {
+      "bytes": 17271,
+      "sha256": "4f85fa5deaeff81537fd04924300410f1ebc703d48cb5a3b9411bda5755e4550"
+    },
+    "src/uni_ocr/tests/test_input_protection_step7.py": {
+      "bytes": 13927,
+      "sha256": "1837512be7298c3d2f19d933c22ec6f58769fc0bf43f0b3267c33bfb3976acc2"
+    },
+    "src/uni_ocr/tests/test_jl_dispatch.py": {
+      "bytes": 11553,
+      "sha256": "b00e63413bf7f6d85d5c9506cc5914f0533a8ff63d3ebcde165445cc46e2bfb3"
+    },
+    "src/uni_ocr/tests/test_jl_review.py": {
+      "bytes": 10164,
+      "sha256": "cd83bcdcb4ce3a06b2115ee93d23efc6ce440e456e4b418ded893c3b622d0d3c"
+    },
+    "src/uni_ocr/tests/test_link_draft_ui.py": {
+      "bytes": 11063,
+      "sha256": "2b72965965cb3cef11356da94c2da6b7d1f736997e1e6d642ca572c72a1090a6"
+    },
+    "src/uni_ocr/tests/test_missing_fields_ui.py": {
+      "bytes": 6221,
+      "sha256": "a2b97728e76f4be766957b300db73e84bce96fac9e8dd6c40c173261befd6434"
+    },
+    "src/uni_ocr/tests/test_pallet_ui.py": {
+      "bytes": 6986,
+      "sha256": "fc723ea32f3560c096fa12e0ada83aca7ec85ce846c1a01885391a52439d6ea9"
+    },
+    "src/uni_ocr/tests/test_proof_recheck.py": {
+      "bytes": 9540,
+      "sha256": "e5511785686be3dd8f127240df2af12d22720d9e77437c78aaa33733e4e104c8"
+    },
+    "src/uni_ocr/tests/test_proof_storage.py": {
+      "bytes": 12068,
+      "sha256": "3e6de04b62d961449a3a3084cf5a7907b153ae6fd75667fddc9b013c559f4d10"
+    },
+    "src/uni_ocr/tests/test_reference_ui.py": {
+      "bytes": 17973,
+      "sha256": "707873769c515f8739279fade97c184cf12815cd7c49656c754dfd2d637dd215"
+    },
+    "src/uni_ocr/tests/test_request_dates.py": {
+      "bytes": 20728,
+      "sha256": "8df806742088789a1468c2da8b6b727574cd476666bed3b9e513810bd817c305"
+    },
+    "src/uni_ocr/tests/test_request_split.py": {
+      "bytes": 16947,
+      "sha256": "9a774919e2f18351e579519b23c548d72b807bab35480917c7b55d7fccc2c378"
+    },
+    "src/uni_ocr/tests/test_request_storage.py": {
+      "bytes": 6586,
+      "sha256": "8944ffb31de7f2138bdcdd6adc84aa8c4b8cd0b3169b62f67e0627f1d5da852f"
+    },
+    "src/uni_ocr/tests/test_required_entry_forms.py": {
+      "bytes": 7787,
+      "sha256": "7a8bfd1aa8bf04caf2f18bcb203819b9e4197fc475b92d4e3fb0ecb95a64e919"
+    },
+    "src/uni_ocr/tests/test_required_markers_policy.py": {
+      "bytes": 10272,
+      "sha256": "eb64a01b2964593404166b3bab8964c7eaec4a5ea0f61ec8da1cbb84c59b7c65"
+    },
+    "src/uni_ocr/tests/test_sample_forms.py": {
+      "bytes": 18492,
+      "sha256": "92102161d75a9c8db32e96b1f5b4425d0790716375fcc02469a29ee180455aa4"
+    },
+    "src/uni_ocr/tests/test_save_completion_step8.py": {
+      "bytes": 9885,
+      "sha256": "5bd05f29aaa9aea172eb7add80524a3b0a2b696110bc10eb17df444e215e8e6d"
+    },
+    "src/uni_ocr/tests/test_shipping_query.py": {
+      "bytes": 12888,
+      "sha256": "121b02bbbab54504552d6120a8b32a0cf8f3055793224f266d9461a3d3a73b60"
+    },
+    "src/uni_ocr/tests/test_shipping_ui.py": {
+      "bytes": 8944,
+      "sha256": "ab350a4cb01bd2c7c47bc881374f46bcfa37b2cda89c4de698af434178c6d648"
+    },
+    "src/uni_ocr/tests/test_storage_guide_step9.py": {
+      "bytes": 10557,
+      "sha256": "a194c7e6e3d9b12ec3385a4c1408c929dd025c6000c67c4aed625f9203558596"
+    },
+    "src/uni_ocr/tests/test_visit_shipping.py": {
+      "bytes": 14911,
+      "sha256": "925a0000d96b05732600e165e630ad0e6137fab9ccf789223e21b4767c8a7605"
+    },
+    "src/uni_ocr/tests/test_work_drafts.py": {
+      "bytes": 20115,
+      "sha256": "ab07c0e6f3852f7ac08b99dbab361aaecdae012ab903d580deb48e591fabca25"
+    },
+    "src/uni_ocr/work_action_boundary.py": {
+      "bytes": 1109,
+      "sha256": "60935a9418444b4c353d5e85c07b4b6c7e76db8d8a95f9c91579cee932eab095"
+    },
+    "src/uni_ocr/work_calendar/editor.py": {
+      "bytes": 7357,
+      "sha256": "766d105f208d42db60bf4a9cb181b64a38812ea6edeeac9ccd7ec69888b4fbf0"
+    },
+    "src/uni_ocr/work_calendar/page.py": {
+      "bytes": 19682,
+      "sha256": "85cdeab2e8864a8ead5d44434f34e6ea331c22480708544eae809c12e1b3fcb0"
+    },
+    "src/uni_ocr/work_draft_browser.py": {
+      "bytes": 8290,
+      "sha256": "ea66d0075a1a195ed85da8516a24298f496df12715ac626811634a689f6d3a57"
+    },
+    "src/uni_ocr/work_draft_index.py": {
+      "bytes": 7402,
+      "sha256": "a2f894f9cddd58c7262294b45f27bc881ac006c5f21237d66be043849eff0c51"
+    },
+    "src/uni_ocr/work_draft_manager.py": {
+      "bytes": 6373,
+      "sha256": "ad576d36cdacc7796d0f52652702fa10cb6d7389ce0632f0fbb68acad02b68a3"
+    },
+    "src/uni_ocr/work_draft_navigation.py": {
+      "bytes": 4925,
+      "sha256": "8df5a1bc57150b1602547bec712909b082942ea6803df8e50111b2596ecf6130"
+    },
+    "src/uni_ocr/work_draft_routing.py": {
+      "bytes": 5885,
+      "sha256": "776bdd277fe87d08a6b02c9392a262cc6935ae8de989c00a552077710a9db93d"
+    },
+    "src/uni_ocr/work_drafts.py": {
+      "bytes": 22718,
+      "sha256": "8996178f21491a39b7c502973c37684fa99f249c3898edab9807ec97028f5d32"
+    },
+    "src/uni_ocr/work_input_guard.py": {
+      "bytes": 1004,
+      "sha256": "30e5e186f9b574ad9056333938fbe1dd29167bbe89403906df38e76b5ff4a273"
+    },
+    "src/uni_ocr/work_journal/design.py": {
+      "bytes": 8103,
+      "sha256": "4efa451f2060781f2633c3d56afca235dd1a019e561ed902f165f2ea170a06b7"
+    },
+    "src/uni_ocr/work_journal/page.py": {
+      "bytes": 26981,
+      "sha256": "66a8c34d484a534fa41d3fa41b11c4813ecfe022da1712c881c02d6ea475a5a8"
+    },
+    "src/uni_ocr/work_journal/probe.py": {
+      "bytes": 23723,
+      "sha256": "86feb9be55fa3815d72e971b42b5d64b0228efff6ee6fdee0fbec9c8a2cde462"
+    },
+    "src/uni_ocr/work_link_drafts.py": {
+      "bytes": 6485,
+      "sha256": "b39512d2209e6147b7a933f596b76ed815dbf2337d3cdebb61980752c7b2f494"
+    },
+    "src/uni_ocr/work_storage_guide.py": {
+      "bytes": 8771,
+      "sha256": "5d063cc3cb62df867b203d82092f7b35c6ae97e86a363ddf5c12f6ebdd72ce1f"
+    },
+    "src/uni_ocr/work_storage_guide_ui.py": {
+      "bytes": 1950,
+      "sha256": "fbf283dc1fa6ef2c8ce946c3cdc490d96b87a38a7ae9c737bb17bbe55f8c0055"
+    },
+    "src/uni_ocr/workspace_backup/format.py": {
+      "bytes": 7373,
+      "sha256": "a82e6746066d514da5ef125dc8ed10de9dd2f411e56b1e74c108e50d570d00f5"
+    },
+    "src/uni_ocr/workspace_backup/inspection.py": {
+      "bytes": 2350,
+      "sha256": "fda4b7d50aba185ecfe967213e0ebfbe1b1be7451526b4f042bf19d2b5d2c225"
+    },
+    "src/uni_ocr/workspace_backup/probe.py": {
+      "bytes": 19111,
+      "sha256": "cf7af916ecc84deb85c05c83ea5c85c65870206b2a853e4b5592c588ebd49db7"
+    },
+    "src/uni_ocr/workspace_backup/restore.py": {
+      "bytes": 8747,
+      "sha256": "751dc2c6bd2c5a44be957cd3ce46af3b7ff6fe55559921fd8fe3ba89e198f5a7"
+    },
+    "src/uni_ocr/workspace_backup/service.py": {
+      "bytes": 9403,
+      "sha256": "1cb2a1cbc6a6036c4ad3f4121c3c5a8b17ae56aef88e7b8c0f45ac2827ceaa58"
+    },
+    "src/uni_ocr/workspace_backup/ui.py": {
+      "bytes": 26093,
+      "sha256": "cbfbc42a421d0f95dc5a1c72e721883572e09d80919f8fe3e12ddcfffd04421b"
+    }
+  },
+  "syntax_and_json_valid": true,
+  "secret_patterns_found": [],
+  "binary_or_sensitive_payloads_selected": false,
+  "prior_worklog_preserved": true,
+  "tested_runtime_source_unchanged": true,
+  "release_files_unchanged": true,
+  "ignored_sensitive_examples": {
+    ".local/private.db": true,
+    "releases/업무돌이-0.2.49-실사용-20261124.zip": true,
+    "releases/Workdori-0.2.49-draft-workflows-r2/업무돌이-0.2.49.exe": true,
+    "private/receipt.pdf": true,
+    "data/customer.xlsx": true,
+    ".env": true,
+    ".venv/pyvenv.cfg": true,
+    "settings.local.json": true,
+    "src/uni_ocr/models/example.onnx": true
+  },
+  "actual_business_data_used": false,
+  "business_data_sent": false,
+  "product_code_changed_for_publication": false,
+  "new_build_for_publication": false,
+  "full_gui_tests_repeated_for_publication": false,
+  "original_validation": {
+    "core": {
+      "tests": 2084,
+      "passed": 2052,
+      "failed": 32
+    },
+    "runtime": {
+      "tests": 175,
+      "passed": 172,
+      "failed": 2,
+      "not_run": 1
+    },
+    "journal_passed": 71,
+    "calendar_passed": 149,
+    "standalone_backup_passed": 46,
+    "common_backup": {
+      "tests": 162,
+      "passed": 161,
+      "failed": 1
+    }
+  },
+  "subsequent_validation": {
+    "core_and_fault_cases_passed": 39,
+    "runtime_passed": 2,
+    "actual_windows_capture_passed": 1,
+    "independent_backup_rechecks_passed": 3,
+    "source_full_suite_repeated_after_test_alignment": false
+  },
+  "final_exe": {
+    "qt100": {
+      "scopes": 20,
+      "phases": 36,
+      "checks": 1597
+    },
+    "qt200": {
+      "scopes": 9,
+      "phases": 15,
+      "checks": 1017
+    },
+    "sha256": "c9dd54343e9ccc6080f6b6485e36a4a9847a898b40953951b657c3f86ee9870c"
+  },
+  "zip": {
+    "files": 112,
+    "phases": 4,
+    "checks": 223,
+    "sha256": "cd2c951998c13fe2102f689f334b3c5028b03335d0b1a27b695d5161fd8fa316",
+    "crc_and_all_extracted_hashes_match": true,
+    "files_unchanged_after_execution": true
+  },
+  "calendar_layout": {
+    "qt100": {
+      "passed": 22,
+      "failed": 0,
+      "space_constraint": 0,
+      "not_applicable": 2,
+      "not_run": 0
+    },
+    "qt200": {
+      "passed": 20,
+      "failed": 0,
+      "space_constraint": 0,
+      "not_applicable": 4,
+      "not_run": 0
+    }
+  },
+  "normal_formats": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2
+  },
+  "new_backup_format": 2,
+  "old_backup1_supported": true,
+  "draft_formats": {
+    "shipping": "1; backup-before2 on first unlinked place/price save",
+    "journal": 1,
+    "calendar": 1
+  },
+  "unresolved": [
+    "initial cursor position mismatch",
+    "initial hotkey registration failures and memo clipboard timeout",
+    "intermittent draft pre-conversion backup folder WinError5",
+    "initial QSettings restore preparation failure",
+    "historical RPC and offscreen Qt teardown exception cause"
+  ],
+  "unverified": [
+    "other physical PC",
+    "Python-free clean PC",
+    "physical Windows DPI and mixed displays",
+    "physical reboot startup",
+    "real business database migration/restore",
+    "long-running large/concurrent business use",
+    "native Windows file picker",
+    "full Korean IME workflow"
+  ],
+  "ui_limitation": "640px journal list and tabs are narrow; primary actions accessible, some text elides",
+  "raw_logs_captures_databases_and_packages_uploaded": false,
+  "references": [
+    "docs/GIT-PUBLISH-0.2.49.md",
+    "docs/TEST-AND-BUILD-0.2.49.md",
+    "docs/REQUIRED-DRAFT-STEP10-RELEASE.md",
+    "docs/qa/REQUIRED-DRAFT-STEP10-summary.json"
+  ]
+}

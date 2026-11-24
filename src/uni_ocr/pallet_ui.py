@@ -10,6 +10,8 @@ import _uni_ui_library
 from uni_ui.design import apply_design,label,button,line_edit,multiline_edit,row,scroll,table,date_edit,STATUS_ROLE
 from uni_data.shipping_store import ShippingError
 from uni_data.pallets.documents import AJ_FIELDS
+from uni_data.pallets.documents import AJ_REQUIRED
+from uni_ui.design import field_label,AutomaticSaveState
 from uni_data.pallets.ledger import KINDS
 from reference_ui import confirm,customer_caption,place_caption
 from catalog_ui import fit_dialog
@@ -63,8 +65,11 @@ class SafeDialog(QDialog):
         style_dialog(self);fit_dialog(self,960,820);self.initial=deepcopy(self.value())
     def error(self,exc):self.notice.setText('저장하지 못했습니다. '+str(exc));self.notice.setStyleSheet('color:#B42318')
     def reject(self):
-        if self.initial is not None and self.value()!=self.initial and not confirm(self,'미저장 입력','저장하지 않은 입력을 버리고 닫을까요?','변경 버리기'):return
-        super().reject()
+        from work_input_guard import leave_once
+        with leave_once(self) as allowed:
+            if not allowed:return
+            if self.initial is not None and self.value()!=self.initial and not confirm(self,'미저장 입력','저장하지 않은 입력을 버리고 닫을까요?','변경 버리기'):return
+            super().reject()
 
 
 class ScopeFields:
@@ -75,6 +80,8 @@ class ScopeFields:
         self._scope_store=store
         self.company.setAccessibleName('우리 업체');self.customer.setAccessibleName('거래처');self.place.setAccessibleName('납품 장소')
         self.form.addRow('우리 업체',self.company);self.form.addRow('거래처',self.customer);self.form.addRow('납품 장소',self.place)
+        from uni_ui.design import mark_form_required
+        self.required_labels=mark_form_required(self.form,[self.company,self.customer,self.place])
         self.customer.currentIndexChanged.connect(self.refresh_places);self.refresh_places(selected=(seed or {}).get('place_id'))
     def refresh_places(self,*_,selected=None):
         self.place.clear();self.place.addItem('직접 선택','')
@@ -91,6 +98,8 @@ class AccountEditor(SafeDialog,ScopeFields):
         self.form.addRow('파레트 종류',self.kind);self.form.addRow('규격',self.size)
         if record:
             self.kind.setReadOnly(True);self.size.setReadOnly(True);self.form.addRow('연결 정정 사유 · 필수',self.why)
+        from uni_ui.design import mark_form_required
+        self.required_labels.update(mark_form_required(self.form,[self.kind,self.size,*([self.why] if record else [])]))
         self.notice.setText('계정은 업체·거래처·납품 장소·종류·규격별로 분리됩니다. 기초는 등록 후 직접 입력합니다.');self.finish(self.save)
     def value(self):return (self.company.currentData(),self.customer.currentData(),self.place.currentData(),self.kind.text(),self.size.text(),self.why.text())
     def save(self):
@@ -176,6 +185,9 @@ class EntryEditor(SafeDialog,Sources):
         if record:self.direction.setCurrentIndex(self.direction.findData(record['direction']))
         self.memo=line_edit(record['memo'] if record else '');self.why=line_edit();self.operation=uuid4().hex
         for caption,c in [('계정',self.account_box),('이동 구분',self.kind),('효력일',self.date),('확인한 수량 · 장',self.quantity),('조정 방향',self.direction),('메모 · 근거',self.memo),('정정·조정 사유',self.why)]:self.form.addRow(caption,c)
+        from uni_ui.design import mark_form_required
+        self.required_labels=mark_form_required(self.form,[self.account_box,self.kind,self.date,self.quantity])
+        self.reason_caption=self.form.labelForField(self.why);self.direction_caption=self.form.labelForField(self.direction)
         self.source_fields(store,record);self.impact=label('');self.form.addRow('저장 전 영향',self.impact)
         self.finish(self.save)
         for c in (self.account_box,self.kind,self.direction):c.currentIndexChanged.connect(self.preview)
@@ -183,6 +195,10 @@ class EntryEditor(SafeDialog,Sources):
         self.preview()
     def value(self):return (self.account_box.currentData(),self.kind.currentData(),self.date.text(),self.quantity.text(),self.direction.currentData(),self.memo.text(),self.why.text(),self.link,[(f.name,f.sha256) for f in self.files])
     def preview(self):
+        from uni_ui.design import set_field_required
+        adjusting=self.kind.currentData()=='adjust'
+        set_field_required(self.reason_caption,'정정·조정 사유',self.why,required=bool(self.record) or adjusting)
+        set_field_required(self.direction_caption,'조정 방향',self.direction,required=adjusting)
         try:
             from uni_data.pallets.common import day,number,reason
             k=self.kind.currentData();n=number(self.quantity.text(),zero=k=='opening');when=day(self.date.text())
@@ -210,21 +226,27 @@ class EntryEditor(SafeDialog,Sources):
 class AJEditor(SafeDialog,Sources):
     def __init__(self,store,record=None,parent=None):
         super().__init__(parent,'AJ 전표 정정' if record else 'AJ 전표 등록');self.record=record;self.operation=uuid4().hex
-        self.company=combo(store.references.list('companies'),lambda r:r['display_name'],record['company']['id'] if record and record['company'] else None,only_ready=True);self.form.addRow('우리 업체 · 정식 필수',self.company)
-        self.inputs={}
+        self.company=combo(store.references.list('companies'),lambda r:r['display_name'],record['company']['id'] if record and record['company'] else None,only_ready=True);self.form.addRow(field_label('우리 업체',self.company,required=True),self.company)
+        self.inputs={};self.field_labels={}
         for key in AJ_FIELDS:
             heading={'number':'전표 기본 정보','sender':'발송처 · 도착처','transport_company':'운송 정보','items':'품목 · 비고'}.get(key)
             if heading:self.form.addRow(label(heading,'section'))
             control=line_edit(record['fields'][key] if record else '');control.setMaxLength(2147483647);control.setAccessibleName(AJ_CAPTIONS[key]);self.inputs[key]=control
-            self.form.addRow(AJ_CAPTIONS[key],control)
+            self.field_labels[key]=field_label(AJ_CAPTIONS[key],control,required=key in AJ_REQUIRED)
+            self.form.addRow(self.field_labels[key],control)
         self.state=QComboBox();self.state.addItem('임시 저장','draft');self.state.addItem('정식 저장','ready');self.state.setCurrentIndex(self.state.findData(record['state'] if record else 'draft'))
-        self.why=line_edit();self.form.addRow('저장 구분',self.state)
-        if record:self.form.addRow('정정 사유 · 필수',self.why)
+        self.why=line_edit();self.form.addRow('저장 구분 (자동)',self.state)
+        if record:self.form.addRow(field_label('정정 사유',self.why,required=True),self.why)
         self.source_fields(store,record)
-        self.notice.setText('정식 필수: 우리 업체·전표번호·유형·발송일·수량·방향·발송처·도착처. 수량은 문서 기재값이며 실제 이동·마감 완료가 아닙니다.');self.finish(self.save)
+        self.auto_save_state=AutomaticSaveState(self.state,[self.company,*[self.inputs[k] for k in AJ_REQUIRED],*([self.why] if record else [])],self)
+        from uni_ui.design import MissingFieldsNotice
+        self.missing_notice=MissingFieldsNotice(self,self.auto_save_state.missing,changed=self.auto_save_state.changed)
+        self.outer.insertWidget(self.outer.count()-1,self.missing_notice)
+        self.notice.setText('빨간 *가 비면 임시, 모두 입력하면 정식으로 구분합니다. 저장 후에도 기재 수량 검수·실제 이동·마감 완료는 별도입니다.');self.finish(self.save)
     def value(self):return ({k:c.text() for k,c in self.inputs.items()},self.company.currentData(),self.state.currentData(),self.why.text(),self.link,[(f.name,f.sha256) for f in self.files])
     def save(self):
         try:
+            self.auto_save_state.refresh()
             values,company,state,why,_,_=self.value()
             matches=self.store.pallets.duplicate_documents(values,company,exclude=self.record['id'] if self.record else None)
             message='입력한 전표 내용을 저장할까요? 기재 수량 검수·실제 이동 확인·기존 증빙 마감은 별도입니다.'
@@ -236,11 +258,14 @@ class AJEditor(SafeDialog,Sources):
 
 
 class ActionDialog(SafeDialog):
-    def __init__(self,title,parent=None,*,quantity=False,actual=False):
+    def __init__(self,title,parent=None,*,quantity=False,actual=False,reason_required=None):
         super().__init__(parent,title);self.qty=line_edit();self.day=line_edit(placeholder='연-월-일');self.note=line_edit()
         if quantity:self.form.addRow('확인한 수량 · 장',self.qty)
         if actual:self.form.addRow('실제 이동일',self.day)
         self.form.addRow('확인 근거 / 사유',self.note);self.handler=None;self.finish(self.submit)
+        from uni_ui.design import mark_form_required
+        if reason_required is None:reason_required=actual or not quantity
+        self.required_labels=mark_form_required(self.form,[*([self.qty] if quantity else []),*([self.day] if actual else []),*([self.note] if reason_required else [])])
     def value(self):return self.qty.text(),self.day.text(),self.note.text()
     def submit(self):
         try:

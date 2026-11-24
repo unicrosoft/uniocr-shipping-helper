@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-23",
+  "implemented_forms": [
+    "companies",
+    "customers",
+    "places",
+    "products",
+    "prices",
+    "AJ documents"
+  ],
+  "other_forms": "design only; no new draft storage or UI applied",
+  "shipping_db": 13,
+  "journal_db": 1,
+  "calendar_db": 2,
+  "backup_format": 1,
+  "pytest": [
+    {
+      "scope": "forms",
+      "tests": 59,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "common-ui",
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "native100",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "native200",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "final-place100",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "final-place200",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "source_flows": [
+    {
+      "name": "reference",
+      "phase": "create",
+      "checks": 46,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    },
+    {
+      "name": "reference",
+      "phase": "reopen",
+      "checks": 10,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    },
+    {
+      "name": "catalog",
+      "phase": "create",
+      "checks": 17,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    },
+    {
+      "name": "catalog",
+      "phase": "reopen",
+      "checks": 9,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    },
+    {
+      "name": "pallets",
+      "phase": "create",
+      "checks": 55,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    },
+    {
+      "name": "pallets",
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "frozen": false,
+      "exit_code": 0
+    }
+  ],
+  "source_flow_checks": 148,
+  "actual_business_data_used": false,
+  "personal_settings_used": false,
+  "storage_layer_changed": false,
+  "new_exe_built": false,
+  "existing_packaged_exe_and_zip_unchanged": true,
+  "original_build_folder_available": false,
+  "new_draft_store_implemented": false,
+  "global_backup_extension_implemented": false,
+  "limitations": [
+    "No full integration rerun or new EXE verification.",
+    "Native checks use Qt scale factors and generated events; other PCs and physical DPI are unverified.",
+    "Missing place customer or price customer/product still require existing structural links.",
+    "Full forms draft storage and backup expansion require design approval."
+  ]
+}

@@ -2,6 +2,38 @@ import pytest
 from pathlib import Path
 
 
+def pytest_addoption(parser):
+    parser.addoption('--trace-file-denials',action='store_true',default=False,help='Record scoped synthetic rename/replace errors without retrying')
+
+
+@pytest.fixture(autouse=True)
+def optional_file_denial_trace(request,tmp_path,monkeypatch):
+    if not request.config.getoption('--trace-file-denials'):yield;return
+    import os,json,traceback
+    root=tmp_path.resolve();errors=[];counts={}
+    def observe(operation,original):
+        def call(source,target,*args,**kwargs):
+            counts[operation]=counts.get(operation,0)+1
+            try:return original(source,target,*args,**kwargs)
+            except OSError as exc:
+                try:
+                    a,b=Path(source).resolve(),Path(target).resolve()
+                    if a.is_relative_to(root) and b.is_relative_to(root):
+                        def attributes(p):
+                            try:
+                                s=p.stat();return dict(size=s.st_size,windows_attributes=getattr(s,'st_file_attributes',None))
+                            except OSError as e:return dict(error=type(e).__name__,winerror=getattr(e,'winerror',None))
+                        errors.append(dict(operation=operation,winerror=getattr(exc,'winerror',None),errno=exc.errno,
+                            source=str(a.relative_to(root)),target=str(b.relative_to(root)),
+                            source_attributes=attributes(a),target_attributes=attributes(b),traceback=traceback.format_exc()))
+                except (OSError,ValueError,TypeError):pass
+                raise
+        return call
+    monkeypatch.setattr(os,'rename',observe('rename',os.rename));monkeypatch.setattr(os,'replace',observe('replace',os.replace))
+    yield
+    (root/'file-operation-observation.json').write_text(json.dumps(dict(counts=counts,errors=errors,no_retry=True,no_delay=True),ensure_ascii=False,indent=2),encoding='utf8')
+
+
 @pytest.fixture
 def paths(tmp_path):
     from shipping_store import ShippingStore, Shipment

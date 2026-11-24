@@ -358,7 +358,7 @@ class OCRBehavior(TextClipboardMixin):
         dialog.setWindowTitle('설정')
         dialog.resize(520,240)
         layout=QVBoxLayout(dialog)
-        layout.addWidget(QLabel('화면 캡처 전역 단축키'))
+        self.shortcut_caption=QLabel('화면 캡처 전역 단축키');layout.addWidget(self.shortcut_caption)
         help_text=QLabel('입력 칸을 선택하고 원하는 키 조합을 누르세요. 다른 프로그램을 사용 중일 때도 동작합니다. 저장하면 바로 적용됩니다.')
         help_text.setWordWrap(True)
         layout.addWidget(help_text)
@@ -366,6 +366,8 @@ class OCRBehavior(TextClipboardMixin):
         self.shortcut_editor.setMaximumSequenceLength(1)
         self.shortcut_editor.setClearButtonEnabled(True)
         self.shortcut_editor.setAccessibleName('화면 캡처 전역 단축키')
+        from uni_ui.design import set_field_required
+        set_field_required(self.shortcut_caption,'화면 캡처 전역 단축키',self.shortcut_editor)
         layout.addWidget(self.shortcut_editor)
         self.shortcut_default_button=QPushButton('기본값 (Ctrl+F2)')
         self.shortcut_default_button.clicked.connect(lambda:self.shortcut_editor.setKeySequence(QKeySequence(DEFAULT_CAPTURE_SHORTCUT)))
@@ -373,6 +375,7 @@ class OCRBehavior(TextClipboardMixin):
         self.startup_checkbox=QCheckBox('Windows 시작 시 자동 실행 (로그인 시)')
         self.startup_state=None
         self.startup_registered_executable=None
+        self.startup_registered_module=None
         startup_warning=''
         try:
             self.startup_state=self.startup_manager.load()
@@ -380,6 +383,7 @@ class OCRBehavior(TextClipboardMixin):
             if self.startup_state.value is not None:
                 args=command_arguments(self.startup_state.value.data)
                 self.startup_registered_executable=Path(args[0])
+                if len(args)==4:self.startup_registered_module=args[3]
         except StartupError as exc:
             self.startup_checkbox.setEnabled(False)
             startup_warning=str(exc)
@@ -389,6 +393,9 @@ class OCRBehavior(TextClipboardMixin):
         layout.addWidget(self.startup_checkbox)
         registered=self.startup_registered_executable
         self.startup_registered_label=QLabel('현재 등록: '+(registered.name if registered else ('확인 불가' if self.startup_state is None else '없음')))
+        modes={'menu':'업무돌이','ocr':'UniOCR 단독','shipping':'출고도우미 단독'}
+        if registered:
+            self.startup_registered_label.setText(self.startup_registered_label.text()+' · '+modes.get(self.startup_registered_module,'실행 화면 지정 없음'))
         self.startup_registered_label.setToolTip(str(registered) if registered else '')
         self.startup_target_label=QLabel()
         self.startup_help=QLabel()
@@ -437,6 +444,8 @@ class OCRBehavior(TextClipboardMixin):
             self.startup_target_label.setToolTip(str(target))
             if self.startup_registered_executable is not None and self.startup_registered_executable!=target:
                 self.startup_help.setText(f'현재는 다른 실행 파일이 등록되어 있습니다. 켠 상태로 저장하면 {product}로 전환합니다. 앱 실행이나 설정 취소만으로는 바뀌지 않습니다.')
+            elif self.startup_registered_executable is not None and getattr(self.startup_manager,'module',None) is not None and self.startup_registered_module!=self.startup_manager.module:
+                self.startup_help.setText(f'현재 등록의 실행 화면이 다르거나 지정되어 있지 않습니다. 켠 상태로 저장하면 {product} 실행 화면까지 등록합니다. 취소하면 유지합니다.')
             else:
                 self.startup_help.setText('켜고 저장하면 Windows 로그인 시 창 없이 트레이에서 시작합니다. EXE를 옮긴 경우 여기서 다시 저장해 주세요.')
 

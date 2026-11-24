@@ -4,12 +4,20 @@ from PySide6.QtWidgets import (QWidget, QDialog, QVBoxLayout, QHBoxLayout, QForm
     QComboBox, QCheckBox, QSplitter, QTableWidgetItem)
 import _uni_ui_library
 from uni_ui.design import apply_design, label, button, line_edit, multiline_edit, row, scroll, table, Prompt
+from uni_ui.design import field_label,AutomaticSaveState
 from shipping_store import ShippingError
 from uni_data.reference_data import MASTER_FIELDS, business_key
 
 TITLES = {'companies': '우리 업체', 'customers': '거래처', 'places': '납품 장소'}
 CAPTIONS = {'name': '이름', 'display_name': '문서 표기명', 'business_number': '사업자번호', 'address': '주소',
     'contact': '담당자', 'phone': '연락처', 'memo': '메모', 'related_record': '관련 기록', 'customer_id': '거래처'}
+CUSTOMER_REQUIRED = ('name', 'business_number')
+
+
+def required_fields(kind,record=None):
+    if kind=='companies':
+        return ('name','display_name') if record and record['id'] in ('jiwoo','hyundai') else ('name','display_name','business_number')
+    return CUSTOMER_REQUIRED if kind=='customers' else ('customer_id','address','contact','phone')
 
 
 def customer_caption(record):
@@ -35,11 +43,15 @@ class ReferenceEditor(QDialog):
     def __init__(self, owner, kind, record=None, *, customer_id=None, parent=None):
         super().__init__(parent)
         self.owner = owner; self.kind = kind; self.record = record; self.saved = None
+        self.required_fields=required_fields(kind,record)
+        # This form already opts into the common light design. Keep the shell's
+        # dialog theme from replacing only its text/input colors on show.
+        self.setProperty('uniDesignDialogRoot', True)
         self.setWindowTitle(TITLES[kind] + (' 수정' if record else ' 등록'))
         self.resize(760, 680); self.setMinimumSize(480, 360)
         outer = QVBoxLayout(self)
         outer.addWidget(label(self.windowTitle(), 'section'))
-        self.inputs = {}; body = QWidget(); form = QFormLayout(body)
+        self.inputs = {}; self.field_labels = {}; body = QWidget(); form = QFormLayout(body)
         form.setSpacing(16); form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         for key in MASTER_FIELDS[kind]:
             if key == 'customer_id':
@@ -51,23 +63,44 @@ class ReferenceEditor(QDialog):
             else:
                 control = line_edit(record[key] if record else '')
             caption = {'companies':'업체명','customers':'거래처명','places':'장소명'}[kind] if key == 'name' else CAPTIONS[key]
-            control.setAccessibleName(TITLES[kind] + ' ' + caption)
-            self.inputs[key] = control; form.addRow(caption, control)
+            required = key in self.required_fields
+            control.setAccessibleName(TITLES[kind] + ' ' + caption + (' 필수' if required else ''))
+            caption_label = field_label(caption,control,required=required)
+            self.field_labels[key] = caption_label
+            self.inputs[key] = control; form.addRow(caption_label, control)
         self.state = QComboBox(); self.state.addItem('임시 저장', 'draft'); self.state.addItem('정식 저장', 'ready')
         self.state.setCurrentIndex(self.state.findData(record['state'] if record else 'draft'))
         self.active = QCheckBox('사용 중'); self.active.setChecked(bool(record['active']) if record else True)
-        form.addRow('저장 구분', self.state); form.addRow(self.active)
+        form.addRow('저장 구분 (자동)', self.state); form.addRow(self.active)
         outer.addWidget(scroll(body), 1)
         self.notice = label('새 업체 정식 저장: 업체명·문서 표기명·사업자번호 필수. 기존 두 업체의 선택 자격은 유지합니다.' if kind == 'companies'
-            else '거래처 정식 저장: 거래처명·사업자번호. 장소 정식 저장: 주소·담당자·연락처. 미완성 자료는 임시 저장할 수 있습니다.', 'muted')
+            else '빨간 *는 필수 항목입니다. 하나라도 비어 있으면 임시 저장, 모두 입력하면 정식 저장으로 구분합니다. 실제 반영은 저장 버튼을 눌러 주세요. 사업자번호 형식과 중복은 저장 시 확인합니다.' if kind == 'customers'
+            else '거래처 선택 전에도 입력 사본을 임시 보관할 수 있습니다. 장소명은 선택이며 실제 등록은 주소·담당자·연락처와 연결을 검증합니다.', 'muted')
         outer.addWidget(self.notice)
+        if kind!='customers':self.notice.setText(self.notice.text()+' 빨간 *가 비어 있으면 임시, 모두 입력하면 정식으로 구분합니다. 저장 버튼을 눌러야 반영됩니다.')
         self.duplicate_notice=label('', 'muted');self.duplicate_notice.setStyleSheet('color:#9A5700')
         outer.addWidget(self.duplicate_notice)
         self.save_button = button('저장', self.save, primary=True, icon_name='save')
         outer.addWidget(row(button('취소', self.reject, icon_name='x'), self.save_button))
+        self.auto_save_state=AutomaticSaveState(self.state,[self.inputs[k] for k in self.required_fields],self)
+        from uni_ui.design import MissingFieldsNotice
+        self.missing_notice=MissingFieldsNotice(self,self.auto_save_state.missing,changed=self.auto_save_state.changed)
+        outer.insertWidget(outer.count()-1,self.missing_notice)
+        from work_action_boundary import install
+        install(self,outer,'reference')
+        if kind == 'customers':
+            self.inputs['business_number'].textChanged.connect(self.refresh_number_notice)
+            self.refresh_save_state()
         self.initial = self.value(); apply_design(self)
-        if kind=='customers':self.inputs['business_number'].textChanged.connect(self.refresh_number_notice)
+        area = self.screen().availableGeometry()
+        self.resize(min(760, area.width()-48), min(680, area.height()-48))
         self.refresh_number_notice()
+        if kind=='places':
+            from work_link_drafts import attach
+            attach(self,'place_form')
+
+    def refresh_save_state(self, *_):
+        self.auto_save_state.refresh()
 
     def refresh_number_notice(self):
         try:
@@ -83,23 +116,29 @@ class ReferenceEditor(QDialog):
                 self.state.currentData(), self.active.isChecked())
 
     def save(self):
+        if hasattr(self,'link_drafts') and self.link_drafts.save_instead():return
+        self.refresh_save_state()
         values, state, active = self.value()
         try:
             if self.kind=='customers' and state=='ready' and (not self.record or self.record['state']!='ready' or business_key(values['business_number'])!=self.record['business_key']):
                 matches=self.owner.references.customer_number_matches(values['business_number'],exclude=self.record['id'] if self.record else None)
                 if matches and not any(r['state']=='ready' for r in matches):
                     if not confirm(self,'같은 사업자번호 확인',duplicate_text(matches)+'\n\n현재 자료를 정식 저장하고 다른 임시 자료는 보존합니다. 자동 병합하지 않습니다.','정식 저장'):return
+            if hasattr(self,'draft_session') and not self.draft_session.begin():return
             self.saved = self.owner.references.save(self.kind, values,
                 identifier=self.record['id'] if self.record else None,
                 revision=self.record['revision'] if self.record else 0, state=state, active=active)
         except ShippingError as exc:
             self.notice.setStyleSheet('color:#B42318'); self.notice.setText('저장하지 못했습니다. ' + str(exc)); return
+        if hasattr(self,'draft_session'):self.draft_session.finished(self.saved['id'])
         self.accept()
 
     def reject(self):
-        if self.value() != self.initial and not confirm(self, '미저장 입력', '저장하지 않은 입력을 버리고 닫을까요?', '변경 버리기'):
-            return
-        super().reject()
+        from work_input_guard import leave_once
+        with leave_once(self) as allowed:
+            if not allowed:return
+            if self.value() != self.initial and not confirm(self, '미저장 입력', '저장하지 않은 입력을 버리고 닫을까요?', '변경 버리기'):return
+            super().reject()
 
 
 class ReferencePage(QWidget):

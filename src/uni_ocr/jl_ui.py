@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QFormLayout,QTabl
 from shipping_ui import plain_label,button,combo
 from shipping_input import ShippingLineEdit
 from shipping_store import ShippingError
+from uni_ui.design import field_label,mark_form_required,mark_required_columns,set_field_required
 from jl_dispatch import COMPANIES,METHODS,Confirmation,seed,text
 import jl_storage as storage
 
@@ -17,11 +18,12 @@ class CompanySelection(QDialog):
         self.resize(800,460);layout=QVBoxLayout(self)
         layout.addWidget(plain_label('분리된 출고마다 출고 회사를 선택해 주세요. OCR로 회사를 추측하지 않으며, 전체 선택 후 한 번에 접수합니다. 취소하면 출고를 등록하지 않습니다.'))
         self.table=QTableWidget(len(records),3);self.table.setHorizontalHeaderLabels(['출고','품목·수량','출고 회사'])
+        mark_required_columns(self.table,{2:('출고 회사','')},purpose='각 출고 등록 시 필수')
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch);self.choices=[]
         for i,record in enumerate(records):
             for col,value in enumerate((record.customer or '거래처 미확인',' / '.join(v.name+' '+v.quantity+' '+v.unit for v in record.items))):
                 cell=QTableWidgetItem(value);cell.setFlags(cell.flags() & ~Qt.ItemFlag.ItemIsEditable);cell.setToolTip(value);self.table.setItem(i,col,cell)
-            choice=combo(COMPANIES if companies is None else companies,'');choice.setAccessibleName(f'{i+1}행 출고 회사');self.table.setCellWidget(i,2,choice);self.choices.append(choice)
+            choice=combo(COMPANIES if companies is None else companies,'');choice.setAccessibleName(f'{i+1}행 출고 회사 필수');self.table.setCellWidget(i,2,choice);self.choices.append(choice)
         layout.addWidget(self.table,1);self.error=plain_label();layout.addWidget(self.error)
         actions=QDialogButtonBox(QDialogButtonBox.StandardButton.Ok|QDialogButtonBox.StandardButton.Cancel)
         actions.button(QDialogButtonBox.StandardButton.Ok).setText('선택 완료 · 접수');actions.button(QDialogButtonBox.StandardButton.Cancel).setText('취소')
@@ -122,6 +124,22 @@ class RequestDialog(SavedDialog):
                 origin_layout.addWidget(button(caption,lambda checked=False,address=address:self.choose_origin(address)))
             form.insertRow(4,'기본 상차지 선택',origins)
         self.special=QPlainTextEdit(self.draft.special);self.special.setMaximumHeight(100);form.addRow('특이사항 원문/전달 사항',self.special)
+        required=('customer','loading_place','unloading_place','vehicle','goods','destination_phone','loading_date','loading_time','reference_fare','payment')
+        self.required_labels=mark_form_required(form,[self.company,self.method,self.special,*[self.inputs[k] for k in required]])
+        for caption in self.required_labels.values():caption.setToolTip('요청문 복사 시 필수 · 초안 저장 조건은 그대로 유지합니다.')
+        self.quantity_labels={k:form.labelForField(self.inputs[k]) for k in ('boxes','pallet_kind','pallet_quantity','unloading_date')}
+        self.quantity_captions={k:c.text() for k,c in self.quantity_labels.items()}
+        self.inputs['boxes'].setAccessibleName('박스 수 · 파레트 수량과 둘 중 하나')
+        self.quantity_caption=field_label('화물 수량 · 박스 수 또는 파레트 수량 중 하나',self.inputs['boxes'],required=True)
+        form.insertRow(form.getWidgetPosition(self.inputs['pallet_kind'])[0],self.quantity_caption)
+        for key in ('boxes','pallet_quantity'):
+            self.quantity_labels[key].setToolTip('박스 수 또는 파레트 수량 중 하나를 입력합니다. 파레트 종류·규격을 입력하면 파레트 수량도 필요합니다. 기존 복사 검증은 그대로입니다.')
+        def required_quantities(*_):
+            pallet=bool(self.inputs['pallet_quantity'].text().strip())
+            needs={'pallet_quantity':bool(self.inputs['pallet_kind'].text().strip() or self.inputs['pallet_specification'].text().strip()),'pallet_kind':pallet,'unloading_date':bool(self.inputs['unloading_time'].text().strip()) or 'unloading_date' in self.held}
+            for key,needed in needs.items():set_field_required(self.quantity_labels[key],self.quantity_captions[key],self.inputs[key],required=needed)
+        for key in ('boxes','pallet_kind','pallet_quantity','pallet_specification','unloading_time'):self.inputs[key].textChanged.connect(required_quantities)
+        required_quantities()
         form.addRow(button('특이사항 없음 확인',lambda:self.special.setPlainText('없음')))
         self.include=QCheckBox('카카오톡 본문에 출고 회사명 표시');self.include.setChecked(self.draft.include_company);form.addRow(self.include)
         self.date_check=QCheckBox('연도 확인 필요 날짜를 원문과 대조했고 위 일정을 확인했습니다')
@@ -218,6 +236,7 @@ class ConfirmationDialog(SavedDialog):
         for key,caption in (('driver','기사명 · 필수'),('vehicle','차량정보 · 필수'),('phone','기사 전화번호 · 필수'),('confirmed_fare','확정 운임비 · 필수'),
                 ('payment','운임 지급 조건'),('note','기사 관련 메모'),('confirmed_at','배차 확정 시각(선택: 연-월-일 시:분)')):
             control=ShippingLineEdit(getattr(self.previous,key));control.setAccessibleName(caption);self.inputs[key]=control;form.addRow(caption,control)
+        self.required_labels=mark_form_required(form,[self.inputs[k] for k in ('driver','vehicle','phone','confirmed_fare')])
         area=QScrollArea();area.setWidgetResizable(True);area.setWidget(form_widget);self.outer.addWidget(area,1)
         self.outer.addWidget(self.error);actions=QHBoxLayout();actions.addStretch();self.save_button=button('배차 완료 저장',self.save)
         actions.addWidget(self.save_button);actions.addWidget(button('취소',self.reject));self.outer.addLayout(actions);self.initial=self.state()

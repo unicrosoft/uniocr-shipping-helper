@@ -105,6 +105,8 @@ class SalesEditor(QDialog):
         self.day=date_edit(date.fromisoformat(value['day'])if value['day']else date.today());self.day.setEnabled(self.known.isChecked())
         self.day_stack=QStackedWidget();self.day_stack.addWidget(label('판매일 미정 · 예정일을 자동 사용하지 않습니다.','muted'));self.day_stack.addWidget(self.day)
         self.known.toggled.connect(self.day.setEnabled);self.known.toggled.connect(lambda b:self.day_stack.setCurrentIndex(int(b)));self.day_stack.setCurrentIndex(int(self.known.isChecked()))
+        from uni_ui.design import field_label
+        self.day_caption=field_label('판매일 · 판매 확정 시',self.day,required=True);body_lay.addWidget(self.day_caption)
         body_lay.addWidget(flow(self.known,self.day_stack))
         self.items=QWidget();self.items_lay=QVBoxLayout(self.items);self.items_lay.setContentsMargins(0,0,0,0);self.items_lay.setSpacing(16);body_lay.addWidget(self.items)
         self.build_lines()
@@ -115,6 +117,7 @@ class SalesEditor(QDialog):
             button('현재 출고 대조 · 근거만 반영',self.recheck),button('현재 출고 후보 다시 불러오기',self.reload_source)))
         body_lay.addWidget(label('검수 메모','muted'));self.memo=multiline_edit(value['memo']);self.memo.setMinimumHeight(96);body_lay.addWidget(self.memo)
         self.why=line_edit(placeholder='정정·취소 후 다시 검수 사유 · 필수');self.why.setEnabled(bool(value['first_confirmed_at']));body_lay.addWidget(self.why)
+        self.why_caption=field_label('정정·다시 검수 사유',self.why,required=bool(value['first_confirmed_at']));body_lay.insertWidget(body_lay.indexOf(self.why),self.why_caption)
         self.body_scroll=scroll(body);lay.addWidget(self.body_scroll,1)
         self.notice=label('','warning');lay.addWidget(self.notice)
         self.draft_button=button('검수 사본 저장',lambda:self.save(False),icon_name='save',enabled=value['state']!='confirmed')
@@ -130,6 +133,8 @@ class SalesEditor(QDialog):
             item=self.items_lay.takeAt(0)
             if item.widget():item.widget().deleteLater()
         self.inputs=[];self.grid=table(['품목 · 규격','수량 · 단위','당시 단가','수기 최종 금액','세금 조건','품목 비고'],[])
+        from uni_ui.design import mark_required_columns
+        mark_required_columns(self.grid,{0:('품목명',' · 규격(선택)'),1:('박스 수·단위',''),2:('당시 단가','')},purpose='판매 확정 시 필수 · 검수 사본 저장은 기존 조건 유지')
         self.grid.setRowCount(len(self.base['lines']));self.grid.setMinimumHeight(280);self.grid.horizontalHeader().setMinimumSectionSize(152)
         self.grid.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for c,width in enumerate((230,160,160,180,180,220)):self.grid.setColumnWidth(c,width)
@@ -141,6 +146,7 @@ class SalesEditor(QDialog):
                 if keys==('tax',):cell.deleteLater();continue
                 for k in keys:
                     edit=line_edit(line[k]);edit.setAccessibleName(str(n)+'행 '+self.grid.horizontalHeaderItem(c).text());edit.setToolTip('원문: '+line['original']['name']+' / '+line['original']['quantity']+' '+line['original']['unit']);controls[k]=edit;layout.addWidget(edit)
+                    if k in ('name','quantity','unit','unit_price'):edit.setAccessibleName(edit.accessibleName()+' · 판매 확정 시 필수')
                     if k in ('quantity','unit_price','manual_amount'):edit.setAlignment(Qt.AlignmentFlag.AlignRight)
                     edit.textChanged.connect(self.refresh)
                 self.grid.setCellWidget(n-1,c,cell)
@@ -309,7 +315,9 @@ class SalesPage(QWidget):
             def reject(dialog):
                 if reason.text()and not confirm(dialog,'미저장 입력','저장하지 않은 취소 사유를 버리고 닫을까요?','변경 버리기'):return
                 super().reject()
-        d=CancellationDialog(self);d.setWindowTitle('판매 취소 · 사유 필수');lay=QVBoxLayout(d);reason=line_edit(placeholder='취소 사유 · 필수');notice=label('출고·증빙·AJ·KPP는 유지하며 이전 판매 값과 이력을 보존합니다.','muted');lay.addWidget(notice);lay.addWidget(reason)
+        d=CancellationDialog(self);d.setWindowTitle('판매 취소 · 사유 필수');lay=QVBoxLayout(d);reason=line_edit(placeholder='취소 사유 · 필수');notice=label('출고·증빙·AJ·KPP는 유지하며 이전 판매 값과 이력을 보존합니다.','muted');lay.addWidget(notice)
+        from uni_ui.design import field_label
+        lay.addWidget(field_label('취소 사유',reason,required=True));lay.addWidget(reason)
         def save():
             if not confirm(d,'판매 취소 확인','이 판매 기록만 취소할까요? 이전 이력과 다른 업무 기록은 유지합니다.','판매 취소'):return
             try:self.store.sales.cancel(r['id'],r['revision'],reason.text())

@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QWidget, QDialog, QVBoxLayout, QFormLayout, QComb
     QCheckBox, QSplitter, QTabBar, QStackedWidget, QTableWidgetItem)
 import _uni_ui_library
 from uni_ui.design import apply_design, label, button, line_edit, row, scroll, table
+from uni_ui.design import field_label,AutomaticSaveState
 from shipping_store import ShippingError
 from uni_data.catalog_data import PRODUCT_FIELDS, PRICE_FIELDS
 from reference_ui import ReferencePage, confirm, customer_caption
@@ -33,6 +34,8 @@ class CatalogEditor(QDialog):
     def __init__(self, owner, kind, record=None, parent=None, *, seed=None, review=False):
         super().__init__(parent)
         self.owner=owner; self.kind=kind; self.record=record; self.saved=None; self.review=review
+        self.required_fields=('name',) if kind=='products' else ('customer_id','product_id','amount')
+        self.field_labels={}
         self.setWindowTitle(('제품' if kind=='products' else '현재 단가')+(' 수정' if record else ' 등록'))
         self.resize(880,800); self.setMinimumSize(560,400)
         fields=PRODUCT_FIELDS if kind=='products' else PRICE_FIELDS
@@ -48,7 +51,7 @@ class CatalogEditor(QDialog):
                 group=QWidget(); form=QFormLayout(group);form.setSpacing(16)
                 for key in keys:
                     control=line_edit(self.source[key]);control.setAccessibleName(CAPTIONS[key])
-                    self.inputs[key]=control;form.addRow(CAPTIONS[key],control)
+                    self.inputs[key]=control;self.field_labels[key]=field_label(CAPTIONS[key],control,required=key in self.required_fields);form.addRow(self.field_labels[key],control)
                 if heading.startswith('라벨'):
                     fold=button('라벨 정보 펼치기');fold.clicked.connect(lambda _,g=group:g.setVisible(not g.isVisible()))
                     layout.addWidget(fold);group.hide()
@@ -66,9 +69,9 @@ class CatalogEditor(QDialog):
                         self.selected_revisions[(key,r['id'])]=r['revision']
                 index=control.findData(self.source[key]);control.setCurrentIndex(max(0,index))
                 if self.source[key] and index<0:control.addItem('기존 연결 확인 필요',self.source[key]);control.setCurrentIndex(control.count()-1)
-                control.setAccessibleName(CAPTIONS[key]);self.inputs[key]=control;form.addRow(CAPTIONS[key],control)
+                control.setAccessibleName(CAPTIONS[key]);self.inputs[key]=control;self.field_labels[key]=field_label(CAPTIONS[key],control,required=True);form.addRow(self.field_labels[key],control)
             for key in ('amount','note'):
-                self.inputs[key]=line_edit(self.source[key]);form.addRow(CAPTIONS[key],self.inputs[key])
+                self.inputs[key]=line_edit(self.source[key]);self.field_labels[key]=field_label(CAPTIONS[key],self.inputs[key],required=key in self.required_fields);form.addRow(self.field_labels[key],self.inputs[key])
             control=QComboBox()
             for k,v in TAX.items():control.addItem(v,k)
             control.setCurrentIndex(control.findData(self.source['tax']));self.inputs['tax']=control;form.addRow(CAPTIONS['tax'],control)
@@ -76,42 +79,58 @@ class CatalogEditor(QDialog):
         self.state=QComboBox();self.state.addItem('임시 저장','draft');self.state.addItem('정식 저장','ready')
         self.state.setCurrentIndex(self.state.findData(record['state'] if record else 'draft'))
         self.active=QCheckBox('사용 중');self.active.setChecked(bool(record['active']) if record else True)
-        layout.addWidget(row(label('저장 구분'),self.state,self.active));layout.addStretch()
+        layout.addWidget(row(label('저장 구분 (자동)'),self.state,self.active));layout.addStretch()
         outer.addWidget(scroll(body),1)
         self.save_button=button('검수 내용 적용' if review else '저장',self.save,primary=True,icon_name='save')
         outer.addWidget(row(button('취소',self.reject,icon_name='x'),self.save_button))
         for key,control in self.inputs.items():
             if hasattr(control,'setMaxLength'):
                 control.setMaxLength(2147483647);control.setText(self.source[key])
+        self.auto_save_state=AutomaticSaveState(self.state,[self.inputs[k] for k in self.required_fields],self)
+        from uni_ui.design import MissingFieldsNotice
+        self.missing_notice=MissingFieldsNotice(self,self.auto_save_state.missing,changed=self.auto_save_state.changed)
+        outer.insertWidget(outer.count()-1,self.missing_notice)
+        from work_action_boundary import install
+        install(self,outer,'catalog_review' if review else 'reference')
         self.initial=self.value()
         from shipping_design import style_dialog
         style_dialog(self)
         fit_dialog(self,880,800)
+        if kind=='prices' and not review:
+            from work_link_drafts import attach
+            attach(self,'price_form')
 
     def value(self):
         return ({k:(c.currentData() or '') if isinstance(c,QComboBox) else c.text() for k,c in self.inputs.items()},self.state.currentData(),self.active.isChecked())
 
     def decision(self):
+        self.auto_save_state.refresh()
         values,state,active=self.value()
         expected=tuple(self.selected_revisions.get((key,values[key]),0) for key in ('customer_id','product_id')) if self.kind=='prices' else None
         return dict(kind=self.kind,values=values,state=state,active=active,identifier=self.record['id'] if self.record else None,
                     revision=self.record['revision'] if self.record else 0,expected=expected)
 
     def save(self):
+        if hasattr(self,'link_drafts') and self.link_drafts.save_instead():return
         from uni_data.catalog_data import check_values
         d=self.decision()
         try:
             check_values(self.kind,d['values'],d['state'])
             if self.review:self.saved=d
             else:
+                if hasattr(self,'draft_session') and not self.draft_session.begin():return
                 d.pop('kind');self.saved=self.owner.catalog.save(self.kind,**d)
         except ShippingError as exc:
             self.notice.setStyleSheet('color:#B42318');self.notice.setText('저장하지 못했습니다. '+str(exc));return
+        if hasattr(self,'draft_session'):self.draft_session.finished(self.saved['id'])
         self.accept()
 
     def reject(self):
-        if self.value()!=self.initial and not confirm(self,'미저장 입력','저장하지 않은 입력을 버리고 닫을까요?','변경 버리기'):return
-        super().reject()
+        from work_input_guard import leave_once
+        with leave_once(self) as allowed:
+            if not allowed:return
+            if self.value()!=self.initial and not confirm(self,'미저장 입력','저장하지 않은 입력을 버리고 닫을까요?','변경 버리기'):return
+            super().reject()
 
 
 class CatalogPage(QWidget):

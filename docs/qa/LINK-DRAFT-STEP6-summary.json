@@ -1,0 +1,586 @@
+{
+  "date": "2026-11-24",
+  "scope": "step6 parentless place/price working copies; source and module verification only",
+  "business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "shipping_drafts": "1 read; lazy backup-then2 on place/price save",
+    "journal_drafts": 1,
+    "calendar_drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step6-storage": {
+      "xml": ".local/link-draft-step6-20261124-120120/step6-storage/tests.xml",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step6-ui": {
+      "xml": ".local/link-draft-step6-20261124-120120/step6-ui/tests.xml",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step6-native100": {
+      "xml": ".local/link-draft-step6-20261124-120036/step6-native100/tests.xml",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step6-native200": {
+      "xml": ".local/link-draft-step6-20261124-120036/step6-native200/tests.xml",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step6-backup-observed": {
+      "xml": ".local/link-draft-step6-20261124-120656/step6-backup-observed/tests.xml",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-runtime100": {
+      "xml": ".local/link-draft-step6-20261124-120656/step5-runtime100/tests.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-runtime200": {
+      "xml": ".local/link-draft-step6-20261124-120656/step5-runtime200/tests.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-ui": {
+      "xml": ".local/auto-save-step3-20261124-120931/step3-ui/tests.xml",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-reuse": {
+      "xml": ".local/auto-save-step3-20261124-120931/step3-reuse/tests.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_results": [
+    {
+      "xml": ".local/step6-storage-first.xml",
+      "tests": 16,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "product: Windows fsync on read-only backup descriptor",
+      "fix": "backup descriptor r+b; no source data permissions change",
+      "resolved": true
+    },
+    {
+      "group": "new backup collection",
+      "classification": "test bootstrap missing uni_data path",
+      "fix": "explicit existing _uni_data_library bootstrap",
+      "resolved": true
+    },
+    {
+      "xml": ".local/link-draft-step6-20261124-115808/step6-native200/tests.xml",
+      "tests": 13,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "native200 one copy save produced no result; original trace absent",
+      "root_cause": "unconfirmed; not classified as access denial",
+      "followup": "test-only diagnostics; native100/200 each15 passed",
+      "resolved": false
+    },
+    {
+      "xml": ".local/link-draft-step6-20261124-120120/step6-backup/tests.xml",
+      "tests": 28,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "two preexisting cases failed at draft rollback replace and undo-directory rename with WinError5",
+      "root_cause": "environment/harness/product attribution unconfirmed",
+      "followup": "same assertions observed28 passed; no retry/delay/product restore change",
+      "resolved": false
+    }
+  ],
+  "separate_recovery": [
+    {
+      "test": "test_partial_restore_failure_r8",
+      "active_before": true,
+      "original_process_passed": false,
+      "expected": {
+        "shipping": "4d387fcd4645d930e29e92f22e86cad07ef65d02c0cc1bee176b320ceaa8a9f2",
+        "journal": "8fa4a9e95c64dd0bd2a013e946425fccd7418e57b061f306f743e9db7e21527d",
+        "calendar": "105fc771acf1c9316b1f8b7b48e2d2878e6d5d707b35067db388114b2cadc883",
+        "settings": "2a25904d2dffedfcc978eb784b6e8d23b2b0ab525c42ecd1d9709520803da53d",
+        "shipping_drafts": "0bebf5f7f02eb353a1e00872695bafa984872f44e433c86164bbbffca5a81790",
+        "journal_drafts": "2ba9ff4a1dd58207a271f78897de73434de44e436ef8c02f0ec38fb3e2a514ef",
+        "calendar_drafts": "d36af29c4f1636edcd50780e2855d03bfc8cfc8cd5c9df6a45b4282847f0a1e6"
+      },
+      "recovered": true,
+      "all_seven_exact": true,
+      "active_after": false
+    },
+    {
+      "test": "test_integrated2_roundtrip_and0",
+      "active_before": false,
+      "original_process_passed": false,
+      "recovered": false,
+      "valid_live_roles": [
+        "shipping",
+        "journal",
+        "calendar",
+        "settings",
+        "shipping_drafts",
+        "journal_drafts",
+        "calendar_drafts"
+      ],
+      "all_seven_exact_bytes": false,
+      "compared_to_before_restore_archive": ".local\\link-draft-step6-20261124-120120\\step6-backup\\pytest\\test_integrated2_roundtrip_and0\\복원 전 보관\\업무돌이-ad776af2196e\\before-restore-20261124T120211-601044f68d434395a9938d9b209e8fb7.workdori-backup.zip",
+      "logical_database_and_settings_checks": {
+        "shipping": true,
+        "journal": true,
+        "calendar": true,
+        "settings": true,
+        "shipping_drafts": true,
+        "journal_drafts": true,
+        "calendar_drafts": true
+      },
+      "all_values_and_history_equal": true,
+      "all_seven_exact": null,
+      "active_after": false
+    }
+  ],
+  "legacy_reader_proof": {
+    "legacy_source_sha256": "4c19a7c705a9177fd1351664a77e18f2f5d8c561c4cb522af5785e427c308a39",
+    "old_reader_accepts_original_and_backup1": true,
+    "old_validate_and_open_reject2": true,
+    "format2_bytes_unchanged": true,
+    "already_open_legacy_process_writes_verified": false
+  },
+  "file_operation_observations": [
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_bad_draft_archive_never_c0\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_bad_draft_archive_never_c1\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_bad_draft_archive_never_c2\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_before_restore_returns_to0\\file-operation-observation.json",
+      "counts": {
+        "rename": 12,
+        "replace": 13
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_external_draft_writer_blo0\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_integrated2_roundtrip_and0\\file-operation-observation.json",
+      "counts": {
+        "rename": 12,
+        "replace": 16
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_integrated_format2_roundt0\\file-operation-observation.json",
+      "counts": {
+        "rename": 7,
+        "replace": 6
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_legacy1_recovery_journal_0\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 6
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_legacy1_recovery_journal_1\\file-operation-observation.json",
+      "counts": {
+        "rename": 6,
+        "replace": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_old_backup1_preserves_cur0\\file-operation-observation.json",
+      "counts": {
+        "rename": 7,
+        "replace": 6
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_old_backup1_preserves_cur1\\file-operation-observation.json",
+      "counts": {
+        "rename": 5,
+        "replace": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_old_backup2_restores_form0\\file-operation-observation.json",
+      "counts": {
+        "rename": 11,
+        "replace": 12
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r0\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 8
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r1\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 9
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r2\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 10
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r3\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 11
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r4\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 12
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r5\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 13
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r6\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 14
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r7\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 15
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_partial_restore_failure_r8\\file-operation-observation.json",
+      "counts": {
+        "rename": 8,
+        "replace": 15
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_real_process_exit_then_fr0\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_real_process_exit_then_fr1\\file-operation-observation.json",
+      "counts": {
+        "rename": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_restore_failure_returns_a0\\file-operation-observation.json",
+      "counts": {
+        "rename": 7,
+        "replace": 11
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_restore_failure_returns_a1\\file-operation-observation.json",
+      "counts": {
+        "rename": 7,
+        "replace": 11
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_standalone2_and_legacy1_k0\\file-operation-observation.json",
+      "counts": {
+        "rename": 6,
+        "replace": 8
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_standalone_format2_real_r0\\file-operation-observation.json",
+      "counts": {
+        "rename": 5,
+        "replace": 4
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    },
+    {
+      "path": ".local\\link-draft-step6-20261124-120656\\step6-backup-observed\\pytest\\test_standalone_wal_edit_after0\\file-operation-observation.json",
+      "counts": {
+        "rename": 2
+      },
+      "errors": [],
+      "no_retry": true,
+      "no_delay": true
+    }
+  ],
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "intentional_storage_code_change": {
+    "path": "libraries/uni-data/src/uni_data/drafts/store.py",
+    "before": "4c19a7c705a9177fd1351664a77e18f2f5d8c561c4cb522af5785e427c308a39",
+    "after": "f8afcc2660fd3b9f9ca0073d54f9cf00dd53f3314e500dc64d14f22a94d53f35",
+    "change": "version-scoped kinds and atomic lazy transition delegated to new migration.py"
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "changed_source_files": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_draft_index.py",
+    "src/uni_ocr/work_draft_manager.py",
+    "libraries/uni-data/src/uni_data/drafts/store.py",
+    "modules/common-backup/tests/conftest.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_source_files": [
+    "src/uni_ocr/work_link_drafts.py",
+    "src/uni_ocr/tests/test_link_draft_ui.py",
+    "libraries/uni-data/tests/test_link_drafts.py",
+    "libraries/uni-data/src/uni_data/drafts/migration.py",
+    "modules/common-backup/tests/test_link_drafts_backup.py"
+  ],
+  "removed_source_files": [],
+  "python_syntax_checked": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/work_draft_index.py",
+    "src/uni_ocr/work_draft_manager.py",
+    "libraries/uni-data/src/uni_data/drafts/store.py",
+    "modules/common-backup/tests/conftest.py",
+    "scripts/qa_draft_workflows.py",
+    "src/uni_ocr/work_link_drafts.py",
+    "src/uni_ocr/tests/test_link_draft_ui.py",
+    "libraries/uni-data/tests/test_link_drafts.py",
+    "libraries/uni-data/src/uni_data/drafts/migration.py",
+    "modules/common-backup/tests/test_link_drafts_backup.py"
+  ],
+  "screenshots": [
+    "output\\design\\link-draft-step6-20261124\\step6-native100-place_form-before-link.png",
+    "output\\design\\link-draft-step6-20261124\\step6-native100-price_form-before-link.png",
+    "output\\design\\link-draft-step6-20261124\\step6-native200-place_form-before-link.png",
+    "output\\design\\link-draft-step6-20261124\\step6-native200-price_form-before-link.png"
+  ],
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "limitations": [
+    "Full integration/new EXE/ZIP at step10",
+    "Already-open legacy-process writes not guaranteed blocked",
+    "Native200 initial save and initial WinError5 root causes unconfirmed; later pass is not root-cause resolution",
+    "No physical Windows DPI change, other PC, clean PC or long production run",
+    "No broader leave-protection expansion until step7",
+    "Earlier RPC and other-PC startup causes remain unconfirmed"
+  ]
+}

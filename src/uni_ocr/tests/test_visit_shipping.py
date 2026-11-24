@@ -170,7 +170,7 @@ def test_abandon_editor_during_type_confirmation_closes_child_without_saving(qap
 def test_v2_upgrade_verified_backup_history_reopen_and_legacy_restore(tmp_path):
     path=tmp_path/'old.sqlite3';before,history=legacy_v2(path)
     with closing(sqlite3.connect(path)) as db:original=list(db.iterdump())
-    store=ShippingStore(path);backup=store.migration_backup
+    store=ShippingStore(path,upgrade=True);backup=store.migration_backup
     with closing(sqlite3.connect(backup)) as db:assert list(db.iterdump())==original and db.execute('PRAGMA user_version').fetchone()[0]==2
     assert asdict(store.get(before['id']))==before and store.history(before['id'])==history
     r=store.save(synthetic_company(Shipment(customer='이전 형식에서 새 출고',shipment_type='visit',visit_date='2026-11-10')))
@@ -189,7 +189,7 @@ def test_failed_v2_migration_leaves_old_database_intact(tmp_path,monkeypatch,fai
         if failure=='column':args[0].execute("ALTER TABLE shipments ADD COLUMN shipment_type TEXT NOT NULL DEFAULT 'general'")
         raise ShippingError('합성 실패')
     monkeypatch.setattr(ShippingStore,'backup',fail) if failure=='backup' else monkeypatch.setattr(shipping_store,'_upgrade_visit_columns',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     with sqlite3.connect(path) as db:assert list(db.iterdump())==before
 
 def test_visit_removes_only_calendar_dispatch_membership_preserving_manual_plan(tmp_path):

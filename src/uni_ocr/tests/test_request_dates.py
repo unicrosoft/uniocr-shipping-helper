@@ -1,3 +1,4 @@
+from shipping_store import SCHEMA_VERSION
 from qa_company import synthetic_company,selected_review
 from dataclasses import replace
 import pytest
@@ -126,7 +127,7 @@ def test_ocr_intake_reference_and_archive_do_not_drift_after_new_year(tmp_path,m
         assert archive['classification']['year_estimates']=={'loading_date':'2026-12-31'}
         assert classify(archive['packet']).record.loading_date=='2026-11-10'
         assert store.get(saved.id).loading_date=='2026-11-10' and archive['packet'].sources==p.sources
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
     finally:store.close()
 
 
@@ -262,7 +263,7 @@ def test_row_basis_origins_and_year_sources_survive_id_remap_and_reopen(tmp_path
         restored=restore_classification(archive['classification'],store.get(saved.id))
         assert restored.date_provenance==archive['classification']['date_provenance']
         assert archive['packet'].sources[0].data==p.sources[0].data
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
     finally:store.close()
 
 

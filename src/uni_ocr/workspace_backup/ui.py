@@ -12,10 +12,11 @@ from daily_backup import DailyBackups, BackupError, Cancelled
 from hotkey_settings import SettingsError
 from settings_backup_design import ask
 from ui_layout import FlowLayout
-from .format import targets, ROLES
+from .format import targets,FULL_ROLES as ROLES,expanded
 from .service import WorkspaceBackups
 
 LABELS = dict(shipping='출고·원본·증빙', journal='업무일지·할 일', calendar='달력·회차별 완료', settings='당시 설정')
+LABELS.update(shipping_drafts='출고·KPP 임시 작성',journal_drafts='일지·할 일 임시 작성',calendar_drafts='달력 임시 작성')
 
 
 class CommonSettings(BackupSettings):
@@ -65,7 +66,9 @@ class Worker(QObject):
                         old = (DailyBackups(self.legacy.database,self.legacy.database.parent/'복원 전 보관')
                                if purpose=='before-restore' else self.legacy)
                         for point in old.listing(purpose=purpose,stop=self.stop):
-                            points.append({**point,'legacy':True,'files':{'shipping':True,'settings':True}})
+                            files={'shipping':True,'settings':True}
+                            if point.get('drafts'):files['shipping_drafts']=True
+                            points.append({**point,'legacy':True,'files':files})
                 result = dict(points=sorted(points,key=lambda p:(p['created_at'],p['path']),reverse=True),
                               legacy_unavailable=self.operation=='scan' and self.legacy is None)
             self.finished.emit(dict(ok=True, operation=self.operation, **result))
@@ -83,8 +86,8 @@ class CommonBackups(QObject):
         self.composition=composition
         from work_journal.store import default_path as journal_default
         from work_calendar.store import default_path as calendar_default
-        self.paths=targets(composition.store.path, composition.journal_path or journal_default(),
-                           composition.calendar_path or calendar_default(), composition.ocr.settings_store.path)
+        self.paths=expanded(targets(composition.store.path, composition.journal_path or journal_default(),
+                           composition.calendar_path or calendar_default(), composition.ocr.settings_store.path))
         self.settings=CommonSettings(self.paths['settings'],self.paths['shipping'])
         self.thread=None; self.worker=None; self.stop=Event(); self.dialog=None; self.capture_dialog=None
         self.pending_restore=None; self.pending_legacy=False; self.points=[]; self.select_path=None
@@ -197,7 +200,7 @@ class CommonBackups(QObject):
                 self.status=(value.get('cleanup_error') or ('전체 백업 저장·검증 완료' if value['created'] else '오늘의 정상 전체 백업이 있습니다.'))
                 if value['operation']=='daily':
                     point=next(p for p in self.points if p['path']==value['path'])
-                    self.attempt_day=(date.fromisoformat(point['day']),tuple(point['files'][k] is not None for k in ROLES))
+                    self.attempt_day=(date.fromisoformat(point['day']),tuple(point['files'].get(k) is not None for k in ROLES))
             elif value['operation']!='inspect':
                 self.status='복원 전 보관 자료를 선택해 주세요.' if value['operation']=='recovery' else '백업 목록을 확인했습니다.'
                 if value.get('legacy_unavailable'):
@@ -245,7 +248,8 @@ class CommonDialog(QDialog):
         self.manual=QPushButton('지금 전체 백업');heading.addWidget(self.manual);layout.addLayout(heading)
         self.coverage=QLabel();self.coverage.setWordWrap(True);layout.addWidget(self.coverage)
         files=FlowLayout();self.open_archive=QPushButton('통합 백업 파일 선택…');self.verify=QPushButton('선택 파일 무결성 검사')
-        files.addWidget(self.open_archive);files.addWidget(self.verify);layout.addLayout(files)
+        self.storage_guide_button=QPushButton('자료 보관 안내');self.storage_guide_button.clicked.connect(self.show_storage_guide)
+        files.addWidget(self.open_archive);files.addWidget(self.verify);files.addWidget(self.storage_guide_button);layout.addLayout(files)
         hint=QLabel('설정·업무 규칙도 함께 보관합니다. 저장되지 않은 입력은 포함하지 않습니다. 인터넷으로 전송하지 않습니다.');hint.setWordWrap(True);layout.addWidget(hint)
         row=FlowLayout();self.path=QLineEdit();self.path.setAccessibleName('공통 백업 위치');self.path.setMinimumWidth(230)
         self.browse=QPushButton('폴더 선택');self.days=QSpinBox();self.days.setRange(1,2147483647);self.days.setSuffix('일')
@@ -278,6 +282,10 @@ class CommonDialog(QDialog):
         from settings_backup_design import apply_backup_design
         apply_backup_design(self)
         self.render()
+
+    def show_storage_guide(self):
+        from work_storage_guide_ui import show_guide
+        show_guide(self,{r:self.c.paths[r] for r in ('shipping','journal','calendar')},settings_path=self.c.paths['settings'])
 
     def dirty(self):
         return self.path.text()!=self.original['path'] or self.days.value()!=self.original['days']
@@ -339,12 +347,14 @@ class CommonDialog(QDialog):
                        '미생성 모듈은 일반 백업 복원에서 현재 자료를 지우지 않습니다.' if any(v is None for v in point['files'].values()) and point['purpose']!='before-restore' else
                        '포함한 자료와 설정을 함께 되돌립니다. 미생성 보관 상태로 돌아가면 그 모듈의 현재 파일도 제거됩니다.' if any(v is None for v in point['files'].values()) else '포함한 자료와 설정을 함께 되돌립니다.')
                 text+='\n\n미저장 입력 확인 → 현재 자료 별도 보관 → 종료 후 복원 → 재실행·검증\n원본 EXE와 OCR 모델은 교체하지 않습니다.'
+                if any(point['files'].get(k) is None for k in ROLES[4:]):
+                    text+='\n이 백업에 없는 현재 임시 작성은 일반 복원에서 보존하고, 이어 쓸 때 현재 자료와 재확인합니다.'
                 if point.get('verified_at'):text+='\n\n파일 검사 완료: '+point['verified_at'][:19].replace('T',' ')+'\n기존 자료 묶음 보호 확인 · 파일 크기/SHA256·DB 무결성 확인'
             text+='\n\n선택 파일: '+point['path']
             self.detail.setText(text)
         self.restore.setEnabled(not c.busy and bool(point and point['valid']))
         self.verify.setEnabled(not c.busy and bool(point))
-        for w in (self.path,self.days,self.save,self.browse,self.manual,self.refresh,self.retry,self.recovery,self.open_archive):w.setEnabled(not c.busy)
+        for w in (self.path,self.days,self.save,self.browse,self.manual,self.refresh,self.retry,self.recovery,self.open_archive,self.storage_guide_button):w.setEnabled(not c.busy)
         self.message.setText(c.status)
         from settings_backup_design import paint_backup_states
         paint_backup_states(self)

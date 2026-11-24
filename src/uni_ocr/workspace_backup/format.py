@@ -12,6 +12,21 @@ from daily_backup import BackupError, cancelled, digest, _copy_stream, validate_
 ROLES = ('shipping', 'journal', 'calendar', 'settings')
 NAMES = dict(shipping='shipping.sqlite3', journal='journal.sqlite3',
              calendar='calendar.sqlite3', settings='settings.ini')
+DRAFT_ROLES=('shipping_drafts','journal_drafts','calendar_drafts')
+FULL_ROLES=ROLES+DRAFT_ROLES
+NAMES.update({r:r+'.sqlite3' for r in DRAFT_ROLES})
+
+def expanded(paths):
+    from uni_data.drafts import draft_path
+    values=targets(*(paths[k] for k in ROLES))
+    values.update({k+'_drafts':draft_path(paths[k],k) for k in ROLES[:3]})
+    if len({str(p.resolve()).casefold() for p in values.values()})!=len(values) or any(p.is_symlink() or p.parent.is_symlink() for p in values.values()):
+        raise BackupError('서로 겹치거나 연결된 임시 보관 경로는 백업·복원할 수 없습니다.')
+    return values
+
+def archive_roles(version):
+    if type(version) is not int or version not in (1,2):raise BackupError('지원하는 전체 백업 형식이 아닙니다.')
+    return ROLES if version==1 else FULL_ROLES
 
 
 def targets(shipping, journal, calendar, settings):
@@ -36,6 +51,11 @@ def connection(path, *, readonly=False):
 
 
 def validate(path, role, stop=None):
+    if role in DRAFT_ROLES:
+        from uni_data.drafts import validate_file,DraftError
+        try:validate_file(path,role=role.removesuffix('_drafts'))
+        except (DraftError,sqlite3.Error,OSError) as exc:raise BackupError('임시 작성 보관 파일을 확인하지 못했습니다.') from exc
+        return
     if role == 'settings':
         return  # Raw INI bytes are preserved; QSettings validation is done before replacement.
     if role == 'shipping':
@@ -73,10 +93,11 @@ def read_archive(archive, destination, *, expected_identity=None, stop=None):
         if z.getinfo('manifest.json').file_size > 65536:
             raise BackupError('백업 설명 정보를 확인하지 못했습니다.')
         m = json.loads(z.read('manifest.json'))
+        roles=archive_roles(m.get('version'))
         if (set(m) != {'type','version','workspace','day','created_at','purpose','files'}
-                or m['type'] != 'workdori-workspace' or type(m['version']) is not int or m['version'] != 1
+                or m['type'] != 'workdori-workspace'
                 or m['purpose'] not in ('daily','manual','before-restore')
-                or set(m['files']) != set(ROLES)
+                or set(m['files']) != set(roles)
                 or not isinstance(m['workspace'],str) or len(m['workspace']) != 64
                 or any(ch not in '0123456789abcdef' for ch in m['workspace'])):
             raise BackupError('지원하는 전체 백업 형식이 아닙니다.')
@@ -84,7 +105,7 @@ def read_archive(archive, destination, *, expected_identity=None, stop=None):
         if expected_identity is not None and m['workspace'] != expected_identity:
             raise BackupError('다른 업무 자료의 백업입니다. 현재 자료를 변경하지 않았습니다.')
         members = {'manifest.json'}
-        for role in ROLES:
+        for role in roles:
             entry = m['files'][role]
             if entry is None:
                 if role == 'shipping':
@@ -98,7 +119,7 @@ def read_archive(archive, destination, *, expected_identity=None, stop=None):
             members.add(NAMES[role])
         if set(z.namelist()) != members or any(e.compress_type != zipfile.ZIP_STORED or e.flag_bits & 1 for e in entries):
             raise BackupError('백업에 예상하지 않은 파일이 있습니다.')
-        for role in ROLES:
+        for role in roles:
             entry = m['files'][role]
             if entry is None:
                 continue

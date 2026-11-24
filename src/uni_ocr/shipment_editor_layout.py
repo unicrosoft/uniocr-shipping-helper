@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QFram
     QScrollArea,QSizePolicy,QToolButton,QDialog,QDialogButtonBox,QPlainTextEdit,QMessageBox,QStackedWidget)
 from shipping_style import SHIPPING_STYLE
 from shipping_widgets import FoldSection
+from uni_ui.design import field_label,set_field_required
 
 
 class ColumnPair(QWidget):
@@ -53,11 +54,14 @@ class ExpandedField(QDialog):
         self.control.setText(text);self.accept()
 
     def reject(self):
-        if self.edit.toPlainText()!=self.initial:
-            answer=QMessageBox.question(self,'입력 내용 보관','반영하지 않은 입력을 버리고 닫을까요?',
-                QMessageBox.StandardButton.Discard|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)
-            if answer!=QMessageBox.StandardButton.Discard:return
-        super().reject()
+        from work_input_guard import leave_once
+        with leave_once(self) as allowed:
+            if not allowed:return
+            if self.edit.toPlainText()!=self.initial:
+                answer=QMessageBox.question(self,'입력 내용 보관','반영하지 않은 입력을 버리고 닫을까요?',
+                    QMessageBox.StandardButton.Discard|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)
+                if answer!=QMessageBox.StandardButton.Discard:return
+            super().reject()
 
 
 class EditorLayout:
@@ -172,7 +176,9 @@ QLineEdit[cancelled="true"] {border:1px solid #c96a48;background:#fff7ed;}
     def field(self,caption,control,*,expand=False):
         widget=self.column();widget.layout().setSpacing(3)
         widget.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Maximum)
-        title=QLabel(caption);title.setObjectName('editorCaption');title.setWordWrap(True);widget.layout().addWidget(title)
+        required=(control is self.dialog.inputs.get('customer') and self.dialog.customer_required) or (control is self.dialog.shipping_company and not self.dialog.record.version)
+        title=field_label(caption,control,required=required);title.setObjectName('editorCaption');title.setWordWrap(True);widget.layout().addWidget(title)
+        self.dialog.required_labels[control]=title
         if self.review and control in self.review_keys:self.dialog.review_labels[self.review_keys[control]]=title
         control.setMinimumWidth(0);control.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
         if expand:
@@ -268,6 +274,7 @@ QLineEdit[cancelled="true"] {border:1px solid #c96a48;background:#fff7ed;}
 
     def update_status(self):
         control=self.dialog.cancel_reason;control.setProperty('cancelled',self.dialog.status.currentData()=='cancelled')
+        set_field_required(self.dialog.required_labels[control],'취소 사유',control,required=self.dialog.status.currentData()=='cancelled')
         control.style().unpolish(control);control.style().polish(control)
 
     def tab_order(self):

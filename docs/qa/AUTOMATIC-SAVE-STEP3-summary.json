@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-24",
+  "scope": "step3 presence-based explicit Save routing; source only",
+  "business_data_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "auto_save": false,
+  "auto_completion": false,
+  "auto_navigation": false,
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step3-common": {
+      "xml": ".local/auto-save-step3-20261124-094255/step3-common/tests.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-ui": {
+      "xml": ".local/auto-save-step3-20261124-095058/step3-ui/tests.xml",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-reuse": {
+      "xml": ".local/auto-save-step3-20261124-094255/step3-reuse/tests.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-editor": {
+      "xml": ".local/auto-save-step3-20261124-095058/step3-editor/tests.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "journal": {
+      "xml": ".local/auto-save-step3-20261124-094255/journal/tests.xml",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "xml": ".local/auto-save-step3-20261124-094255/calendar/tests.xml",
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "shipping-kpp": {
+      "xml": ".local/auto-save-step3-20261124-095058/shipping-kpp/tests.xml",
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-native100": {
+      "xml": ".local/auto-save-step3-20261124-095058/step3-native100/tests.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-native200": {
+      "xml": ".local/auto-save-step3-20261124-095058/step3-native200/tests.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_expected_failure": {
+    "xml": ".local/draft-step3-first.xml",
+    "passed": 35,
+    "failed": 1,
+    "reason": "Old Step2 calendar assertion required disabled Save for incomplete title. Step3 now offers draft-only Save; updated to assert draft route, exact round-trip and no normal event creation."
+  },
+  "changed_files": [
+    "src/uni_ocr/kpp_movement_ui.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "src/uni_ocr/tests/test_shipping_ui.py",
+    "src/uni_ocr/tests/test_work_drafts.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_journal/page.py",
+    "libraries/uni-ui/src/uni_ui/design/forms.py",
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_files": [
+    "src/uni_ocr/work_draft_routing.py",
+    "src/uni_ocr/tests/test_auto_draft_routing.py",
+    "libraries/uni-ui/tests/test_save_action.py"
+  ],
+  "removed_files": [],
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/store.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    "output\\design\\automatic-save-step3-20261124\\step3-native100-shipment-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native100-kpp-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native100-calendar-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native100-todo-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native100-entry-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native200-shipment-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native200-kpp-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native200-calendar-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native200-todo-auto-draft.png",
+    "output\\design\\automatic-save-step3-20261124\\step3-native200-entry-auto-draft.png"
+  ],
+  "limitations": [
+    "Whole integration/new EXE/ZIP deferred to step10",
+    "No real business DB, originals or personal settings used",
+    "Physical Windows DPI changes, other PC, clean PC and long workloads not verified",
+    "Earlier Step2 restore access-denial and historical RPC causes remain unconfirmed; full backup error-injection suite not rerun this step",
+    "Empty new todo has only one input and remains blocked; clearing an existing todo can be draft-only",
+    "Parentless master drafts, draft manager and broader leave protection remain later phases"
+  ]
+}

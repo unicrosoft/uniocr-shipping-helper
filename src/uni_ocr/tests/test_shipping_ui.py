@@ -82,7 +82,11 @@ def test_editor_save_failure_stays_open_without_modifying_previous_data(qapp, tm
         dialog.show()
         dialog.inputs['customer'].clear()
         dialog.save()
-        assert dialog.isVisible() and '거래처명' in dialog.error.text()
+        # Incomplete Save is now a separate working copy; the later simulated
+        # business write error must still keep this window and old record safe.
+        assert dialog.isVisible() and not dialog.saved and dialog.draft_session.current
+        assert dialog.draft_session.current['payload']['values']['record']['customer']==''
+        assert '임시 작성을 저장' in dialog.error.text()
         assert asdict(store.get(saved.id)) == asdict(saved)
         dialog.inputs['customer'].setText('변경 거래처')
         monkeypatch.setattr(store, 'save', lambda *args: (_ for _ in ()).throw(ShippingError('합성 저장 실패')))

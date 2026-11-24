@@ -8,6 +8,7 @@ import winreg
 STARTUP_FLAG='--uniocr-startup'
 RUN_KEY=r'Software\Microsoft\Windows\CurrentVersion\Run'
 VALUE_NAME='UniOCR'
+MODULES=('menu','ocr','shipping')
 
 
 class StartupError(Exception):
@@ -84,14 +85,17 @@ def owns_value(value):
     if value is None or value.kind!=winreg.REG_SZ:
         return False
     args=command_arguments(value.data)
-    return (len(args)==2 and args[1]==STARTUP_FLAG and Path(args[0]).is_absolute()
+    shape=(len(args)==2 or len(args)==4 and args[2]=='--module' and args[3] in MODULES)
+    return (shape and args[1]==STARTUP_FLAG and Path(args[0]).is_absolute()
             and Path(args[0]).suffix.lower()=='.exe')
 
 
 class WindowsStartup:
-    def __init__(self,executable=None,backend=None):
+    def __init__(self,executable=None,backend=None,*,module=None):
+        if module is not None and module not in MODULES:raise ValueError('Unsupported startup module')
         self.executable=Path(executable).absolute() if executable is not None else None
         self.backend=backend if backend is not None else WindowsRunValue()
+        self.module=module
 
     @property
     def can_enable(self):
@@ -104,6 +108,7 @@ class WindowsStartup:
         if '"' in path or '\x00' in path:
             raise StartupError('실행 파일 위치를 등록할 수 없습니다. 다른 폴더에서 다시 시도해 주세요.')
         command=f'"{path}" {STARTUP_FLAG}'
+        if self.module is not None:command+=' --module '+self.module
         # Windows documents a 260-character Run command limit.
         if len(command.encode('utf-16-le'))//2>260:
             raise StartupError('실행 파일 경로가 너무 깁니다. 더 짧은 폴더로 옮긴 뒤 자동 실행을 설정해 주세요.')

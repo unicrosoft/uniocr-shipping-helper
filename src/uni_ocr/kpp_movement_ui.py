@@ -4,7 +4,7 @@ from datetime import date
 from uuid import uuid4
 from PySide6.QtCore import QDate
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QComboBox,QDialog,QHeaderView
-from uni_ui.design import label,button,line_edit,multiline_edit,date_edit,table,apply_design
+from uni_ui.design import label,button,line_edit,multiline_edit,date_edit,table,apply_design,mark_form_required
 from uni_data.shipping_store import ShippingError
 from pallet_ui import SafeDialog,combo,flow,fill
 from reference_ui import confirm,customer_caption,place_caption
@@ -29,8 +29,11 @@ class MovementEditor(SafeDialog):
         for title,control in [('출납 날짜',self.day),('구분',self.kind),('우리 업체',self.company),('거래처',self.customer),('납품 장소',self.place),('파레트 종류',self.pallet_kind),('규격',self.size),('수량 (장) · 1 이상의 정수',self.quantity),('메모 · 선택',self.memo)]:
             self.form.addRow(title,control);control.setAccessibleName(title)
         if record:self.form.addRow('정정 사유 · 필수',self.why)
+        self.required_labels=mark_form_required(self.form,[self.day,self.kind,self.company,self.customer,self.place,self.pallet_kind,self.size,self.quantity,*([self.why] if record else [])])
         self.notice.setText('계정·기초·잔량 없이 출고·회수만 기록합니다. 사용 중지 거래처·장소의 회수는 같은 조건의 과거 유효 출고가 필요합니다.')
         self.finish(self.save)
+        from work_drafts import attach_movement
+        attach_movement(self)
 
     def refresh_places(self,*_,selected=None):
         self.place.clear();self.place.addItem('직접 선택','')
@@ -44,11 +47,17 @@ class MovementEditor(SafeDialog):
     def value(self):return self.fields(),self.why.text()
     def save(self):
         try:
+            if self.draft_session.defer_incomplete():return
             from uni_data.kpp_movement.schema import validate_value
             v=self.fields();validate_value(v)
             if not confirm(self,'KPP 출납 저장',v['day']+' · '+KINDS[v['kind']]+' '+v['quantity']+'장\n이 출납 기록을 저장할까요? 잔량과 다른 업무 완료는 변경하지 않습니다.','저장'):return
+            if self.record:
+                from uni_data.pallets.common import reason
+                reason(self.why.text())
+            if not self.draft_session.begin():return
             r=self.record
             self.saved=self.store.movements.save(v,identifier=r['id'] if r else None,revision=r['revision'] if r else 0,why=self.why.text(),operation_id=self.operation_id)
+            self.draft_session.finished(self.saved['id'])
         except ShippingError as exc:self.error(exc);return
         self.accept()
 

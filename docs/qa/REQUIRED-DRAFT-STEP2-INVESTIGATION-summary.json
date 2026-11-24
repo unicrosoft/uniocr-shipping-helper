@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-24",
+  "scope": "step2 preimplementation storage and backup contract investigation",
+  "checks": [
+    {
+      "name": "current business formats are shipping13 journal1 calendar2",
+      "passed": true
+    },
+    {
+      "name": "manual shipment without customer is not an ordinary shipment",
+      "passed": true
+    },
+    {
+      "name": "partial KPP content is not a valid posted movement",
+      "passed": true
+    },
+    {
+      "name": "empty todo cannot be posted",
+      "passed": true
+    },
+    {
+      "name": "empty journal body cannot be posted",
+      "passed": true
+    },
+    {
+      "name": "empty calendar title cannot create a real recurring series",
+      "passed": true
+    },
+    {
+      "name": "invalid writes retain all three exact business database images",
+      "passed": true
+    },
+    {
+      "name": "existing todo and occurrence completion stay preserved",
+      "passed": true
+    },
+    {
+      "name": "unfinished shipment strings and unknown dates roundtrip in a proposed payload example",
+      "passed": true
+    },
+    {
+      "name": "current integrated backup has exactly four fixed roles",
+      "passed": true
+    },
+    {
+      "name": "current backup reader rejects an unapproved fifth role",
+      "passed": true
+    },
+    {
+      "name": "unknown-role rejection happens before extracting business files",
+      "passed": true
+    },
+    {
+      "name": "different shipping workspaces can share identical journal/calendar owners",
+      "passed": true
+    },
+    {
+      "name": "standalone shipping backup also has a fixed version1 member set",
+      "passed": true
+    },
+    {
+      "name": "standalone old reader rejects an added draft file too",
+      "passed": true
+    },
+    {
+      "name": "backup/inspection checks do not change existing business rows or formats",
+      "passed": true
+    },
+    {
+      "name": "synthetic repository integrity after investigation",
+      "passed": true
+    },
+    {
+      "name": "synthetic repository integrity after investigation",
+      "passed": true
+    },
+    {
+      "name": "synthetic repository integrity after investigation",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "business_formats": [
+    13,
+    1,
+    2
+  ],
+  "proposed_draft_database_created": false,
+  "new_backup_format_implemented": false,
+  "product_code_changed": false,
+  "real_business_data_used": false,
+  "personal_settings_used": false,
+  "offline_guard": true,
+  "existing_archive": ".local/draft-step2-design-20261124-084628/backups/업무돌이-8e7f80e75580/manual-20261124T084629-7abb21d20693494dbbc8f0565c2fa767.workdori-backup.zip",
+  "standalone_archive": ".local/draft-step2-design-20261124-084628/shipping-backups/shipping-a334c9ca7d4a/manual-20261124T084629-8a10a96fb344421681399cc93f341aa0.uni-backup.zip",
+  "limitations": [
+    "Not a test of new draft storage or restoration; neither is implemented or approved in this phase.",
+    "No native GUI/EXE or physical-PC validation performed."
+  ],
+  "evidence": ".local\\draft-step2-design-20261124-084628\\result.json",
+  "status": "design ready; new storage and backup format awaiting approval",
+  "design": "docs/REQUIRED-DRAFT-STEP2-DESIGN.md"
+}

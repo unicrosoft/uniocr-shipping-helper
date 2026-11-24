@@ -169,7 +169,11 @@ def run(app,output,phase):
                     modal_answer('취소',lambda:todo_action(t,1,'delete'));check(t.list.count()==2,'cancel todo deletion')
                     modal_answer('삭제',lambda:todo_action(t,1,'delete'));check(t.list.count()==1,'only confirmed todo deleted')
                     p.tabs.setCurrentIndex(1);settle();n.day.setDate(QDate(2020,2,29))
-                    check(not n.save_button.isEnabled(),'empty note disabled')
+                    check(n.save_button.isEnabled() and n.save_button.property('uniSaveRoute')=='draft'
+                          and n.save_button.text()=='임시 저장','date-only input offers draft, never empty posted note')
+                    click(n.save_button)
+                    check(n.draft_session.current is not None and not p.store.entries('2020-02-29'),
+                          'date-only draft is durable without posting an empty note')
                     n.body.setPlainText('합성 첫 기록\n두 번째 줄 보존');click(n.save_button)
                     click(n.new_button);n.body.setPlainText('삭제할 별도 기록');click(n.save_button)
                     check(len(p.store.entries('2020-02-29'))==2,'same date creates two independent notes')
@@ -250,7 +254,9 @@ def run(app,output,phase):
                             shot(host,'layout-failure-640-'+theme)
                         finally:p.store.connection.execute('PRAGMA query_only=OFF')
                         n.load(n.selected);n.day.setDate(empty_day);settle()
-                        check(n.empty.isVisible() and not n.save_button.isEnabled() and not n.delete_button.isEnabled(),'empty day controls in '+theme)
+                        check(n.empty.isVisible() and n.save_button.property('uniSaveRoute')=='draft'
+                              and n.save_button.text()=='임시 저장' and not n.delete_button.isEnabled()
+                              and not p.store.entries(empty_day.toString('yyyy-MM-dd')),'empty day has no posted record and offers only draft in '+theme)
                         shot(host,'layout-empty-640-'+theme)
                     for key in keys:p.store.delete_entry(key)
                     n.day.setDate(old_day)

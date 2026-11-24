@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPu
 from uni_ui.widgets import plain_label
 from .store import JournalError
 from .views import TodoList, TodoDelegate, EntryDelegate, EntryList, JournalTextEdit
+from uni_ui.design import field_label
 
 
 def control(text, callback):
@@ -40,6 +41,12 @@ def question(parent, title, detail):
 
 
 def discard_input(parent, detail):
+    from work_input_guard import leave_once
+    with leave_once(parent) as allowed:
+        return allowed and _discard_input(parent,detail)
+
+
+def _discard_input(parent, detail):
     from .design import common_owner, confirm
     if common_owner(parent) is not None:
         return confirm(parent, '입력 내용 보관', detail, '입력 버리기', '계속 작성')
@@ -76,7 +83,8 @@ class TodoPane(QWidget):
         self.new_text = QLineEdit(); self.new_text.setPlaceholderText('할 일을 입력하고 Enter 또는 추가')
         self.new_text.setAccessibleName('새 할 일')
         self.add_button = control('추가', self.add); self.add_button.setObjectName('journalPrimary')
-        add_row.addWidget(self.new_text,1); add_row.addWidget(self.add_button); outer.addLayout(add_row)
+        self.new_caption=field_label('할 일',self.new_text,required=True)
+        add_row.addWidget(self.new_caption);add_row.addWidget(self.new_text,1); add_row.addWidget(self.add_button); outer.addLayout(add_row)
         outer.addWidget(plain_label('체크하면 바로 저장됩니다 · 항목 수정 F2 · 삭제 Delete', 'journalCaption'))
         self.list = TodoList(self); self.list.setAccessibleName('할 일 목록')
         self.delegate = TodoDelegate(self); self.list.setItemDelegate(self.delegate)
@@ -89,7 +97,8 @@ class TodoPane(QWidget):
         self.edit_text = QLineEdit(); self.edit_text.setAccessibleName('할 일 수정')
         self.save_button = control('저장', self.save); self.save_button.setObjectName('journalPrimary')
         self.cancel_button = control('취소', self.cancel_edit)
-        edit_row.addWidget(self.edit_text,1); edit_row.addWidget(self.save_button); edit_row.addWidget(self.cancel_button)
+        self.edit_caption=field_label('할 일',self.edit_text,required=True)
+        edit_row.addWidget(self.edit_caption);edit_row.addWidget(self.edit_text,1); edit_row.addWidget(self.save_button); edit_row.addWidget(self.cancel_button)
         self.inline.hide()
         self.escape = QShortcut(QKeySequence('Escape'), self.inline)
         self.escape.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut); self.escape.activated.connect(self.cancel_edit)
@@ -101,6 +110,8 @@ class TodoPane(QWidget):
         self.new_text.textChanged.connect(self.buttons); self.edit_text.textChanged.connect(self.buttons)
         self.new_text.returnPressed.connect(self.add); self.edit_text.returnPressed.connect(self.save)
         self.buttons()
+        from work_drafts import attach_journal
+        attach_journal(self,'todo',add_row)
 
     def append(self, row):
         item = QListWidgetItem(row['text'])
@@ -126,6 +137,7 @@ class TodoPane(QWidget):
         self.save_button.setEnabled(self.dirty() and bool(self.edit_text.text().strip()))
         self.empty.setVisible(not self.rows)
         self.position_editor()
+        if hasattr(self,'draft_session'):self.draft_session.save_action.refresh()
 
     def select(self, item, old):
         if self.dirty() and not discard_input(self,'수정 중인 할 일 내용이 저장되지 않았습니다. 저장하려면 계속 작성을 눌러 주세요.'):
@@ -142,11 +154,13 @@ class TodoPane(QWidget):
         if self.selected != item.data(Qt.ItemDataRole.UserRole):return
         if action=='delete':self.delete();return
         self.editing=True;self.position_editor();self.edit_text.setFocus();self.edit_text.selectAll()
+        self.missing_notice.refresh()
 
     def cancel_edit(self):
         if self.dirty() and not discard_input(self,'수정 중인 할 일 내용을 버릴까요? 계속 작성하면 입력을 유지합니다.'):return
         self.edit_text.setText(self.rows[self.selected]['text'] if self.selected is not None else '')
         self.editing=False;self.inline.hide();self.list.viewport().update();self.list.setFocus()
+        self.missing_notice.refresh()
 
     def position_editor(self):
         if not hasattr(self,'inline'):return
@@ -160,21 +174,24 @@ class TodoPane(QWidget):
     def add(self):
         text=self.new_text.text()
         if not text.strip():return
+        if not self.draft_session.begin(source_ref=''):return
         try:key=self.store.add_todo(text)
         except JournalError as exc:self.status.setText(str(exc)); return
         row={'id':key,'text':text,'done':0}; self.rows[key]=row
         with QSignalBlocker(self.list):self.append(row)
-        self.new_text.clear(); self.status.setText('할 일을 추가했습니다.'); self.buttons(); self.new_text.setFocus()
+        self.new_text.clear(); self.status.setText('할 일을 추가했습니다.'); self.buttons(); self.new_text.setFocus();self.draft_session.finished(key)
 
     def save(self):
-        if self.selected is None or not self.edit_text.text().strip():return
+        if self.selected is None:return
+        if self.draft_session.defer_incomplete():return
+        if not self.draft_session.begin():return
         try:self.store.edit_todo(self.selected,self.edit_text.text())
         except JournalError as exc:self.status.setText(str(exc)); return
         row=self.rows[self.selected]; row['text']=self.edit_text.text()
         with QSignalBlocker(self.list):
             item=self.list.currentItem(); item.setText(row['text']); item.setToolTip(row['text'])
         self.editing=False; self.inline.hide(); self.list.viewport().update()
-        self.status.setText('할 일 수정을 저장했습니다.'); self.buttons(); self.list.setFocus()
+        self.status.setText('할 일 수정을 저장했습니다.'); self.buttons(); self.list.setFocus();self.draft_session.finished(self.selected)
 
     def toggle(self, item):
         key=item.data(Qt.ItemDataRole.UserRole); row=self.rows[key]
@@ -212,7 +229,7 @@ class EntriesPane(QWidget):
         self.day=QDateEdit(QDate.currentDate()); self.day.setCalendarPopup(True); self.day.setDisplayFormat('yyyy.MM.dd')
         # Shared control padding and the calendar arrow must not cover the last digit.
         self.day.setMinimumWidth(self.day.fontMetrics().horizontalAdvance('0000.00.00')+64)
-        self.day.setAccessibleName('업무일지 날짜'); dates.addWidget(self.day)
+        self.day.setAccessibleName('업무일지 날짜');self.day_caption=field_label('기록 날짜',self.day,required=True);dates.addWidget(self.day_caption);dates.addWidget(self.day)
         self.new_button=control('새 기록',self.new); dates.addWidget(self.new_button)
         self.split=QSplitter(Qt.Orientation.Horizontal); self.split.setHandleWidth(16)
         self.list_panel=QWidget()
@@ -235,6 +252,7 @@ class EntriesPane(QWidget):
         # reachable; the heading may wrap while the saved-state label stays whole.
         self.mode.setWordWrap(True); self.changed.setWordWrap(False)
         heading.addWidget(self.mode,1); heading.addWidget(self.changed); editor_layout.addLayout(heading)
+        self.body_caption=field_label('내용',self.body,required=True);heading.insertWidget(0,self.body_caption)
         editor_layout.addWidget(self.body,1)
         self.status=plain_label('','journalStatus'); self.status.setWordWrap(True); self.status.setMinimumWidth(0)
         self.status.setProperty('failed',False); editor_layout.addWidget(self.status)
@@ -248,6 +266,8 @@ class EntriesPane(QWidget):
         self.fill()
         self.body.textChanged.connect(self.buttons); self.day.dateChanged.connect(self.change_day)
         self.list.currentItemChanged.connect(self.select); self.buttons()
+        from work_drafts import attach_journal
+        attach_journal(self,'entry',actions)
 
     def dirty(self):return self.body.toPlainText()!=self.original
 
@@ -262,6 +282,7 @@ class EntriesPane(QWidget):
         if not self.save_failed:
             self.status.setText('변경 내용은 아직 저장되지 않았습니다.' if self.dirty() else
                 '본문을 작성한 뒤 저장해 주세요.' if self.selected is None else '선택한 기록을 읽거나 수정할 수 있습니다.')
+        if hasattr(self,'draft_session'):self.draft_session.save_action.refresh()
 
     def show_status(self,text,*,failed=False,operation='저장'):
         self.save_failed=failed; self.failure_label=operation+' 실패 · 입력 유지'; self.status.setProperty('failed',failed)
@@ -312,7 +333,8 @@ class EntriesPane(QWidget):
 
     def save(self):
         text=self.body.toPlainText()
-        if not text.strip():return
+        if self.draft_session.defer_incomplete():return
+        if not self.draft_session.begin():return
         try:
             if self.selected is None:key=self.store.add_entry(self.current_day,text)
             else:key=self.selected; self.store.edit_entry(key,text)
@@ -322,7 +344,7 @@ class EntriesPane(QWidget):
         with QSignalBlocker(self.list):
             for i in range(self.list.count()):
                 if self.list.item(i).data(Qt.ItemDataRole.UserRole)==key:self.list.setCurrentRow(i);break
-        self.load(key); self.show_status('기록 내용을 저장했습니다.')
+        self.load(key); self.show_status('기록 내용을 저장했습니다.');self.draft_session.finished(key)
 
     def delete(self):
         if self.selected is None or not delete_confirm(self,'선택한 업무일지 기록'):return

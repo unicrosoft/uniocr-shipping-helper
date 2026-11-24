@@ -1,3 +1,4 @@
+from shipping_store import SCHEMA_VERSION
 from dataclasses import asdict,replace
 from datetime import date
 from contextlib import closing
@@ -147,11 +148,11 @@ def test_v5_migration_backup_and_restore_leave_old_records_and_proofs_unchanged(
     remove_reference_profile_for_legacy(s.connection)
     s.connection.execute('PRAGMA user_version=5');s.connection.commit();s.close()
     with closing(sqlite3.connect(path)) as c:original_dump=list(c.iterdump())
-    upgraded=ShippingStore(path)
+    upgraded=ShippingStore(path,upgrade=True)
     try:
         backup=upgraded.migration_backup;assert backup
         with closing(sqlite3.connect(backup)) as c:assert list(c.iterdump())==original_dump and c.execute('PRAGMA user_version').fetchone()[0]==5
-        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==12
+        assert upgraded.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
         assert asdict(upgraded.get(r.id))==before and len(proof_storage.listing(upgraded,r.id))==1
         assert not delivery.read(upgraded,r.id)['completed_at']
         delivery.set_completed(upgraded,r,True,0);upgraded.restore(backup)

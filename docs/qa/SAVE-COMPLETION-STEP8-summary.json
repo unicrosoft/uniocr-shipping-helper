@@ -1,0 +1,366 @@
+{
+  "date": "2026-11-24",
+  "scope": "step8 read-only save/completion distinction and existing explicit action verification; source only",
+  "business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "shipping_drafts": "existing1/2 unchanged",
+    "journal_drafts": 1,
+    "calendar_drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step8-native100": {
+      "xml": ".local\\save-completion-step8-20261124-125620\\step8-native100\\tests.xml",
+      "exit_code": 0,
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-native200": {
+      "xml": ".local\\save-completion-step8-20261124-125620\\step8-native200\\tests.xml",
+      "exit_code": 0,
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-jl-native100": {
+      "xml": ".local\\save-completion-step8-20261124-125620\\step8-jl-native100\\tests.xml",
+      "exit_code": 0,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-jl-native200": {
+      "xml": ".local\\save-completion-step8-20261124-125620\\step8-jl-native200\\tests.xml",
+      "exit_code": 0,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-common": {
+      "xml": ".local\\save-completion-step8-20261124-125542\\step8-common\\tests.xml",
+      "exit_code": 0,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-ui": {
+      "xml": ".local\\save-completion-step8-20261124-125542\\step8-ui\\tests.xml",
+      "exit_code": 0,
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-journal": {
+      "xml": ".local\\save-completion-step8-20261124-125542\\step7-journal\\tests.xml",
+      "exit_code": 0,
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-calendar": {
+      "xml": ".local\\save-completion-step8-20261124-125542\\step7-calendar\\tests.xml",
+      "exit_code": 0,
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-jl-storage": {
+      "xml": ".local\\save-completion-step8-20261124-125542\\step8-jl-storage\\tests.xml",
+      "exit_code": 0,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-reuse-native100": {
+      "xml": ".local\\save-completion-step8-20261124-125719\\step8-reuse-native100\\tests.xml",
+      "exit_code": 0,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-shipping-regression": {
+      "xml": ".local\\input-protection-step7-20261124-125335\\step7-shipping-regression\\tests.xml",
+      "exit_code": 0,
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step7-ui": {
+      "xml": ".local\\save-completion-step8-20261124-125100\\step7-ui\\tests.xml",
+      "exit_code": 0,
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-ui": {
+      "xml": ".local\\save-completion-step8-20261124-125100\\step3-ui\\tests.xml",
+      "exit_code": 0,
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-reuse": {
+      "xml": ".local\\save-completion-step8-20261124-125100\\step3-reuse\\tests.xml",
+      "exit_code": 0,
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-sales": {
+      "xml": ".local\\save-completion-step8-20261124-125425\\step8-sales\\tests.xml",
+      "exit_code": 0,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step8-proof": {
+      "xml": ".local\\save-completion-step8-20261124-125425\\step8-proof\\tests.xml",
+      "exit_code": 0,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_results": [
+    {
+      "xml": ".local\\save-completion-step8-20261124-124928\\step8-ui\\tests.xml",
+      "exit_code": 1,
+      "tests": 18,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "test fixture: occurrence timestamp field is completed_at, not done_at; equality and reopen assertions retained"
+    },
+    {
+      "xml": ".local\\save-completion-step8-20261124-125040\\step8-ui\\tests.xml",
+      "exit_code": 1,
+      "tests": 25,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "test fixture: duplicated same customer via two seed helpers; create one customer and a product, retain duplicate guard"
+    },
+    {
+      "xml": ".local\\input-protection-step7-20261124-125335\\step7-journal\\tests.xml",
+      "exit_code": 1,
+      "tests": 48,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "product layout regression: extra entry footer row reduced small-window body below120px",
+      "fix": "move new read-only notice to existing left list column; keep font, body minimum and failure text unchanged",
+      "resolved": true
+    }
+  ],
+  "abnormal_processes": [
+    {
+      "xml": ".local\\save-completion-step8-20261124-125140\\step8-reuse-boundaries\\tests.xml",
+      "exit_code": 3221225477,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "assertions all passed, process exit failed after pytest summary; not a normal pass",
+      "exit_hex": "0xC0000005",
+      "root_cause": "unconfirmed; no stack was collected even with Python fault handler"
+    },
+    {
+      "xml": ".local\\save-completion-step8-20261124-125257\\step8-reuse-boundaries\\tests.xml",
+      "exit_code": 3221225477,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "assertions all passed, process exit failed after pytest summary; not a normal pass",
+      "exit_hex": "0xC0000005",
+      "root_cause": "unconfirmed; no stack was collected even with Python fault handler"
+    },
+    {
+      "xml": ".local\\save-completion-step8-20261124-125425\\step8-jl\\tests.xml",
+      "exit_code": 3221225477,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "assertions all passed, process exit failed after pytest summary; not a normal pass",
+      "exit_hex": "0xC0000005",
+      "root_cause": "unconfirmed; no stack was collected even with Python fault handler"
+    }
+  ],
+  "environment_comparison": "Same five JL tests: offscreen assertion pass/exit failure; Windows Qt100/200 assertion pass and exit0. Same full17 tests: Windows Qt100 exit0. This narrows conditions, not root-cause attribution.",
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/migration.py": true,
+    "libraries/uni-data/src/uni_data/drafts/store.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "existing_boundary_uis_unchanged": {
+    "src/uni_ocr/pallet_ui.py": true,
+    "src/uni_ocr/sales_ui.py": true,
+    "src/uni_ocr/proof_queue_ui.py": true,
+    "src/uni_ocr/proof_review_ui.py": true,
+    "src/uni_ocr/jl_ui.py": true,
+    "src/uni_ocr/jl_request_review.py": true,
+    "src/uni_ocr/work_draft_browser.py": true,
+    "src/uni_ocr/work_draft_index.py": true,
+    "src/uni_ocr/work_calendar/editor.py": true,
+    "src/uni_ocr/work_calendar/page.py": true,
+    "src/uni_ocr/work_journal/page.py": true,
+    "src/uni_ocr/work_draft_routing.py": true
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "changed_source_files": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_source_files": [
+    "src/uni_ocr/work_action_boundary.py",
+    "src/uni_ocr/tests/test_save_completion_step8.py",
+    "libraries/uni-ui/tests/test_action_boundary.py",
+    "libraries/uni-ui/src/uni_ui/design/action_boundary.py"
+  ],
+  "removed_source_files": [],
+  "python_syntax_checked": [
+    "src/uni_ocr/catalog_ui.py",
+    "src/uni_ocr/reference_ui.py",
+    "src/uni_ocr/work_drafts.py",
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "scripts/qa_draft_workflows.py",
+    "src/uni_ocr/work_action_boundary.py",
+    "src/uni_ocr/tests/test_save_completion_step8.py",
+    "libraries/uni-ui/tests/test_action_boundary.py",
+    "libraries/uni-ui/src/uni_ui/design/action_boundary.py"
+  ],
+  "screenshots": [
+    "output\\design\\save-completion-step8-20261124\\step8-native100-companies-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-customers-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-entry-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-places-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-products-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-prices-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-review-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-shipment-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-kpp-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-event-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native100-todo-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-companies-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-customers-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-entry-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-places-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-products-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-prices-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-review-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-shipment-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-kpp-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-event-save-completion.png",
+    "output\\design\\save-completion-step8-20261124\\step8-native200-todo-save-completion.png"
+  ],
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "backup_full_suite_repeated": false,
+  "limitations": [
+    "Full integration/new EXE/ZIP deferred to step10",
+    "Offscreen post-summary process exception remains unconfirmed; Windows results do not erase the failure",
+    "Qt100/200 are Qt scale conditions, not physical Windows DPI changes",
+    "No otherPC/cleanPC, actual Windows logoff/reboot, long production run or real document OCR",
+    "Earlier restore/RPC/otherPC startup causes remain unconfirmed; not equated to this exception"
+  ]
+}

@@ -160,20 +160,22 @@ class BackupDialog(QDialog):
         available=self.screen().availableGeometry()
         self.resize(min(760,available.width()-40),min(540,available.height()-60))
         layout=QVBoxLayout(self)
-        intro=QLabel('출고 자료·증빙·요청서·변경 이력과 사용자 설정을 함께 보관합니다.\n복원은 현재 자료를 별도 보관한 뒤 프로그램을 다시 여는 방식으로 진행합니다.')
+        intro=QLabel('출고 자료·증빙·요청서·변경 이력과 사용자 설정, 저장한 출고·KPP 임시 작성을 함께 보관합니다.\n복원은 현재 자료를 별도 보관한 뒤 프로그램을 다시 여는 방식으로 진행합니다.')
         intro.setWordWrap(True);layout.addWidget(intro)
         row=QHBoxLayout();self.path=QLineEdit();self.path.setAccessibleName('백업 위치');self.browse=QPushButton('폴더 선택')
-        row.addWidget(QLabel('백업 위치'));row.addWidget(self.path,1);row.addWidget(self.browse);layout.addLayout(row)
+        from uni_ui.design import field_label
+        self.path_caption=field_label('백업 위치',self.path,required=True);row.addWidget(self.path_caption);row.addWidget(self.path,1);row.addWidget(self.browse);layout.addLayout(row)
         row=QHBoxLayout();self.days=QSpinBox();self.days.setRange(1,2147483647);self.days.setSuffix('일');self.save=QPushButton('설정 저장')
-        row.addWidget(QLabel('보관 기간'));row.addWidget(self.days);row.addStretch();row.addWidget(self.save);layout.addLayout(row)
+        self.days_caption=field_label('보관 기간',self.days,required=True);row.addWidget(self.days_caption);row.addWidget(self.days);row.addStretch();row.addWidget(self.save);layout.addLayout(row)
         hint=QLabel('보관 기간은 일일 백업에 적용합니다. 직접 만든 전체 백업과 복원 전 상태는 자동 정리하지 않습니다.')
         hint.setWordWrap(True);layout.addWidget(hint)
         operations=FlowLayout();self.manual=QPushButton('지금 전체 백업');self.retry=QPushButton('오늘 백업 확인·재시도')
-        self.manual.setToolTip('현재 저장된 출고 자료·원본·증빙·설정을 새 묶음으로 보관합니다. 아직 저장하지 않은 입력은 포함하지 않습니다.')
+        self.manual.setToolTip('현재 저장된 출고 자료·원본·증빙·설정과 출고·KPP 임시 작성을 새 묶음으로 보관합니다. 화면에서 아직 임시 저장도 하지 않은 입력은 포함하지 않습니다.')
         operations.addWidget(self.manual);operations.addWidget(self.retry);layout.addLayout(operations)
         row=QHBoxLayout();self.kind=QComboBox();self.kind.setAccessibleName('백업 종류')
         for key,caption in KINDS.items():self.kind.addItem(caption,key)
-        row.addWidget(QLabel('보기'));row.addWidget(self.kind,1);layout.addLayout(row)
+        row.addWidget(QLabel('보기'));row.addWidget(self.kind,1)
+        self.storage_guide_button=QPushButton('자료 보관 안내');self.storage_guide_button.clicked.connect(self.show_storage_guide);row.addWidget(self.storage_guide_button);layout.addLayout(row)
         self.message=QLabel();self.message.setWordWrap(True);layout.addWidget(self.message)
         self.list=QListWidget();self.list.setAccessibleName('날짜별 백업 목록');layout.addWidget(self.list,1)
         row=FlowLayout();self.refresh=QPushButton('목록 새로고침');self.restore=QPushButton('선택한 날짜로 복원');self.close_button=QPushButton('닫기')
@@ -222,9 +224,13 @@ class BackupDialog(QDialog):
                 item.setData(Qt.ItemDataRole.UserRole,point);item.setToolTip(point['path']);self.list.addItem(item)
                 if point['path']==c.select_path:self.list.setCurrentItem(item)
             self.list.blockSignals(False)
-        for control in (self.path,self.browse,self.days,self.save,self.refresh,self.retry,self.manual,self.kind,self.recovery):control.setEnabled(not c.busy)
+        for control in (self.path,self.browse,self.days,self.save,self.refresh,self.retry,self.manual,self.kind,self.recovery,self.storage_guide_button):control.setEnabled(not c.busy)
         selected=self.list.currentItem();self.restore.setEnabled(not c.busy and selected is not None and selected.data(Qt.ItemDataRole.UserRole)['valid'])
         self.restore.setText('선택한 복원 전 상태로 돌아가기' if c.view_kind=='before-restore' else '선택한 시점으로 복원')
+
+    def show_storage_guide(self):
+        from work_storage_guide_ui import show_guide
+        show_guide(self,{'shipping':self.controller.page.store.path},settings_path=self.controller.settings.storage.path)
 
     def restore_selected(self):
         item=self.list.currentItem()
@@ -233,8 +239,11 @@ class BackupDialog(QDialog):
         if not point['valid']:return
         when=datetime.fromisoformat(point['created_at']).strftime('%Y-%m-%d %H:%M:%S')
         from uni_data.reference_restore import RESTORE_NOTE
+        draft_note=('저장한 출고·KPP 임시 작성도 당시 상태로 되돌립니다.' if point.get('drafts') else
+            '임시 파일이 없던 복원 전 상태로 돌아가므로 현재 임시 파일도 제거됩니다. 현재 사본은 복원 전 보관본에 남깁니다.' if point.get('version')==2 and point.get('purpose')=='before-restore' else
+            '이 백업에 없는 현재 출고·KPP 임시 작성은 보존하고, 이어 쓸 때 현재 자료와 재확인합니다.')
         answer=QMessageBox.question(self,'복원 전 상태로 돌아가기' if self.controller.view_kind=='before-restore' else '백업 시점으로 복원',
-            RESTORE_NOTE+'\n\n'+KINDS[self.controller.view_kind]+' · '+when+'의 출고 자료·증빙과 설정으로 되돌릴까요?\n현재 자료와 설정은 먼저 별도 보관합니다. 프로그램이 닫힌 후 복원하며, 실패하면 현재 자료로 되돌립니다. 다시 열 때 미저장 입력은 복원되지 않습니다.',
+            RESTORE_NOTE+'\n\n'+KINDS[self.controller.view_kind]+' · '+when+'의 출고 자료·증빙과 설정으로 되돌릴까요?\n'+draft_note+'\n현재 자료와 설정은 먼저 별도 보관합니다. 프로그램이 닫힌 후 복원하며, 실패하면 현재 자료로 되돌립니다. 화면에서 아직 임시 저장도 하지 않은 입력은 복원되지 않습니다.',
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
         if answer!=QMessageBox.StandardButton.Yes:return
         self.controller.pending_restore=point['path'];self.accept();self.controller.page.request_exit()

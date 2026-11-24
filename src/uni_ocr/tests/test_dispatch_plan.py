@@ -1,3 +1,4 @@
+from shipping_store import SCHEMA_VERSION
 from qa_company import synthetic_company
 from dataclasses import asdict
 import hashlib
@@ -78,7 +79,7 @@ def test_explicit_override_roundtrips_without_changing_shipping_checklist_or_ori
     try:
         assert again.dispatch_plan(record.id)==plan and asdict(again.get(record.id))==before
         assert '15:20' in history_text(again.dispatch_history(record.id))
-        assert again.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert again.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
     finally:again.close()
 
 

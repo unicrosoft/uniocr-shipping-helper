@@ -1,4 +1,5 @@
 """Recheck entry is a read-only route; the existing validity and saves stay authoritative."""
+from shipping_store import SCHEMA_VERSION
 from dataclasses import asdict
 import hashlib
 import pytest
@@ -39,7 +40,7 @@ def test_stale_entry_reads_current_same_file_without_ocr_save_completion_or_move
         assert hashlib.sha256(storage.load(store,r.id,identifier).data).hexdigest()==original
         assert '대조 중' in d.recheck_text.text() and d.confirm_button.isEnabled()
         assert not after['verified_at'] and len(after['events'])==len(before['events'])
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
     finally:dispose(d,qapp)
 
 

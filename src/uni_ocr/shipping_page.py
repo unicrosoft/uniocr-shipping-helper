@@ -12,7 +12,7 @@ from shipping_store import ShippingStore
 class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
     _copy_status = Signal(str)
 
-    def __init__(self, store: ShippingStore, *, settings_path, ports=None, parent=None, backup_factory=None):
+    def __init__(self, store: ShippingStore, *, settings_path, ports=None, parent=None, backup_factory=None,drafts_requested=None):
         super().__init__(parent)
         self.store = store  # Borrowed repository. Opening/closing belongs to composition.
         self.ports = ports or ShippingPorts()
@@ -39,6 +39,13 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
         self.backups=(backup_factory(self,settings_path) if backup_factory is not None else BackupController(self,settings_path))
         self.workspace.tools_menu.addSeparator()
         self.workspace.tools_menu.addAction('공통 백업·복원' if backup_factory is not None else '일일 백업·복원',self.backups.show)
+        self.drafts=None
+        self.workspace.tools_menu.addAction('임시 작성 목록',drafts_requested or self.show_drafts)
+
+    def show_drafts(self):
+        from work_draft_manager import DraftManager
+        if self.drafts is None:self.drafts=DraftManager(self,self.store,refresh=lambda _:self.workspace.refresh(),settings_path=self.workspace.sort_settings.storage.path)
+        self.drafts.show()
 
     @property
     def busy(self):
@@ -113,6 +120,7 @@ class ShippingPage(ShippingController, TextClipboardMixin, QWidget):
 
     def prepare_close(self):
         """Respect existing unsaved-input prompts and ordinary OCR cancellation."""
+        if self.drafts is not None and not self.drafts.may_leave():return False
         if self.request_dialog is not None and getattr(self.request_dialog, 'running', False):
             self.exit_after_request = True
             self.request_dialog.cancel()

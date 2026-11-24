@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-24",
+  "step": 1,
+  "scope": "Required input captions only; product source and module verification",
+  "baseline": "Workdori0.2.48 / Shipping3.66",
+  "source_changes": [
+    "libraries/uni-ui/src/uni_ui/design/__init__.py",
+    "libraries/uni-ui/src/uni_ui/design/forms.py",
+    "libraries/uni-ui/tests/test_required_forms.py",
+    "src/uni_ocr/backup_ui.py",
+    "src/uni_ocr/destination_picker.py",
+    "src/uni_ocr/dictionary_ui.py",
+    "src/uni_ocr/dispatch_rules_ui.py",
+    "src/uni_ocr/dispatch_ui.py",
+    "src/uni_ocr/jl_ui.py",
+    "src/uni_ocr/kpp_movement_ui.py",
+    "src/uni_ocr/ocr_runtime.py",
+    "src/uni_ocr/pallet_ui.py",
+    "src/uni_ocr/proof_ui.py",
+    "src/uni_ocr/request_review.py",
+    "src/uni_ocr/sales_ui.py",
+    "src/uni_ocr/shipment_calculation_ui.py",
+    "src/uni_ocr/shipment_editor_layout.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/tests/test_destination_picker.py",
+    "src/uni_ocr/tests/test_required_markers_policy.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_journal/design.py",
+    "src/uni_ocr/work_journal/page.py"
+  ],
+  "pytest": [
+    {
+      "name": "common-ui",
+      "report": ".local\\required-markers-step1-20261124-083002\\common-ui\\tests.xml",
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "source-review",
+      "report": ".local\\required-markers-step1-20261124-083203\\source-review\\tests.xml",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "runtime",
+      "report": ".local\\required-markers-step1-20261124-082656\\runtime\\tests.xml",
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "journal",
+      "report": ".local\\required-markers-step1-20261124-083002\\journal\\tests.xml",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "calendar",
+      "report": ".local\\required-markers-step1-20261124-083002\\calendar\\tests.xml",
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "backup",
+      "report": ".local\\required-markers-step1-20261124-083002\\backup\\tests.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native100",
+      "report": ".local\\required-markers-step1-20261124-083203\\native100\\tests.xml",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native200",
+      "report": ".local\\required-markers-step1-20261124-083203\\native200\\tests.xml",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-jl100",
+      "report": ".local\\required-markers-step1-20261124-083355\\native-jl100\\tests.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-jl200",
+      "report": ".local\\required-markers-step1-20261124-083355\\native-jl200\\tests.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "initial_core": {
+    "report": ".local/required-step1-core.xml",
+    "passed": 79,
+    "failed": 1,
+    "cause": "Pre-existing test expected DB10, current schema is13; same assertion present in HEAD",
+    "fixed_test": "src/uni_ocr/tests/test_destination_picker.py",
+    "verification": "Current13 plus integrity/foreign-key and exact original/evidence checks"
+  },
+  "journal_regression": {
+    "initial_report": ".local/required-markers-step1-20261124-082656/journal/tests.xml",
+    "failed": 3,
+    "cause": "Extra content-caption row plus shared journal theme forcing required rich captions to literal plain text reduced compact editor area",
+    "fixed": true,
+    "final_report": "journal row above",
+    "threshold_lowered": false,
+    "user_text_still_plain": true
+  },
+  "changed_required_logic": false,
+  "new_draft_storage": false,
+  "new_automatic_save": false,
+  "new_exe_built": false,
+  "new_zip_built": false,
+  "shipping_db": 13,
+  "journal_db": 1,
+  "calendar_db": 2,
+  "backup_format": 1,
+  "actual_business_data_used": false,
+  "personal_settings_used": false,
+  "offline": true,
+  "existing_048_exe_and_zip_hashes_unchanged": true,
+  "full_integration_executed": false,
+  "other_pc_verified": false,
+  "clean_pc_verified": false,
+  "limitations": [
+    "Source/module verification; existing0.2.48 EXE/ZIP do not contain this step yet. Packaging is planned at step10.",
+    "Qt100/200 are Qt scale factors, not physical Windows DPI or mixed-monitor verification.",
+    "Native16 checks repeated at each scale and final JL2 follow-ups overlap; do not sum as unique functions.",
+    "Global independent draft storage and its backup/format decisions remain step2 design/approval work.",
+    "No new investigation of historical RPC or restore-denial root causes in this label-only step."
+  ]
+}

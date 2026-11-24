@@ -32,6 +32,7 @@ class DesktopComposition:
         self.calendar = None
         self.calendar_store = None
         self.calendar_path = calendar_path
+        self.drafts = None
         self._exit_prepared = False
         if mode == 'menu':
             from workdori_app import WorkdoriWindow
@@ -75,6 +76,10 @@ class DesktopComposition:
             self.backup_button.setAccessibleName('업무돌이 공통 백업·복원')
             self.backup_button.clicked.connect(self.backups.show)
             self.host.footer.layout().insertWidget(1, self.backup_button)
+            self.draft_button = QPushButton('임시 작성 목록')
+            self.draft_button.setAccessibleName('모든 업무 임시 작성 목록')
+            self.draft_button.clicked.connect(self.show_drafts)
+            self.host.footer.layout().insertWidget(1,self.draft_button)
             self.backups.changed.connect(self.backup_status_changed)
             self.host.theme_gate = self.may_change_theme
             self.host.theme_changed.connect(self.apply_workspace_theme)
@@ -135,7 +140,7 @@ class DesktopComposition:
             from shipping_ports import ShippingPorts
             from request_document import current_inputs
             self.shipping = ShippingPage(self.store, settings_path=self.ocr.settings_store.path,
-                backup_factory=(lambda *_: self.backups) if self.backups is not None else None,
+                backup_factory=(lambda *_: self.backups) if self.backups is not None else None,drafts_requested=self.show_drafts,
                 ports=ShippingPorts(clipboard=self.ocr,
                     current_request=lambda: current_inputs(self.ocr),
                     ocr_busy=lambda: self.ocr.busy, is_closing=lambda: self.ocr.closing,
@@ -143,6 +148,26 @@ class DesktopComposition:
             if self.mode == 'menu':
                 self.shipping.apply_workspace_theme(self.host.workspace_theme)
         return Page(self.shipping, self.shipping.may_leave)
+
+    def show_drafts(self):
+        if self.mode=='ocr':return
+        if self.drafts is None:
+            from work_draft_manager import DraftManager
+            options={}
+            if self.mode=='menu':
+                options=dict(journal_owner=self.backups.paths['journal'],calendar_owner=self.backups.paths['calendar'],
+                    journal_page=lambda:self.journal_page().widget,calendar_page=lambda:self.calendar_page().widget,
+                    navigate=self.host.menu.select)
+            self.drafts=DraftManager(self.host,self.store,refresh=self.refresh_draft_views,settings_path=self.ocr.settings_store.path,**options)
+        self.drafts.show()
+
+    def refresh_draft_views(self,item):
+        if item.kind=='shipment' and self.shipping is not None:self.shipping.workspace.refresh()
+        elif item.kind in ('kpp','aj') and self.pallets is not None:self.pallets.reload()
+        elif item.family in ('reference','catalog') or item.kind in ('place_form','price_form'):
+            if self.reference is not None:self.reference.reload()
+            if self.catalog is not None:self.catalog.reload()
+            self.refresh_reference_choices()
 
     def reference_page(self):
         if self.reference is None:
@@ -263,6 +288,7 @@ class DesktopComposition:
     def prepare_exit(self):
         if self._exit_prepared:
             return True
+        if self.drafts is not None and not self.drafts.may_leave():return False
         if self.backups is not None and self.backups.capture_dialog is not None:
             self.backups.stop.set()
             return False  # The cancellable capture must finish before repositories close.

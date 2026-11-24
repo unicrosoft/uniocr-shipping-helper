@@ -6,6 +6,7 @@ from shipping_ui import FIELD_LABELS,button,combo,plain_label
 from shipping_store import ShippingError
 from request_classification import LABELS
 from request_dictionary import KINDS
+from uni_ui.design import mark_form_required
 
 
 TARGET_LABELS = {key:FIELD_LABELS.get(key,{'item_name':'품목명','item_quantity':'수량','item_unit':'단위'}.get(key,key)) for key in LABELS}
@@ -37,6 +38,7 @@ class DictionaryEditor(QDialog):
         self.targets.addWidget(self.field);self.targets.addWidget(self.customer)
         self.targets.addWidget(self.destination)
         form.addRow('종류',self.kind);form.addRow('반복되는 표현',self.expression);form.addRow('연결할 값',self.targets)
+        self.required_labels=mark_form_required(form,[self.kind,self.expression,self.targets])
         layout.addLayout(form)
         self.help = plain_label()
         layout.addWidget(self.help)

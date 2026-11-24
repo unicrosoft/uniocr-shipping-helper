@@ -1,0 +1,316 @@
+{
+  "date": "2026-11-24",
+  "scope": "step5 owner-scoped draft overview/search/resume; source only",
+  "business_data_used": false,
+  "user_originals_used": false,
+  "user_settings_used": false,
+  "network_used": false,
+  "schemas": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2,
+    "drafts": 1,
+    "integrated_backup": 2,
+    "shipping_backup": 2
+  },
+  "tests": {
+    "step5-ui": {
+      "xml": ".local/draft-list-step5-20261124-112327/step5-ui/tests.xml",
+      "tests": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-native100": {
+      "xml": ".local/draft-list-step5-20261124-112327/step5-native100/tests.xml",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-native200": {
+      "xml": ".local/draft-list-step5-20261124-112327/step5-native200/tests.xml",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-runtime100": {
+      "xml": ".local/draft-list-step5-20261124-112031/step5-runtime100/tests.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-runtime200": {
+      "xml": ".local/draft-list-step5-20261124-112031/step5-runtime200/tests.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step3-reuse": {
+      "xml": ".local/draft-list-step5-20261124-112031/step3-reuse/tests.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "journal": {
+      "xml": ".local/draft-list-step5-20261124-112031/journal/tests.xml",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "xml": ".local/draft-list-step5-20261124-112031/calendar/tests.xml",
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "step5-storage": {
+      "xml": ".local/draft-list-step5-20261124-110721/step5-storage/tests.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_results": [
+    {
+      "xml": ".local/draft-list-step5-20261124-110721/step5-ui/tests.xml",
+      "tests": 67,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "one product icon name not bundled; two fixture mistakes: ineligible price links and dataclass reconstruction",
+      "resolved": true
+    },
+    {
+      "xml": ".local/draft-list-step5-20261124-110846/step5-ui/tests.xml",
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "fixture missing existing selected-revision guard for price",
+      "resolved": true
+    },
+    {
+      "xml": ".local/draft-list-step5-20261124-111310/step5-ui/tests.xml",
+      "tests": 79,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "fixture assumed unchanged reference saves create revisions; changed actual input instead",
+      "resolved": true
+    },
+    {
+      "xml": ".local/draft-list-step5-20261124-111914/step5-ui/tests.xml",
+      "tests": 83,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "classification": "product: integer journal key versus canonical string draft reference",
+      "resolved": true
+    },
+    {
+      "group": "runtime footer initial assertions",
+      "classification": "test harness: requested client area ignored frame/origin; maximized frame and Qt200 boundary rounding differ from visible controls",
+      "resolution": "native maximize vs ordinary frame; every target control verified globally inside work area; height compared with new button hidden"
+    }
+  ],
+  "inspection_improvement": "Qt200 small-window screenshot initially exposed less than one row despite geometry assertions; added full-row viewport check and compact gaps, no font reduction",
+  "native_window_boundaries": [
+    {
+      "group": "step5-runtime100",
+      "current": [
+        1009,
+        148
+      ],
+      "without_new_button": [
+        1009,
+        148
+      ],
+      "geometry": {
+        "client": [
+          0,
+          23,
+          1920,
+          1009
+        ],
+        "frame": [
+          0,
+          -8,
+          1920,
+          1040
+        ],
+        "work_area": [
+          0,
+          0,
+          1920,
+          1032
+        ]
+      }
+    },
+    {
+      "group": "step5-runtime200",
+      "current": [
+        505,
+        148
+      ],
+      "without_new_button": [
+        505,
+        148
+      ],
+      "geometry": {
+        "client": [
+          0,
+          12,
+          960,
+          505
+        ],
+        "frame": [
+          0,
+          -4,
+          960,
+          521
+        ],
+        "work_area": [
+          0,
+          0,
+          960,
+          516
+        ]
+      }
+    }
+  ],
+  "protected_storage_sources_unchanged": {
+    "src/uni_ocr/daily_backup.py": true,
+    "src/uni_ocr/workspace_backup/format.py": true,
+    "src/uni_ocr/workspace_backup/inspection.py": true,
+    "src/uni_ocr/workspace_backup/probe.py": true,
+    "src/uni_ocr/workspace_backup/restore.py": true,
+    "src/uni_ocr/workspace_backup/service.py": true,
+    "src/uni_ocr/workspace_backup/ui.py": true,
+    "src/uni_ocr/workspace_backup/__init__.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "libraries/uni-data/src/uni_data/api.py": true,
+    "libraries/uni-data/src/uni_data/catalog_data.py": true,
+    "libraries/uni-data/src/uni_data/classification_contracts.py": true,
+    "libraries/uni-data/src/uni_data/clock_contracts.py": true,
+    "libraries/uni-data/src/uni_data/date_contracts.py": true,
+    "libraries/uni-data/src/uni_data/delivery_storage.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_calendar.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_plan.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_regions.py": true,
+    "libraries/uni-data/src/uni_data/dispatch_rules.py": true,
+    "libraries/uni-data/src/uni_data/document_io.py": true,
+    "libraries/uni-data/src/uni_data/evidence.py": true,
+    "libraries/uni-data/src/uni_data/jl_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/jl_fares.py": true,
+    "libraries/uni-data/src/uni_data/jl_review.py": true,
+    "libraries/uni-data/src/uni_data/jl_storage.py": true,
+    "libraries/uni-data/src/uni_data/proof_comparison.py": true,
+    "libraries/uni-data/src/uni_data/proof_files.py": true,
+    "libraries/uni-data/src/uni_data/proof_review.py": true,
+    "libraries/uni-data/src/uni_data/proof_storage.py": true,
+    "libraries/uni-data/src/uni_data/reference_data.py": true,
+    "libraries/uni-data/src/uni_data/reference_restore.py": true,
+    "libraries/uni-data/src/uni_data/regional_calendar.py": true,
+    "libraries/uni-data/src/uni_data/regional_dispatch.py": true,
+    "libraries/uni-data/src/uni_data/request_dictionary.py": true,
+    "libraries/uni-data/src/uni_data/request_intake.py": true,
+    "libraries/uni-data/src/uni_data/request_storage.py": true,
+    "libraries/uni-data/src/uni_data/shipment_calculation.py": true,
+    "libraries/uni-data/src/uni_data/shipping_arrival.py": true,
+    "libraries/uni-data/src/uni_data/shipping_loading_sort.py": true,
+    "libraries/uni-data/src/uni_data/shipping_priority.py": true,
+    "libraries/uni-data/src/uni_data/shipping_query.py": true,
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "libraries/uni-data/src/uni_data/shipping_trash.py": true,
+    "libraries/uni-data/src/uni_data/sqlite.py": true,
+    "libraries/uni-data/src/uni_data/visit_shipping.py": true,
+    "libraries/uni-data/src/uni_data/__init__.py": true,
+    "libraries/uni-data/src/uni_data/drafts/__init__.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/schema.py": true,
+    "libraries/uni-data/src/uni_data/kpp_movement/__init__.py": true,
+    "libraries/uni-data/src/uni_data/pallets/common.py": true,
+    "libraries/uni-data/src/uni_data/pallets/documents.py": true,
+    "libraries/uni-data/src/uni_data/pallets/files.py": true,
+    "libraries/uni-data/src/uni_data/pallets/ledger.py": true,
+    "libraries/uni-data/src/uni_data/pallets/schema.py": true,
+    "libraries/uni-data/src/uni_data/pallets/__init__.py": true,
+    "libraries/uni-data/src/uni_data/sales/common.py": true,
+    "libraries/uni-data/src/uni_data/sales/schema.py": true,
+    "libraries/uni-data/src/uni_data/sales/__init__.py": true
+  },
+  "intentional_storage_code_change": {
+    "path": "libraries/uni-data/src/uni_data/drafts/store.py",
+    "change": "owner-wide read-only all_entries API; no format or write change",
+    "before": "8c7fbe944975159f46756afdebdb2dfb084c5f860842be7c00fe5eb5c42e73cb",
+    "after": "4c19a7c705a9177fd1351664a77e18f2f5d8c561c4cb522af5785e427c308a39"
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "changed_source_files": [
+    "src/uni_ocr/desktop_composition.py",
+    "src/uni_ocr/shipping_page.py",
+    "libraries/uni-data/tests/test_drafts.py",
+    "libraries/uni-data/src/uni_data/drafts/store.py",
+    "scripts/qa_draft_workflows.py"
+  ],
+  "added_source_files": [
+    "src/uni_ocr/work_draft_browser.py",
+    "src/uni_ocr/work_draft_index.py",
+    "src/uni_ocr/work_draft_manager.py",
+    "src/uni_ocr/work_draft_navigation.py",
+    "src/uni_ocr/tests/test_draft_manager.py",
+    "modules/runtime/tests/test_draft_overview.py"
+  ],
+  "removed_source_files": [],
+  "screenshots": [
+    "output/design/draft-list-step5-20261124/mixed-drafts-100.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-empty-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-empty-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-many-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-many-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-pending-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native100-overview-pending-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-empty-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-empty-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-many-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-many-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-pending-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-native200-overview-pending-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-runtime100-draft-entry-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-runtime100-draft-entry-640.png",
+    "output\\design\\draft-list-step5-20261124\\step5-runtime200-draft-entry-1920.png",
+    "output\\design\\draft-list-step5-20261124\\step5-runtime200-draft-entry-640.png"
+  ],
+  "exe_built": false,
+  "zip_built": false,
+  "full_integration_run": false,
+  "limitations": [
+    "Full integration and new EXE/ZIP at step10",
+    "No physical DPI change, other PC, clean PC or long production test",
+    "No deletion/bulk post/automatic cleanup or parentless master draft expansion",
+    "Applied filter includes working-copy results only; ready master/AJ records stay in original module lists",
+    "Full application pixel-boundary validation not completed: Qt200 maximized client edge 1 logical pixel over work area, unchanged without new button; target controls fit",
+    "Earlier restore/RPC/other-PC startup causes remain unconfirmed"
+  ]
+}

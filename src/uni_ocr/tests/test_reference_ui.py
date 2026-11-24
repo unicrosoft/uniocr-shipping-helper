@@ -32,11 +32,15 @@ def fixture(s):
     return company, customer, place
 
 
-def test_registration_form_requires_number_and_keeps_failed_input(qapp, tmp_path):
+def test_company_registration_partial_then_ready_and_invalid_number_protection(qapp, tmp_path):
     with closing(ShippingStore(tmp_path/'s.sqlite3')) as s:
         d = ReferenceEditor(s, 'companies'); d.show(); qapp.processEvents()
         d.inputs['name'].setText('합성 업체'); d.inputs['display_name'].setText('합성 표기')
-        d.state.setCurrentIndex(d.state.findData('ready')); d.save()
+        assert d.state.currentData()=='draft' and not d.state.isEnabled()
+        d.save();partial=d.saved;assert partial['state']=='draft'
+        d.deleteLater();qapp.processEvents()
+        d=ReferenceEditor(s,'companies',partial);d.show();d.inputs['business_number'].setText('123')
+        d.save()
         assert d.saved is None and d.inputs['name'].text() == '합성 업체'
         d.inputs['business_number'].setText('123-45-67890'); d.save()
         assert d.saved and d.saved['business_number'] == '123-45-67890'
@@ -47,16 +51,17 @@ def test_duplicate_draft_warning_and_ready_conflict_preserve_input(qapp,tmp_path
     with closing(ShippingStore(tmp_path/'s.sqlite3')) as s:
         _,customer,_=fixture(s)
         d=ReferenceEditor(s,'customers');d.show()
-        d.inputs['name'].setText('동일 번호 임시');d.inputs['business_number'].setText(customer['business_number']);qapp.processEvents()
+        d.inputs['memo'].setText('동일 번호 임시');d.inputs['business_number'].setText(customer['business_number']);qapp.processEvents()
         assert d.duplicate_notice.isVisible() and '다른 거래처 1건' in d.duplicate_notice.text()
         d.save();saved=d.saved;assert saved and saved['state']=='draft'
         d.deleteLater();qapp.processEvents()
         page=ReferencePage(s);page.kind.setCurrentIndex(page.kind.findData('customers'));page.reload(select=saved['id'])
         assert '사업자번호 중복' in page.table.item(page.table.currentRow(),1).text()
         assert customer['name'] in page.detail.toPlainText()
-        d=ReferenceEditor(s,'customers',saved);d.state.setCurrentIndex(d.state.findData('ready'))
+        d=ReferenceEditor(s,'customers',saved);d.inputs['name'].setText('동일 번호 검수')
+        assert d.state.currentData()=='ready' and not d.state.isEnabled()
         before='\n'.join(s.connection.iterdump());d.save()
-        assert d.saved is None and '같은 사업자번호' in d.notice.text() and d.inputs['name'].text()==saved['name']
+        assert d.saved is None and '같은 사업자번호' in d.notice.text() and d.inputs['name'].text()=='동일 번호 검수'
         assert '\n'.join(s.connection.iterdump())==before
         d.done(0);d.deleteLater();page.close();page.deleteLater();qapp.processEvents()
 
@@ -67,7 +72,8 @@ def test_ready_transition_with_other_draft_requires_explicit_confirmation(qapp,t
         values=dict.fromkeys(MASTER_FIELDS['customers'],'');values.update(name='첫 임시',business_number='1234567890')
         first=s.references.save('customers',values)
         values['name']='다른 임시';other=s.references.save('customers',values)
-        d=ReferenceEditor(s,'customers',first);d.state.setCurrentIndex(d.state.findData('ready'))
+        d=ReferenceEditor(s,'customers',first)
+        assert d.state.currentData()=='ready' and not d.state.isEnabled()
         before='\n'.join(s.connection.iterdump());questions=[]
         monkeypatch.setattr(reference_ui,'confirm',lambda *a:questions.append(a) or False)
         d.save();assert questions and d.saved is None and '\n'.join(s.connection.iterdump())==before
@@ -246,7 +252,7 @@ def test_contract1_confirmed_basis_survives_generated_save(tmp_path):
 def test_preupgrade_full_backup_failure_prevents_transition(tmp_path,monkeypatch):
     from qa_company import remove_reference_profile_for_legacy
     from shipping_launch import DatabaseChoice, backup_before_upgrade, open_repository
-    from workspace_backup.format import targets
+    from workspace_backup.format import targets, read_archive, identity, NAMES
     from workspace_backup.service import WorkspaceBackups
     path=tmp_path/'s.sqlite3'
     with closing(ShippingStore(path)) as s:
@@ -259,5 +265,21 @@ def test_preupgrade_full_backup_failure_prevents_transition(tmp_path,monkeypatch
         with pytest.raises(RuntimeError):backup_before_upgrade(choice,paths)
     assert path.read_bytes()==original
     point=backup_before_upgrade(choice,paths);assert point
+    assert path.read_bytes()==original  # Preparing the backup must not migrate the source.
+    checked=tmp_path/'verified-preupgrade';checked.mkdir()
+    manifest=read_archive(point,checked,expected_identity=identity(paths))
+    assert manifest['files']['shipping'] is not None
+    with closing(sqlite3.connect((checked/NAMES['shipping']).resolve().as_uri()+'?mode=ro',uri=True)) as c:
+        assert c.execute('PRAGMA user_version').fetchone()[0]==7
+        assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+        assert c.execute('SELECT customer FROM shipments').fetchall()==[('합성 이전 기록',)]
     with closing(open_repository(choice)) as s:
-        assert s.migration_backup.is_file() and s.connection.execute('PRAGMA user_version').fetchone()[0]==12
+        assert s.migration_backup.is_file() and s.connection.execute('PRAGMA user_version').fetchone()[0]==13
+        assert s.connection.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+        assert not s.connection.execute('PRAGMA foreign_key_check').fetchall()
+        assert [r['customer'] for r in s.list()]==['합성 이전 기록']
+        assert not s.movements.list()
+        with closing(sqlite3.connect(s.migration_backup.resolve().as_uri()+'?mode=ro',uri=True)) as c:
+            assert c.execute('PRAGMA user_version').fetchone()[0]==7
+            assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+            assert c.execute('SELECT customer FROM shipments').fetchall()==[('합성 이전 기록',)]

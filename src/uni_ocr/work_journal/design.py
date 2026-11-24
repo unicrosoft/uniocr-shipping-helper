@@ -67,6 +67,11 @@ def fit_spacing(page):
     page.layout().setContentsMargins(margin, 8 if compact else 24, margin, 8 if compact else 16)
     page.layout().setSpacing(8 if compact else 16)
     entries = page.entries
+    # The extra missing-field line must not make the hidden todo tab set a
+    # taller minimum for the whole notebook at high DPI. Keep compact gaps
+    # consistent with the existing compact editor; text and controls stay full size.
+    page.todo.layout().setContentsMargins(0,8 if compact else 16,0,0)
+    page.todo.layout().setSpacing(8 if compact else 16)
     entries.layout().setContentsMargins(0, 8 if compact else 16, 0, 0)
     entries.editor.layout().setSpacing(4 if compact else 8)
     # A long failure explanation uses the full width in a small window. Keep
@@ -118,7 +123,9 @@ def apply_journal_design(page):
     entries.list_panel.layout().setSpacing(8)
     entries.editor.layout().setSpacing(8)
     for label in page.findChildren(QLabel):
-        label.setTextFormat(Qt.TextFormat.PlainText)
+        # Only the shared, escaped required captions contain trusted markup.
+        # User titles/content keep the existing plain-text boundary.
+        if not label.property('uniRequired'):label.setTextFormat(Qt.TextFormat.PlainText)
     for button in page.findChildren(QPushButton):
         button.setMinimumHeight(48)
         primary = button.objectName() == 'journalPrimary'

@@ -1,0 +1,417 @@
+{
+  "date": "2026-11-23",
+  "version": "0.2.47",
+  "shipping": "3.65",
+  "shipping_db": 13,
+  "journal_db": 1,
+  "calendar_db": 2,
+  "product_rules_and_formats_unchanged": true,
+  "exe": "releases\\Workdori-0.2.47-input-registration-final\\업무돌이-0.2.47.exe",
+  "exe_sha256": "156468cbe263b0e603b82a81fcaf1aa644d3e009ea717c11810da3bfa5b281c3",
+  "exe_bytes": 180579015,
+  "source_files": 688,
+  "source_manifest_matches": true,
+  "previous_release_files_unchanged": 236,
+  "pytest": [
+    {
+      "scope": "reference",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "common-ui",
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "runtime",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "exe_runs": [
+    {
+      "qt_scale": 1,
+      "report": ".local\\integration-qa\\exe-flows-160934",
+      "phases": 13,
+      "checks": 776,
+      "results": [
+        {
+          "name": "reference",
+          "phase": "create",
+          "checks": 40,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "reference",
+          "phase": "reopen",
+          "checks": 10,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "workspace",
+          "phase": "run",
+          "checks": 138,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "journal",
+          "phase": "create",
+          "checks": 160,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "journal",
+          "phase": "reopen",
+          "checks": 13,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "calendar",
+          "phase": "create",
+          "checks": 255,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "calendar",
+          "phase": "reopen",
+          "checks": 19,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "checks": 37,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "checks": 16,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "checks": 5,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "module",
+          "phase": "run",
+          "checks": 49,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "movements",
+          "phase": "create",
+          "checks": 23,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "movements",
+          "phase": "reopen",
+          "checks": 11,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        }
+      ],
+      "diagnostics": [
+        {
+          "name": "reference",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "reference",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "workspace",
+          "phase": "run",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "journal",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "journal",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "calendar",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "calendar",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "module",
+          "phase": "run",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "movements",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "movements",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        }
+      ],
+      "calendar_layout_findings_separate": {
+        "pass": 22,
+        "not_applicable": 2
+      }
+    },
+    {
+      "qt_scale": 2,
+      "report": ".local\\integration-qa\\exe-flows-161505",
+      "phases": 5,
+      "checks": 108,
+      "results": [
+        {
+          "name": "reference",
+          "phase": "create",
+          "checks": 40,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "reference",
+          "phase": "reopen",
+          "checks": 10,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "checks": 37,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "checks": 16,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "checks": 5,
+          "passed": true,
+          "frozen": true,
+          "exit_code": 0,
+          "errors": []
+        }
+      ],
+      "diagnostics": [
+        {
+          "name": "reference",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "reference",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "create",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "reopen",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        },
+        {
+          "name": "backup",
+          "phase": "returned",
+          "observations": [],
+          "exception_codes": [],
+          "test_fixture_observations": [],
+          "fixture_scope": [],
+          "coverage": "available logs only; no claim of complete first-chance exception coverage",
+          "functional_pass_is_separate": true
+        }
+      ]
+    }
+  ],
+  "actual_business_data_used": false,
+  "personal_settings_used": false,
+  "offline": true,
+  "clean_pc_verified": false,
+  "other_pc_verified": false,
+  "limitations": [
+    "Qt scale factors are not physical Windows DPI/mixed-monitor verification.",
+    "External Python removed from EXE child PATH; development Python remains installed.",
+    "RPC root cause unresolved; available-log observations are not full first-chance exception monitoring.",
+    "Scoped verification, not a full regression suite or long-running business workload."
+  ]
+}

@@ -1,4 +1,5 @@
 """3.14 contracts. Synthetic DBs only; no production paths or document files."""
+from shipping_store import SCHEMA_VERSION
 from qa_company import synthetic_company,selected_review
 from copy import deepcopy
 from dataclasses import asdict
@@ -51,7 +52,11 @@ def legacy_file(path):
 def test_v1_upgrade_backups_preserves_old_tasks_times_items_history_and_reopen(tmp_path):
     path=tmp_path/'previous.sqlite3';before,history=legacy_file(path)
     with sqlite3.connect(path) as original:original_dump=list(original.iterdump())
-    with_db=ShippingStore(path)
+    from uni_data.api import MigrationRequired
+    raw=path.read_bytes()
+    with pytest.raises(MigrationRequired):ShippingStore(path)
+    assert path.read_bytes()==raw
+    with_db=ShippingStore(path,upgrade=True)
     backup=with_db.migration_backup
     try:
         assert backup and backup.is_file()
@@ -62,7 +67,7 @@ def test_v1_upgrade_backups_preserves_old_tasks_times_items_history_and_reopen(t
         assert asdict(with_db.get(before['id']))==before
         assert with_db.history(before['id'])==history
         assert with_db.list()[0]['pending_count']==7
-        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert with_db.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
         new=with_db.save(synthetic_company(Shipment(customer='새 출고')))
         assert [t.title for t in new.tasks]==list(DEFAULT_TASKS) and len(new.tasks)==5
         assert len(with_db.get(before['id']).tasks)==10
@@ -86,7 +91,7 @@ def test_failed_upgrade_preserves_v1_and_never_exposes_partial_schema(tmp_path,m
             connection.execute("ALTER TABLE items ADD COLUMN specification TEXT NOT NULL DEFAULT ''")
             raise sqlite3.OperationalError('synthetic failure')
         monkeypatch.setattr(storage,'_upgrade_item_columns',fail)
-    with pytest.raises(ShippingError):ShippingStore(path)
+    with pytest.raises(ShippingError):ShippingStore(path,upgrade=True)
     with sqlite3.connect(path) as old:
         assert old.execute('PRAGMA user_version').fetchone()[0]==1
         assert len(old.execute('PRAGMA table_info(items)').fetchall())==5
@@ -103,7 +108,7 @@ def test_legacy_restore_upgrades_temporary_copy_without_changing_source(tmp_path
     try:
         assert path.read_bytes()==raw and asdict(store.get(before['id']))==before
         assert store.history(before['id'])==history
-        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==10
+        assert store.connection.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION
         recover=ShippingStore(recovery)
         try:assert asdict(recover.get(current.id))==asdict(current)
         finally:recover.close()
@@ -253,7 +258,7 @@ def test_multipage_ocr_items_reach_detail_and_edits_never_replace_original_archi
 def test_migration_notice_and_narrow_window_preserve_legacy_tasks(qapp,tmp_path):
     from request_verification import window_for,close
     before,history=legacy_file(tmp_path/'shipping.sqlite3')
-    window=window_for(tmp_path)
+    window=window_for(tmp_path,store=ShippingStore(tmp_path/'shipping.sqlite3',upgrade=True))
     try:
         window.show();window.resize(640,480);QTest.qWait(30)
         assert window.store.migration_backup and '이전 버전용 백업' in window.workspace.notice.text()

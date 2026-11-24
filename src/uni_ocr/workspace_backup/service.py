@@ -10,12 +10,12 @@ from uuid import uuid4
 import zipfile
 
 from daily_backup import BackupError, Cancelled, cancelled, digest, folder_lock, _copy_stream
-from .format import ROLES, NAMES, identity, connection, read_archive, validate
+from .format import FULL_ROLES as ROLES, NAMES, identity, connection, read_archive, validate,expanded
 
 
 class WorkspaceBackups:
     def __init__(self, paths, base, *, days=14, clock=None, free_space=None):
-        self.paths = paths; self.identity = identity(paths)
+        self.paths = expanded(paths); self.identity = identity(paths)
         self.root = Path(base).resolve()/('업무돌이-'+self.identity[:12])
         if type(days) is not int or days < 1:
             raise BackupError('보관 일수는 1일 이상으로 입력해 주세요.')
@@ -24,7 +24,11 @@ class WorkspaceBackups:
 
     def verify(self, archive, *, stop=None):
         with tempfile.TemporaryDirectory(prefix='.verify-', dir=self.root) as folder:
-            return read_archive(archive, folder, expected_identity=self.identity, stop=stop)
+            m=read_archive(archive, folder, expected_identity=self.identity, stop=stop)
+            from uni_data.drafts import validate_file
+            for role in ROLES[4:]:
+                if m['files'].get(role) is not None:validate_file(Path(folder)/NAMES[role],owner=self.paths[role.removesuffix('_drafts')],role=role.removesuffix('_drafts'))
+            return m
 
     def listing(self, *, stop=None):
         points = []
@@ -56,7 +60,7 @@ class WorkspaceBackups:
             raise BackupError('출고 자료를 찾지 못해 백업하지 않았습니다.')
         with ExitStack() as stack:
             readers = {}
-            for role in ROLES[:3]:
+            for role in (k for k in ROLES if k!='settings'):
                 if not present[role]:
                     continue
                 path = self.paths[role]
@@ -88,7 +92,7 @@ class WorkspaceBackups:
             coverage['settings'] = settings_present
             if purpose == 'daily':
                 previous = next((p for p in self.listing(stop=stop) if p['valid'] and p['purpose']=='daily'
-                                 and p['day']==today and {k:p['files'][k] is not None for k in ROLES}==coverage), None)
+                                 and p['day']==today and {k:p['files'].get(k) is not None for k in ROLES}==coverage), None)
                 if previous:
                     captured()
                     return dict(path=previous['path'], created=False, points=self.listing(stop=stop), cleanup_error='')
@@ -108,7 +112,10 @@ class WorkspaceBackups:
                 for role in ROLES:
                     if present[role]:
                         validate(stage/NAMES[role], role, stop)
-                m = dict(type='workdori-workspace', version=1, workspace=self.identity, day=today,
+                        if role.endswith('_drafts'):
+                            from uni_data.drafts import validate_file
+                            validate_file(stage/NAMES[role],owner=self.paths[role.removesuffix('_drafts')],role=role.removesuffix('_drafts'))
+                m = dict(type='workdori-workspace', version=2, workspace=self.identity, day=today,
                          created_at=now.isoformat(), purpose=purpose, files={role:
                          dict(size=(stage/NAMES[role]).stat().st_size, sha256=digest(stage/NAMES[role]))
                          if present[role] else None for role in ROLES})

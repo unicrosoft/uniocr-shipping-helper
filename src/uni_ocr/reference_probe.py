@@ -5,7 +5,8 @@ from uuid import uuid4
 import json
 import os
 import sys
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QTimer, QPoint, QPointF, Qt
+from PySide6.QtGui import QWheelEvent, QPalette
 from PySide6.QtWidgets import QApplication, QDialog
 
 
@@ -36,6 +37,12 @@ def run(app, output, phase='create'):
     def check(condition,name):
         checks.append(dict(name=name,passed=bool(condition)))
         if not condition:raise AssertionError(name)
+    def wheel(control):
+        window=control.window().windowHandle()
+        point=control.mapToGlobal(control.rect().center())
+        event=QWheelEvent(QPointF(window.mapFromGlobal(point)),QPointF(point),QPoint(),QPoint(0,-120),
+                          Qt.MouseButton.NoButton,Qt.KeyboardModifier.NoModifier,Qt.ScrollPhase.NoScrollPhase,False)
+        QApplication.sendEvent(window,event);app.processEvents()
     class Guard:
         def __init__(self,*_):pass
         def enter(self,**_):return True
@@ -55,6 +62,14 @@ def run(app, output, phase='create'):
                 c.host.resize(1920,1009);app.processEvents()
                 check(page is not None and c.host.menu.current_key=='reference','real module connected once')
                 if phase=='create':
+                    before=store.connection.serialize();initial=page.kind.currentIndex()
+                    page.query.setFocus();app.processEvents();wheel(page.kind)
+                    check(page.kind.currentIndex()==initial,'hover wheel keeps actual reference filter unchanged')
+                    page.kind.setFocus(Qt.FocusReason.TabFocusReason);app.processEvents();wheel(page.kind)
+                    check(page.kind.currentIndex()!=initial,'selected reference filter accepts wheel')
+                    changed=page.kind.currentIndex();page.query.setFocus();app.processEvents();wheel(page.kind)
+                    check(page.kind.currentIndex()==changed and store.connection.serialize()==before,'leaving input blocks wheel without saving data')
+                    page.kind.setCurrentIndex(initial)
                     def register(kind,values,*,state='ready'):
                         page.kind.setCurrentIndex(page.kind.findData(kind))
                         def fill():
@@ -64,7 +79,16 @@ def run(app, output, phase='create'):
                                 for key,value in values.items():
                                     if key=='customer_id':d.inputs[key].setCurrentIndex(d.inputs[key].findData(value))
                                     else:d.inputs[key].setText(value)
-                                d.state.setCurrentIndex(d.state.findData(state))
+                                check(not d.state.isEnabled() and d.state.currentData()==state,'reference save state follows required input')
+                                if kind=='customers':
+                                    check(all('*' in d.field_labels[k].text() and '#B42318' in d.field_labels[k].text() for k in ('name','business_number')),'customer required labels have red stars')
+                                    app.processEvents()
+                                    check(d.field_labels['name'].palette().color(QPalette.ColorRole.WindowText).name()=='#182230' and d.inputs['name'].palette().color(QPalette.ColorRole.Text).name()=='#182230','actual workspace customer form keeps readable light text')
+                                    check(d.screen().availableGeometry().contains(d.frameGeometry()) and d.rect().contains(d.save_button.geometry().translated(d.save_button.parentWidget().mapTo(d,QPoint()))),'customer form and fixed save fit actual screen')
+                                    check(d.grab().save(str(root/('customer-'+state+'.png'))),'actual customer '+state+' form captured')
+                                else:
+                                    check(all('#B42318' in d.field_labels[k].text() for k in d.required_fields),'all required reference captions use red stars')
+                                    app.processEvents();check(d.grab().save(str(root/(kind+'-'+state+'.png'))),'actual '+kind+' form captured')
                                 if kind=='customers' and state=='draft':check('같은 사업자번호' in d.duplicate_notice.text(),'live duplicate warning before draft save')
                                 d.save_button.click()
                                 if d.saved is None:
@@ -79,7 +103,7 @@ def run(app, output, phase='create'):
                     company=register('companies',dict(name='합성 추가 업체',display_name='합성 출고회사',business_number='0000000000'))
                     customer=register('customers',dict(name='합성 연결 거래처',business_number='1111111111'))
                     place=register('places',dict(customer_id=customer['id'],name='',address='합성시 시험로 20',contact='합성 담당',phone='010-0000-0000'))
-                    draft=register('customers',dict(name='합성 임시 거래처',business_number=customer['business_number']),state='draft')
+                    draft=register('customers',dict(name='',memo='합성 임시 거래처',business_number=customer['business_number']),state='draft')
                     check(draft['state']=='draft','duplicate retained as draft without merge')
                     check('사업자번호 중복' in page.table.item(page.table.currentRow(),1).text(),'duplicate visible in customer list')
                     page.grab().save(str(root/'reference-duplicates.png'))

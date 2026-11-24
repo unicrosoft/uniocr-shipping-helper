@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-23",
+  "version": "0.2.46",
+  "shipping": "3.64",
+  "shipping_db": 13,
+  "journal_db": 1,
+  "calendar_db": 2,
+  "qt_scale": 1,
+  "zip": "releases\\업무돌이-0.2.46-실사용-20261123.zip",
+  "extracted": "releases\\Workdori-0.2.46-portable-runcheck-20261123\\업무돌이-0.2.46",
+  "zip_sha256": "963abdc1e2a35031ecb3cc6457870efd2655bada6162261940cfce7017c77cec",
+  "exe_sha256": "8943e1be3b263fd3c3ae406c70aa2860659d0dc561aa52f52be19605b3ecbdd8",
+  "extracted_files": 113,
+  "extracted_all_files_unchanged": true,
+  "original_zip_unchanged": true,
+  "runtime_source_files_unchanged": 684,
+  "scopes": 6,
+  "phases": 11,
+  "checks": 726,
+  "passed": true,
+  "actual_business_data_used": false,
+  "personal_settings_used": false,
+  "external_python_removed_from_exe_path": true,
+  "frozen_all_phases": true,
+  "clean_pc_without_python_verified": false,
+  "other_physical_pc_verified": false,
+  "new_build": false,
+  "product_code_changed": false,
+  "results": [
+    {
+      "name": "workspace",
+      "phase": "run",
+      "checks": 138,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "movements",
+      "phase": "create",
+      "checks": 23,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "movements",
+      "phase": "reopen",
+      "checks": 11,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "phase": "create",
+      "checks": 160,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "phase": "reopen",
+      "checks": 13,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "calendar",
+      "phase": "create",
+      "checks": 255,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "calendar",
+      "phase": "reopen",
+      "checks": 19,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "backup",
+      "phase": "create",
+      "checks": 37,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "backup",
+      "phase": "reopen",
+      "checks": 16,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "backup",
+      "phase": "returned",
+      "checks": 5,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    },
+    {
+      "name": "module",
+      "phase": "run",
+      "checks": 49,
+      "passed": true,
+      "exit_code": 0,
+      "frozen": true,
+      "errors": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "workspace",
+      "phase": "run",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "movements",
+      "phase": "create",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "movements",
+      "phase": "reopen",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "journal",
+      "phase": "create",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "journal",
+      "phase": "reopen",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "calendar",
+      "phase": "create",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "calendar",
+      "phase": "reopen",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "backup",
+      "phase": "create",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "backup",
+      "phase": "reopen",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "backup",
+      "phase": "returned",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    },
+    {
+      "name": "module",
+      "phase": "run",
+      "observations": [],
+      "exception_codes": [],
+      "test_fixture_observations": [],
+      "fixture_scope": [],
+      "coverage": "available logs only; no claim of complete first-chance exception coverage",
+      "functional_pass_is_separate": true
+    }
+  ],
+  "limitations": [
+    "Same development PC; external Python excluded from child PATH, not uninstalled.",
+    "Qt 100% only in this extracted-ZIP run; previous 200% evidence is separate.",
+    "RPC root cause remains unresolved; available logs are not full first-chance exception monitoring.",
+    "No other PC, clean PC, physical DPI/mixed monitors, company policy or long-running large-data validation."
+  ],
+  "calendar_layout_findings_separate": {
+    "pass": 22,
+    "not_applicable": 2
+  },
+  "calendar_layout_scope": "22 pass; two compact-layout vertical 60:40 checks are not applicable, not passed."
+}

@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QDialog,QVBoxLayout,QHBoxLayout,QPlainTextEdit,QMe
 from shipping_ui import OptionalDate,button,combo,plain_label
 from shipping_store import ShippingError
 from dispatch_plan import suggest,needs_review,history_text
+from uni_ui.design import field_label,set_field_required
 
 
 class DispatchEditor(QDialog):
@@ -36,6 +37,7 @@ class DispatchEditor(QDialog):
         day_row=QHBoxLayout();day_row.addWidget(self.schedule.known);day_row.addWidget(self.schedule.day);day_row.addStretch()
         clock_row=QHBoxLayout();clock_row.addWidget(self.schedule.time_known);clock_row.addWidget(self.schedule.time);clock_row.addStretch()
         stacked.addLayout(day_row);stacked.addLayout(clock_row);row.addLayout(stacked)
+        self.date_caption=field_label('직접 지정 날짜',self.schedule.day);layout.addWidget(self.date_caption)
         layout.addWidget(self.schedule)
         self.changed=plain_label('상차 일정이 변경되었습니다. 저장된 예정 시각은 그대로입니다. 확인 후 저장하면 새 상차 일정을 기준으로 확인한 기록을 남깁니다.' if needs_review(record,self.plan) else '')
         self.changed.setStyleSheet('color:#a44520;');layout.addWidget(self.changed)
@@ -51,7 +53,9 @@ class DispatchEditor(QDialog):
         self.mode.currentIndexChanged.connect(self.update_mode)
         self.update_mode();self.initial=self.value()
 
-    def update_mode(self):self.schedule.setEnabled(self.mode.currentData()=='custom')
+    def update_mode(self):
+        custom=self.mode.currentData()=='custom';self.schedule.setEnabled(custom)
+        set_field_required(self.date_caption,'직접 지정 날짜',self.schedule.day,required=custom)
 
     def value(self):
         custom=self.mode.currentData()=='custom'

@@ -274,8 +274,11 @@ class CalendarPage(QWidget):
 
     def prepare_close(self):
         if self.editor is None:return True
-        if self.editor.dirty() and not ask(self.editor,'미저장 일정','일정 입력을 버리고 종료할까요?','입력 버리기'):return False
-        self.editor.done(0);return True
+        from work_input_guard import leave_once
+        with leave_once(self.editor) as allowed:
+            if not allowed:return False
+            if self.editor.dirty() and not ask(self.editor,'미저장 일정','일정 입력을 버리고 종료할까요?','입력 버리기'):return False
+            self.editor.done(0);return True
 
     def apply_workspace_theme(self,theme):
         if self.property('commonCalendarDesign'):

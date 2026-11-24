@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-24",
+  "scope": "approved step2 source only",
+  "business_data_used": false,
+  "network_used": false,
+  "exe_built": false,
+  "zip_built": false,
+  "normal_formats": {
+    "shipping": 13,
+    "journal": 1,
+    "calendar": 2
+  },
+  "draft_format": 1,
+  "workspace_backup_format": 2,
+  "shipping_backup_format": 2,
+  "tests": {
+    "storage": {
+      "path": ".local/drafts-step2-20261124-091421/storage/tests.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "draft-ui": {
+      "path": ".local/draft-ui-common-final.xml",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "journal": {
+      "path": ".local/drafts-step2-20261124-091542/journal/tests.xml",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "path": ".local/drafts-step2-20261124-091542/calendar/tests.xml",
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "shipping-kpp": {
+      "path": ".local/drafts-step2-20261124-091542/shipping-kpp/tests.xml",
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup-design": {
+      "path": ".local/drafts-step2-20261124-091542/backup-design/tests.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup-full": {
+      "path": ".local/drafts-step2-20261124-091817/backup/tests.xml",
+      "tests": 155,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup-followup": {
+      "path": ".local/drafts-step2-20261124-092151/backup-followup/tests.xml",
+      "tests": 21,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "denial-observation": {
+      "path": ".local/drafts-step2-observation-20261124-092348/tests.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "standalone-backup": {
+      "path": ".local/drafts-step2-20261124-092406/standalone-backup/tests.xml",
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native100": {
+      "path": ".local/drafts-step2-20261124-092739/native100/tests.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native200": {
+      "path": ".local/drafts-step2-20261124-092739/native200/tests.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_failures": [
+    {
+      "path": ".local/drafts-step2-20261124-090802/backup/tests.xml",
+      "classification": "four old journal-key assertions and one absent-role inspection corrected; one calendar rollback WinError5 unresolved"
+    },
+    {
+      "path": ".local/drafts-step2-20261124-091250/standalone-backup/tests.xml",
+      "classification": "product reservation blocked prior WAL edits; fixed pinned snapshot boundary"
+    },
+    {
+      "path": ".local/drafts-step2-20261124-091421/journal/tests.xml",
+      "classification": "product standalone library resolution; fixed explicit local bootstrap"
+    },
+    {
+      "path": ".local/drafts-step2-20261124-091817/backup/tests.xml",
+      "classification": "new WAL test used list summary as Shipment; test helper fixed"
+    },
+    {
+      "path": ".local/drafts-step2-20261124-092151/backup-followup/tests.xml",
+      "classification": "calendar rollback WinError5 again; unresolved, no retries added"
+    },
+    {
+      "path": ".local/drafts-step2-20261124-092600/native100/tests.xml",
+      "classification": "menu test timer could not reenter while opening nested dialog; separate modal observer fixed; product unchanged"
+    }
+  ],
+  "separate_recoveries": [
+    {
+      "path": ".local\\drafts-step2-20261124-090802\\backup\\pytest\\test_partial_restore_failure_r7\\separate-recovery-result.json",
+      "all_seven_exact": true,
+      "not_original_process_automatic_success": true
+    },
+    {
+      "path": ".local\\drafts-step2-20261124-092151\\backup-followup\\pytest\\test_partial_restore_failure_r5\\separate-recovery-result.json",
+      "all_seven_exact": true,
+      "not_original_process_automatic_success": true
+    }
+  ],
+  "denial_note": "Two unexpected calendar replacements denied during injected rollback. Both exact undo sets separately recovered. Observation run 9 passed without denial, so owner/root cause remains unconfirmed; no retry/delay/permission weakening in product.",
+  "changed_from_approval": [
+    "modules/common-backup/tests/test_restore_access.py",
+    "src/uni_ocr/backup_ui.py",
+    "src/uni_ocr/daily_backup.py",
+    "src/uni_ocr/kpp_movement_ui.py",
+    "src/uni_ocr/shipping_ui.py",
+    "src/uni_ocr/work_calendar/editor.py",
+    "src/uni_ocr/work_journal/page.py",
+    "src/uni_ocr/workspace_backup/format.py",
+    "src/uni_ocr/workspace_backup/inspection.py",
+    "src/uni_ocr/workspace_backup/restore.py",
+    "src/uni_ocr/workspace_backup/service.py",
+    "src/uni_ocr/workspace_backup/ui.py"
+  ],
+  "new_source_candidates": [
+    "libraries/uni-data/src/uni_data/drafts/__init__.py",
+    "libraries/uni-data/src/uni_data/drafts/store.py",
+    "libraries/uni-data/tests/test_drafts.py",
+    "modules/common-backup/tests/test_draft_backups.py",
+    "src/uni_ocr/tests/test_work_drafts.py",
+    "src/uni_ocr/work_drafts.py"
+  ],
+  "business_store_sources_unchanged": {
+    "libraries/uni-data/src/uni_data/shipping_store.py": true,
+    "src/uni_ocr/work_journal/store.py": true,
+    "src/uni_ocr/work_calendar/store.py": true,
+    "src/uni_ocr/work_calendar/schema.py": true,
+    "src/uni_ocr/work_calendar/rules.py": true
+  },
+  "synthetic_schema_checks": {
+    "shipping": {
+      "version": 13,
+      "integrity": "ok",
+      "foreign_key_rows": 0
+    },
+    "journal": {
+      "version": 1,
+      "integrity": "ok",
+      "foreign_key_rows": 0
+    },
+    "calendar": {
+      "version": 2,
+      "integrity": "ok",
+      "foreign_key_rows": 0
+    }
+  },
+  "existing_release_preserved": [
+    {
+      "path": "releases/Workdori-0.2.48-required-forms/업무돌이-0.2.48.exe",
+      "sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+      "unchanged": true
+    },
+    {
+      "path": "releases/업무돌이-0.2.48-실사용-20261124.zip",
+      "sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    "output\\design\\drafts-step2-20261124\\native100-shipment-draft.png",
+    "output\\design\\drafts-step2-20261124\\native100-kpp-draft.png",
+    "output\\design\\drafts-step2-20261124\\native100-event-draft.png",
+    "output\\design\\drafts-step2-20261124\\native100-todo-draft.png",
+    "output\\design\\drafts-step2-20261124\\native100-entry-draft.png",
+    "output\\design\\drafts-step2-20261124\\native200-shipment-draft.png",
+    "output\\design\\drafts-step2-20261124\\native200-kpp-draft.png",
+    "output\\design\\drafts-step2-20261124\\native200-event-draft.png",
+    "output\\design\\drafts-step2-20261124\\native200-todo-draft.png",
+    "output\\design\\drafts-step2-20261124\\native200-entry-draft.png"
+  ],
+  "unverified": [
+    "new EXE/ZIP and full integration deferred to step10",
+    "physical Windows DPI/multiple monitors/other or clean PC",
+    "long running/real business data and enterprise policies",
+    "uncommitted OCR intake drafts and new attachment blobs out of core-five scope",
+    "pending ambiguous apply resolution manager deferred; original records require explicit review",
+    "historical RPC and unexpected file-denial root cause unresolved"
+  ]
+}

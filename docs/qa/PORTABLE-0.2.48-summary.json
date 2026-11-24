@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-24",
+  "version": "0.2.48",
+  "shipping": "3.66",
+  "zip": "releases\\업무돌이-0.2.48-실사용-20261124.zip",
+  "zip_bytes": 180132592,
+  "zip_sha256": "a3cbc2f0be114587bee47a2d71234cae201faebf9318d3a885850271c6ffd646",
+  "exe_sha256": "0a27945b3a6762d75bad81aa7bce7e991408db997727a4607c943fd545f0a566",
+  "files": 113,
+  "crc_passed": true,
+  "all_extracted_hashes_match": true,
+  "previous_package_unchanged": true,
+  "unpacked_exe": {
+    "checks": 49,
+    "exit_code": 0,
+    "passed": true,
+    "frozen": true,
+    "explicit_profile": true,
+    "path_excludes_python": true,
+    "files_unchanged": true
+  },
+  "actual_business_data_used": false,
+  "settings_included": false,
+  "test_data_included": false,
+  "initial_200_restore_denial": true,
+  "denial_cause_confirmed": false,
+  "other_pc_or_clean_pc_verified": false
+}

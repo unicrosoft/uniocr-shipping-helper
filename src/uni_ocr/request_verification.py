@@ -65,12 +65,12 @@ def make_documents(root):
     return pdf,png,jpg
 
 
-def window_for(root):
+def window_for(root,*,store=None):
     from shipping_app import ShippingWindow
     from hotkey_settings import HotkeySettings
     from startup_verification import isolated_startup
     settings=HotkeySettings(root/'preferences.ini');settings.save('Ctrl+Alt+Shift+F10')
-    window=ShippingWindow(settings,database_path=root/'shipping.sqlite3',enable_tray=False,startup_manager=isolated_startup())
+    window=ShippingWindow(settings,store=store,database_path=root/'shipping.sqlite3',enable_tray=False,startup_manager=isolated_startup())
     # This legacy scenario explicitly uses one synthetic company for each new row.
     window.choose_companies=lambda records:tuple('jiwoo' for _ in records)
     return window
