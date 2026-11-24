@@ -6,6 +6,8 @@
 
 [게시 범위·보호 정책](docs/GIT-PUBLISH-0.2.49.md) · [통합·ZIP 검증](docs/REQUIRED-DRAFT-STEP10-RELEASE.md) · [테스트·빌드](docs/TEST-AND-BUILD-0.2.49.md) · [작업일지](docs/DEVELOPMENT-JOURNAL.md)
 
+다른 PC용 [41항목 점검표](docs/MANUAL-CHECK-0.2.49.txt)와 [준비 검사/미검증 범위](docs/qa/MANUAL-CHECK-0.2.49-summary.json)를 보관합니다. 네 모듈·임시 저장/이어 쓰기·시험PC에서 생성한 통합 백업/복원/재실행을 직접 확인하는 절차이며, 다른PC·Python 미설치 클린PC의 실제 검증이 끝났다는 뜻은 아닙니다. 생성된 합성 DB/문서·개인 설정·EXE·ZIP·모델은 GitHub에 올리지 않습니다.
+
 아래는 이전 개발 시점의 기록입니다. ‘현재 DB8’, ‘미구현’, ‘미배포’ 등은 해당 기록 당시의 상태이며 최신 형식/결과는 위 안내를 기준으로 확인합니다.
 
 # 2026-11-21 0.2.37·출고3.55 비공개 소스 보관

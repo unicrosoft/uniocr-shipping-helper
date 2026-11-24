@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-24",
+  "version": "0.2.49",
+  "repository": "unicrosoft/uniocr-shipping-helper",
+  "visibility_checked": "private",
+  "branch": "codex/uniocr-3-phase1",
+  "base_commit": "ae9f28c3422020b6fcbbf722f905937d8e91bcab",
+  "base_remote_commit_matches": true,
+  "purpose": "preserve other-PC checklist and synthetic kit preparation sources and evidence",
+  "included": {
+    "preparation_source_files": 5,
+    "manual_checklist_items": 41,
+    "documents": ["README", "development journal", "test/build preparation steps", "publication scope", "preparation summary", "publication summary"],
+    "source_paths": [
+      "scripts/prepare_manual_check_049.py",
+      "scripts/manual_check_049_launcher.txt",
+      "scripts/verify_manual_check_049.py",
+      "scripts/test_manual_check_049.cjs",
+      "scripts/package_manual_check_049.py"
+    ]
+  },
+  "excluded": ["business and synthetic database files", "original documents and OCR output files", "generated synthetic images/PDFs/transcriptions", "personal settings and runtime profiles", "raw logs/screenshots/dumps", "EXE and ZIP", "OCR model weights", "development environments", "credentials"],
+  "preparation_results": {
+    "launcher_guard_tests_passed": 10,
+    "launcher_link_path_tests_not_run": 2,
+    "not_run_reason": "Junction creation denied; protection retained",
+    "cmd_utf8_to_powershell_boundary": "passed with only child execution stubbed",
+    "checklist_logic_and_txt": "passed with Node DOM stubs",
+    "seed_formats": [13, 1, 2],
+    "seed_integrity": "passed",
+    "zip_files": 124,
+    "crc_and_fresh_extract_hashes": "passed"
+  },
+  "initial_issue_preserved": "test replacement function had leading plus; PowerShell parsing failed before any product execution; only harness fixed and rerun in fresh directories",
+  "not_verified": ["41 manual GUI steps in this new kit", "real browser rendering and file download", "other physical PC", "actual Python-uninstalled clean PC", "company policy", "IME", "mixed DPI", "real reboot", "long-running work"],
+  "unconfirmed_causes": ["prior RPC diagnostics", "intermittent access denied"],
+  "production_code_changed": false,
+  "normal_database_formats_changed": false,
+  "backup_policy_changed": false,
+  "new_exe_built_for_publication": false,
+  "full_product_tests_rerun_for_publication": false,
+  "kit_zip_sha256": "d1e331bea75bb7885e2561a3149ea4aa96f9daf7876dbc923372841fd1cffc2d",
+  "original_zip_sha256": "cd2c951998c13fe2102f689f334b3c5028b03335d0b1a27b695d5161fd8fa316",
+  "production_exe_sha256": "c9dd54343e9ccc6080f6b6485e36a4a9847a898b40953951b657c3f86ee9870c",
+  "publication_completion_rule": "commit only audited text paths; compare GitHub branch SHA and published summary blob with local commit, then verify clean status; final reply reports actual published commit"
+}

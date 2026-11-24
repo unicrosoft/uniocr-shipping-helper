@@ -2,6 +2,21 @@
 
 2026-11-24. 이 문서는 앞선 실제 결과와 재현 절차를 구분한다. 게시 준비에서는 제품 코드 수정·새 EXE 빌드·전체 회귀 재실행을 하지 않는다. 실제 결과는 [통합·ZIP 기록](REQUIRED-DRAFT-STEP10-RELEASE.md)과 [정제 집계](qa/REQUIRED-DRAFT-STEP10-summary.json)에 있다.
 
+## 다른 PC 수동 확인 세트 재현
+
+일반 사용자는 ZIP을 풀어 `시험용으로 실행.cmd`와 `점검표.html`만 열면 된다. 아래 명령은 준비 도구용이며 사용자 PC에 Python을 요구하는 사용 절차가 아니다. 기존 실사용 ZIP/EXE와 검증된 파일 목록을 읽고 새 `.local/manual-kit-049-시각`에 합성 DB·이미지·PDF·기준값·41항목 점검표를 만든다. 제품 코드는 수정하지 않는다.
+
+```powershell
+.venv/Scripts/python.exe scripts/prepare_manual_check_049.py
+.venv/Scripts/python.exe scripts/verify_manual_check_049.py
+node scripts/test_manual_check_049.cjs
+.venv/Scripts/python.exe scripts/package_manual_check_049.py
+```
+
+실행기는 `scripts/manual_check_049_launcher.txt`에서 생성한다. 기존 보안 정책을 우회하거나 관리자 권한을 요구하지 않는다. 새 ZIP은 생성 실패/중단 시 `.partial` 상태이고 CRC·경로·파일 지문 검증 후에만 확정한다. 이미 사용한 시험 저장소를 초기화하거나 이전 ZIP을 덮어쓰지 않는다.
+
+준비 검사 결과는 [수동 확인 세트 정제 기록](qa/MANUAL-CHECK-0.2.49-summary.json)으로 구분한다. 실행 경계10개 및 CMD경계는 대역 검사이고 연결 경로2개는 미실행이다. 점검표는 Node DOM대역으로 논리·TXT 내용을 확인했다. 실제 GUI41단계·실제 브라우저 다운로드·다른 물리PC/실제 Python 미설치 클린PC 확인을 통과로 합산하지 않는다. 백업·임시본은 경로에 묶이므로 개발PC 생성본을 배포하지 않고 시험PC에서 직접 만든 B0로 같은 위치에 복원하게 한다.
+
 ## 준비와 데이터 경계
 
 - Windows x64, 기존 `.venv`와 잠금 의존성41개 및 동일한 로컬 OCR 모델2개를 사용한다. 개발환경·모델 가중치는 저장소에 올리지 않는다. 모델이 없으면 기존 모델 준비 절차와 해시를 확인하며, 검사를 위해 모델을 바꾸거나 실제 문서를 전송하지 않는다.

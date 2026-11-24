@@ -1,0 +1,26 @@
+$ErrorActionPreference='Stop';
+function GuardPath($p){$t=[IO.Path]::GetFullPath($p);if($t -ne $r -and !$t.StartsWith($r+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw '시험 폴더 밖 위치는 사용하지 않습니다.'};while($t){if(Test-Path -LiteralPath $t){if((Get-Item -LiteralPath $t -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '연결된 폴더/파일은 사용하지 않습니다.'}};if($t -eq $r){break};$t=[IO.Path]::GetDirectoryName($t)}};
+function FileDigest($p){GuardPath $p;$f=[IO.File]::OpenRead($p);$h=[Security.Cryptography.SHA256]::Create();try{return [BitConverter]::ToString($h.ComputeHash($f)).Replace('-','')}finally{$f.Dispose();$h.Dispose()}};
+$lock=$null;
+try{
+$r=[IO.Path]::GetFullPath($env:WD_MANUAL_KIT).TrimEnd([IO.Path]::DirectorySeparatorChar);GuardPath $r;
+$exe=Join-Path $r '프로그램\업무돌이-0.2.49.exe';if((FileDigest $exe) -ne '__EXE_HASH__'){throw '검증한 실행파일과 다릅니다. 새 폴더에 다시 풀어 주세요.'};
+$d=Join-Path $r '시험저장소';GuardPath $d;$marker=Join-Path $d '시험전용.txt';GuardPath $marker;$identity='Workdori049ManualQA|'+$r;
+$existed=Test-Path -LiteralPath $d;
+if($existed){if(!(Test-Path -LiteralPath $marker) -or [IO.File]::ReadAllText($marker) -ne $identity){throw '시험 저장 위치가 다르거나 폴더가 이동되었습니다. 기존 폴더를 보존하고 새로 풀어 주세요.'}};
+$h=@{__SEED_HASHES__};$names=@('shipping.sqlite3','journal.sqlite3','calendar.sqlite3');
+foreach($n in $names){if((FileDigest (Join-Path $r ('합성초기자료\'+$n))) -ne $h[$n]){throw '합성 초기 자료가 변경되었습니다. 기존 시험 자료는 덮어쓰지 않습니다.'}};
+$existing=0;foreach($n in $names){$p=Join-Path $d $n;GuardPath $p;if(Test-Path -LiteralPath $p){$existing++}};
+if($existed -and $existing -ne 3){throw '시험 DB가 일부 또는 전부 없습니다. 자동 초기화하지 않습니다. 새 폴더에 풀어 주세요.'};
+if(!$existed){New-Item -ItemType Directory -Path $d | Out-Null;[IO.File]::WriteAllText($marker,$identity);foreach($n in $names){Copy-Item -LiteralPath (Join-Path $r ('합성초기자료\'+$n)) -Destination (Join-Path $d $n) -ErrorAction Stop}};
+$lockpath=Join-Path $d '실행중.lock';GuardPath $lockpath;$lock=[IO.File]::Open($lockpath,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None);
+Get-ChildItem -LiteralPath $d -Recurse -Force -ErrorAction Stop | ForEach-Object {if($_.Attributes -band [IO.FileAttributes]::ReparsePoint){throw '시험 저장소에 연결 경로가 있어 중단합니다.'}};
+foreach($n in @('LOCALAPPDATA','APPDATA','TEMP','TMP')){$p=Join-Path $d ('임시프로필\'+$n);GuardPath $p;New-Item -ItemType Directory -Path $p -Force | Out-Null;[Environment]::SetEnvironmentVariable($n,$p,'Process')};
+foreach($n in @('PYTHONHOME','PYTHONPATH','VIRTUAL_ENV','QT_PLUGIN_PATH','QML2_IMPORT_PATH','QT_QPA_PLATFORM','QT_SCALE_FACTOR','QT_FONT_DPI','QT_SCREEN_SCALE_FACTORS','QT_AUTO_SCREEN_SCALE_FACTOR')){[Environment]::SetEnvironmentVariable($n,$null,'Process')};
+$settings=Join-Path $d 'settings.ini';GuardPath $settings;if(!$existed){[IO.File]::WriteAllText($settings,('[capture]'+[Environment]::NewLine+'shortcut=Ctrl+Alt+Shift+F10'+[Environment]::NewLine))};
+$sha=[Security.Cryptography.SHA256]::Create();try{$ns='WD049QA'+[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($r.ToUpperInvariant()))).Replace('-','').Substring(0,20)}finally{$sha.Dispose()};
+$env:PATH=$env:SystemRoot+'\System32;'+$env:SystemRoot;$q=[char]34;
+$a=@('--database',($q+(Join-Path $d 'shipping.sqlite3')+$q),'--journal-database',($q+(Join-Path $d 'journal.sqlite3')+$q),'--calendar-database',($q+(Join-Path $d 'calendar.sqlite3')+$q),'--settings',($q+$settings+$q),'--namespace',$ns,'--no-tray');
+Write-Host ('합성 시험 자료 저장 위치: '+$d);
+$child=Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $r -WindowStyle Normal -Wait -PassThru;if($child.ExitCode -ne 0){throw ('프로그램이 정상 종료되지 않았습니다. 종료 코드: '+$child.ExitCode)};exit 0
+}catch{Write-Host ('시험 실행을 중단했습니다: '+$_.Exception.Message);exit 1}finally{if($lock){$lock.Dispose()}}
